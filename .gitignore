@@ -1,0 +1,6 @@
+.work/
+.DS_Store
+/*.zip
+__pycache__/
+*.py[cod]
+node_modules/

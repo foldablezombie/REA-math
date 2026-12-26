@@ -1,0 +1,4 @@
+/* A display with a tag needs two margins even inside a horizontally scrollable box. */
+.katex-display>.katex{display:block}
+.katex-display>.katex>.katex-html{box-sizing:border-box;width:max-content;min-width:100%}
+.katex-display>.katex>.katex-html:has(>.tag){padding-inline:3em}

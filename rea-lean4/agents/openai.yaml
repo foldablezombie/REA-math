@@ -1,0 +1,4 @@
+interface:
+  display_name: "REA-lean4 v0.1"
+  short_description: "문제부터 연구 전략을 계산으로 비교하고 실제 Lean 증명과 대조한 해설을 씁니다"
+  default_prompt: "$rea-lean4 문제만 보고 여러 연구 방향을 세워 한계를 계산하고, 선택한 전략과 실제 Lean 증명을 대조해 한국어 해설을 작성해 줘."

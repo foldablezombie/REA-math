@@ -1,0 +1,1741 @@
+{
+  "version": "4.0",
+  "experiments": {
+    "scope": "FINITE_GRID_ONLY",
+    "forks": 7,
+    "candidates": 27,
+    "candidatePoints": 2788,
+    "withCounterexample": 20,
+    "replay": "BigInt + Fraction"
+  },
+  "origin": "codex-exec with supplied hypotheses.json",
+  "target": "Solution.not_ISP",
+  "scope": "source anchors only; no semantic or kernel verdict",
+  "modules": 13,
+  "lines": 3713,
+  "declarations": 286,
+  "lexicalReachable": 259,
+  "anchors": 156,
+  "sha256": {
+    "hypotheses": "c3d0b820a36f6464a7e9d9d2f494f565466002b6ab8de42bead625f089610924",
+    "results": "6e5727bf2e55d668ccab443cd5dfd3edf97766803332200c9c70df15dc2f3acf",
+    "input": "d7af16e0ec230a9b3b7e566ebd3b09700899994469bf90e272703e316739a9b1",
+    "plan": "4a6afb8f1c18d3a2c16c1c2978d2f1fe3882c3264e3c1a46d5e1d48cccd7db44",
+    "draft": "83f342beb2e446d4bcfcaf4c4d41cd9e87f53bc0fdd7c81198897b5720d2bc96",
+    "markdown": "dbaeeaeba74b9c5efff984a5ba8a286b34c5abd9b933e57e4bbd4cc82d5dd3e7",
+    "html": "e719af4cc374efe2f0ad41803f83ce7304559215b3a4b8f4310eeb419c455d53"
+  },
+  "warnings": [],
+  "evidence": [
+    {
+      "section": 1,
+      "heading": "불변부분공간을 배제하려면 무엇을 보여야 하는가",
+      "body": "1860b5ce2ed30c68748753f8d5bc32f9f0c5be1ba919c35051d2cbb7a5d8e668",
+      "trials": [],
+      "anchors": [
+        {
+          "name": "Statement.ISP",
+          "file": "Statement.lean",
+          "start": 27,
+          "end": 29,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Statement.lean#L27-L29",
+          "source": "c68d41790ad093cb919a554a3467f7c3d767ece1fe5b9a9dc41046b25d6c70e3"
+        },
+        {
+          "name": "Statement.L2",
+          "file": "Statement.lean",
+          "start": 17,
+          "end": 17,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Statement.lean#L17-L17",
+          "source": "e10098dedbd4b602662f6c2a637fb438f3c5934c412c6fe281f3fc2f92a372cb"
+        },
+        {
+          "name": "IspMinimal.ℓ2",
+          "file": "Minimal/Limit.lean",
+          "start": 47,
+          "end": 47,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L47-L47",
+          "source": "ababbb692fbfdc79c6c5f35c0427821d1422467044346b9ac6c9695005303261"
+        },
+        {
+          "name": "IspMinimal.Tower.aeval_mem",
+          "file": "Minimal/Limit.lean",
+          "start": 422,
+          "end": 437,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L422-L437",
+          "source": "08fbbb1fd0da1259f36f4d8e007b34a75e797165927f2ca881d23b7572a8e714"
+        },
+        {
+          "name": "IspMinimal.Tower.exists_unit",
+          "file": "Minimal/Limit.lean",
+          "start": 440,
+          "end": 445,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L440-L445",
+          "source": "de8b49d4bec53df55e5a65032917c9a1ebc3fd337510a0f367754e8319209516"
+        },
+        {
+          "name": "IspMinimal.Tower.no_invariant_subspace",
+          "file": "Minimal/Limit.lean",
+          "start": 568,
+          "end": 596,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L568-L596",
+          "source": "e2f6fd4369dd47e05f17a35551e0cfbb8d9a476546691b1132a81d3e80761a55"
+        },
+        {
+          "name": "Solution.not_ISP",
+          "file": "Solution.lean",
+          "start": 22,
+          "end": 29,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Solution.lean#L22-L29",
+          "source": "09b11c4bfe09c4720a217fc358c788a0d5ca5288906f8c43244b8bd0825539bc"
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "heading": "다항식으로 벡터의 위치를 읽는 법",
+      "body": "5edb98c53922adf167f07f1bff0c4dafadcd62d3dfc5fc2e5360c0fac755ab37",
+      "trials": [],
+      "anchors": [
+        {
+          "name": "IspMinimal.IsBlock",
+          "file": "Minimal/Blocks.lean",
+          "start": 42,
+          "end": 44,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L42-L44",
+          "source": "1c98c16ce12af950c3ab35f4b92b1c7477152fc9356e0105325a4d7e9e56f389"
+        },
+        {
+          "name": "IspMinimal.IsBlock.pow_eq_zero",
+          "file": "Minimal/Blocks.lean",
+          "start": 382,
+          "end": 387,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L382-L387",
+          "source": "b99a086031e197f921442c4b63e6d29498dab598d2294e9211f3d16177461e44"
+        },
+        {
+          "name": "IspMinimal.span_pow_of_cyclic",
+          "file": "Minimal/Blocks.lean",
+          "start": 389,
+          "end": 397,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L389-L397",
+          "source": "90c18544d2bd3e2cb8eddd3a25c55c7ce356f7d14131e7ff6a6fe0a0bc2bb338"
+        },
+        {
+          "name": "IspMinimal.IsBlock.finrank_eq",
+          "file": "Minimal/Blocks.lean",
+          "start": 400,
+          "end": 425,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L400-L425",
+          "source": "d7786b480bad02f8d9afa4b9265d4ff85f93216ebcfd97cf2bab94d016518c57"
+        },
+        {
+          "name": "IspMinimal.isBlock_of_cyclic",
+          "file": "Minimal/Blocks.lean",
+          "start": 427,
+          "end": 439,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L427-L439",
+          "source": "a43f02d3b414b3993fe1f35a52ed0617833f728295e44ee81273953a7cdf4e8e"
+        },
+        {
+          "name": "IspMinimal.Alg2",
+          "file": "Minimal/Blocks.lean",
+          "start": 47,
+          "end": 48,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L47-L48",
+          "source": "cee1b938010e567bdb8a20147d87742d1da87a2ca4963a3add74c2b8b91e823f"
+        },
+        {
+          "name": "IspMinimal.I1",
+          "file": "Minimal/Blocks.lean",
+          "start": 51,
+          "end": 51,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L51-L51",
+          "source": "2dcd77758474f9eea78cacaa35dbde65abaa177d691e1b94ad1c6d43c7fac5e6"
+        },
+        {
+          "name": "IspMinimal.block_aeval_mul",
+          "file": "Minimal/Blocks.lean",
+          "start": 357,
+          "end": 359,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L357-L359",
+          "source": "36ada4f7ce8287ea810f497710a7874f72d62366f6ca69abb0ad84bde12c1d90"
+        },
+        {
+          "name": "IspMinimal.block_pow_mul",
+          "file": "Minimal/Blocks.lean",
+          "start": 361,
+          "end": 363,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L361-L363",
+          "source": "99d3373202d595766ecb905bb51498d3affe64c0ab8c519745b91efbb43725c4"
+        },
+        {
+          "name": "IspMinimal.IsBlock.reach",
+          "file": "Minimal/Blocks.lean",
+          "start": 445,
+          "end": 470,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L445-L470",
+          "source": "2114f19f58130dacb119911328e50fd501c126754e106de0ff75d6be4f3045a3"
+        }
+      ]
+    },
+    {
+      "section": 3,
+      "heading": "다항식의 작용은 섭동에 얼마나 민감한가",
+      "body": "a5fe1de175083f5d4b71851beff4b59c5f58e9b5aa4d36b1526ae66c60930027",
+      "trials": [],
+      "anchors": [
+        {
+          "name": "IspMinimal.l1",
+          "file": "Minimal/Blocks.lean",
+          "start": 54,
+          "end": 54,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L54-L54",
+          "source": "dd0ec254ecf4971d17521dd795578cf51e3af63c50c5865babe7590b4e178e63"
+        },
+        {
+          "name": "IspMinimal.ell",
+          "file": "Minimal/Blocks.lean",
+          "start": 57,
+          "end": 57,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L57-L57",
+          "source": "c56d6269437aca4311bf353d491ca97ca98cab5ef36c2212ce243866b112d7e0"
+        },
+        {
+          "name": "IspMinimal.norm_aeval_le",
+          "file": "Minimal/Blocks.lean",
+          "start": 204,
+          "end": 208,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L204-L208",
+          "source": "791fd4c7853359614a25fa5b182b08b7039be4110681fe6860da9085a46f9bf6"
+        },
+        {
+          "name": "IspMinimal.norm_pow_intertwine",
+          "file": "Minimal/Blocks.lean",
+          "start": 212,
+          "end": 234,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L212-L234",
+          "source": "fd55502281c22a488615ebbde160eefc817958e6e9ff47eb7d41e0b3857e54df"
+        },
+        {
+          "name": "IspMinimal.norm_aeval_intertwine",
+          "file": "Minimal/Blocks.lean",
+          "start": 237,
+          "end": 249,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L237-L249",
+          "source": "a2a13fe335c72e1e047629c3d413b3c3eacf0cc23bcd6824393477a47aebf0a1"
+        },
+        {
+          "name": "IspMinimal.norm_aeval_sub_le",
+          "file": "Minimal/Blocks.lean",
+          "start": 252,
+          "end": 254,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L252-L254",
+          "source": "60ab9836adbea984415c945b83596702576c36765ec64d8428fe6bd470c8b1af"
+        },
+        {
+          "name": "IspMinimal.CoeffBound",
+          "file": "Minimal/Blocks.lean",
+          "start": 61,
+          "end": 62,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L61-L62",
+          "source": "6d70e2d3187cb05c3dd00fabbc152cc5105602c55572bed7ebf0b19f78385c91"
+        },
+        {
+          "name": "IspMinimal.exists_coeffBound'",
+          "file": "Minimal/Blocks.lean",
+          "start": 285,
+          "end": 330,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L285-L330",
+          "source": "2c1913452c9e6af4b8d4b3bfadf8f89beedbbd203952ef171af651ff059aa8e4"
+        },
+        {
+          "name": "IspMinimal.exists_coeffBound",
+          "file": "Minimal/Blocks.lean",
+          "start": 333,
+          "end": 339,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L333-L339",
+          "source": "bba8222aed9f01f3a6a62dda75f40e09b6b67832ff601068d17afeee4116742d"
+        },
+        {
+          "name": "IspMinimal.Lconst_spec",
+          "file": "Minimal/Blocks.lean",
+          "start": 344,
+          "end": 345,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L344-L345",
+          "source": "47f07621626ecbe5105a5e36319836047b9439151a6bd126ec2edaeb5d2760ef"
+        },
+        {
+          "name": "IspMinimal.ell_X2_mul_le",
+          "file": "Minimal/Blocks.lean",
+          "start": 129,
+          "end": 144,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L129-L144",
+          "source": "9c4d42159deec05d2ae0e3d864039c512289cb4c2ec4d1d21e26c3e4ab560c90"
+        }
+      ]
+    },
+    {
+      "section": 4,
+      "heading": "한 벡터를 두 방향에서 복원하기",
+      "body": "af00ce6ac2297196ecfe9a8d704d45a6ad90e1b11cba33df402e7a0e72fea7c0",
+      "trials": [
+        "embed"
+      ],
+      "anchors": [
+        {
+          "name": "IspMinimal.Pw",
+          "file": "Minimal/Slots.lean",
+          "start": 31,
+          "end": 31,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L31-L31",
+          "source": "52b7a1739d30a5a76d6b32ea0a7108a1defb39e0edd3edadbd77f87cad4777a6"
+        },
+        {
+          "name": "IspMinimal.Vmap",
+          "file": "Minimal/Slots.lean",
+          "start": 88,
+          "end": 89,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L88-L89",
+          "source": "48fc32dd9abf8e70a67a1dac30c919e753091fc15e758a4854ee7522015f9f10"
+        },
+        {
+          "name": "IspMinimal.Vminus",
+          "file": "Minimal/Slots.lean",
+          "start": 70,
+          "end": 71,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L70-L71",
+          "source": "d3c55fc569fa5d6788e9dad076fb8ffdf96e18861d1ac21328dfc7fdb041019f"
+        },
+        {
+          "name": "IspMinimal.Vplus",
+          "file": "Minimal/Slots.lean",
+          "start": 74,
+          "end": 75,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L74-L75",
+          "source": "b61959bbea951311c4bc69ffb48bf7c7df47838ec7eec79d40a274218f4443a9"
+        },
+        {
+          "name": "IspMinimal.norm_sq_Pw",
+          "file": "Minimal/Slots.lean",
+          "start": 175,
+          "end": 176,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L175-L176",
+          "source": "6f6d1e724d2824658b14d5cbb08b011acf118a4fcca3d3386f41d4443b9185f4"
+        },
+        {
+          "name": "IspMinimal.norm_Vmap",
+          "file": "Minimal/Slots.lean",
+          "start": 268,
+          "end": 276,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L268-L276",
+          "source": "a903dd15222cf6a9c12ae14f155bf6b1b50f5171a8af30ae7ae6e6893ccbf269"
+        },
+        {
+          "name": "IspMinimal.Vminus_Vmap",
+          "file": "Minimal/Slots.lean",
+          "start": 279,
+          "end": 280,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L279-L280",
+          "source": "e5690e38e8f3039d5a251fdd3a14243bc544f4e0206a6db76ff6d3c8f1451c1f"
+        },
+        {
+          "name": "IspMinimal.Vplus_Vmap",
+          "file": "Minimal/Slots.lean",
+          "start": 283,
+          "end": 284,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L283-L284",
+          "source": "127403c4377803ad03575a96115624f02d19677fb0b2cf14604f6c9123475c9a"
+        },
+        {
+          "name": "IspMinimal.pyth_V",
+          "file": "Minimal/Slots.lean",
+          "start": 299,
+          "end": 303,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L299-L303",
+          "source": "0d5f994ed52717452b5d374465258a774a70d6505db40be5cfb085a2ec0f0958"
+        },
+        {
+          "name": "IspMinimal.Tower.sum_norm_sq_Vs_le",
+          "file": "Minimal/Tower.lean",
+          "start": 225,
+          "end": 237,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L225-L237",
+          "source": "43bf5d95c4307396c642a78d1b96e5984ff2f346a1f3aa8216b34ddfaf447eb1"
+        }
+      ]
+    },
+    {
+      "section": 5,
+      "heading": "작은 섭동에 두 가지 역할을 맡기기",
+      "body": "9a9f51200cde42d825cf6403ed8e1e1ad787ee0ba0e740f9b857545b37c6dd6e",
+      "trials": [],
+      "anchors": [
+        {
+          "name": "IspMinimal.lift",
+          "file": "Minimal/Slots.lean",
+          "start": 55,
+          "end": 55,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L55-L55",
+          "source": "a5e744d6330129ca9703b299232950ea78e4bf99c20471da6648a741e0c54b14"
+        },
+        {
+          "name": "IspMinimal.shift",
+          "file": "Minimal/Slots.lean",
+          "start": 59,
+          "end": 61,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L59-L61",
+          "source": "40443a2307279933ad920046d6ecec63b28420dc16a3f7c7a4101ec0925d1c3a"
+        },
+        {
+          "name": "IspMinimal.lift_Vmap",
+          "file": "Minimal/Slots.lean",
+          "start": 286,
+          "end": 290,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L286-L290",
+          "source": "09033a8a74286618894c9068961501ac2e39d217e7887e8e1ec1a981a265b751"
+        },
+        {
+          "name": "IspMinimal.aeval_lift",
+          "file": "Minimal/Slots.lean",
+          "start": 157,
+          "end": 164,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L157-L164",
+          "source": "67a93d38515dcf154790a28f4d5676ebb1f2d55ae1d177cd16ff48545613941c"
+        },
+        {
+          "name": "IspMinimal.norm_lift_le",
+          "file": "Minimal/Slots.lean",
+          "start": 222,
+          "end": 223,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L222-L223",
+          "source": "594d45299e407e62cc95c74b47067db4b479ec98d9f782bd7efb841094fbde63"
+        },
+        {
+          "name": "IspMinimal.norm_shift_le",
+          "file": "Minimal/Slots.lean",
+          "start": 225,
+          "end": 231,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L225-L231",
+          "source": "c39130a3cad8c4a7cf9a1782a61d5bbcb38feb4c3fd4b90167a0d362049eceab"
+        },
+        {
+          "name": "IspMinimal.yDiag",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 56,
+          "end": 57,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L56-L57",
+          "source": "ec0dfe7f596e72ae41e7eca55d9ac90a00179dc64c6ebd8bc43e98728f5c826f"
+        },
+        {
+          "name": "IspMinimal.yOp",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 61,
+          "end": 62,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L61-L62",
+          "source": "6b9df5f4f31f3eb4b3907fa2a211a8e33c1c1fac824f3a4ef68bd68e4fdd78c1"
+        },
+        {
+          "name": "IspMinimal.flagProd",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 47,
+          "end": 49,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L47-L49",
+          "source": "e3bb1dce57a734897fda80924785c4d282900368f6d780f5019d57375956dcfb"
+        },
+        {
+          "name": "IspMinimal.homog",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 73,
+          "end": 74,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L73-L74",
+          "source": "5a297e49416ee2d67f82463c74e0474c3ad66667bc2dc7593e838c7082d1495b"
+        },
+        {
+          "name": "IspMinimal.flagProd_eq_homog",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 108,
+          "end": 115,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L108-L115",
+          "source": "bad6494316f461a5f0d72ef140040295e4db93a69d0c505a1753f5aec69cc068"
+        },
+        {
+          "name": "IspMinimal.homogenise",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 117,
+          "end": 136,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L117-L136",
+          "source": "98cc5de99f0679776f527a0141315b991bee85b65562533eba1f2dd45852bf59"
+        },
+        {
+          "name": "IspMinimal.yOp_commute",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 143,
+          "end": 150,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L143-L150",
+          "source": "34d2267b1d9d338add38664fc90e957042307976b63fe8f18b49fe34843ecaab"
+        },
+        {
+          "name": "IspMinimal.flagProd_apply_eq_zero",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 164,
+          "end": 178,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L164-L178",
+          "source": "921b7ac0b8f8ce30f11c799fd27a9dec6c39cc3d194007116b9d6d47fe3f87d1"
+        },
+        {
+          "name": "IspMinimal.yOp_pow_eq_zero",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 180,
+          "end": 190,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L180-L190",
+          "source": "dc393912b21023fc22da78ed7d02519ad77d9de83f16823fb5a611ff98e0d2cb"
+        },
+        {
+          "name": "IspMinimal.exists_S",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 427,
+          "end": 437,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L427-L437",
+          "source": "a31e0a65eb15b9791e5e2a5be656691f4effdbbdfd8b027d973d988f9b038a13"
+        },
+        {
+          "name": "IspMinimal.lemma2",
+          "file": "Minimal/Lemma2.lean",
+          "start": 45,
+          "end": 83,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2.lean#L45-L83",
+          "source": "39c3468ccbd40ccbed51d355e622dbefcbe39034ee3884de5026ec1a6752a205"
+        }
+      ]
+    },
+    {
+      "section": 6,
+      "heading": "작은 승수들로 낮은 차수의 항을 없애기",
+      "body": "da978e3933a8b69616c7e931ee7321fd5c2342abffeabd7891cf2f8cad2add87",
+      "trials": [
+        "multipliers"
+      ],
+      "anchors": [
+        {
+          "name": "IspMinimal.norm_choose_le",
+          "file": "Minimal/Lemma1.lean",
+          "start": 91,
+          "end": 102,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L91-L102",
+          "source": "685a0cb08863c9dbaf7c6607b83eed3cc8d4d2e60afdfef7286d4b8a3ef4e25d"
+        },
+        {
+          "name": "IspMinimal.binomialSeries_pow",
+          "file": "Minimal/Lemma1.lean",
+          "start": 106,
+          "end": 111,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L106-L111",
+          "source": "c991d525b56679887a14b6439754260aa1e36ab33d5a72e29439086f8ef8b05d"
+        },
+        {
+          "name": "IspMinimal.binomialSeries_inv_pow",
+          "file": "Minimal/Lemma1.lean",
+          "start": 114,
+          "end": 121,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L114-L121",
+          "source": "f4abe7fc821fb7032a99292c48dadf1ffe06402517930b74018f92497d6b123e"
+        },
+        {
+          "name": "IspMinimal.trunc_pow_mul",
+          "file": "Minimal/Lemma1.lean",
+          "start": 134,
+          "end": 141,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L134-L141",
+          "source": "e865441b8a17b11172d7cdce35f9bf2325f5f715705080920ccfecf1e17eb73f"
+        },
+        {
+          "name": "IspMinimal.comp_neg_sq",
+          "file": "Minimal/Lemma1.lean",
+          "start": 144,
+          "end": 152,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L144-L152",
+          "source": "808255c03ca9d81201041d77e087562ff19afa23cde1bee8e40bd16f64f54bfb"
+        },
+        {
+          "name": "IspMinimal.gPoly",
+          "file": "Minimal/Lemma1.lean",
+          "start": 158,
+          "end": 159,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L158-L159",
+          "source": "dd25b4def68bba05062aa27ef54ceebc2ef6457a53c89b91a90ec131d6890814"
+        },
+        {
+          "name": "IspMinimal.gPoly_dvd",
+          "file": "Minimal/Lemma1.lean",
+          "start": 162,
+          "end": 164,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L162-L164",
+          "source": "f737434bd333a0acd3868f411bc0c1f089c28f9a3a33969984f03596a7b0eef0"
+        },
+        {
+          "name": "IspMinimal.gPoly_eval",
+          "file": "Minimal/Lemma1.lean",
+          "start": 166,
+          "end": 171,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L166-L171",
+          "source": "1f1817f0a356f81b018025d46db2d65852e921cc9854d254cfaf423b98e4cffd"
+        },
+        {
+          "name": "IspMinimal.one_le_of_root",
+          "file": "Minimal/Lemma1.lean",
+          "start": 179,
+          "end": 196,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L179-L196",
+          "source": "5face8403c5408dbcd908cbb46265692241a29831317a7dc7aa201409cab1eed"
+        },
+        {
+          "name": "IspMinimal.gPoly_inv_root_le",
+          "file": "Minimal/Lemma1.lean",
+          "start": 200,
+          "end": 225,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L200-L225",
+          "source": "4a0bb59da9b54a88c81485eb90cadf0326fb0b7e6c123e1885e8a3ab5846fa00"
+        },
+        {
+          "name": "IspMinimal.eq_prod_one_sub_inv_roots",
+          "file": "Minimal/Lemma1.lean",
+          "start": 231,
+          "end": 263,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L231-L263",
+          "source": "72e76154f0d6551400722ac40967704f16406b054d7c72e1fb6ce28de68d811f"
+        },
+        {
+          "name": "IspMinimal.rootsGood_pow",
+          "file": "Minimal/Lemma1.lean",
+          "start": 283,
+          "end": 287,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L283-L287",
+          "source": "7058afda4698362068282a98f5eb4ea586e9e39752cb06d8227da934e4652598"
+        },
+        {
+          "name": "IspMinimal.exists_multipliers",
+          "file": "Minimal/Lemma1.lean",
+          "start": 297,
+          "end": 353,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L297-L353",
+          "source": "6190ecb527dd0c75eff09ef935a57c250cc54614ee5469f723ef9954bf92348e"
+        },
+        {
+          "name": "IspMinimal.homogenise",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 117,
+          "end": 136,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L117-L136",
+          "source": "98cc5de99f0679776f527a0141315b991bee85b65562533eba1f2dd45852bf59"
+        },
+        {
+          "name": "IspMinimal.yOp_pow_eq_zero",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 180,
+          "end": 190,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L180-L190",
+          "source": "dc393912b21023fc22da78ed7d02519ad77d9de83f16823fb5a611ff98e0d2cb"
+        }
+      ]
+    },
+    {
+      "section": 7,
+      "heading": "짧은 사슬들을 하나의 순환 블록으로 잇기",
+      "body": "5e3dff88344db26e46a5fa05df3ca4d7334b3397d2e925cc2ebf6af902f7c483",
+      "trials": [
+        "chain"
+      ],
+      "anchors": [
+        {
+          "name": "IspMinimal.sing",
+          "file": "Minimal/Slots.lean",
+          "start": 47,
+          "end": 48,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L47-L48",
+          "source": "f2b0c6817c444a9589d54b2285b4edaacd4c2aefa9b12d006169dddd1269ebe5"
+        },
+        {
+          "name": "IspMinimal.finrank_Pw",
+          "file": "Minimal/Slots.lean",
+          "start": 203,
+          "end": 205,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L203-L205",
+          "source": "f2df599710d184762d99786c4eb6af6cc5cc9d195c2d8aba5cb18d2d8d0eab48"
+        },
+        {
+          "name": "IspMinimal.yOp_pow_sing_zero",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 232,
+          "end": 264,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L232-L264",
+          "source": "053e2a2192cdd0d3e8ff6ba5091f1816158dfe1d50d2ffd1e84cc27afa19b626"
+        },
+        {
+          "name": "IspMinimal.sum_sing",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 266,
+          "end": 274,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L266-L274",
+          "source": "e54b6428f1909f261863184b693e0432c3b6e271b8de2e22d308660a706f94b0"
+        },
+        {
+          "name": "IspMinimal.span_lift_yOp",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 276,
+          "end": 322,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L276-L322",
+          "source": "8be94dfeacacb0fb3cae9b7304d8f74e108d3fc8745d2a8636c33838d62fadda"
+        },
+        {
+          "name": "IspMinimal.yOp_commute",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 143,
+          "end": 150,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L143-L150",
+          "source": "34d2267b1d9d338add38664fc90e957042307976b63fe8f18b49fe34843ecaab"
+        },
+        {
+          "name": "IspMinimal.exists_chain",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 330,
+          "end": 417,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L330-L417",
+          "source": "fddb04aa35a245514a0e40050bc763bb188d78b0a86476432612fd45c03db053"
+        },
+        {
+          "name": "IspMinimal.isBlock_of_cyclic",
+          "file": "Minimal/Blocks.lean",
+          "start": 427,
+          "end": 439,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L427-L439",
+          "source": "a43f02d3b414b3993fe1f35a52ed0617833f728295e44ee81273953a7cdf4e8e"
+        },
+        {
+          "name": "IspMinimal.exists_S",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 427,
+          "end": 437,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L427-L437",
+          "source": "a31e0a65eb15b9791e5e2a5be656691f4effdbbdfd8b027d973d988f9b038a13"
+        },
+        {
+          "name": "IspMinimal.step_eps",
+          "file": "Minimal/Lemma2.lean",
+          "start": 32,
+          "end": 39,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2.lean#L32-L39",
+          "source": "0a2931d97c16ebfddd6ecb54be7e503cbbc2fe8138b05e25f25f5afdd2630d3e"
+        },
+        {
+          "name": "IspMinimal.qual_reach",
+          "file": "Minimal/Lemma2Reach.lean",
+          "start": 42,
+          "end": 59,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Reach.lean#L42-L59",
+          "source": "d812e2b1c70632dfc63004050e9aeb1a81525e7dac9e4cc433fcaeb02f15c178"
+        },
+        {
+          "name": "IspMinimal.lemma2",
+          "file": "Minimal/Lemma2.lean",
+          "start": 45,
+          "end": 83,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2.lean#L45-L83",
+          "source": "39c3468ccbd40ccbed51d355e622dbefcbe39034ee3884de5026ec1a6752a205"
+        }
+      ]
+    },
+    {
+      "section": 8,
+      "heading": "첫 좌표에서 마지막 좌표까지의 도달과 공통 하한",
+      "body": "344ae512f2afc802cee2459dab5aa63fd61662eacfe249e04ddc3e62725e90d2",
+      "trials": [],
+      "anchors": [
+        {
+          "name": "IspMinimal.yOp_pow_apply_zero",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 200,
+          "end": 203,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L200-L203",
+          "source": "1b777a8f058df3708f1789c389c92e97dbb33e3db6c4fa588de1f30f1c82a4d8"
+        },
+        {
+          "name": "IspMinimal.yOp_pow_sing_last",
+          "file": "Minimal/Lemma2Setup.lean",
+          "start": 226,
+          "end": 229,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L226-L229",
+          "source": "9cb938a8a99e5d2658538bf74b9be4437175f6d269c109521217af3fa6102cd7"
+        },
+        {
+          "name": "IspMinimal.IsBlock.reach",
+          "file": "Minimal/Blocks.lean",
+          "start": 445,
+          "end": 470,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L445-L470",
+          "source": "2114f19f58130dacb119911328e50fd501c126754e106de0ff75d6be4f3045a3"
+        },
+        {
+          "name": "IspMinimal.qual_reach",
+          "file": "Minimal/Lemma2Reach.lean",
+          "start": 42,
+          "end": 59,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Reach.lean#L42-L59",
+          "source": "d812e2b1c70632dfc63004050e9aeb1a81525e7dac9e4cc433fcaeb02f15c178"
+        },
+        {
+          "name": "IspMinimal.rescale_phase",
+          "file": "Minimal/Lemma2Reach.lean",
+          "start": 65,
+          "end": 81,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Reach.lean#L65-L81",
+          "source": "2251d784b6897cec01c1afdcc2c91fa180c1033e6dc362c8dbea51301550160a"
+        },
+        {
+          "name": "IspMinimal.reach_of_qual",
+          "file": "Minimal/Lemma2Reach.lean",
+          "start": 86,
+          "end": 129,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Reach.lean#L86-L129",
+          "source": "8b8415a7c5288fd3f0ffe65afd4f8415bff51e539b187a9b5a52c01245df2cc7"
+        },
+        {
+          "name": "IspMinimal.lemma2",
+          "file": "Minimal/Lemma2.lean",
+          "start": 45,
+          "end": 83,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2.lean#L45-L83",
+          "source": "39c3468ccbd40ccbed51d355e622dbefcbe39034ee3884de5026ec1a6752a205"
+        }
+      ]
+    },
+    {
+      "section": 9,
+      "heading": "양 끝에 서로 다른 작용을 놓는 이차식",
+      "body": "f1957460087da963f1c1a852509e9ebaf98725bf94135590c8088e75abc2c874",
+      "trials": [
+        "selector"
+      ],
+      "anchors": [
+        {
+          "name": "IspMinimal.sigma",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 103,
+          "end": 103,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L103-L103",
+          "source": "66806367179a3cf68dabde36fe9978ac7158b59bb85c3bf4db2891cc3c4f37c2"
+        },
+        {
+          "name": "IspMinimal.Zop",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 106,
+          "end": 106,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L106-L106",
+          "source": "a196cc10ced00a1a1f5cdcdda9e65b0d0a86587be0261a3fb4815c2e44c2aad5"
+        },
+        {
+          "name": "IspMinimal.x2E",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 109,
+          "end": 110,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L109-L110",
+          "source": "b7d1687f3aec69619978006abdd686f8de0f7849145a98510c48b3f942f65d0a"
+        },
+        {
+          "name": "IspMinimal.Wop",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 113,
+          "end": 114,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L113-L114",
+          "source": "9b9eeffb60ff354272c8a6f8129ab20f4554a0b1c0ea07691837e240ff2aa398"
+        },
+        {
+          "name": "IspMinimal.sigma_rel_plus",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 142,
+          "end": 148,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L142-L148",
+          "source": "da3e2c2ed5c48f344dcf0164496e6f7abb02c1fc2d0ab54164e87cb6b68ec0e3"
+        },
+        {
+          "name": "IspMinimal.sigma_rel_minus",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 151,
+          "end": 157,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L151-L157",
+          "source": "e80e62f50437447f53f58c624b199f7e66a817ef322942b93dc12da372946476"
+        },
+        {
+          "name": "IspMinimal.Z_sq_add_smul_xZ",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 161,
+          "end": 169,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L161-L169",
+          "source": "d3097969b6a4835586b59018a4ea2e927d3340aa2a2021a19f3a974c471ab448"
+        },
+        {
+          "name": "IspMinimal.Wop_mem",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 230,
+          "end": 240,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L230-L240",
+          "source": "6492e351f58f63117a0c471072451ad3fea0f69a02d2eee8e667871c2accfb9f"
+        },
+        {
+          "name": "IspMinimal.norm_y_sub_Z_le",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 203,
+          "end": 227,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L203-L227",
+          "source": "951e53edbb73104d4d201dee4bee89d9581d8064a38afedfc8bdeaa917bf686f"
+        },
+        {
+          "name": "IspMinimal.norm_W_sub_aux",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 54,
+          "end": 83,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L54-L83",
+          "source": "22133636cff9ba1453eec9079f1126c4f09eb054e4fc0951a1837406f5b0fabe"
+        },
+        {
+          "name": "IspMinimal.norm_W_sub_le",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 251,
+          "end": 268,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L251-L268",
+          "source": "11abe10706d2486de35bbd2067c6b9bb884c426c8ea159562fb8a1ba0a8978fe"
+        },
+        {
+          "name": "IspMinimal.sepOp",
+          "file": "Minimal/Slots.lean",
+          "start": 92,
+          "end": 93,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L92-L93",
+          "source": "48b355729ab398013181f90f1d779b6c17a2dbe013a632b732f248aba6c47648"
+        },
+        {
+          "name": "IspMinimal.norm_sepOp_le",
+          "file": "Minimal/Slots.lean",
+          "start": 305,
+          "end": 312,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L305-L312",
+          "source": "069598a82c9e126f18850f9a9ff2201baec6a3d6c814b0f611ed6ebeb7ed10a7"
+        },
+        {
+          "name": "IspMinimal.inner_sepOp_V",
+          "file": "Minimal/Slots.lean",
+          "start": 329,
+          "end": 338,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L329-L338",
+          "source": "420148c4f5f80126325e29645cc81b932593f7876b6cbcd6332e977816f3f419"
+        },
+        {
+          "name": "IspMinimal.split_one_sign",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 273,
+          "end": 304,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L273-L304",
+          "source": "610d8f9102514a246b8dfc282395565c73093fc568af479f0f131ad3cb22d9f3"
+        },
+        {
+          "name": "IspMinimal.split",
+          "file": "Minimal/Lemma2Split.lean",
+          "start": 310,
+          "end": 378,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L310-L378",
+          "source": "584709dfe7b9477618394b75e2eeb7c1dedd024df8615ce6751b736dc9419c6e"
+        },
+        {
+          "name": "IspMinimal.lemma2",
+          "file": "Minimal/Lemma2.lean",
+          "start": 45,
+          "end": 83,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2.lean#L45-L83",
+          "source": "39c3468ccbd40ccbed51d355e622dbefcbe39034ee3884de5026ec1a6752a205"
+        }
+      ]
+    },
+    {
+      "section": 10,
+      "heading": "모든 이전 단계의 하한을 보존하는 섭동 크기",
+      "body": "70a454cdc2599d1a461d63e999438f8d4dad91a83ed708f4d2250ffed5908345",
+      "trials": [
+        "budget"
+      ],
+      "anchors": [
+        {
+          "name": "IspMinimal.Level",
+          "file": "Minimal/Construction.lean",
+          "start": 36,
+          "end": 52,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L36-L52",
+          "source": "568b84eb474d07f41522ec7ae0a4a4d120875c467ec2acfa99ba92b4d693336f"
+        },
+        {
+          "name": "IspMinimal.baseLevel",
+          "file": "Minimal/Construction.lean",
+          "start": 57,
+          "end": 73,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L57-L73",
+          "source": "26e09406587c21069023256a83681bbf1e616fb99d71d64f24914d16fa287d58"
+        },
+        {
+          "name": "IspMinimal.Link",
+          "file": "Minimal/Construction.lean",
+          "start": 77,
+          "end": 95,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L77-L95",
+          "source": "b7aa8e02f2ca3f6212071385bb18985d91ae9717d20f2de5de61c5c1224d1b4f"
+        },
+        {
+          "name": "IspMinimal.Level.exists_next",
+          "file": "Minimal/Construction.lean",
+          "start": 99,
+          "end": 162,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L99-L162",
+          "source": "dad01956985197bde4090e6e6e190c530500f98056a45a2703976be32e53adfb"
+        },
+        {
+          "name": "IspMinimal.levelSeq",
+          "file": "Minimal/Construction.lean",
+          "start": 165,
+          "end": 167,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L165-L167",
+          "source": "eeb924b6572ea2176cdfbae27a7a0a8d2bb09adb88271e257e3b891208a6b329"
+        },
+        {
+          "name": "IspMinimal.linkSeq",
+          "file": "Minimal/Construction.lean",
+          "start": 170,
+          "end": 171,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L170-L171",
+          "source": "7eaacccd26ff70926902b30b1890d3311fe26bcb1aa7ac230c8dbb66f960343b"
+        },
+        {
+          "name": "IspMinimal.μmin_le_μ",
+          "file": "Minimal/Construction.lean",
+          "start": 173,
+          "end": 184,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L173-L184",
+          "source": "551001b0a05485aaaaf399c4a816ee45da114e5de2ec7c1083092f63fddab081"
+        },
+        {
+          "name": "IspMinimal.tower",
+          "file": "Minimal/Construction.lean",
+          "start": 187,
+          "end": 214,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L187-L214",
+          "source": "2397dffc0ed063db8e6dc230cc095271d03cfaa8882fabfe8362bf2eb3836077"
+        },
+        {
+          "name": "IspMinimal.Tower",
+          "file": "Minimal/Tower.lean",
+          "start": 60,
+          "end": 109,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L60-L109",
+          "source": "42cedbeaf59d18119173f1996ce7d4096e730ae241c3c96ee67f4414bab6a58b"
+        },
+        {
+          "name": "IspMinimal.Tower.gam_succ",
+          "file": "Minimal/Tower.lean",
+          "start": 124,
+          "end": 124,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L124-L124",
+          "source": "763928eed34c38fc2d04baf08234f4ecce285a782fa7fd866f5ed8d9dce9df21"
+        },
+        {
+          "name": "IspMinimal.Tower.τ_le_pow",
+          "file": "Minimal/Tower.lean",
+          "start": 138,
+          "end": 141,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L138-L141",
+          "source": "07771879da1f966b4499c4c3490aca1537bb660658f2f3e311fad49d806aa489"
+        },
+        {
+          "name": "IspMinimal.Tower.gam_le",
+          "file": "Minimal/Tower.lean",
+          "start": 144,
+          "end": 148,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L144-L148",
+          "source": "406a0949ac9153136d3cd9668d3485ea61d385de2532af4d5d4eeec3dd7e3479"
+        },
+        {
+          "name": "IspMinimal.Tower.sum_gam_le",
+          "file": "Minimal/Tower.lean",
+          "start": 152,
+          "end": 165,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L152-L165",
+          "source": "dfc2fa09a0ca4c0892fede9fcb4beff6cdf2f43bb13c2c94b4df80225c83a057"
+        }
+      ]
+    },
+    {
+      "section": 11,
+      "heading": "여러 복원 경로의 작용을 하나로 합치기",
+      "body": "f11437e6dda6be2283e1ea1e3b51728ab95655619ba1af7209391409e5c65104",
+      "trials": [],
+      "anchors": [
+        {
+          "name": "IspMinimal.Tower.up",
+          "file": "Minimal/Tower.lean",
+          "start": 170,
+          "end": 172,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L170-L172",
+          "source": "2ece38cc45a5695332ee243a1497c060d680a86961d92bc2d65085c0d0c5ad41"
+        },
+        {
+          "name": "IspMinimal.Tower.W",
+          "file": "Minimal/Tower.lean",
+          "start": 187,
+          "end": 189,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L187-L189",
+          "source": "721659546390af0916f03ca1d77dc42b4bd6dc28310ec7f66ec4f762c948812a"
+        },
+        {
+          "name": "IspMinimal.Tower.Vs",
+          "file": "Minimal/Tower.lean",
+          "start": 198,
+          "end": 200,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L198-L200",
+          "source": "6d7f754c4f799f347b1a50b7a59919ae044743ad6676d8ff73bf6962a8b5d501"
+        },
+        {
+          "name": "IspMinimal.Tower.Vs_up",
+          "file": "Minimal/Tower.lean",
+          "start": 210,
+          "end": 213,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L210-L213",
+          "source": "df5c368215c762ccb4ed8d2592a02809caa31cfd4b05c98488d4aa7bbaf2f7ce"
+        },
+        {
+          "name": "IspMinimal.Tower.sum_cons",
+          "file": "Minimal/Tower.lean",
+          "start": 216,
+          "end": 219,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L216-L219",
+          "source": "4d8c2958d7e36e9cacbe132bfd98474e211d1a2d2e968219437cb369aac63c21"
+        },
+        {
+          "name": "IspMinimal.Tower.sum_norm_sq_Vs_le",
+          "file": "Minimal/Tower.lean",
+          "start": 225,
+          "end": 237,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L225-L237",
+          "source": "43bf5d95c4307396c642a78d1b96e5984ff2f346a1f3aa8216b34ddfaf447eb1"
+        },
+        {
+          "name": "IspMinimal.Tower.norm_Vm_le",
+          "file": "Minimal/Tower.lean",
+          "start": 240,
+          "end": 244,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L240-L244",
+          "source": "a52a748a0c51434ced08f535ec3a8576fb449f0ba3554750e84ccc6fec273c2c"
+        },
+        {
+          "name": "IspMinimal.Tower.norm_Vp_le",
+          "file": "Minimal/Tower.lean",
+          "start": 247,
+          "end": 251,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L247-L251",
+          "source": "1d3bb6950022769b355c30ef9b471663cea604f53079b5d2a00b37b3951ad856"
+        },
+        {
+          "name": "IspMinimal.Tower.sep",
+          "file": "Minimal/Tower.lean",
+          "start": 257,
+          "end": 259,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L257-L259",
+          "source": "baa993199a0d2259be6f49e98694955fd59fee4c845267b611c518593a4d9b6f"
+        },
+        {
+          "name": "IspMinimal.Tower.inner_sep",
+          "file": "Minimal/Tower.lean",
+          "start": 261,
+          "end": 266,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L261-L266",
+          "source": "f499958708ef801c201fd3669ac1118907e0af8e56bb9daab1a9c2b49cb88020"
+        },
+        {
+          "name": "IspMinimal.Tower.sep_sub",
+          "file": "Minimal/Tower.lean",
+          "start": 268,
+          "end": 272,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L268-L272",
+          "source": "e60894cec807a61706781683051293242504bbfaf8a19078599e7537efac1964"
+        },
+        {
+          "name": "IspMinimal.Tower.cs2",
+          "file": "Minimal/Tower.lean",
+          "start": 288,
+          "end": 296,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L288-L296",
+          "source": "1a18e9e412669db89d2cfcca7d688210566763e52e5e20a593034ab75842e672"
+        },
+        {
+          "name": "IspMinimal.Tower.norm_sep_le",
+          "file": "Minimal/Tower.lean",
+          "start": 326,
+          "end": 328,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L326-L328",
+          "source": "dc6d8e04d3762fefbc3062066770ed4207f1d80fe6c720d41b79d6c20d117e09"
+        },
+        {
+          "name": "IspMinimal.Tower.split_op",
+          "file": "Minimal/Tower.lean",
+          "start": 332,
+          "end": 338,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L332-L338",
+          "source": "0204bf7c961be91598bd5ca26c1f1a3c6f92d645a0d369fa32b98cc947af6528"
+        },
+        {
+          "name": "IspMinimal.Tower.Cop",
+          "file": "Minimal/Tower.lean",
+          "start": 343,
+          "end": 346,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L343-L346",
+          "source": "d5749c87ef6390f136a9d1e54ba1f0ede9f858b903f5f9bac285dde1e69e7403"
+        },
+        {
+          "name": "IspMinimal.Tower.inner_Cop",
+          "file": "Minimal/Tower.lean",
+          "start": 349,
+          "end": 362,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L349-L362",
+          "source": "ba23765303b0f902422faceb5966c71ffeafd06fd7d0ca535ce59a43056f4013"
+        },
+        {
+          "name": "IspMinimal.Tower.rho",
+          "file": "Minimal/Tower.lean",
+          "start": 365,
+          "end": 365,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L365-L365",
+          "source": "9f2950614537902cf65dd198605e47de4fafb37fc915c21b93b4a3ef38d4cd18"
+        },
+        {
+          "name": "IspMinimal.Tower.splitting",
+          "file": "Minimal/Tower.lean",
+          "start": 374,
+          "end": 399,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L374-L399",
+          "source": "b9cbe2f27d08e967b3ef7032576d3a261054c7006692090ad8804d554916ee33"
+        }
+      ]
+    },
+    {
+      "section": 12,
+      "heading": "좋은 복원 경로가 남기는 내적의 하한",
+      "body": "9f0baa41c9c532dd277668d11bb5ee136c5c84567aeb1fd0898663e1a85a4b97",
+      "trials": [
+        "fibers"
+      ],
+      "anchors": [
+        {
+          "name": "IspMinimal.Tower.sum_norm_sq_Vs_le",
+          "file": "Minimal/Tower.lean",
+          "start": 225,
+          "end": 237,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L225-L237",
+          "source": "43bf5d95c4307396c642a78d1b96e5984ff2f346a1f3aa8216b34ddfaf447eb1"
+        },
+        {
+          "name": "IspMinimal.Tower.norm_Vm_le",
+          "file": "Minimal/Tower.lean",
+          "start": 240,
+          "end": 244,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L240-L244",
+          "source": "a52a748a0c51434ced08f535ec3a8576fb449f0ba3554750e84ccc6fec273c2c"
+        },
+        {
+          "name": "IspMinimal.Tower.norm_Vp_le",
+          "file": "Minimal/Tower.lean",
+          "start": 247,
+          "end": 251,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L247-L251",
+          "source": "1d3bb6950022769b355c30ef9b471663cea604f53079b5d2a00b37b3951ad856"
+        },
+        {
+          "name": "IspMinimal.Tower.sqrt2_lt",
+          "file": "Minimal/Tower.lean",
+          "start": 403,
+          "end": 405,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L403-L405",
+          "source": "87cc3fd1d59bc82d9e84f7b845b802a3e5aaacb035cff42e5bb4810a94046930"
+        },
+        {
+          "name": "IspMinimal.zero_mem_I1",
+          "file": "Minimal/Blocks.lean",
+          "start": 154,
+          "end": 155,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L154-L155",
+          "source": "daab8aa8e2f27b259dc10012736a7e93f69feeb0ba9f80a72ea95f5bd3811509"
+        },
+        {
+          "name": "IspMinimal.Tower.inner_Cop",
+          "file": "Minimal/Tower.lean",
+          "start": 349,
+          "end": 362,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L349-L362",
+          "source": "ba23765303b0f902422faceb5966c71ffeafd06fd7d0ca535ce59a43056f4013"
+        },
+        {
+          "name": "IspMinimal.Tower.fibers",
+          "file": "Minimal/Tower.lean",
+          "start": 412,
+          "end": 504,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L412-L504",
+          "source": "1ee6e6147552c5f0c2540d0fcda1f58e8f4d9e0bf0f5b5f43e243e791cc3ca94"
+        }
+      ]
+    },
+    {
+      "section": 13,
+      "heading": "유한차원 탑을 하나의 힐베르트 공간에 넣기",
+      "body": "b6211a0be80fe0d8467629cc1dc404513161394d57f63638d19141317295c772",
+      "trials": [],
+      "anchors": [
+        {
+          "name": "IspMinimal.ℓ2",
+          "file": "Minimal/Limit.lean",
+          "start": 47,
+          "end": 47,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L47-L47",
+          "source": "ababbb692fbfdc79c6c5f35c0427821d1422467044346b9ac6c9695005303261"
+        },
+        {
+          "name": "IspMinimal.IsEmbed",
+          "file": "Minimal/Limit.lean",
+          "start": 56,
+          "end": 60,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L56-L60",
+          "source": "bd3b45623fb8adf3797e41b25ce9adb85de8e905184656649f19bf9b0125fc9a"
+        },
+        {
+          "name": "IspMinimal.embed_extend",
+          "file": "Minimal/Limit.lean",
+          "start": 64,
+          "end": 86,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L64-L86",
+          "source": "9c4b23e9d6f4d0c41b67489dfc86d73555783cd34ff3ae9d2ae897b682329a78"
+        },
+        {
+          "name": "IspMinimal.embed_e_orthonormal",
+          "file": "Minimal/Limit.lean",
+          "start": 98,
+          "end": 103,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L98-L103",
+          "source": "2e6595fc33d037528ff3522711856c9b4e0c3e323067188948d19c082561bcad"
+        },
+        {
+          "name": "IspMinimal.embed_iso",
+          "file": "Minimal/Limit.lean",
+          "start": 111,
+          "end": 122,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L111-L122",
+          "source": "57ca1b720efc980fa20493c55264c7a04bb778ce16424ba6d8f2725971a79a6a"
+        },
+        {
+          "name": "IspMinimal.exists_embed",
+          "file": "Minimal/Limit.lean",
+          "start": 128,
+          "end": 163,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L128-L163",
+          "source": "defc77bfc2ae48b1e9730b1eabd482f46b3e826510f19e059507398083f8a542"
+        },
+        {
+          "name": "IspMinimal.adj_J",
+          "file": "Minimal/Limit.lean",
+          "start": 178,
+          "end": 182,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L178-L182",
+          "source": "8d569062784b9fb22db992ff5aee82a56b4abf5318b93c42132c75cb418891a8"
+        },
+        {
+          "name": "IspMinimal.inner_adj",
+          "file": "Minimal/Limit.lean",
+          "start": 184,
+          "end": 185,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L184-L185",
+          "source": "71f2092eb657f8aaedad97956293ce8fcab38f7e50f795d135f27ff950674dbc"
+        },
+        {
+          "name": "IspMinimal.norm_adj_le",
+          "file": "Minimal/Limit.lean",
+          "start": 187,
+          "end": 191,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L187-L191",
+          "source": "0b6764e223b3402b6c12059c53c002b508b31c1d21eaf915ec57d0510bcc238f"
+        },
+        {
+          "name": "IspMinimal.proj",
+          "file": "Minimal/Limit.lean",
+          "start": 194,
+          "end": 194,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L194-L194",
+          "source": "5319cd9dc8cb4200f97e6dde05d9bc76ae9496baa0c071e59f204861a99fd14e"
+        },
+        {
+          "name": "IspMinimal.inner_sub_proj",
+          "file": "Minimal/Limit.lean",
+          "start": 197,
+          "end": 198,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L197-L198",
+          "source": "218279df1f2c84722a380910da169600660cd55e1da02002a228fa877fbf94d3"
+        },
+        {
+          "name": "IspMinimal.norm_sub_proj_le",
+          "file": "Minimal/Limit.lean",
+          "start": 201,
+          "end": 208,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L201-L208",
+          "source": "fa765d9c70d402365b53556cbe4561b0badb4b79f1a8244e0019859d6e65581a"
+        },
+        {
+          "name": "IspMinimal.Tower.J_up",
+          "file": "Minimal/Limit.lean",
+          "start": 399,
+          "end": 403,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L399-L403",
+          "source": "0b80c105af7b3dbaf82a3919ce27f14a079a3b649ceb1888b8a7cf9a2b1e9a5f"
+        },
+        {
+          "name": "IspMinimal.Tower.adj_J_up",
+          "file": "Minimal/Limit.lean",
+          "start": 406,
+          "end": 408,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L406-L408",
+          "source": "81f377f12297d50c06c7bf12028cfebc62762e7bdaa8f4cd1acb60b725cf03c3"
+        },
+        {
+          "name": "IspMinimal.Tower.proj_tendsto",
+          "file": "Minimal/Limit.lean",
+          "start": 411,
+          "end": 419,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L411-L419",
+          "source": "8740a3e1ec4428e3cb914d5e00f8a081345d6dc1175b14da2af6cb09dddc58b0"
+        }
+      ]
+    },
+    {
+      "section": 14,
+      "heading": "강한 극한과 다항식의 두 가지 추정",
+      "body": "21ed4e59c09e64cf9dbd8c7a55624a426ba523c70804a9cef6f8daaa83c6d263",
+      "trials": [],
+      "anchors": [
+        {
+          "name": "IspMinimal.Tower.τ_tendsto",
+          "file": "Minimal/Limit.lean",
+          "start": 223,
+          "end": 229,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L223-L229",
+          "source": "9b5902a57976568c146d029a11360eddd7ba20c21db5726a28b6814167f87e29"
+        },
+        {
+          "name": "IspMinimal.Tower.exists_up'",
+          "file": "Minimal/Limit.lean",
+          "start": 234,
+          "end": 252,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L234-L252",
+          "source": "79603481455674fe1720feb51ce0fdd3530113e24c85547a443df9cc1ae13ae2"
+        },
+        {
+          "name": "IspMinimal.Tower.exists_compress",
+          "file": "Minimal/Limit.lean",
+          "start": 256,
+          "end": 266,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L256-L266",
+          "source": "ddae5bdd1da923c49a841c913f841a1b70ac741d74f450604d6cc0e6e41d63c3"
+        },
+        {
+          "name": "IspMinimal.Tower.exists_limit_op",
+          "file": "Minimal/Limit.lean",
+          "start": 270,
+          "end": 325,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L270-L325",
+          "source": "ed64fb0caccbafb4d1f2e5b27967372d8d0362b88dfdbb599a909dd5ab7d73ae"
+        },
+        {
+          "name": "IspMinimal.Tower.norm_T_le_one",
+          "file": "Minimal/Tower.lean",
+          "start": 135,
+          "end": 136,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L135-L136",
+          "source": "acf336af1b0620c3718c0c7451a3aaa40defdf871c2696c27f80fde981e7e90d"
+        },
+        {
+          "name": "IspMinimal.norm_aeval_intertwine",
+          "file": "Minimal/Blocks.lean",
+          "start": 237,
+          "end": 249,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L237-L249",
+          "source": "a2a13fe335c72e1e047629c3d413b3c3eacf0cc23bcd6824393477a47aebf0a1"
+        },
+        {
+          "name": "IspMinimal.Tower.aeval_chain",
+          "file": "Minimal/Limit.lean",
+          "start": 327,
+          "end": 336,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L327-L336",
+          "source": "ecf8e40c684d84cf8061b11cb9bc6e1e9056429c37711438f28e03c0abb27e30"
+        },
+        {
+          "name": "IspMinimal.Tower.IsLimit",
+          "file": "Minimal/Limit.lean",
+          "start": 341,
+          "end": 345,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L341-L345",
+          "source": "0ad8891c8a246deb08764815a951736baaa6fb96b4ba02fa76ca170db4998ff2"
+        },
+        {
+          "name": "IspMinimal.Tower.isLimit_of_inter",
+          "file": "Minimal/Limit.lean",
+          "start": 348,
+          "end": 389,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L348-L389",
+          "source": "c3aed170cfb6ab412a6af4ae9d1b83c9f7ec9c1f239b04a17d0ecdba6d2aa6e3"
+        },
+        {
+          "name": "IspMinimal.Tower.exists_limit",
+          "file": "Minimal/Limit.lean",
+          "start": 391,
+          "end": 394,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L391-L394",
+          "source": "0cccb8dfd11980e0b9c08e8291a6e4761287812f9a7fcda9a3b05441a6af66ea"
+        }
+      ]
+    },
+    {
+      "section": 15,
+      "heading": "하한을 고정하고 사영 오차만 영으로 보내기",
+      "body": "9b7dab2c52cb647c4823716be3e08e47beb8b4b7fed2de82b059c7727471b9ef",
+      "trials": [
+        "limit"
+      ],
+      "anchors": [
+        {
+          "name": "IspMinimal.Tower.J_up",
+          "file": "Minimal/Limit.lean",
+          "start": 399,
+          "end": 403,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L399-L403",
+          "source": "0b80c105af7b3dbaf82a3919ce27f14a079a3b649ceb1888b8a7cf9a2b1e9a5f"
+        },
+        {
+          "name": "IspMinimal.Tower.adj_J_up",
+          "file": "Minimal/Limit.lean",
+          "start": 406,
+          "end": 408,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L406-L408",
+          "source": "81f377f12297d50c06c7bf12028cfebc62762e7bdaa8f4cd1acb60b725cf03c3"
+        },
+        {
+          "name": "IspMinimal.Tower.fibers",
+          "file": "Minimal/Tower.lean",
+          "start": 412,
+          "end": 504,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L412-L504",
+          "source": "1ee6e6147552c5f0c2540d0fcda1f58e8f4d9e0bf0f5b5f43e243e791cc3ca94"
+        },
+        {
+          "name": "IspMinimal.Tower.splitting",
+          "file": "Minimal/Tower.lean",
+          "start": 374,
+          "end": 399,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L374-L399",
+          "source": "b9cbe2f27d08e967b3ef7032576d3a261054c7006692090ad8804d554916ee33"
+        },
+        {
+          "name": "IspMinimal.Lconst_spec",
+          "file": "Minimal/Blocks.lean",
+          "start": 344,
+          "end": 345,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L344-L345",
+          "source": "47f07621626ecbe5105a5e36319836047b9439151a6bd126ec2edaeb5d2760ef"
+        },
+        {
+          "name": "IspMinimal.ell_X2_mul_le",
+          "file": "Minimal/Blocks.lean",
+          "start": 129,
+          "end": 144,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L129-L144",
+          "source": "9c4d42159deec05d2ae0e3d864039c512289cb4c2ec4d1d21e26c3e4ab560c90"
+        },
+        {
+          "name": "IspMinimal.Tower.gam_le",
+          "file": "Minimal/Tower.lean",
+          "start": 144,
+          "end": 148,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L144-L148",
+          "source": "406a0949ac9153136d3cd9668d3485ea61d385de2532af4d5d4eeec3dd7e3479"
+        },
+        {
+          "name": "IspMinimal.Tower.sum_gam_le",
+          "file": "Minimal/Tower.lean",
+          "start": 152,
+          "end": 165,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L152-L165",
+          "source": "dfc2fa09a0ca4c0892fede9fcb4beff6cdf2f43bb13c2c94b4df80225c83a057"
+        },
+        {
+          "name": "IspMinimal.Tower.IsLimit",
+          "file": "Minimal/Limit.lean",
+          "start": 341,
+          "end": 345,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L341-L345",
+          "source": "0ad8891c8a246deb08764815a951736baaa6fb96b4ba02fa76ca170db4998ff2"
+        },
+        {
+          "name": "IspMinimal.Tower.proj_tendsto",
+          "file": "Minimal/Limit.lean",
+          "start": 411,
+          "end": 419,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L411-L419",
+          "source": "8740a3e1ec4428e3cb914d5e00f8a081345d6dc1175b14da2af6cb09dddc58b0"
+        },
+        {
+          "name": "IspMinimal.Tower.limit_step",
+          "file": "Minimal/Limit.lean",
+          "start": 451,
+          "end": 564,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L451-L564",
+          "source": "934fab958d74c30bfa9d1af426244d981e99ed13bab414968c0716a5a5d59af9"
+        },
+        {
+          "name": "IspMinimal.Tower.no_invariant_subspace",
+          "file": "Minimal/Limit.lean",
+          "start": 568,
+          "end": 596,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L568-L596",
+          "source": "e2f6fd4369dd47e05f17a35551e0cfbb8d9a476546691b1132a81d3e80761a55"
+        }
+      ]
+    },
+    {
+      "section": 16,
+      "heading": "닫힌 불변부분공간 문제의 부정",
+      "body": "6c2d61231c591f0167403ee4074f33876a52d19e85b69670a5fbb1ef9e8c5e22",
+      "trials": [],
+      "anchors": [
+        {
+          "name": "Statement.L2",
+          "file": "Statement.lean",
+          "start": 17,
+          "end": 17,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Statement.lean#L17-L17",
+          "source": "e10098dedbd4b602662f6c2a637fb438f3c5934c412c6fe281f3fc2f92a372cb"
+        },
+        {
+          "name": "Statement.ISP",
+          "file": "Statement.lean",
+          "start": 27,
+          "end": 29,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Statement.lean#L27-L29",
+          "source": "c68d41790ad093cb919a554a3467f7c3d767ece1fe5b9a9dc41046b25d6c70e3"
+        },
+        {
+          "name": "IspMinimal.ℓ2",
+          "file": "Minimal/Limit.lean",
+          "start": 47,
+          "end": 47,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L47-L47",
+          "source": "ababbb692fbfdc79c6c5f35c0427821d1422467044346b9ac6c9695005303261"
+        },
+        {
+          "name": "IspMinimal.tower",
+          "file": "Minimal/Construction.lean",
+          "start": 187,
+          "end": 214,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L187-L214",
+          "source": "2397dffc0ed063db8e6dc230cc095271d03cfaa8882fabfe8362bf2eb3836077"
+        },
+        {
+          "name": "IspMinimal.exists_embed",
+          "file": "Minimal/Limit.lean",
+          "start": 128,
+          "end": 163,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L128-L163",
+          "source": "defc77bfc2ae48b1e9730b1eabd482f46b3e826510f19e059507398083f8a542"
+        },
+        {
+          "name": "IspMinimal.Tower.exists_limit",
+          "file": "Minimal/Limit.lean",
+          "start": 391,
+          "end": 394,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L391-L394",
+          "source": "0cccb8dfd11980e0b9c08e8291a6e4761287812f9a7fcda9a3b05441a6af66ea"
+        },
+        {
+          "name": "IspMinimal.Tower.exists_unit",
+          "file": "Minimal/Limit.lean",
+          "start": 440,
+          "end": 445,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L440-L445",
+          "source": "de8b49d4bec53df55e5a65032917c9a1ebc3fd337510a0f367754e8319209516"
+        },
+        {
+          "name": "IspMinimal.Tower.aeval_mem",
+          "file": "Minimal/Limit.lean",
+          "start": 422,
+          "end": 437,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L422-L437",
+          "source": "08fbbb1fd0da1259f36f4d8e007b34a75e797165927f2ca881d23b7572a8e714"
+        },
+        {
+          "name": "IspMinimal.Tower.proj_tendsto",
+          "file": "Minimal/Limit.lean",
+          "start": 411,
+          "end": 419,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L411-L419",
+          "source": "8740a3e1ec4428e3cb914d5e00f8a081345d6dc1175b14da2af6cb09dddc58b0"
+        },
+        {
+          "name": "IspMinimal.Tower.limit_step",
+          "file": "Minimal/Limit.lean",
+          "start": 451,
+          "end": 564,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L451-L564",
+          "source": "934fab958d74c30bfa9d1af426244d981e99ed13bab414968c0716a5a5d59af9"
+        },
+        {
+          "name": "IspMinimal.Tower.no_invariant_subspace",
+          "file": "Minimal/Limit.lean",
+          "start": 568,
+          "end": 596,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L568-L596",
+          "source": "e2f6fd4369dd47e05f17a35551e0cfbb8d9a476546691b1132a81d3e80761a55"
+        },
+        {
+          "name": "IspMinimal.exists_no_invariant_subspace",
+          "file": "Minimal/Main.lean",
+          "start": 30,
+          "end": 35,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Main.lean#L30-L35",
+          "source": "0334301f2a642c5371a780010b004dc526c133cf62b88a94186e9f38233893fe"
+        },
+        {
+          "name": "IspMinimal.ℓ2_separable",
+          "file": "Minimal/Main.lean",
+          "start": 45,
+          "end": 57,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Main.lean#L45-L57",
+          "source": "8a3695a344aaa2b2de8cc5b8240a780d6137a28451b5e515eecd9833608ecf65"
+        },
+        {
+          "name": "IspMinimal.ℓ2_not_finiteDimensional",
+          "file": "Minimal/Main.lean",
+          "start": 59,
+          "end": 66,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Main.lean#L59-L66",
+          "source": "9c66e8c553b755a9dd37ad40deab8a1c93a3a805c39eed4ac5e487d0a837d854"
+        },
+        {
+          "name": "Solution.not_ISP",
+          "file": "Solution.lean",
+          "start": 22,
+          "end": 29,
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Solution.lean#L22-L29",
+          "source": "09b11c4bfe09c4720a217fc358c788a0d5ca5288906f8c43244b8bd0825539bc"
+        }
+      ]
+    }
+  ]
+}

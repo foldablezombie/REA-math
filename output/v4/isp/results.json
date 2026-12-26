@@ -1,0 +1,1102 @@
+{
+  "hypotheses": "c3d0b820a36f6464a7e9d9d2f494f565466002b6ab8de42bead625f089610924",
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "embed",
+      "points": 48,
+      "results": [
+        {
+          "label": "양 끝에 그대로 복사하고 그대로 읽기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 48,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "매장이 제곱 노름을 보존한다",
+              "failures": 48,
+              "witness": {
+                "point": {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                },
+                "lhs": "2",
+                "op": "==",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "첫 좌표에서 원래 벡터를 복원한다",
+              "failures": 0
+            },
+            {
+              "label": "마지막 좌표에서 원래 벡터를 복원한다",
+              "failures": 0
+            },
+            {
+              "label": "두 복원값의 제곱 노름 평균이 입력의 제곱 노름 이하이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "제곱 노름을 비대칭으로 나누고 각각 역배율로 읽기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 27,
+          "failed": 21,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "매장이 제곱 노름을 보존한다",
+              "failures": 0
+            },
+            {
+              "label": "첫 좌표에서 원래 벡터를 복원한다",
+              "failures": 0
+            },
+            {
+              "label": "마지막 좌표에서 원래 벡터를 복원한다",
+              "failures": 0
+            },
+            {
+              "label": "두 복원값의 제곱 노름 평균이 입력의 제곱 노름 이하이다",
+              "failures": 21,
+              "witness": {
+                "point": {
+                  "x": "1/4",
+                  "y": "0",
+                  "z": "0"
+                },
+                "lhs": "1/2",
+                "op": "<=",
+                "rhs": "1/4"
+              }
+            }
+          ]
+        },
+        {
+          "label": "제곱 노름을 균등하게 나누고 양쪽에서 역배율로 읽기",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 48,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "매장이 제곱 노름을 보존한다",
+              "failures": 0
+            },
+            {
+              "label": "첫 좌표에서 원래 벡터를 복원한다",
+              "failures": 0
+            },
+            {
+              "label": "마지막 좌표에서 원래 벡터를 복원한다",
+              "failures": 0
+            },
+            {
+              "label": "두 복원값의 제곱 노름 평균이 입력의 제곱 노름 이하이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "제곱 노름을 균등하게 나누고 좌표를 그대로 읽기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 48,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "매장이 제곱 노름을 보존한다",
+              "failures": 0
+            },
+            {
+              "label": "첫 좌표에서 원래 벡터를 복원한다",
+              "failures": 48,
+              "witness": {
+                "point": {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                },
+                "lhs": "1/2",
+                "op": "==",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "마지막 좌표에서 원래 벡터를 복원한다",
+              "failures": 48,
+              "witness": {
+                "point": {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                },
+                "lhs": "1/2",
+                "op": "==",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "두 복원값의 제곱 노름 평균이 입력의 제곱 노름 이하이다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "1010d92e19df261c4b4a129d8cd6b155bfbfc54314feeed0d3a184eca10f89b9"
+    },
+    {
+      "id": "multipliers",
+      "points": 4,
+      "results": [
+        {
+          "label": "역수의 기하급수를 한 번만 절단하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 4,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "양 끝 인수를 곱한 뒤 이차항이 사라진다",
+              "failures": 0
+            },
+            {
+              "label": "양 끝 인수를 곱한 뒤 사차항이 사라진다",
+              "failures": 0
+            },
+            {
+              "label": "원판에서 상수항이 비상수항의 절댓값 합보다 크다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "r": "1/4"
+                },
+                "lhs": "272",
+                "op": "<",
+                "rhs": "1"
+              }
+            }
+          ]
+        },
+        {
+          "label": "이차항만 작은 인수들에 분산하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 4,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "양 끝 인수를 곱한 뒤 이차항이 사라진다",
+              "failures": 0
+            },
+            {
+              "label": "양 끝 인수를 곱한 뒤 사차항이 사라진다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "r": "1/4"
+                },
+                "lhs": "-257/513",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "원판에서 상수항이 비상수항의 절댓값 합보다 크다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "이차항과 사차항을 같은 비율로 분산하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 4,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "양 끝 인수를 곱한 뒤 이차항이 사라진다",
+              "failures": 0
+            },
+            {
+              "label": "양 끝 인수를 곱한 뒤 사차항이 사라진다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "r": "1/4"
+                },
+                "lhs": "256/513",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "원판에서 상수항이 비상수항의 절댓값 합보다 크다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "음의 역수 지수를 갖는 이항급수를 사차항까지 절단하기",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 4,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "양 끝 인수를 곱한 뒤 이차항이 사라진다",
+              "failures": 0
+            },
+            {
+              "label": "양 끝 인수를 곱한 뒤 사차항이 사라진다",
+              "failures": 0
+            },
+            {
+              "label": "원판에서 상수항이 비상수항의 절댓값 합보다 크다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [
+        [
+          "이차항만 작은 인수들에 분산하기",
+          "이차항과 사차항을 같은 비율로 분산하기"
+        ]
+      ],
+      "unresolved": [
+        "같은 조건에서 통과와 실패 양상이 같은 후보들이 있습니다."
+      ],
+      "trace": "cb450cf49badea6a16edd7070b3771b76e9b95e2b15fbf34e4e6d8ac4c381d61"
+    },
+    {
+      "id": "chain",
+      "points": 80,
+      "results": [
+        {
+          "label": "두 성분에 보조 연산자를 대각으로 더하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 80,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "제곱의 첫 성분이 보조 연산자의 지정된 배수와 일치한다",
+              "failures": 60,
+              "witness": {
+                "point": {
+                  "eps": "-1/2",
+                  "x": "-1",
+                  "y": "-1"
+                },
+                "lhs": "0",
+                "op": "==",
+                "rhs": "1/2"
+              }
+            },
+            {
+              "label": "제곱의 둘째 성분이 보조 연산자의 지정된 배수와 일치한다",
+              "failures": 70,
+              "witness": {
+                "point": {
+                  "eps": "-1/2",
+                  "x": "-1",
+                  "y": "-1"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "1/2"
+              }
+            },
+            {
+              "label": "시작 벡터의 세 번째 반복상이 마지막 기저까지 도달한다",
+              "failures": 80,
+              "witness": {
+                "point": {
+                  "eps": "-1/2",
+                  "x": "-1",
+                  "y": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "사슬 끝에서 다음 사슬의 두 위치로 동시에 보내기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 20,
+          "failed": 60,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "제곱의 첫 성분이 보조 연산자의 지정된 배수와 일치한다",
+              "failures": 0
+            },
+            {
+              "label": "제곱의 둘째 성분이 보조 연산자의 지정된 배수와 일치한다",
+              "failures": 60,
+              "witness": {
+                "point": {
+                  "eps": "-1/2",
+                  "x": "-1",
+                  "y": "-1"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "1/2"
+              }
+            },
+            {
+              "label": "시작 벡터의 세 번째 반복상이 마지막 기저까지 도달한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "사슬 끝을 다음 사슬의 시작에만 연결하기",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 80,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "제곱의 첫 성분이 보조 연산자의 지정된 배수와 일치한다",
+              "failures": 0
+            },
+            {
+              "label": "제곱의 둘째 성분이 보조 연산자의 지정된 배수와 일치한다",
+              "failures": 0
+            },
+            {
+              "label": "시작 벡터의 세 번째 반복상이 마지막 기저까지 도달한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "사슬 내부와 사슬 사이의 이동을 함께 약화하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 4,
+          "failed": 76,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "제곱의 첫 성분이 보조 연산자의 지정된 배수와 일치한다",
+              "failures": 60,
+              "witness": {
+                "point": {
+                  "eps": "-1/2",
+                  "x": "-1",
+                  "y": "-1"
+                },
+                "lhs": "3/4",
+                "op": "==",
+                "rhs": "1/2"
+              }
+            },
+            {
+              "label": "제곱의 둘째 성분이 보조 연산자의 지정된 배수와 일치한다",
+              "failures": 60,
+              "witness": {
+                "point": {
+                  "eps": "-1/2",
+                  "x": "-1",
+                  "y": "-1"
+                },
+                "lhs": "3/4",
+                "op": "==",
+                "rhs": "1/2"
+              }
+            },
+            {
+              "label": "시작 벡터의 세 번째 반복상이 마지막 기저까지 도달한다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "eps": "1",
+                  "x": "-1",
+                  "y": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "c2ddab721981f132e72e8d62714cb4815a79f967a79bc7c78cdf707b795ac0e3"
+    },
+    {
+      "id": "selector",
+      "points": 360,
+      "results": [
+        {
+          "label": "보조 연산자의 제곱만 사용하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 72,
+          "failed": 288,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 전 선택한 끝에서 이전 연산자의 제곱을 보존한다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 전 반대쪽 끝의 작용을 없앤다",
+              "failures": 288,
+              "witness": {
+                "point": {
+                  "s": "-1",
+                  "t": "-3/4",
+                  "tau": "1/64",
+                  "u": "-1",
+                  "v": "-1"
+                },
+                "lhs": "9/16",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "섭동 전 내부 좌표의 작용을 없앤다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 후 세 종류의 좌표에서 오차가 공통 상계 이내이다",
+              "failures": 126,
+              "witness": {
+                "point": {
+                  "s": "-1",
+                  "t": "-3/4",
+                  "tau": "1/64",
+                  "u": "-1",
+                  "v": "-1"
+                },
+                "lhs": "625/1024",
+                "op": "<=",
+                "rhs": "9/128"
+              }
+            }
+          ]
+        },
+        {
+          "label": "부호를 붙인 혼합항만 사용하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 72,
+          "failed": 288,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 전 선택한 끝에서 이전 연산자의 제곱을 보존한다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 전 반대쪽 끝의 작용을 없앤다",
+              "failures": 288,
+              "witness": {
+                "point": {
+                  "s": "-1",
+                  "t": "-3/4",
+                  "tau": "1/64",
+                  "u": "-1",
+                  "v": "-1"
+                },
+                "lhs": "-9/16",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "섭동 전 내부 좌표의 작용을 없앤다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 후 세 종류의 좌표에서 오차가 공통 상계 이내이다",
+              "failures": 120,
+              "witness": {
+                "point": {
+                  "s": "-1",
+                  "t": "-3/4",
+                  "tau": "1/64",
+                  "u": "-1",
+                  "v": "-1"
+                },
+                "lhs": "1225/2048",
+                "op": "<=",
+                "rhs": "9/128"
+              }
+            }
+          ]
+        },
+        {
+          "label": "새 연산자와 부호를 붙인 보조 연산자의 평균을 제곱하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 72,
+          "failed": 288,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 전 선택한 끝에서 이전 연산자의 제곱을 보존한다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 전 반대쪽 끝의 작용을 없앤다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 전 내부 좌표의 작용을 없앤다",
+              "failures": 288,
+              "witness": {
+                "point": {
+                  "s": "-1",
+                  "t": "-3/4",
+                  "tau": "1/64",
+                  "u": "-1",
+                  "v": "-1"
+                },
+                "lhs": "9/64",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "섭동 후 세 종류의 좌표에서 오차가 공통 상계 이내이다",
+              "failures": 58,
+              "witness": {
+                "point": {
+                  "s": "-1",
+                  "t": "-3/4",
+                  "tau": "1/64",
+                  "u": "-1",
+                  "v": "-1"
+                },
+                "lhs": "2209/16384",
+                "op": "<=",
+                "rhs": "9/128"
+              }
+            }
+          ]
+        },
+        {
+          "label": "보조 연산자의 제곱과 부호를 붙인 혼합항을 평균하기",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 360,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 전 선택한 끝에서 이전 연산자의 제곱을 보존한다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 전 반대쪽 끝의 작용을 없앤다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 전 내부 좌표의 작용을 없앤다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 후 세 종류의 좌표에서 오차가 공통 상계 이내이다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "4eb61ca3166948c6bfe64f687e56c3fbadfd6b0780b8abf1e76482ef1947bb77"
+    },
+    {
+      "id": "fibers",
+      "points": 25,
+      "results": [
+        {
+          "label": "두 오차의 합에 비례하는 손실",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 1,
+          "failed": 24,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 벡터의 오차가 경계에 이르면 영 연산자로 하한을 충족한다",
+              "failures": 0
+            },
+            {
+              "label": "둘째 벡터의 오차가 경계에 이르면 영 연산자로 하한을 충족한다",
+              "failures": 0
+            },
+            {
+              "label": "경로별 손실은 음수가 아니다",
+              "failures": 0
+            },
+            {
+              "label": "큰 오차가 겹쳐도 평균 하한의 절반을 보존한다",
+              "failures": 24,
+              "witness": {
+                "point": {
+                  "u": "0",
+                  "v": "0"
+                },
+                "lhs": "0",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            },
+            {
+              "label": "큰 오차가 분리되어도 평균 하한의 절반을 보존한다",
+              "failures": 24,
+              "witness": {
+                "point": {
+                  "u": "0",
+                  "v": "0"
+                },
+                "lhs": "0",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            }
+          ]
+        },
+        {
+          "label": "두 오차의 제곱합에 비례하는 손실",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 25,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 벡터의 오차가 경계에 이르면 영 연산자로 하한을 충족한다",
+              "failures": 0
+            },
+            {
+              "label": "둘째 벡터의 오차가 경계에 이르면 영 연산자로 하한을 충족한다",
+              "failures": 0
+            },
+            {
+              "label": "경로별 손실은 음수가 아니다",
+              "failures": 0
+            },
+            {
+              "label": "큰 오차가 겹쳐도 평균 하한의 절반을 보존한다",
+              "failures": 0
+            },
+            {
+              "label": "큰 오차가 분리되어도 평균 하한의 절반을 보존한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "두 오차를 더한 뒤 제곱한 손실",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 25,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 벡터의 오차가 경계에 이르면 영 연산자로 하한을 충족한다",
+              "failures": 0
+            },
+            {
+              "label": "둘째 벡터의 오차가 경계에 이르면 영 연산자로 하한을 충족한다",
+              "failures": 0
+            },
+            {
+              "label": "경로별 손실은 음수가 아니다",
+              "failures": 0
+            },
+            {
+              "label": "큰 오차가 겹쳐도 평균 하한의 절반을 보존한다",
+              "failures": 25,
+              "witness": {
+                "point": {
+                  "u": "0",
+                  "v": "0"
+                },
+                "lhs": "0",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            },
+            {
+              "label": "큰 오차가 분리되어도 평균 하한의 절반을 보존한다",
+              "failures": 24,
+              "witness": {
+                "point": {
+                  "u": "0",
+                  "v": "0"
+                },
+                "lhs": "0",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            }
+          ]
+        },
+        {
+          "label": "두 오차의 차이를 제곱한 손실",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 25,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 벡터의 오차가 경계에 이르면 영 연산자로 하한을 충족한다",
+              "failures": 25,
+              "witness": {
+                "point": {
+                  "u": "0",
+                  "v": "0"
+                },
+                "lhs": "1/4",
+                "op": ">=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "둘째 벡터의 오차가 경계에 이르면 영 연산자로 하한을 충족한다",
+              "failures": 25,
+              "witness": {
+                "point": {
+                  "u": "0",
+                  "v": "0"
+                },
+                "lhs": "1/4",
+                "op": ">=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "경로별 손실은 음수가 아니다",
+              "failures": 0
+            },
+            {
+              "label": "큰 오차가 겹쳐도 평균 하한의 절반을 보존한다",
+              "failures": 0
+            },
+            {
+              "label": "큰 오차가 분리되어도 평균 하한의 절반을 보존한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "5c0a91f9a9376a1bdeb9240bcd6899b394882b941c34ffc930bcb3353529f48b"
+    },
+    {
+      "id": "budget",
+      "points": 144,
+      "results": [
+        {
+          "label": "직전 섭동 한도만 절반으로 줄이기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 75,
+          "failed": 69,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "다음 섭동 한도가 양수이다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 한도가 적어도 절반으로 줄어든다",
+              "failures": 0
+            },
+            {
+              "label": "초기 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 28,
+              "witness": {
+                "point": {
+                  "h": "1/8",
+                  "m": "1/64",
+                  "f": "1",
+                  "L": "32"
+                },
+                "lhs": "1/8",
+                "op": "<=",
+                "rhs": "1/32"
+              }
+            },
+            {
+              "label": "첫 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 48,
+              "witness": {
+                "point": {
+                  "h": "1/64",
+                  "m": "1/64",
+                  "f": "1/4",
+                  "L": "32"
+                },
+                "lhs": "1/256",
+                "op": "<=",
+                "rhs": "1/2048"
+              }
+            },
+            {
+              "label": "현재 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 58,
+              "witness": {
+                "point": {
+                  "h": "1/64",
+                  "m": "1/64",
+                  "f": "1/4",
+                  "L": "32"
+                },
+                "lhs": "1/256",
+                "op": "<=",
+                "rhs": "1/2048"
+              }
+            }
+          ]
+        },
+        {
+          "label": "직전 섭동 한도와 현재 내적 하한을 함께 사용하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 126,
+          "failed": 18,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "다음 섭동 한도가 양수이다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 한도가 적어도 절반으로 줄어든다",
+              "failures": 0
+            },
+            {
+              "label": "초기 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 0
+            },
+            {
+              "label": "첫 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 18,
+              "witness": {
+                "point": {
+                  "h": "1/64",
+                  "m": "1/8",
+                  "f": "1/4",
+                  "L": "32"
+                },
+                "lhs": "1/256",
+                "op": "<=",
+                "rhs": "1/2048"
+              }
+            },
+            {
+              "label": "현재 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "지금까지의 최소 내적 하한만으로 정하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 92,
+          "failed": 52,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "다음 섭동 한도가 양수이다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 한도가 적어도 절반으로 줄어든다",
+              "failures": 52,
+              "witness": {
+                "point": {
+                  "h": "1/64",
+                  "m": "1/64",
+                  "f": "1/128",
+                  "L": "1"
+                },
+                "lhs": "1/49152",
+                "op": "<=",
+                "rhs": "1/6291456"
+              }
+            },
+            {
+              "label": "초기 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 0
+            },
+            {
+              "label": "첫 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 0
+            },
+            {
+              "label": "현재 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "직전 섭동 한도와 지금까지의 최소 내적 하한을 함께 사용하기",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 144,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "다음 섭동 한도가 양수이다",
+              "failures": 0
+            },
+            {
+              "label": "섭동 한도가 적어도 절반으로 줄어든다",
+              "failures": 0
+            },
+            {
+              "label": "초기 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 0
+            },
+            {
+              "label": "첫 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 0
+            },
+            {
+              "label": "현재 단계의 하한에 대한 분할 오차 조건을 만족한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "9a9facbbee2ac089fc6b77dde6c598654f3c866867976b434e1c9e4df490392f"
+    },
+    {
+      "id": "limit",
+      "points": 48,
+      "results": [
+        {
+          "label": "최종 단계에서 매번 새 도달 하한을 구하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 48,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "분할과 다항식 근사에 쓰는 오차의 합이 해당 도달 하한의 사분의 일 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "최종 단계와 무관하게 최초 도달 하한의 사분의 일을 확보한다",
+              "failures": 48,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "s": "1/4",
+                  "e": "0"
+                },
+                "lhs": "3/32768",
+                "op": ">=",
+                "rhs": "1/64"
+              }
+            },
+            {
+              "label": "남은 내적 하한이 두 사영 오차에서 생기는 상계를 엄격히 넘는다",
+              "failures": 36,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "s": "1/4",
+                  "e": "1/32"
+                },
+                "lhs": "3/32768",
+                "op": ">",
+                "rhs": "1/256"
+              }
+            }
+          ]
+        },
+        {
+          "label": "전체 추가 단계의 절반만큼 기준을 옮기기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 48,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "분할과 다항식 근사에 쓰는 오차의 합이 해당 도달 하한의 사분의 일 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "최종 단계와 무관하게 최초 도달 하한의 사분의 일을 확보한다",
+              "failures": 48,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "s": "1/4",
+                  "e": "0"
+                },
+                "lhs": "9/8192",
+                "op": ">=",
+                "rhs": "1/64"
+              }
+            },
+            {
+              "label": "남은 내적 하한이 두 사영 오차에서 생기는 상계를 엄격히 넘는다",
+              "failures": 36,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "s": "1/4",
+                  "e": "1/32"
+                },
+                "lhs": "9/8192",
+                "op": ">",
+                "rhs": "1/256"
+              }
+            }
+          ]
+        },
+        {
+          "label": "처음 정한 기준을 고정하고 분할 횟수만 늘리기",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 48,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "분할과 다항식 근사에 쓰는 오차의 합이 해당 도달 하한의 사분의 일 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "최종 단계와 무관하게 최초 도달 하한의 사분의 일을 확보한다",
+              "failures": 0
+            },
+            {
+              "label": "남은 내적 하한이 두 사영 오차에서 생기는 상계를 엄격히 넘는다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [
+        [
+          "최종 단계에서 매번 새 도달 하한을 구하기",
+          "전체 추가 단계의 절반만큼 기준을 옮기기"
+        ]
+      ],
+      "unresolved": [
+        "같은 조건에서 통과와 실패 양상이 같은 후보들이 있습니다."
+      ],
+      "trace": "af9a52fca4451e58f96e70bbd8e06ed528459688067833ca1c6ce5b8630c7d0a"
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+[
+  {
+    "name": "run1_fork1_alt1_test1",
+    "trial": "First",
+    "candidate": "Spec",
+    "condition": "두 증인 벡터의 정규화 비용을 제한한다",
+    "witness": {
+      "point": {
+        "c": "-1/2",
+        "g": "1/2",
+        "f": "1"
+      },
+      "lhs": "5/4",
+      "op": "<=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork1_alt2_test2",
+    "trial": "First",
+    "candidate": "Orbit",
+    "condition": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+    "witness": {
+      "point": {
+        "c": "-1/2",
+        "g": "-1/2",
+        "f": "0"
+      },
+      "lhs": "1/2",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork1_alt3_test2",
+    "trial": "First",
+    "candidate": "Range",
+    "condition": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+    "witness": {
+      "point": {
+        "c": "-1/2",
+        "g": "-1/2",
+        "f": "1"
+      },
+      "lhs": "5/8",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork2_alt1_test4",
+    "trial": "Return",
+    "candidate": "Spec",
+    "condition": "마지막 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "-1/2"
+      },
+      "lhs": "1/2",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test3",
+    "trial": "Return",
+    "candidate": "Orbit",
+    "condition": "중간의 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "1/4"
+      },
+      "lhs": "5/16",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test4",
+    "trial": "Return",
+    "candidate": "Orbit",
+    "condition": "마지막 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "-1/4"
+      },
+      "lhs": "3/8",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test2",
+    "trial": "Return",
+    "candidate": "Range",
+    "condition": "첫 작용의 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1/2",
+        "v": "1/4",
+        "w": "-1/2"
+      },
+      "lhs": "3/8",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test3",
+    "trial": "Return",
+    "candidate": "Range",
+    "condition": "중간의 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "1/4"
+      },
+      "lhs": "5/16",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test4",
+    "trial": "Return",
+    "candidate": "Range",
+    "condition": "마지막 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "-1/4"
+      },
+      "lhs": "3/8",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test1",
+    "trial": "Tail",
+    "candidate": "Spec",
+    "condition": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "1",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test2",
+    "trial": "Tail",
+    "candidate": "Spec",
+    "condition": "두 입력 방향에 대한 그래프 기울기의 총량을 제한한다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "2",
+      "op": "<=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork3_alt2_test3",
+    "trial": "Tail",
+    "candidate": "Orbit",
+    "condition": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1",
+        "v": "1"
+      },
+      "lhs": "9/16",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test1",
+    "trial": "Tail",
+    "candidate": "Range",
+    "condition": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "2",
+        "v": "-1"
+      },
+      "lhs": "25/64",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test3",
+    "trial": "Tail",
+    "candidate": "Range",
+    "condition": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "u": "-1",
+        "v": "1/2"
+      },
+      "lhs": "261/1024",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run2_fork1_alt1_test1",
+    "trial": "First",
+    "candidate": "Spec",
+    "condition": "두 증인 벡터의 정규화 비용을 제한한다",
+    "witness": {
+      "point": {
+        "c": "-1/2",
+        "g": "-1/2",
+        "f": "3/2"
+      },
+      "lhs": "2",
+      "op": "<=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run2_fork1_alt2_test2",
+    "trial": "First",
+    "candidate": "Orbit",
+    "condition": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+    "witness": {
+      "point": {
+        "c": "-1/2",
+        "g": "-1/2",
+        "f": "-1"
+      },
+      "lhs": "1",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run2_fork1_alt3_test2",
+    "trial": "First",
+    "candidate": "Range",
+    "condition": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+    "witness": {
+      "point": {
+        "c": "-1/2",
+        "g": "-1/2",
+        "f": "-1"
+      },
+      "lhs": "3/8",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run2_fork2_alt1_test4",
+    "trial": "Return",
+    "candidate": "Spec",
+    "condition": "마지막 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "6",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "-1/2"
+      },
+      "lhs": "1/2",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run2_fork2_alt2_test3",
+    "trial": "Return",
+    "candidate": "Orbit",
+    "condition": "중간의 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "6",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "1/4"
+      },
+      "lhs": "5/16",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run2_fork2_alt2_test4",
+    "trial": "Return",
+    "candidate": "Orbit",
+    "condition": "마지막 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "6",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "-1/4"
+      },
+      "lhs": "7/24",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run2_fork2_alt3_test3",
+    "trial": "Return",
+    "candidate": "Range",
+    "condition": "중간의 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "6",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "1/4"
+      },
+      "lhs": "5/16",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run2_fork2_alt3_test4",
+    "trial": "Return",
+    "candidate": "Range",
+    "condition": "마지막 두 연속 모멘트를 제한한다",
+    "witness": {
+      "point": {
+        "n": "6",
+        "u": "-1/2",
+        "v": "-1/2",
+        "w": "-1/4"
+      },
+      "lhs": "7/24",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run2_fork3_alt1_test1",
+    "trial": "Tail",
+    "candidate": "Spec",
+    "condition": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+    "witness": {
+      "point": {
+        "n": "16",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "225",
+      "op": "<=",
+      "rhs": "1/256"
+    }
+  },
+  {
+    "name": "run2_fork3_alt1_test2",
+    "trial": "Tail",
+    "candidate": "Spec",
+    "condition": "두 입력 방향에 대한 그래프 기울기의 총량을 제한한다",
+    "witness": {
+      "point": {
+        "n": "16",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "226",
+      "op": "<=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run2_fork3_alt2_test3",
+    "trial": "Tail",
+    "candidate": "Orbit",
+    "condition": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+    "witness": {
+      "point": {
+        "n": "16",
+        "u": "-1",
+        "v": "1"
+      },
+      "lhs": "289/65536",
+      "op": "<=",
+      "rhs": "1/256"
+    }
+  },
+  {
+    "name": "run2_fork3_alt3_test1",
+    "trial": "Tail",
+    "candidate": "Range",
+    "condition": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+    "witness": {
+      "point": {
+        "n": "16",
+        "u": "2",
+        "v": "-1"
+      },
+      "lhs": "25/4096",
+      "op": "<=",
+      "rhs": "1/256"
+    }
+  },
+  {
+    "name": "run2_fork3_alt3_test3",
+    "trial": "Tail",
+    "candidate": "Range",
+    "condition": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+    "witness": {
+      "point": {
+        "n": "16",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "4805/1048576",
+      "op": "<=",
+      "rhs": "1/256"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "version": 5,
+  "question": "open",
+  "origin": "codex-exec",
+  "stageInputs": {
+    "directions": [
+      "problem.txt"
+    ],
+    "decision": [
+      "problem.txt",
+      "directions.json",
+      "scores.json"
+    ]
+  },
+  "sha256": {
+    "problem.txt": "fafac17f9b298272bf400539d654ed34070d312c1e1ae53f001f39810e6d0b83",
+    "directions-prompt.txt": "728e91e8fbb3beb228d563460fd1aaa8a670b9f7f1c6b6440e2c7b4f03df92b6",
+    "directions.json": "deaf3cfad2b5a12f1918ef9c66558729cdd235899e98fc2e4ed76812552b5b90",
+    "scores.json": "b8e95366f16cb604c7c599823b2a8a38429b67e96848b68c475eb86fd3d39aed",
+    "decision-prompt.txt": "51cd127d6397cdb0b6399d1ea6a3c24d55c74892bc3ec5e2ae9ef638ab5801c8",
+    "decision.json": "0122ce682ebb8d58752b311dc70b7c43840ddc0bde0732bbe40451df3e202b39"
+  },
+  "choice": null
+}

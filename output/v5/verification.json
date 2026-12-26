@@ -1,0 +1,283 @@
+{
+  "sources": {
+    "files": 13,
+    "line": 96,
+    "block": 200,
+    "lines": 3713
+  },
+  "graph": "7af48729506367480398c21f33fe24e9a1dba5040e142ebb5eff251fe0f7df3e",
+  "trace": 258,
+  "independent": {
+    "isp": {
+      "checks": {
+        "Seed": 504,
+        "Return": 1296,
+        "Escape": 1944
+      },
+      "total": 3744
+    },
+    "targeted": {
+      "checks": {
+        "Head": 279,
+        "Span": 558,
+        "Tail": 216
+      },
+      "total": 1053
+    },
+    "sides/prove": {
+      "checks": {
+        "First": 384,
+        "Return": 4608,
+        "Tail": 1350
+      },
+      "total": 6342,
+      "quarterScaleFailures": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          67,
+          0,
+          3
+        ],
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          72,
+          0,
+          3
+        ]
+      ]
+    },
+    "sides/refute": {
+      "checks": {
+        "Line": 228,
+        "Cancel": 198,
+        "Tail": 540
+      },
+      "total": 966,
+      "tighterTailFailures": [
+        [
+          64,
+          49,
+          70
+        ],
+        [
+          42,
+          36,
+          63
+        ]
+      ]
+    }
+  },
+  "runs": {
+    "4.0": {
+      "paper": {
+        "sections": 16,
+        "declarations": 156,
+        "outside": [],
+        "local": {
+          "probes": 7,
+          "candidates": 27,
+          "withFailure": 20,
+          "candidatePoints": 2788,
+          "undefined": 0,
+          "conditions": 11348,
+          "failureCertificates": 35
+        }
+      }
+    },
+    "isp": {
+      "strategy": {
+        "choice": "Graph",
+        "shortlist": [
+          "Graph"
+        ],
+        "unstable": false,
+        "routes": 3,
+        "ranking": [
+          {
+            "id": "Graph",
+            "worst": "11/18",
+            "mean": "1331/2592"
+          },
+          {
+            "id": "Orbit",
+            "worst": "7/9",
+            "mean": "95/162"
+          },
+          {
+            "id": "Ritz",
+            "worst": "29/36",
+            "mean": "1613/2592"
+          }
+        ],
+        "probes": 6,
+        "candidates": 18,
+        "withFailure": 18,
+        "candidatePoints": 1548,
+        "undefined": 0,
+        "conditions": 3744,
+        "failureCertificates": 35
+      },
+      "paper": {
+        "sections": 16,
+        "declarations": 141,
+        "outside": [
+          "Solution.onL2"
+        ],
+        "local": {
+          "probes": 7,
+          "candidates": 28,
+          "withFailure": 20,
+          "candidatePoints": 10800,
+          "undefined": 0,
+          "conditions": 41508,
+          "failureCertificates": 33
+        }
+      }
+    },
+    "targeted": {
+      "strategy": {
+        "choice": "A",
+        "shortlist": [
+          "A"
+        ],
+        "unstable": false,
+        "routes": 3,
+        "ranking": [
+          {
+            "id": "A",
+            "worst": "7/18",
+            "mean": "1261/4320"
+          },
+          {
+            "id": "B",
+            "worst": "2/3",
+            "mean": "149/360"
+          },
+          {
+            "id": "C",
+            "worst": "2/3",
+            "mean": "557/1080"
+          }
+        ],
+        "probes": 6,
+        "candidates": 18,
+        "withFailure": 18,
+        "candidatePoints": 774,
+        "undefined": 0,
+        "conditions": 1053,
+        "failureCertificates": 24
+      },
+      "paper": {
+        "sections": 16,
+        "declarations": 155,
+        "outside": [
+          "Solution.onL2"
+        ],
+        "local": {
+          "probes": 7,
+          "candidates": 27,
+          "withFailure": 21,
+          "candidatePoints": 9363,
+          "undefined": 0,
+          "conditions": 36761,
+          "failureCertificates": 39
+        }
+      }
+    },
+    "sides/prove": {
+      "strategy": {
+        "choice": null,
+        "shortlist": [
+          "Range"
+        ],
+        "unstable": true,
+        "routes": 3,
+        "ranking": [
+          {
+            "id": "Range",
+            "worst": "25/32",
+            "mean": "3061/4800"
+          },
+          {
+            "id": "Orbit",
+            "worst": "13/16",
+            "mean": "4673/7200"
+          },
+          {
+            "id": "Spec",
+            "worst": "24/25",
+            "mean": "4099/7200"
+          }
+        ],
+        "probes": 6,
+        "candidates": 18,
+        "withFailure": 18,
+        "candidatePoints": 1794,
+        "undefined": 0,
+        "conditions": 6342,
+        "failureCertificates": 27
+      }
+    },
+    "sides/refute": {
+      "strategy": {
+        "choice": "Pole",
+        "shortlist": [
+          "Pole"
+        ],
+        "unstable": false,
+        "routes": 3,
+        "ranking": [
+          {
+            "id": "Pole",
+            "worst": "28/45",
+            "mean": "34/135"
+          },
+          {
+            "id": "Chain",
+            "worst": "34/45",
+            "mean": "373/1080"
+          },
+          {
+            "id": "Tower",
+            "worst": "38/45",
+            "mean": "119/270"
+          }
+        ],
+        "probes": 6,
+        "candidates": 18,
+        "withFailure": 18,
+        "candidatePoints": 966,
+        "undefined": 0,
+        "conditions": 966,
+        "failureCertificates": 18
+      }
+    }
+  },
+  "newCertificates": 176,
+  "referee": {
+    "choice": "A",
+    "withinProposal": "Graph"
+  },
+  "sides/referee": {
+    "choice": "B",
+    "withinProposal": "Pole"
+  }
+}

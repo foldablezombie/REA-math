@@ -1,0 +1,9 @@
+{
+  "scope": "Concrete rational failures only",
+  "hypotheses": "1b64eb533fa3eb7db0c9423bd2b47bdbf8350f248887007402248ab7a3ba1281",
+  "count": 39,
+  "source": "321cdc0f289a96ab0f8eaf92b9755db267c5502c2146b34eb7e34a4b2565bfb6",
+  "kernel": "PASS",
+  "version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "log": "7ec04e7b6c421adbb3423302f4e8baa513d57921b410f005cc4e9f03722acab1"
+}

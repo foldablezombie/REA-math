@@ -1,0 +1,1183 @@
+{
+  "hypotheses": "1b64eb533fa3eb7db0c9423bd2b47bdbf8350f248887007402248ab7a3ba1281",
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "pair_reach",
+      "points": 405,
+      "results": [
+        {
+          "label": "두 칸 이동",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 151,
+          "failed": 254,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "둘째 열의 제곱노름이 1 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "항등행렬에서 그람 행렬을 뺀 행렬의 행렬식이 음이 아니다",
+              "failures": 0
+            },
+            {
+              "label": "내적의 실수부가 공통 분리 하한에 도달한다",
+              "failures": 254,
+              "witness": {
+                "point": {
+                  "a": "1/2",
+                  "t": "-1",
+                  "u": "-1",
+                  "B": "1/2",
+                  "h": "-2"
+                },
+                "lhs": "-1/5",
+                "op": ">=",
+                "rhs": "1/4"
+              }
+            }
+          ]
+        },
+        {
+          "label": "셋째 기저벡터의 정확한 복원",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 15,
+          "failed": 390,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "둘째 열의 제곱노름이 1 이하이다",
+              "failures": 270,
+              "witness": {
+                "point": {
+                  "a": "1/2",
+                  "t": "-1",
+                  "u": "-1",
+                  "B": "1/2",
+                  "h": "-2"
+                },
+                "lhs": "-3",
+                "op": ">=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "항등행렬에서 그람 행렬을 뺀 행렬의 행렬식이 음이 아니다",
+              "failures": 270,
+              "witness": {
+                "point": {
+                  "a": "1/2",
+                  "t": "-1",
+                  "u": "-1",
+                  "B": "1/2",
+                  "h": "-2"
+                },
+                "lhs": "-7",
+                "op": ">=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "내적의 실수부가 공통 분리 하한에 도달한다",
+              "failures": 270,
+              "witness": {
+                "point": {
+                  "a": "1/2",
+                  "t": "-1",
+                  "u": "-1",
+                  "B": "1/2",
+                  "h": "-2"
+                },
+                "lhs": "-1",
+                "op": ">=",
+                "rhs": "1/4"
+              }
+            }
+          ]
+        },
+        {
+          "label": "마지막 기저벡터의 정확한 복원",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 27,
+          "failed": 378,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "둘째 열의 제곱노름이 1 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "항등행렬에서 그람 행렬을 뺀 행렬의 행렬식이 음이 아니다",
+              "failures": 270,
+              "witness": {
+                "point": {
+                  "a": "1/2",
+                  "t": "-1",
+                  "u": "-1",
+                  "B": "1/2",
+                  "h": "-2"
+                },
+                "lhs": "-3",
+                "op": ">=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "내적의 실수부가 공통 분리 하한에 도달한다",
+              "failures": 324,
+              "witness": {
+                "point": {
+                  "a": "1/2",
+                  "t": "-1",
+                  "u": "-1",
+                  "B": "1/2",
+                  "h": "-2"
+                },
+                "lhs": "-3/10",
+                "op": ">=",
+                "rhs": "1/4"
+              }
+            }
+          ]
+        },
+        {
+          "label": "끝 성분에 맞춘 위상 보정과 노름 정규화",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 405,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "둘째 열의 제곱노름이 1 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "항등행렬에서 그람 행렬을 뺀 행렬의 행렬식이 음이 아니다",
+              "failures": 0
+            },
+            {
+              "label": "내적의 실수부가 공통 분리 하한에 도달한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "893ca8dce490ba6fdf4e95318107f941e68f3bdf233d0ecb46155b47f54144ab"
+    },
+    {
+      "id": "small_multipliers",
+      "points": 50,
+      "results": [
+        {
+          "label": "한 인자에 역급수 보정을 집중",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 10,
+          "failed": 40,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "두 근의 합이 허용하는 크기 범위에 있다",
+              "failures": 30,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/8"
+              }
+            },
+            {
+              "label": "두 근의 곱이 허용하는 크기 범위에 있다",
+              "failures": 40,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/256"
+              }
+            },
+            {
+              "label": "음의 경계점이 서로 다른 두 실근의 사이에 놓이지 않는다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "이차항만 균등하게 분산",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 50,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항이 소거된다",
+              "failures": 50,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "1"
+                },
+                "lhs": "-1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "두 근의 합이 허용하는 크기 범위에 있다",
+              "failures": 7,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/8"
+              }
+            },
+            {
+              "label": "두 근의 곱이 허용하는 크기 범위에 있다",
+              "failures": 0
+            },
+            {
+              "label": "음의 경계점이 서로 다른 두 실근의 사이에 놓이지 않는다",
+              "failures": 12,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "1"
+                },
+                "lhs": "-15/256",
+                "op": ">=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "역급수의 두 계수를 각각 균등하게 분산",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 1,
+          "failed": 49,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항이 소거된다",
+              "failures": 45,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "2"
+                },
+                "lhs": "1/4",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "두 근의 합이 허용하는 크기 범위에 있다",
+              "failures": 7,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/8"
+              }
+            },
+            {
+              "label": "두 근의 곱이 허용하는 크기 범위에 있다",
+              "failures": 24,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/256"
+              }
+            },
+            {
+              "label": "음의 경계점이 서로 다른 두 실근의 사이에 놓이지 않는다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "분수 지수 이항급수를 절단하여 반복",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 29,
+          "failed": 21,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "두 근의 합이 허용하는 크기 범위에 있다",
+              "failures": 7,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/8"
+              }
+            },
+            {
+              "label": "두 근의 곱이 허용하는 크기 범위에 있다",
+              "failures": 21,
+              "witness": {
+                "point": {
+                  "r": "1/4",
+                  "n": "1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/256"
+              }
+            },
+            {
+              "label": "음의 경계점이 서로 다른 두 실근의 사이에 놓이지 않는다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [
+        "모든 조건을 매번 만족한 후보가 없습니다."
+      ],
+      "trace": "78daaee587a78b3f1655d04104592c700e02ba0e6ba12e23c59cfe9c96868e56"
+    },
+    {
+      "id": "chain_join",
+      "points": 16,
+      "results": [
+        {
+          "label": "두 복사본 사이에 가환하는 이동을 직접 추가",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 16,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "기존 복사 연산자와의 거리가 허용 섭동 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "첫 기저벡터의 처음 네 궤도 벡터가 선형독립이다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "s": "1/8",
+                  "h": "1/64"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "제곱 연산자가 지정된 보조 이동의 e배이다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "s": "1/8",
+                  "h": "1/64"
+                },
+                "lhs": "11/1769472",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "네 번째 거듭제곱이 첫 기저벡터를 소거한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "사슬을 접합하고 마지막에서 처음으로 귀환",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 16,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "기존 복사 연산자와의 거리가 허용 섭동 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "첫 기저벡터의 처음 네 궤도 벡터가 선형독립이다",
+              "failures": 0
+            },
+            {
+              "label": "제곱 연산자가 지정된 보조 이동의 e배이다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "s": "1/8",
+                  "h": "1/64"
+                },
+                "lhs": "1/165888",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "네 번째 거듭제곱이 첫 기저벡터를 소거한다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "s": "1/8",
+                  "h": "1/64"
+                },
+                "lhs": "1/110075314176",
+                "op": "==",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "섭동의 크기를 보정하지 않고 사슬 끝을 접합",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 16,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "기존 복사 연산자와의 거리가 허용 섭동 이하이다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "s": "1/8",
+                  "h": "1/64"
+                },
+                "lhs": "1/8",
+                "op": "<=",
+                "rhs": "1/64"
+              }
+            },
+            {
+              "label": "첫 기저벡터의 처음 네 궤도 벡터가 선형독립이다",
+              "failures": 0
+            },
+            {
+              "label": "제곱 연산자가 지정된 보조 이동의 e배이다",
+              "failures": 0
+            },
+            {
+              "label": "네 번째 거듭제곱이 첫 기저벡터를 소거한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "접합 연산자의 노름을 반영하여 사슬 끝만 접합",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 16,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "기존 복사 연산자와의 거리가 허용 섭동 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "첫 기저벡터의 처음 네 궤도 벡터가 선형독립이다",
+              "failures": 0
+            },
+            {
+              "label": "제곱 연산자가 지정된 보조 이동의 e배이다",
+              "failures": 0
+            },
+            {
+              "label": "네 번째 거듭제곱이 첫 기저벡터를 소거한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "66bfa122979d311ef9f470ebfac2315166b8d9eb420c882e3d3a9483b4865dd4"
+    },
+    {
+      "id": "endpoint_split",
+      "points": 729,
+      "results": [
+        {
+          "label": "부호를 구분하지 않는 제곱항",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 243,
+          "failed": 486,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "이상적인 첫 복사본에서 지정한 작용을 구현한다",
+              "failures": 486,
+              "witness": {
+                "point": {
+                  "t": "1/2",
+                  "h": "1/1024",
+                  "m": "-1",
+                  "p": "0",
+                  "z": "-1",
+                  "v": "-1"
+                },
+                "lhs": "-1/2",
+                "op": "==",
+                "rhs": "-1"
+              }
+            },
+            {
+              "label": "이상적인 마지막 복사본에서 지정한 작용을 구현한다",
+              "failures": 486,
+              "witness": {
+                "point": {
+                  "t": "1/2",
+                  "h": "1/1024",
+                  "m": "-1",
+                  "p": "0",
+                  "z": "-1",
+                  "v": "-1"
+                },
+                "lhs": "-1/2",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "내부 입력에서 생기는 전체 출력이 허용 오차 이하이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "양 끝의 값만 이용한 일차 보간",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 297,
+          "failed": 432,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "이상적인 첫 복사본에서 지정한 작용을 구현한다",
+              "failures": 0
+            },
+            {
+              "label": "이상적인 마지막 복사본에서 지정한 작용을 구현한다",
+              "failures": 0
+            },
+            {
+              "label": "내부 입력에서 생기는 전체 출력이 허용 오차 이하이다",
+              "failures": 432,
+              "witness": {
+                "point": {
+                  "t": "1/2",
+                  "h": "1/1024",
+                  "m": "-1",
+                  "p": "-1",
+                  "z": "-1",
+                  "v": "-1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "81/65536"
+              }
+            }
+          ]
+        },
+        {
+          "label": "보조 연산자의 제곱과 혼합항을 이용한 부호별 분리",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 729,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "이상적인 첫 복사본에서 지정한 작용을 구현한다",
+              "failures": 0
+            },
+            {
+              "label": "이상적인 마지막 복사본에서 지정한 작용을 구현한다",
+              "failures": 0
+            },
+            {
+              "label": "내부 입력에서 생기는 전체 출력이 허용 오차 이하이다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "ccb20001286b56c81efb433c46ffd284a0f7ab4083ea650b7541fab0eae7051b"
+    },
+    {
+      "id": "fiber_threshold",
+      "points": 144,
+      "results": [
+        {
+          "label": "두 편차의 합을 1/4 미만으로 제한",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 117,
+          "failed": 27,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "선택한 입력의 첫 끝 좌표 노름이 1/2 이상임을 보장한다",
+              "failures": 0
+            },
+            {
+              "label": "선택한 상대 벡터의 마지막 끝 좌표 노름이 1/2 이상임을 보장한다",
+              "failures": 0
+            },
+            {
+              "label": "선택한 두 벡터의 노름 상한 2를 유지한다",
+              "failures": 0
+            },
+            {
+              "label": "평균 분리 하한으로 μ의 절반 이상을 확보한다",
+              "failures": 27,
+              "witness": {
+                "point": {
+                  "a": "7/8",
+                  "b": "7/8",
+                  "x": "1/16",
+                  "y": "1/8"
+                },
+                "lhs": "7/16",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            }
+          ]
+        },
+        {
+          "label": "두 제곱편차의 합을 1/8 미만으로 제한",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 16,
+          "failed": 128,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "선택한 입력의 첫 끝 좌표 노름이 1/2 이상임을 보장한다",
+              "failures": 96,
+              "witness": {
+                "point": {
+                  "a": "7/8",
+                  "b": "7/8",
+                  "x": "0",
+                  "y": "0"
+                },
+                "lhs": "-7/64",
+                "op": ">=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "선택한 상대 벡터의 마지막 끝 좌표 노름이 1/2 이상임을 보장한다",
+              "failures": 96,
+              "witness": {
+                "point": {
+                  "a": "7/8",
+                  "b": "7/8",
+                  "x": "0",
+                  "y": "0"
+                },
+                "lhs": "-7/64",
+                "op": ">=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "선택한 두 벡터의 노름 상한 2를 유지한다",
+              "failures": 0
+            },
+            {
+              "label": "평균 분리 하한으로 μ의 절반 이상을 확보한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "각 편차를 따로 1/4 미만으로 제한",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 144,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "선택한 입력의 첫 끝 좌표 노름이 1/2 이상임을 보장한다",
+              "failures": 0
+            },
+            {
+              "label": "선택한 상대 벡터의 마지막 끝 좌표 노름이 1/2 이상임을 보장한다",
+              "failures": 0
+            },
+            {
+              "label": "선택한 두 벡터의 노름 상한 2를 유지한다",
+              "failures": 0
+            },
+            {
+              "label": "평균 분리 하한으로 μ의 절반 이상을 확보한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "각 기준 노름의 여유에 비례하는 문턱",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 144,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "선택한 입력의 첫 끝 좌표 노름이 1/2 이상임을 보장한다",
+              "failures": 0
+            },
+            {
+              "label": "선택한 상대 벡터의 마지막 끝 좌표 노름이 1/2 이상임을 보장한다",
+              "failures": 0
+            },
+            {
+              "label": "선택한 두 벡터의 노름 상한 2를 유지한다",
+              "failures": 0
+            },
+            {
+              "label": "평균 분리 하한으로 μ의 절반 이상을 확보한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [
+        [
+          "각 편차를 따로 1/4 미만으로 제한",
+          "각 기준 노름의 여유에 비례하는 문턱"
+        ]
+      ],
+      "unresolved": [
+        "같은 조건에서 통과와 실패 양상이 같은 후보들이 있습니다."
+      ],
+      "trace": "9b8da9fe5e66eec7bc1a26eea319588dcea22b66ae6e127da37d23b81204ccc4"
+    },
+    {
+      "id": "error_schedule",
+      "points": 729,
+      "results": [
+        {
+          "label": "섭동 크기만 매번 절반으로 축소",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 247,
+          "failed": 482,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "모든 새 섭동이 양수이다",
+              "failures": 0
+            },
+            {
+              "label": "연속한 섭동의 크기가 매번 절반 이하로 감소한다",
+              "failures": 0
+            },
+            {
+              "label": "단계 1 이후 세 연결의 오차합이 해당 유한합 상한 이내이다",
+              "failures": 396,
+              "witness": {
+                "point": {
+                  "t": "1/192",
+                  "m": "1/64",
+                  "w": "1/64",
+                  "z": "1/64",
+                  "L": "1",
+                  "H": "1"
+                },
+                "lhs": "7/64",
+                "op": "<=",
+                "rhs": "7/2048"
+              }
+            },
+            {
+              "label": "단계 2 이후 두 연결의 오차합이 해당 유한합 상한 이내이다",
+              "failures": 324,
+              "witness": {
+                "point": {
+                  "t": "1/192",
+                  "m": "1/64",
+                  "w": "1/64",
+                  "z": "1/64",
+                  "L": "1",
+                  "H": "1"
+                },
+                "lhs": "3/64",
+                "op": "<=",
+                "rhs": "3/1024"
+              }
+            },
+            {
+              "label": "단계 3 이후 한 연결의 오차가 해당 유한합 상한 이내이다",
+              "failures": 216,
+              "witness": {
+                "point": {
+                  "t": "1/192",
+                  "m": "1/64",
+                  "w": "1/64",
+                  "z": "1/64",
+                  "L": "1",
+                  "H": "1"
+                },
+                "lhs": "1/64",
+                "op": "<=",
+                "rhs": "1/512"
+              }
+            }
+          ]
+        },
+        {
+          "label": "직전 분리 하한과 계수 상한만 반영",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 685,
+          "failed": 44,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "모든 새 섭동이 양수이다",
+              "failures": 0
+            },
+            {
+              "label": "연속한 섭동의 크기가 매번 절반 이하로 감소한다",
+              "failures": 0
+            },
+            {
+              "label": "단계 1 이후 세 연결의 오차합이 해당 유한합 상한 이내이다",
+              "failures": 36,
+              "witness": {
+                "point": {
+                  "t": "1/192",
+                  "m": "1/64",
+                  "w": "1/4",
+                  "z": "1/64",
+                  "L": "1",
+                  "H": "32"
+                },
+                "lhs": "73/8192",
+                "op": "<=",
+                "rhs": "7/2048"
+              }
+            },
+            {
+              "label": "단계 2 이후 두 연결의 오차합이 해당 유한합 상한 이내이다",
+              "failures": 8,
+              "witness": {
+                "point": {
+                  "t": "1/192",
+                  "m": "1/4",
+                  "w": "1/64",
+                  "z": "1/4",
+                  "L": "32",
+                  "H": "1"
+                },
+                "lhs": "17/4096",
+                "op": "<=",
+                "rhs": "3/1024"
+              }
+            },
+            {
+              "label": "단계 3 이후 한 연결의 오차가 해당 유한합 상한 이내이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "누적 최솟값과 계수 상한을 반영하되 절반 조건 생략",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 195,
+          "failed": 534,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "모든 새 섭동이 양수이다",
+              "failures": 0
+            },
+            {
+              "label": "연속한 섭동의 크기가 매번 절반 이하로 감소한다",
+              "failures": 534,
+              "witness": {
+                "point": {
+                  "t": "1/192",
+                  "m": "1/64",
+                  "w": "1/64",
+                  "z": "1/64",
+                  "L": "1",
+                  "H": "4"
+                },
+                "lhs": "1/65536",
+                "op": "<=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "단계 1 이후 세 연결의 오차합이 해당 유한합 상한 이내이다",
+              "failures": 0
+            },
+            {
+              "label": "단계 2 이후 두 연결의 오차합이 해당 유한합 상한 이내이다",
+              "failures": 0
+            },
+            {
+              "label": "단계 3 이후 한 연결의 오차가 해당 유한합 상한 이내이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "누적 최솟값과 계수 상한 및 절반 조건을 함께 적용",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 729,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "모든 새 섭동이 양수이다",
+              "failures": 0
+            },
+            {
+              "label": "연속한 섭동의 크기가 매번 절반 이하로 감소한다",
+              "failures": 0
+            },
+            {
+              "label": "단계 1 이후 세 연결의 오차합이 해당 유한합 상한 이내이다",
+              "failures": 0
+            },
+            {
+              "label": "단계 2 이후 두 연결의 오차합이 해당 유한합 상한 이내이다",
+              "failures": 0
+            },
+            {
+              "label": "단계 3 이후 한 연결의 오차가 해당 유한합 상한 이내이다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "286c48ece4c70a068b72d6144ad1789ab40e7a5d046d225c52ca9e6c9451540c"
+    },
+    {
+      "id": "limit_estimate",
+      "points": 450,
+      "results": [
+        {
+          "label": "변화량과 꼬리 모두에 계수합 사용",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 153,
+          "failed": 297,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "추정한 변화량이 실제 다항식 작용의 차이를 덮는다",
+              "failures": 54,
+              "witness": {
+                "point": {
+                  "s": "1/2",
+                  "mu": "1/16",
+                  "y": "1",
+                  "f": "0"
+                },
+                "lhs": "1/6144",
+                "op": ">=",
+                "rhs": "24577/150994944"
+              }
+            },
+            {
+              "label": "추정한 노름 상한이 실제 극한 작용의 노름 이상이다",
+              "failures": 0
+            },
+            {
+              "label": "이전 분리 오차와 극한 이행 오차의 합이 기준 분리 하한의 1/4 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "두 사영 꼬리의 영향까지 뺀 내적 실수부의 하한이 양수이다",
+              "failures": 255,
+              "witness": {
+                "point": {
+                  "s": "1/16",
+                  "mu": "1/16",
+                  "y": "-1",
+                  "f": "1/64"
+                },
+                "lhs": "-1369/6144",
+                "op": ">",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "변화량에는 차수 가중 계수합을 쓰고 꼬리에는 계수합 사용",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 195,
+          "failed": 255,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "추정한 변화량이 실제 다항식 작용의 차이를 덮는다",
+              "failures": 0
+            },
+            {
+              "label": "추정한 노름 상한이 실제 극한 작용의 노름 이상이다",
+              "failures": 0
+            },
+            {
+              "label": "이전 분리 오차와 극한 이행 오차의 합이 기준 분리 하한의 1/4 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "두 사영 꼬리의 영향까지 뺀 내적 실수부의 하한이 양수이다",
+              "failures": 255,
+              "witness": {
+                "point": {
+                  "s": "1/16",
+                  "mu": "1/16",
+                  "y": "-1",
+                  "f": "1/64"
+                },
+                "lhs": "-685/3072",
+                "op": ">",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "유한 단계의 작용 노름에 계수합으로 계산한 변화량을 추가",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 396,
+          "failed": 54,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "추정한 변화량이 실제 다항식 작용의 차이를 덮는다",
+              "failures": 54,
+              "witness": {
+                "point": {
+                  "s": "1/2",
+                  "mu": "1/16",
+                  "y": "1",
+                  "f": "0"
+                },
+                "lhs": "1/6144",
+                "op": ">=",
+                "rhs": "24577/150994944"
+              }
+            },
+            {
+              "label": "추정한 노름 상한이 실제 극한 작용의 노름 이상이다",
+              "failures": 36,
+              "witness": {
+                "point": {
+                  "s": "1/2",
+                  "mu": "1/16",
+                  "y": "1",
+                  "f": "0"
+                },
+                "lhs": "6145/6144",
+                "op": ">=",
+                "rhs": "151019521/150994944"
+              }
+            },
+            {
+              "label": "이전 분리 오차와 극한 이행 오차의 합이 기준 분리 하한의 1/4 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "두 사영 꼬리의 영향까지 뺀 내적 실수부의 하한이 양수이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "단계별 분리 오차 상한과 공통 연산자 노름 상한 사용",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 375,
+          "failed": 75,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "추정한 변화량이 실제 다항식 작용의 차이를 덮는다",
+              "failures": 0
+            },
+            {
+              "label": "추정한 노름 상한이 실제 극한 작용의 노름 이상이다",
+              "failures": 0
+            },
+            {
+              "label": "이전 분리 오차와 극한 이행 오차의 합이 기준 분리 하한의 1/4 이하이다",
+              "failures": 0
+            },
+            {
+              "label": "두 사영 꼬리의 영향까지 뺀 내적 실수부의 하한이 양수이다",
+              "failures": 75,
+              "witness": {
+                "point": {
+                  "s": "1/16",
+                  "mu": "1/16",
+                  "y": "-1",
+                  "f": "1/4"
+                },
+                "lhs": "-3/512",
+                "op": ">",
+                "rhs": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [
+        "모든 조건을 매번 만족한 후보가 없습니다."
+      ],
+      "trace": "e7554d496a4651ae468a40cea05ca85367a24cf860a82f70be38426bd6cf73a5"
+    }
+  ]
+}

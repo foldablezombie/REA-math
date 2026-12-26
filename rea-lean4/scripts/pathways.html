@@ -1,0 +1,113 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연구 전략 비교 · REA-lean4 5.0</title>
+<style>
+:root{--navy:#152e3b;--pine:#145f50;--pale:#e9f2ec;--line:#d3dfda;--red:#9f4326;--text:#233c45}
+*{box-sizing:border-box}body{background:#f8f9f6;color:var(--text);margin:0;font:16px/1.73 "Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{margin:2.6em auto 4em;width:min(1100px,92%)}header,.flex,.choices,.titlebar{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
+header,.titlebar{justify-content:space-between}header{border-top:4px solid var(--pine);padding:1.1rem 0;color:var(--pine);font:600 .85rem ui-monospace,monospace}
+h1,h2,h3{line-height:1.37;letter-spacing:-.04em;color:var(--navy);margin:.5em 0}h1{font-size:clamp(2rem,5vw,3.2rem)}h2{font-size:1.72em}h3{font-size:1.19em}h2 span{font:500 .72em ui-monospace,monospace;color:var(--pine);padding-right:.7em}
+p{margin:.5em 0}section{margin:2em 0;border-top:1px solid #adc3bb;padding-top:1.2em}
+a{color:var(--pine)}button,select{background:white;color:var(--navy);font:inherit;font-size:.92em;border:1px solid #b8cdc5;border-radius:7px;padding:.42rem .7rem;cursor:pointer}
+button:hover,select:hover{border-color:var(--pine);background:var(--pale)}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+button:disabled{color:#617271;background:#eef2ef;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #d48651;outline-offset:2px}
+.choices{margin:1.2em 0}.card,aside{border:1px solid var(--line);border-radius:10px;background:white;padding:1.25em 1.45em}
+aside{background:var(--pale);margin-top:1.25em}aside h3{margin-top:0;color:var(--pine)}
+#problem{font-size:1.14rem;max-width:900px}.small,footer{font-size:.91em;color:#4a646b}.tag{font-size:.83rem;color:var(--pine);font-weight:700}
+ol,ul{padding-left:1.5em}li{margin-bottom:.23em}li::marker{color:var(--pine);font-weight:bold}
+summary{cursor:pointer;color:var(--pine);margin:.7em 0;font-weight:600}
+pre,code{font:13px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.rank{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem;padding:.95em 0;border-top:1px solid var(--line);align-items:center}
+.bar{height:8px;border-radius:6px;background:#e9efeb;overflow:hidden;margin-top:.3em}.bar div{height:100%;background:#c1764e}
+.card p{margin:.5em 0}#who{font-weight:600;color:var(--pine)}#task{max-width:920px}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1em 0}
+.test{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:.7em;padding:.4em 0;border-top:1px solid var(--line);font-size:.9rem}
+.test strong{text-align:right;font-variant-numeric:tabular-nums}
+.bad{color:var(--red)}.good{color:var(--pine)}.point{background:var(--pale);border-radius:9px;padding:.8em 1em;margin:1em 0}
+label{font:600 .91em ui-monospace,monospace}select{margin:0 .3rem}
+footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1em}
+@media(max-width:740px){main{margin-top:1.2em}.result{grid-template-columns:1fr}.card,aside{padding:1em}.rank{gap:.4em;font-size:.89rem}.test{grid-template-columns:1fr}.test strong{text-align:left}.titlebar{align-items:start}}
+</style></head>
+<body><main><header><span>REA-lean4　/　5.0</span><span id="input"></span></header>
+<h1>문제에서 출발해 어떤 길을 고를까</h1>
+<p class="small">이 페이지에는 증명을 읽기 전에 작성한 제안이 담겨 있습니다. 연구 현황에 관한 언급은 검증 대상에서 제외됩니다.</p><p id="problem"></p><details><summary>처음에 제공된 문제 전체 보기</summary><pre id="question"></pre></details>
+<section><h2><span>01</span>출발점과 경쟁 전략</h2><p id="alternatives"></p><div class="choices" id="routes"></div><div class="card" id="route"></div></section>
+<section><h2><span>02</span>한 조건을 빼면 선택이 달라질까</h2>
+<p>실험과 표본 집합마다 모든 조건을 함께 만족하지 못한 입력의 비율을 계산했습니다. 가장 높은 실패율이 낮은 경로부터 봅니다. 그 값이 같으면 평균 실패율을 비교합니다.</p>
+<div class="choices" id="modes"></div><div class="card"><p id="who" aria-live="polite"></p><div id="ranks"></div></div>
+<p class="small">막대가 짧을수록 모형의 요구를 잘 충족합니다. 표본에서 얻은 수치는 정리의 참일 확률을 나타내지 않습니다. 위 필터를 바꾸어도 최초 선택 기록은 유지됩니다.</p></section>
+<section><h2><span>03</span>같은 입력으로 경로별 한계 확인하기</h2>
+<div class="choices" id="experiments"></div><h3 id="task"></h3><p id="bridge"></p>
+<div class="titlebar point"><div class="flex" id="axes"></div><div class="flex"><button id="prev" aria-label="이전 표본">←</button><span id="where" aria-live="polite"></span><button id="next" aria-label="다음 표본">→</button></div></div>
+<div class="result" id="results"></div>
+<details><summary>공통 식과 판정 조건</summary><pre id="tests"></pre></details></section>
+<section><h2><span>04</span>전략 단계에서 고정한 연구 계획</h2><aside id="decision"></aside>
+<div class="card" id="findings"></div></section>
+<footer>기본 표본과 추가 표본은 두 집합 모두 전략 제안 단계에서 설계했습니다. 각 입력의 유리수 계산을 두 계산기로 대조했습니다. 모형에 담지 않은 연구 경로와 가정은 이 결과로 배제할 수 없습니다.<p>사전 기록 SHA-256　<code id="hash"></code></p></footer>
+</main><script>
+'use strict';
+const {question,sha,open:openQuestion,d,c,panels,variations}=/*DATA*/;
+const $=id=>document.getElementById(id),add=(p,t,s,k='')=>{let x=document.createElement(t);x.className=k;x.textContent=s;p.appendChild(x);return x};
+function list(p,values,t='ol'){const q=add(p,t,'');for(const v of values)add(q,'li',v)}
+function group(id,titles,show){
+ const p=$(id);
+ function choose(i){[...p.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));show(i)}
+ titles.forEach((s,i)=>add(p,'button',s).onclick=()=>choose(i));choose(0);
+}
+const label=id=>d.routes.find(r=>r.id===id).label,fmt=obj=>Object.entries(obj).map(([k,v])=>k+' = '+v).join('   ');
+$('input').textContent=openQuestion?'열린 질문 · 외부 부정 제거':'목표 명제 · 본문 제외';
+$('question').textContent=question;$('problem').textContent=d.problem;$('alternatives').textContent=d.alternatives;
+group('routes',d.routes.map(r=>r.id+'　'+r.label),i=>{
+ const r=d.routes[i],p=$('route');p.replaceChildren();
+ add(p,'span','경로 '+r.id,'tag');add(p,'h3',r.label);add(p,'p',r.mechanism);list(p,r.steps);
+ add(p,'strong','남은 문제','bad');add(p,'p',r.risk);
+});
+function ratio(p,name,value){
+ const col=add(p,'div','');add(col,'span',name+'　'+value);
+ const [n,den=1]=value.split('/').map(Number);
+ add(add(col,'div','','bar'),'div','').style.width=(100*n/den)+'%';
+}
+group('modes',variations.map(s=>s.title),i=>{
+ const v=variations[i],p=$('ranks');p.replaceChildren();
+ $('who').textContent='수치상 우선 후보　'+v.shortlist.map(label).join(' · ');
+ for(const r of v.ranking){const row=add(p,'div','','rank');add(row,'strong',label(r.id));ratio(row,'최대',r.worst);ratio(row,'평균',r.mean)}
+});
+let pane,idx;
+function show(i){
+ const {h,t,samples}=pane;
+ idx=(i+samples.length)%samples.length;
+ const {point,rows}=samples[idx];
+ $('where').textContent=(idx+1)+' / '+samples.length;
+ [...$('axes').querySelectorAll('select')].forEach(e=>e.value=point[e.name]);
+ const cards=$('results');cards.replaceChildren();
+ rows.forEach((row,j)=>{
+  const p=add(cards,'div','','card'),r=t.results[j];
+  add(p,'div',r.label+'　·　통과 '+r.passed+' / '+t.points,'tag');
+  add(p,'h3',label(r.label));add(p,'code',fmt(h.candidates[j].values));
+  for(const [k,[a,b,ok]] of row.entries()){
+   const l=add(p,'div','','test'),test=h.tests[k];
+   const op=(ok?{'==':'=','!=':'≠','<=':'≤','>=':'≥','<':'<','>':'>'}:{'==':'≠','!=':'=','<=':'>','>=':'<','<':'≥','>':'≤'})[test.op];
+   add(l,'span',test.label);add(l,'strong',(ok?'충족　':'실패　')+a+' '+op+' '+b,ok?'good':'bad');
+  }
+  const go=add(p,'button',r.failed?'이 경로의 첫 실패 예':'표본 내 반례 없음');
+  go.disabled=!r.failed;go.onclick=()=>show(samples.findIndex(z=>z.rows[j].some(q=>!q[2])));
+ });
+}
+group('experiments',panels.map(p=>(p.grid==='stress'?'추가 ':'기본 ')+(d.probes.findIndex(x=>x.id===p.h.id)+1)+' · '+p.h.id),i=>{
+ pane=panels[i];const {h,samples}=pane;
+ $('task').textContent=h.question;$('bridge').textContent=h.bridge;
+ $('tests').textContent=[fmt(h.metrics),...h.tests.map(t=>t.label+'　'+t.lhs+' '+t.op+' '+t.rhs)].join('\n');
+ $('axes').replaceChildren();
+ for(const k of Object.keys(h.domain)){
+  const sel=add(add($('axes'),'label',k),'select','');sel.name=k;
+  for(const v of new Set(samples.map(x=>x.point[k])))add(sel,'option',v).value=v;
+  sel.onchange=()=>{const pt={...samples[idx].point,[k]:sel.value};show(samples.findIndex(x=>Object.keys(pt).every(n=>x.point[n]===pt[n])))};
+ }
+ const first=samples.findIndex(x=>x.rows.some(row=>row.every(z=>z[2]))&&x.rows.some(row=>row.some(z=>!z[2])));
+ show(Math.max(0,first));
+});
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);
+const dec=$('decision');add(dec,'h3',c.choice?label(c.choice):'선택 보류');add(dec,'p',c.reason);list(dec,c.program);
+add(dec,'strong','미해결 과제');list(dec,c.open,'ul');
+for(const x of c.reviews){add($('findings'),'h3',label(x.id));add($('findings'),'p',x.finding)}
+$('hash').textContent=sha;
+</script></body></html>

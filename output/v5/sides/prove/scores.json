@@ -1,0 +1,878 @@
+{
+  "directions": "deaf3cfad2b5a12f1918ef9c66558729cdd235899e98fc2e4ed76812552b5b90",
+  "scope": "FINITE_PROXY_ONLY",
+  "rule": "minimize maximum failure fraction across probe-grid pairs, then equal-weight mean",
+  "shortlist": [
+    "Range"
+  ],
+  "ranking": [
+    {
+      "id": "Range",
+      "worst": "25/32",
+      "mean": "3061/4800"
+    },
+    {
+      "id": "Orbit",
+      "worst": "13/16",
+      "mean": "4673/7200"
+    },
+    {
+      "id": "Spec",
+      "worst": "24/25",
+      "mean": "4099/7200"
+    }
+  ],
+  "unstable": true,
+  "primaryOnly": {
+    "shortlist": [
+      "Range"
+    ],
+    "ranking": [
+      {
+        "id": "Range",
+        "worst": "137/192",
+        "mean": "2659/4800"
+      },
+      {
+        "id": "Orbit",
+        "worst": "13/16",
+        "mean": "9389/14400"
+      },
+      {
+        "id": "Spec",
+        "worst": "67/75",
+        "mean": "1897/3600"
+      }
+    ]
+  },
+  "stressOnly": {
+    "shortlist": [
+      "Range"
+    ],
+    "ranking": [
+      {
+        "id": "Range",
+        "worst": "25/32",
+        "mean": "3463/4800"
+      },
+      {
+        "id": "Orbit",
+        "worst": "51/64",
+        "mean": "3101/4800"
+      },
+      {
+        "id": "Spec",
+        "worst": "24/25",
+        "mean": "367/600"
+      }
+    ]
+  },
+  "leaveOneProbeOut": [
+    {
+      "omitted": "First",
+      "shortlist": [
+        "Range"
+      ],
+      "ranking": [
+        {
+          "id": "Range",
+          "worst": "137/192",
+          "mean": "267/400"
+        },
+        {
+          "id": "Orbit",
+          "worst": "51/64",
+          "mean": "5521/9600"
+        },
+        {
+          "id": "Spec",
+          "worst": "24/25",
+          "mean": "107/150"
+        }
+      ]
+    },
+    {
+      "omitted": "Return",
+      "shortlist": [
+        "Range"
+      ],
+      "ranking": [
+        {
+          "id": "Range",
+          "worst": "25/32",
+          "mean": "5783/9600"
+        },
+        {
+          "id": "Orbit",
+          "worst": "13/16",
+          "mean": "5521/9600"
+        },
+        {
+          "id": "Spec",
+          "worst": "24/25",
+          "mean": "2899/4800"
+        }
+      ]
+    },
+    {
+      "omitted": "Tail",
+      "shortlist": [
+        "Spec"
+      ],
+      "ranking": [
+        {
+          "id": "Spec",
+          "worst": "1/2",
+          "mean": "25/64"
+        },
+        {
+          "id": "Range",
+          "worst": "25/32",
+          "mean": "247/384"
+        },
+        {
+          "id": "Orbit",
+          "worst": "13/16",
+          "mean": "51/64"
+        }
+      ]
+    }
+  ],
+  "primary": {
+    "scope": "FINITE_GRID_ONLY",
+    "replay": "BigInt + Fraction",
+    "trials": [
+      {
+        "id": "First",
+        "points": 32,
+        "results": [
+          {
+            "label": "Spec",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 26,
+            "failed": 6,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 증인 벡터의 정규화 비용을 제한한다",
+                "failures": 6,
+                "witness": {
+                  "point": {
+                    "c": "-1/2",
+                    "g": "1/2",
+                    "f": "1"
+                  },
+                  "lhs": "5/4",
+                  "op": "<=",
+                  "rhs": "1"
+                }
+              },
+              {
+                "label": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+                "failures": 0
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 6,
+            "failed": 26,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 증인 벡터의 정규화 비용을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+                "failures": 26,
+                "witness": {
+                  "point": {
+                    "c": "-1/2",
+                    "g": "-1/2",
+                    "f": "0"
+                  },
+                  "lhs": "1/2",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Range",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 20,
+            "failed": 12,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 증인 벡터의 정규화 비용을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+                "failures": 12,
+                "witness": {
+                  "point": {
+                    "c": "-1/2",
+                    "g": "-1/2",
+                    "f": "1"
+                  },
+                  "lhs": "5/8",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "442663a65cbf6dc806bb11d9befad38c4bc07d6732d35fe20ba4b19b40d04a35"
+      },
+      {
+        "id": "Return",
+        "points": 192,
+        "results": [
+          {
+            "label": "Spec",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 96,
+            "failed": 96,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "정규화된 두 벡터의 노름을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "첫 작용의 모멘트를 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "중간의 두 연속 모멘트를 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "마지막 두 연속 모멘트를 제한한다",
+                "failures": 96,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "-1/2"
+                  },
+                  "lhs": "1/2",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 39,
+            "failed": 153,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "정규화된 두 벡터의 노름을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "첫 작용의 모멘트를 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "중간의 두 연속 모멘트를 제한한다",
+                "failures": 114,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "1/4"
+                  },
+                  "lhs": "5/16",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "마지막 두 연속 모멘트를 제한한다",
+                "failures": 153,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "-1/4"
+                  },
+                  "lhs": "3/8",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Range",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 55,
+            "failed": 137,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "정규화된 두 벡터의 노름을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "첫 작용의 모멘트를 제한한다",
+                "failures": 16,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1/2",
+                    "v": "1/4",
+                    "w": "-1/2"
+                  },
+                  "lhs": "3/8",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "중간의 두 연속 모멘트를 제한한다",
+                "failures": 50,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "1/4"
+                  },
+                  "lhs": "5/16",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "마지막 두 연속 모멘트를 제한한다",
+                "failures": 137,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "-1/4"
+                  },
+                  "lhs": "3/8",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "bf09971b438499e831151ea73a1a6166d4b17ecfbafdfa3abd2b946a7762d605"
+      },
+      {
+        "id": "Tail",
+        "points": 75,
+        "results": [
+          {
+            "label": "Spec",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 8,
+            "failed": 67,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+                "failures": 67,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1",
+                    "v": "-1"
+                  },
+                  "lhs": "1",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "두 입력 방향에 대한 그래프 기울기의 총량을 제한한다",
+                "failures": 59,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1",
+                    "v": "-1"
+                  },
+                  "lhs": "2",
+                  "op": "<=",
+                  "rhs": "1"
+                }
+              },
+              {
+                "label": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+                "failures": 0
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 49,
+            "failed": 26,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+                "failures": 0
+              },
+              {
+                "label": "두 입력 방향에 대한 그래프 기울기의 총량을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+                "failures": 26,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1",
+                    "v": "1"
+                  },
+                  "lhs": "9/16",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Range",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 32,
+            "failed": 43,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+                "failures": 3,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "2",
+                    "v": "-1"
+                  },
+                  "lhs": "25/64",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "두 입력 방향에 대한 그래프 기울기의 총량을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+                "failures": 43,
+                "witness": {
+                  "point": {
+                    "n": "2",
+                    "u": "-1",
+                    "v": "1/2"
+                  },
+                  "lhs": "261/1024",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "e34417dbd436ff54ff649c6e72c85996c4385d1571ff6ca20d0171300af5eb4f"
+      }
+    ]
+  },
+  "stress": {
+    "scope": "FINITE_GRID_ONLY",
+    "replay": "BigInt + Fraction",
+    "trials": [
+      {
+        "id": "First",
+        "points": 32,
+        "results": [
+          {
+            "label": "Spec",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 20,
+            "failed": 12,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 증인 벡터의 정규화 비용을 제한한다",
+                "failures": 12,
+                "witness": {
+                  "point": {
+                    "c": "-1/2",
+                    "g": "-1/2",
+                    "f": "3/2"
+                  },
+                  "lhs": "2",
+                  "op": "<=",
+                  "rhs": "1"
+                }
+              },
+              {
+                "label": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+                "failures": 0
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 7,
+            "failed": 25,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 증인 벡터의 정규화 비용을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+                "failures": 25,
+                "witness": {
+                  "point": {
+                    "c": "-1/2",
+                    "g": "-1/2",
+                    "f": "-1"
+                  },
+                  "lhs": "1",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Range",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 7,
+            "failed": 25,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 증인 벡터의 정규화 비용을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "처음 두 모멘트의 절댓값을 동시에 제한한다",
+                "failures": 25,
+                "witness": {
+                  "point": {
+                    "c": "-1/2",
+                    "g": "-1/2",
+                    "f": "-1"
+                  },
+                  "lhs": "3/8",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "dd643876a4a3585e8769067bcc5c814c7b830f653eb6441ec0a28dabf8963cc9"
+      },
+      {
+        "id": "Return",
+        "points": 192,
+        "results": [
+          {
+            "label": "Spec",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 96,
+            "failed": 96,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "정규화된 두 벡터의 노름을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "첫 작용의 모멘트를 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "중간의 두 연속 모멘트를 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "마지막 두 연속 모멘트를 제한한다",
+                "failures": 96,
+                "witness": {
+                  "point": {
+                    "n": "6",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "-1/2"
+                  },
+                  "lhs": "1/2",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 39,
+            "failed": 153,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "정규화된 두 벡터의 노름을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "첫 작용의 모멘트를 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "중간의 두 연속 모멘트를 제한한다",
+                "failures": 114,
+                "witness": {
+                  "point": {
+                    "n": "6",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "1/4"
+                  },
+                  "lhs": "5/16",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "마지막 두 연속 모멘트를 제한한다",
+                "failures": 153,
+                "witness": {
+                  "point": {
+                    "n": "6",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "-1/4"
+                  },
+                  "lhs": "7/24",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Range",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 57,
+            "failed": 135,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "정규화된 두 벡터의 노름을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "첫 작용의 모멘트를 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "중간의 두 연속 모멘트를 제한한다",
+                "failures": 51,
+                "witness": {
+                  "point": {
+                    "n": "6",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "1/4"
+                  },
+                  "lhs": "5/16",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "마지막 두 연속 모멘트를 제한한다",
+                "failures": 135,
+                "witness": {
+                  "point": {
+                    "n": "6",
+                    "u": "-1/2",
+                    "v": "-1/2",
+                    "w": "-1/4"
+                  },
+                  "lhs": "7/24",
+                  "op": "<=",
+                  "rhs": "1/4"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "ffaaf153ff5c41931aceee2d8ed08c55f1a8477dbaf5e999047e0acea4ed69a2"
+      },
+      {
+        "id": "Tail",
+        "points": 75,
+        "results": [
+          {
+            "label": "Spec",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 3,
+            "failed": 72,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+                "failures": 72,
+                "witness": {
+                  "point": {
+                    "n": "16",
+                    "u": "-1",
+                    "v": "-1"
+                  },
+                  "lhs": "225",
+                  "op": "<=",
+                  "rhs": "1/256"
+                }
+              },
+              {
+                "label": "두 입력 방향에 대한 그래프 기울기의 총량을 제한한다",
+                "failures": 63,
+                "witness": {
+                  "point": {
+                    "n": "16",
+                    "u": "-1",
+                    "v": "-1"
+                  },
+                  "lhs": "226",
+                  "op": "<=",
+                  "rhs": "1"
+                }
+              },
+              {
+                "label": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+                "failures": 0
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 48,
+            "failed": 27,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+                "failures": 0
+              },
+              {
+                "label": "두 입력 방향에 대한 그래프 기울기의 총량을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+                "failures": 27,
+                "witness": {
+                  "point": {
+                    "n": "16",
+                    "u": "-1",
+                    "v": "1"
+                  },
+                  "lhs": "289/65536",
+                  "op": "<=",
+                  "rhs": "1/256"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Range",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 24,
+            "failed": 51,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작벡터의 새 좌표 성분에 제곱합 가능한 상한을 둔다",
+                "failures": 3,
+                "witness": {
+                  "point": {
+                    "n": "16",
+                    "u": "2",
+                    "v": "-1"
+                  },
+                  "lhs": "25/4096",
+                  "op": "<=",
+                  "rhs": "1/256"
+                }
+              },
+              {
+                "label": "두 입력 방향에 대한 그래프 기울기의 총량을 제한한다",
+                "failures": 0
+              },
+              {
+                "label": "새 블록 전체의 불변성 잔차에 제곱합 가능한 상한을 둔다",
+                "failures": 51,
+                "witness": {
+                  "point": {
+                    "n": "16",
+                    "u": "-1",
+                    "v": "-1"
+                  },
+                  "lhs": "4805/1048576",
+                  "op": "<=",
+                  "rhs": "1/256"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "e31a9b0ec4ad8fb248796f3e14b7131b2790bc9a8bc33e2c78cdd51cbc7c27a5"
+      }
+    ]
+  }
+}

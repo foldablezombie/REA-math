@@ -1,0 +1,936 @@
+{
+  "directions": "be3791d1daa027d5c3a879cdd96c01fa875c93a4cff5bbb899d21086c157564c",
+  "scope": "FINITE_PROXY_ONLY",
+  "rule": "minimize maximum failure fraction across probe-grid pairs, then equal-weight mean",
+  "shortlist": [
+    "Graph"
+  ],
+  "ranking": [
+    {
+      "id": "Graph",
+      "worst": "11/18",
+      "mean": "1331/2592"
+    },
+    {
+      "id": "Orbit",
+      "worst": "7/9",
+      "mean": "95/162"
+    },
+    {
+      "id": "Ritz",
+      "worst": "29/36",
+      "mean": "1613/2592"
+    }
+  ],
+  "unstable": false,
+  "primaryOnly": {
+    "shortlist": [
+      "Graph"
+    ],
+    "ranking": [
+      {
+        "id": "Graph",
+        "worst": "11/18",
+        "mean": "41/81"
+      },
+      {
+        "id": "Orbit",
+        "worst": "20/27",
+        "mean": "179/324"
+      },
+      {
+        "id": "Ritz",
+        "worst": "7/9",
+        "mean": "16/27"
+      }
+    ]
+  },
+  "stressOnly": {
+    "shortlist": [
+      "Graph"
+    ],
+    "ranking": [
+      {
+        "id": "Graph",
+        "worst": "9/16",
+        "mean": "25/48"
+      },
+      {
+        "id": "Orbit",
+        "worst": "7/9",
+        "mean": "67/108"
+      },
+      {
+        "id": "Ritz",
+        "worst": "29/36",
+        "mean": "845/1296"
+      }
+    ]
+  },
+  "leaveOneProbeOut": [
+    {
+      "omitted": "Seed",
+      "shortlist": [
+        "Graph"
+      ],
+      "ranking": [
+        {
+          "id": "Graph",
+          "worst": "1/2",
+          "mean": "103/216"
+        },
+        {
+          "id": "Orbit",
+          "worst": "7/9",
+          "mean": "77/108"
+        },
+        {
+          "id": "Ritz",
+          "worst": "29/36",
+          "mean": "245/432"
+        }
+      ]
+    },
+    {
+      "omitted": "Return",
+      "shortlist": [
+        "Graph"
+      ],
+      "ranking": [
+        {
+          "id": "Graph",
+          "worst": "11/18",
+          "mean": "313/576"
+        },
+        {
+          "id": "Orbit",
+          "worst": "2/3",
+          "mean": "1/2"
+        },
+        {
+          "id": "Ritz",
+          "worst": "29/36",
+          "mean": "1265/1728"
+        }
+      ]
+    },
+    {
+      "omitted": "Escape",
+      "shortlist": [
+        "Graph"
+      ],
+      "ranking": [
+        {
+          "id": "Graph",
+          "worst": "11/18",
+          "mean": "899/1728"
+        },
+        {
+          "id": "Orbit",
+          "worst": "7/9",
+          "mean": "59/108"
+        },
+        {
+          "id": "Ritz",
+          "worst": "7/9",
+          "mean": "109/192"
+        }
+      ]
+    }
+  ],
+  "primary": {
+    "scope": "FINITE_GRID_ONLY",
+    "replay": "BigInt + Fraction",
+    "trials": [
+      {
+        "id": "Seed",
+        "points": 36,
+        "results": [
+          {
+            "label": "Ritz",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 8,
+            "failed": 28,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 28,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "-1",
+                    "c": "1/2"
+                  },
+                  "lhs": "4/9",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 14,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "-1",
+                    "c": "1"
+                  },
+                  "lhs": "5/14",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 27,
+            "failed": 9,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 0
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 9,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "-1",
+                    "c": "1"
+                  },
+                  "lhs": "1/5",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Graph",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 14,
+            "failed": 22,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 12,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "-1",
+                    "c": "1"
+                  },
+                  "lhs": "4/9",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 22,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "-1",
+                    "c": "1"
+                  },
+                  "lhs": "16/45",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "d8deec9adc45191ca6ac5273a7281a3b2016a777e229b0d668c2838fe20c9430"
+      },
+      {
+        "id": "Return",
+        "points": 108,
+        "results": [
+          {
+            "label": "Ritz",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 71,
+            "failed": 37,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 37,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "1",
+                    "r": "2"
+                  },
+                  "lhs": "80/441",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              },
+              {
+                "label": "세 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 37,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "1",
+                    "r": "2"
+                  },
+                  "lhs": "80/441",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 28,
+            "failed": 80,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 72,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "1/8",
+                    "r": "1"
+                  },
+                  "lhs": "1/5",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              },
+              {
+                "label": "세 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 24,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "1",
+                    "r": "2"
+                  },
+                  "lhs": "1/5",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Graph",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 64,
+            "failed": 44,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 19,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "1",
+                    "r": "2"
+                  },
+                  "lhs": "64/289",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              },
+              {
+                "label": "세 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 43,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "1",
+                    "r": "2"
+                  },
+                  "lhs": "64/289",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "7f714e9e0615aa230f074c6fd751e7b70e2d40a1e0f222ad4936761bd77e9a93"
+      },
+      {
+        "id": "Escape",
+        "points": 108,
+        "results": [
+          {
+            "label": "Ritz",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 37,
+            "failed": 71,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 44,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "2",
+                    "m": "1"
+                  },
+                  "lhs": "512/2563",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 14,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "2",
+                    "m": "1"
+                  },
+                  "lhs": "515/2563",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "시작 벡터의 뒤쪽 좌표 에너지가 1/16 이하이다",
+                "failures": 53,
+                "witness": {
+                  "point": {
+                    "a": "1/8",
+                    "b": "0",
+                    "c": "0",
+                    "m": "2"
+                  },
+                  "lhs": "2/19",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 36,
+            "failed": 72,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 0
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 72,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "1/4",
+                    "m": "1"
+                  },
+                  "lhs": "3/259",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "시작 벡터의 뒤쪽 좌표 에너지가 1/16 이하이다",
+                "failures": 0
+              }
+            ]
+          },
+          {
+            "label": "Graph",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 54,
+            "failed": 54,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 9,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "2",
+                    "m": "1"
+                  },
+                  "lhs": "1/5",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 54,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "2",
+                    "m": "1"
+                  },
+                  "lhs": "1/5",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "시작 벡터의 뒤쪽 좌표 에너지가 1/16 이하이다",
+                "failures": 10,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "1",
+                    "c": "2",
+                    "m": "1"
+                  },
+                  "lhs": "64009/648767",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "6d8e764d2cb4da43cc19f947c326f85c5c788f4ddfe6a9e8f58c5e31fa550d7e"
+      }
+    ]
+  },
+  "stress": {
+    "scope": "FINITE_GRID_ONLY",
+    "replay": "BigInt + Fraction",
+    "trials": [
+      {
+        "id": "Seed",
+        "points": 48,
+        "results": [
+          {
+            "label": "Ritz",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 15,
+            "failed": 33,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 33,
+                "witness": {
+                  "point": {
+                    "a": "1/3",
+                    "b": "-2",
+                    "c": "1/2"
+                  },
+                  "lhs": "36/89",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 20,
+                "witness": {
+                  "point": {
+                    "a": "1/3",
+                    "b": "-2",
+                    "c": "1/2"
+                  },
+                  "lhs": "40/89",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 28,
+            "failed": 20,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 0
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 20,
+                "witness": {
+                  "point": {
+                    "a": "1/3",
+                    "b": "-2",
+                    "c": "-1"
+                  },
+                  "lhs": "1/10",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Graph",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 21,
+            "failed": 27,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 10,
+                "witness": {
+                  "point": {
+                    "a": "1/3",
+                    "b": "1",
+                    "c": "-1"
+                  },
+                  "lhs": "45/94",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 절반 이상이다",
+                "failures": 27,
+                "witness": {
+                  "point": {
+                    "a": "1/3",
+                    "b": "-2",
+                    "c": "-1"
+                  },
+                  "lhs": "9/22",
+                  "op": ">=",
+                  "rhs": "1/2"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "92093cd26795b405dcd555680c10b90e4affd70f34291e57f9344cde97a75333"
+      },
+      {
+        "id": "Return",
+        "points": 108,
+        "results": [
+          {
+            "label": "Ritz",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 58,
+            "failed": 50,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 50,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "3/4",
+                    "r": "3"
+                  },
+                  "lhs": "45/196",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              },
+              {
+                "label": "세 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 50,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "3/4",
+                    "r": "3"
+                  },
+                  "lhs": "45/196",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 24,
+            "failed": 84,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 72,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "1/16",
+                    "r": "3"
+                  },
+                  "lhs": "1/5",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              },
+              {
+                "label": "세 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 36,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "3/4",
+                    "r": "3"
+                  },
+                  "lhs": "81/320",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Graph",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 54,
+            "failed": 54,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "두 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 30,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "3/4",
+                    "r": "3"
+                  },
+                  "lhs": "81/289",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              },
+              {
+                "label": "세 번째 거듭제곱의 절대 직교 오차가 1/4 이하이다",
+                "failures": 52,
+                "witness": {
+                  "point": {
+                    "a": "1/2",
+                    "b": "0",
+                    "c": "1/4",
+                    "t": "3/4",
+                    "r": "3"
+                  },
+                  "lhs": "81/289",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "cfd8af2f831366ee76409f4f6bb83769908e3c7ebcd587d77bff8cd618d9692b"
+      },
+      {
+        "id": "Escape",
+        "points": 108,
+        "results": [
+          {
+            "label": "Ritz",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 21,
+            "failed": 87,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 62,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "2",
+                    "m": "8"
+                  },
+                  "lhs": "64/323",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 9,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "2",
+                    "m": "8"
+                  },
+                  "lhs": "67/323",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "시작 벡터의 뒤쪽 좌표 에너지가 1/16 이하이다",
+                "failures": 78,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "0",
+                    "m": "32"
+                  },
+                  "lhs": "2/19",
+                  "op": "<=",
+                  "rhs": "1/16"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Orbit",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 36,
+            "failed": 72,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 0
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 72,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "1/4",
+                    "m": "8"
+                  },
+                  "lhs": "3/203",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "시작 벡터의 뒤쪽 좌표 에너지가 1/16 이하이다",
+                "failures": 0
+              }
+            ]
+          },
+          {
+            "label": "Graph",
+            "verdict": "COUNTEREXAMPLE",
+            "passed": 54,
+            "failed": 54,
+            "undefinedPoints": 0,
+            "conditions": [
+              {
+                "label": "시작 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 9,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "2",
+                    "m": "8"
+                  },
+                  "lhs": "1/5",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "직교 벡터의 고정 좌표 에너지가 1/4 이상이다",
+                "failures": 54,
+                "witness": {
+                  "point": {
+                    "a": "1/32",
+                    "b": "0",
+                    "c": "2",
+                    "m": "8"
+                  },
+                  "lhs": "1/5",
+                  "op": ">=",
+                  "rhs": "1/4"
+                }
+              },
+              {
+                "label": "시작 벡터의 뒤쪽 좌표 에너지가 1/16 이하이다",
+                "failures": 0
+              }
+            ]
+          }
+        ],
+        "ties": [],
+        "unresolved": [
+          "모든 조건을 매번 만족한 후보가 없습니다."
+        ],
+        "trace": "4134406c6cfc76cadc890c4408f3b7299174568bdf4deaaf5e44dc3b4785f3d5"
+      }
+    ]
+  }
+}

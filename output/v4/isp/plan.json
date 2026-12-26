@@ -1,0 +1,448 @@
+[
+  {
+    "need": "가분 무한차원 복소 힐베르트 공간에서 불변부분공간 문제를 반박하기 위해 어떤 연산자를 구성하면 충분한지 정한다.",
+    "attempt": "복소수열 공간 ℓ² 위의 유계 선형연산자 T를 하나 고정하고, 영공간도 전체 공간도 아닌 닫힌 T-불변부분공간 M이 있다고 가정한다.",
+    "obstacle": "M의 단위벡터 ξ와 M의 직교여공간의 단위벡터 ζ를 택하면 모든 복소다항식 p에 대해 ⟨ζ,p(T)ξ⟩=0이다. 단순히 T의 몇몇 거듭제곱이 특정 벡터들을 연결한다는 사실만으로는 임의의 두 단위벡터에 대한 이 직교성을 배제할 수 없다.",
+    "move": "임의의 두 단위벡터 ξ, ζ에 대해 모든 다항식의 행렬계수가 동시에 영일 수 없도록 T를 구성한다. 유한차원에서 얻은 양의 내적 하한을 무한차원까지 전달하는 것이 중심 과제이다.",
+    "refs": [
+      "Statement.ISP",
+      "Statement.L2",
+      "IspMinimal.Tower.aeval_mem",
+      "IspMinimal.Tower.exists_unit",
+      "IspMinimal.Tower.no_invariant_subspace",
+      "Solution.not_ISP"
+    ],
+    "trials": []
+  },
+  {
+    "need": "유한차원 근사에서 벡터의 위치와 다항식의 작용을 동시에 추적할 수 있는 표현을 선택한다.",
+    "attempt": "순환벡터 x₀를 가진 연산자 t에 대해 벡터를 f(t)x₀로 나타내고, t의 작용을 다항식에 X를 곱하는 연산으로 읽는다.",
+    "obstacle": "순환성만으로는 두 다항식이 같은 벡터를 나타내는 조건이 명시되지 않는다. 또한 여러 순환 블록의 직합에서는 하나의 다항식으로 서로 다른 성분의 작용을 독립적으로 정하기 어렵다.",
+    "move": "모든 벡터가 f(t)x₀로 표현되고 f(t)x₀=0과 X^q∣f가 동치인 단일 블록 IsBlock(t,q)를 사용한다. 이는 ℂ[X]/(X^q)의 곱셈 모형을 주며, t^q=0이고 x₀,tx₀,…,t^(q−1)x₀가 기저임을 보인다. 역으로 차원이 q이고 t^q=0이며 순환벡터가 있으면 이 블록 조건이 성립한다. 이후의 구성에서는 이 세 조건을 확인하면 된다.",
+    "refs": [
+      "IspMinimal.IsBlock",
+      "IspMinimal.IsBlock.pow_eq_zero",
+      "IspMinimal.span_pow_of_cyclic",
+      "IspMinimal.IsBlock.finrank_eq",
+      "IspMinimal.isBlock_of_cyclic"
+    ],
+    "trials": []
+  },
+  {
+    "need": "한 블록 안에서 앞부분의 벡터를 뒷부분의 지정된 벡터로 보내는 다항식을 찾는다.",
+    "attempt": "크기 Q인 블록 T에서 ξ=f(T)x₀, v=p(T)x₀로 쓰고, 다항식 곱셈으로 f를 p에 옮기는 합동식을 푼다.",
+    "obstacle": "f가 X의 배수이면 X^Q을 법으로 하는 역원이 없을 수 있다. 이후 양 끝 좌표를 분리하는 이차식을 사용할 수 있도록, 작용시키는 다항식에는 X² 인수까지 요구해야 한다.",
+    "move": "Alg2(T)={T²g(T)}와 그 연산자 노름 단위공 I1(T)를 정의한다. 2k+1≤Q, ξ∉ran(T^k), T^k v=0을 가정한다. f=X^ℓg에서 X∤g와 ℓ<k를 얻고 X^(Q−k)∣p를 보인다. Q−k≥ℓ+2이므로 p에서 필요한 X²과 X^ℓ을 확보할 수 있다. g와 X^Q의 베주 항등식으로 A∈Alg2(T), Aξ=v를 얻는다. 이 단계에서는 아직 ‖A‖≤1을 요구하지 않는다.",
+    "refs": [
+      "IspMinimal.Alg2",
+      "IspMinimal.I1",
+      "IspMinimal.block_aeval_mul",
+      "IspMinimal.block_pow_mul",
+      "IspMinimal.IsBlock.reach"
+    ],
+    "trials": []
+  },
+  {
+    "need": "다항식의 계수로 연산자 섭동과 서로 다른 공간 사이의 작용 오차를 제어한다.",
+    "attempt": "p=∑ⱼpⱼX^j에 대해 l₁(p)=∑ⱼ|pⱼ|를 쓰면 수축연산자 A에서 ‖p(A)‖≤l₁(p)를 얻는다.",
+    "obstacle": "A^jW−WB^j를 전개하면 일차 오차 AW−WB가 j번 나타난다. 또한 같은 연산자를 나타내는 다항식을 임의로 택하면 계수의 크기를 연산자 노름으로 제어할 수 없다.",
+    "move": "ℓ(p)=∑ⱼj|pⱼ|를 도입한다. 수축연산자 A,B와 유계 선형사상 W에 대해 ‖p(A)W−Wp(B)‖≤ℓ(p)‖AW−WB‖를 귀납과 합으로 증명한다. 유한차원에서는 p↦t²p(t)의 상의 기저를 잡고 각 기저벡터의 다항식 원상을 고른다. 좌표함수의 유계성을 이용하여 L(t)≥1을 정하면 모든 A∈I1(t)에 대해 A=t²p(t), l₁(p)+ℓ(p)≤L(t)인 p가 존재한다. 특히 ℓ(X²p)≤2L(t)이다. L(t)는 단계마다 달라질 수 있다.",
+    "refs": [
+      "IspMinimal.l1",
+      "IspMinimal.ell",
+      "IspMinimal.norm_aeval_le",
+      "IspMinimal.norm_pow_intertwine",
+      "IspMinimal.norm_aeval_intertwine",
+      "IspMinimal.norm_aeval_sub_le",
+      "IspMinimal.CoeffBound",
+      "IspMinimal.exists_coeffBound'",
+      "IspMinimal.exists_coeffBound",
+      "IspMinimal.Lconst_spec",
+      "IspMinimal.ell_X2_mul_le"
+    ],
+    "trials": []
+  },
+  {
+    "need": "한 단계의 공간을 더 큰 공간에 등거리로 넣고, 두 방향에서 복원하면서 반복 복원의 평균 제곱 노름을 제어한다.",
+    "attempt": "K의 d+1개 복사본의 힐베르트 직합 Pw(d,K)를 사용한다. 양 끝에 같은 벡터를 복사하고 첫 좌표와 마지막 좌표를 각각 읽는다. 실험에서는 매장 배율의 제곱을 a,b, 복원 배율의 제곱을 c,d′로 두었다.",
+    "obstacle": "그대로 복사하면 두 복원은 정확하지만 a+b=2이다. 균등하게 나누고 그대로 읽으면 등거리성과 평균 상계는 유지되지만 ac=bd′=1/2이다. 비대칭 분배 (a,b)=(1/4,3/4)에 역배율을 쓰면 등거리성과 두 복원은 성립한다. 그러나 양 끝과 내부의 제곱 노름이 (x,y,z)=(1/4,0,0)일 때 복원 평균은 1/2로 입력의 1/4을 넘는다. 이 후보는 48개 격자점 중 21개에서 실패한다.",
+    "move": "d≥1에서 Vv=(v/√2,0,…,0,v/√2), V₋ξ=√2ξ₀, V₊ξ=√2ξ_d로 둔다. 이 후보는 48개 점을 모두 통과한다. 일반적으로 좌표별 제곱합을 계산하여 ‖Vv‖=‖v‖, V₋V=V₊V=I, (‖V₋ξ‖²+‖V₊ξ‖²)/2≤‖ξ‖²를 증명한다. 실험은 양의 실수 배율을 쓰는 좌표별 모형만 비교하며 복소 위상이나 좌표를 섞는 사상까지 판정하지 않는다.",
+    "refs": [
+      "IspMinimal.Pw",
+      "IspMinimal.Vmap",
+      "IspMinimal.Vminus",
+      "IspMinimal.Vplus",
+      "IspMinimal.norm_sq_Pw",
+      "IspMinimal.norm_Vmap",
+      "IspMinimal.Vminus_Vmap",
+      "IspMinimal.Vplus_Vmap",
+      "IspMinimal.pyth_V",
+      "IspMinimal.Tower.sum_norm_sq_Vs_le"
+    ],
+    "trials": [
+      "embed"
+    ]
+  },
+  {
+    "need": "기존 블록을 거의 보존하면서 다음 단계에서 도달성과 양 끝의 독립적인 작용을 함께 확보할 모형을 세운다.",
+    "attempt": "크기 q≥1인 블록 t와 0<τ, ‖t‖+τ≤1에 대해 모든 좌표에 t를 작용시키는 x=lift(d,t)를 택한다. 그러면 xV=Vt이고 p(x)=lift(d,p(t))이다.",
+    "obstacle": "x의 모든 다항식은 각 좌표에 같은 연산자를 작용시킨다. 첫 좌표의 벡터를 마지막 좌표로 보내는 작용도 없고, 양 끝에 서로 다른 연산자를 배치할 수도 없다.",
+    "move": "작은 섭동 S=x+εR과 보조 연산자 Y=diag(uⱼt)+η·shift를 함께 구성한다. shift는 첫 좌표에 영을 넣고 나머지를 한 칸씩 뒤로 보낸다. S가 크기 q(d+1)의 단일 블록이고 S^q=εY가 되도록 요구한다. 양 끝 승수는 −1과 1로 정하고 내부 승수와 η의 절댓값은 τ 이하로 제한한다. 이제 Y의 멱영성, S의 순환성, 두 끝을 선택하는 다항식의 존재를 각각 증명해야 한다.",
+    "refs": [
+      "IspMinimal.lift",
+      "IspMinimal.shift",
+      "IspMinimal.lift_Vmap",
+      "IspMinimal.aeval_lift",
+      "IspMinimal.norm_lift_le",
+      "IspMinimal.norm_shift_le",
+      "IspMinimal.yDiag",
+      "IspMinimal.yOp",
+      "IspMinimal.exists_S",
+      "IspMinimal.lemma2"
+    ],
+    "trials": []
+  },
+  {
+    "need": "Y^(d+1)=0을 보장할 승수의 다항식 조건을 도출한다.",
+    "attempt": "Y와 x가 가환하므로 (Y−u₀x),…,(Y−u_dx)를 차례로 곱한다. 앞에서부터 k개를 적용하면 처음 k개 좌표가 영이 된다.",
+    "obstacle": "전체 곱이 영이라는 사실만으로는 Y^(d+1)=0이 바로 나오지 않는다. 곱을 전개하면 x^jY^(d+1−j) 꼴의 혼합항이 남는다. 양 끝 승수만 사용할 때의 다항식 1−X²도 q≥3이면 필요한 저차항 소거를 만족하지 않는다.",
+    "move": "P(X)=∏ⱼ(1−uⱼX)로 두고 곱을 ∑ⱼPⱼx^jY^(d+1−j)로 동차화한다. x^q=0이므로 j≥q인 항은 사라진다. X^q∣P−1이면 나머지 항 가운데 Y^(d+1)만 남는다. 따라서 양 끝의 부호, 내부 승수의 크기, d≥2q와 이 합동조건을 동시에 만족하는 승수를 구하는 문제로 환원한다.",
+    "refs": [
+      "IspMinimal.flagProd",
+      "IspMinimal.homog",
+      "IspMinimal.flagProd_eq_homog",
+      "IspMinimal.homogenise",
+      "IspMinimal.yOp_commute",
+      "IspMinimal.flagProd_apply_eq_zero",
+      "IspMinimal.yOp_pow_eq_zero"
+    ],
+    "trials": []
+  },
+  {
+    "need": "양 끝에서 생기는 1−X²를 상쇄하면서 내부 승수의 절댓값을 임의로 작게 만드는 다항식을 선택한다.",
+    "attempt": "q=5인 실험에서 내부 인수의 곱을 (1+aX²+bX⁴)^n으로 둔다. 먼저 기하급수를 한 번 절단한 n=a=b=1을 시험한다. 이차항과 사차항의 소거 조건은 각각 na=1, nb+n(n−1)a²/2=na이다.",
+    "obstacle": "한 번의 절단은 두 계수 조건을 만족하지만 r=1/4에서 원판에 대한 충분조건 |a|/r²+|b|/r⁴<1의 좌변이 272이다. 이를 줄이려고 n=2/r⁴+1, a=1/n으로 나누면 r=1/4에서 n=513이 된다. b=0과 b=1/n은 모두 원판 조건과 이차항 조건을 만족하지만 사차항의 잔차가 각각 −257/513과 256/513이다. 첫 후보의 원판 조건 실패만으로 실제 근의 역수에 관한 결론을 내릴 수는 없다.",
+    "move": "사차항 조건에서 b=(n+1)/(2n²)를 얻는다. 이는 (1−X²)^(−1/n)의 사차항까지의 절단과 일치하며 네 반지름에서 세 검사를 모두 통과한다. 이 비교는 q=5인 짝다항식 모형의 유한 격자에 한정된다. 일반 q에 대해서는 형식적 이항급수의 절단과 복소근의 분해를 따로 증명해야 한다.",
+    "refs": [
+      "IspMinimal.gPoly",
+      "IspMinimal.gPoly_dvd",
+      "IspMinimal.gPoly_eval",
+      "IspMinimal.gPoly_inv_root_le",
+      "IspMinimal.exists_multipliers"
+    ],
+    "trials": [
+      "multipliers"
+    ]
+  },
+  {
+    "need": "모든 자연수 q와 모든 실수 r>0에 대해 필요한 승수열의 존재를 증명한다.",
+    "attempt": "δ=min(r,1), q≤2(N+1)인 자연수 N을 정하고, ν≥1을 N(δ⁻²)^N<ν가 되도록 고른다. G(X)=∑ᵢ₌₀ᴺ binom(−1/ν,i)(−X²)^i를 사용한다.",
+    "obstacle": "저차항의 합동만으로는 G의 근이 원점에서 충분히 멀다는 사실도, 인수의 개수가 도달성에 필요한 길이를 충족한다는 사실도 보장되지 않는다.",
+    "move": "형식적 이항급수의 ν제곱에 1+X를 곱하면 1이 된다. N+1항에서 절단한 뒤 −X²를 대입해 X^(2(N+1))∣G^ν(1−X²)−1을 얻는다. i≥1에서 |binom(−1/ν,i)|≤1/ν이므로 |ρ|≤δ⁻¹인 근이 있다면 1≤N(δ⁻²)^N/ν<1이다. G의 상수항이 1이므로 복소근을 중복도와 함께 사용하여 G=∏ρ(1−ρ⁻¹X)로 분해한다. 이 인수들을 ν번 반복하고 영 승수를 추가한 뒤 양 끝에 −1,1을 붙인다. 그러면 d≥2q, d≥1, 내부 |uⱼ|≤r와 X^q∣∏ⱼ(1−uⱼX)−1이 모두 성립한다.",
+    "refs": [
+      "IspMinimal.norm_choose_le",
+      "IspMinimal.binomialSeries_inv_pow",
+      "IspMinimal.trunc_pow_mul",
+      "IspMinimal.comp_neg_sq",
+      "IspMinimal.gPoly_dvd",
+      "IspMinimal.one_le_of_root",
+      "IspMinimal.gPoly_inv_root_le",
+      "IspMinimal.eq_prod_one_sub_inv_roots",
+      "IspMinimal.rootsGood_pow",
+      "IspMinimal.exists_multipliers"
+    ],
+    "trials": []
+  },
+  {
+    "need": "가환하는 두 멱영 연산자 x와 Y로부터 짧은 사슬들을 연결할 기저를 만든다.",
+    "attempt": "기존 순환벡터 x₀를 첫 좌표에만 넣은 e를 택하고, x^aY^i e를 0≤a<q, 0≤i<d+1에 대해 나열한다.",
+    "obstacle": "Y에는 대각항과 이동항이 함께 있으므로 Y^i e가 i번째 좌표에만 놓이지 않는다. 이 벡터들이 직교한다는 가정도 없다.",
+    "move": "η≠0이면 Y^i e의 i보다 큰 좌표는 영이고 i번째 좌표는 η^i x₀임을 보인다. 앞 좌표들을 귀납적으로 제거하면 각 좌표에 t^a x₀를 하나씩 놓은 벡터를 생성할 수 있다. 따라서 전체 공간을 생성하며 벡터 수가 차원 q(d+1)과 같으므로 기저이다. 이 기저에서 x는 길이 q인 사슬들을 이루고 Y는 다음 사슬로 이동한다.",
+    "refs": [
+      "IspMinimal.sing",
+      "IspMinimal.finrank_Pw",
+      "IspMinimal.yOp_pow_sing_zero",
+      "IspMinimal.sum_sing",
+      "IspMinimal.span_lift_yOp",
+      "IspMinimal.yOp_commute",
+      "IspMinimal.exists_chain"
+    ],
+    "trials": []
+  },
+  {
+    "need": "사슬을 하나로 연결하면서 S^q=εY라는 정확한 거듭제곱 관계를 유지하는 섭동 위치를 결정한다.",
+    "attempt": "일반 사슬 보조정리의 q=D=2인 경우를 z²=0인 형식 변수로 표시한다. S의 두 행을 (az,bz), (c,dz)로 두면 S²의 z 계수는 (bcx,c(a+d)x+bcy)이고 S³e의 마지막 계수는 bc²이다.",
+    "obstacle": "ε=−1/2, x=y=−1에서 대각 섭동은 제곱의 계수가 (0,1)이어서 목표 (1/2,1/2)와 다르고 마지막 계수도 영이다. 사슬 끝에서 다음 사슬의 두 위치로 보내면 마지막 계수는 살아 있지만 제곱의 둘째 계수가 1이다. 내부 이동까지 c=1−ε로 약화하면 같은 입력에서 두 계수가 모두 3/4이고 ε=1에서는 마지막 계수도 영이 된다.",
+    "move": "사슬 끝만 다음 사슬의 시작에 연결하는 (a,b,c,d)=(0,ε,1,0)은 80개 점에서 두 조건을 모두 만족한다. 일반적으로 R(x^aY^i e)를 a=q−1일 때 Y^(i+1)e, 그 밖에는 영으로 정한다. S=x+εR에 대해 S^q=εY이고 S^(a+qi)e=ε^i x^aY^i e이다. ε≠0이면 순환성과 S^(qD)=0을 얻어 크기 qD인 블록이 된다. 실험은 일반 사슬 보조정리의 작은 경우이며, q=2,D=2는 뒤의 도달성에 필요한 d=D−1≥2q를 충족하지 않는다. 연산자 노름의 제어 역시 별도로 필요하다.",
+    "refs": [
+      "IspMinimal.exists_chain",
+      "IspMinimal.isBlock_of_cyclic",
+      "IspMinimal.exists_S",
+      "IspMinimal.qual_reach"
+    ],
+    "trials": [
+      "chain"
+    ]
+  },
+  {
+    "need": "새 블록의 첫 좌표에서 마지막 좌표로 도달하는 작용을 얻고 이를 단계별로 균일한 양의 내적 하한으로 강화한다.",
+    "attempt": "η=τ로 정하고 R을 구성한 뒤 ε=τ/(‖R‖+1)을 복소수로 보아 선택한다. 그러면 ε≠0, ‖S−x‖≤τ, ‖S‖≤1이다. S^(q²)=ε^qY^q를 이용해 앞서 얻은 블록 도달성을 적용한다.",
+    "obstacle": "첫 좌표가 영이 아닌 ξ와 마지막 좌표가 영이 아닌 ζ에 대해 얻는 A∈Alg2(S)는 벡터 쌍에 따라 달라진다. ⟨ζ,Aξ⟩≠0만으로는 노름 상계나 모든 허용된 쌍에 공통인 양의 실수부 하한이 나오지 않는다.",
+    "move": "Y^q의 상은 첫 좌표가 영이며 마지막 좌표에만 놓인 벡터는 Y^q의 핵에 속한다. 2q²+1≤q(d+1)이므로 블록 도달성을 k=q²에 적용하여 Aξ를 ζ의 마지막 좌표만 남긴 벡터로 만든다. 일반적인 비영 행렬계수 w에 대해서는 A에 conj(w)/(|w|‖A‖)를 곱해 I1(S)에서 양의 실수부를 얻는다. ‖ξ‖,‖ζ‖≤2, ‖V₋ξ‖,‖V₊ζ‖≥1/2인 쌍의 콤팩트 집합을 실수부가 1/(n+1)보다 큰 작용이 존재하는 증가 열린집합들로 덮는다. 하나의 n으로 전체를 덮어 공통 μ>0을 얻되 A의 선택은 각 쌍에 의존하도록 둔다.",
+    "refs": [
+      "IspMinimal.step_eps",
+      "IspMinimal.yOp_pow_apply_zero",
+      "IspMinimal.yOp_pow_sing_last",
+      "IspMinimal.IsBlock.reach",
+      "IspMinimal.qual_reach",
+      "IspMinimal.rescale_phase",
+      "IspMinimal.reach_of_qual",
+      "IspMinimal.lemma2"
+    ],
+    "trials": []
+  },
+  {
+    "need": "새 블록의 다항식으로 지정된 한쪽 끝에만 기존 연산자의 제곱을 남기는 이차식을 찾는다.",
+    "attempt": "이상적인 대각연산자 Z=diag(σⱼt)를 두고 σ₀=−1, σ_d=1, 내부 σⱼ=0으로 정한다. 선택할 끝의 부호를 s로 두고 aY²+bSY+cS²를 비교한다.",
+    "obstacle": "실수 모형에서 s=−1, t=−3/4일 때 Y²만 쓰면 반대쪽에 9/16이 남고 sSY만 쓰면 −9/16이 남는다. (S+sY)²/4에 대응하는 계수는 두 끝을 구분하지만 내부에 9/64를 남긴다. 같은 점에서 τ=1/64, u=v=−1인 섭동을 가하면 세 후보의 최대 오차는 각각 625/1024, 1225/2048, 2209/16384로 모두 9/128을 넘는다.",
+    "move": "W_s=(Y²+sSY)/2를 택한다. 이상적인 경우 (σⱼ²+sσⱼ)/2는 지정된 끝에서만 1이다. 이 후보는 360개 격자점을 모두 통과한다. 실제 연산자에서는 Y=ε⁻¹S^q이므로 W_s∈Alg2(S)이다. ‖Y‖≤2, ‖Z‖≤1, ‖Y−Z‖≤2τ, ‖S−x‖≤τ를 이용해 ‖Y²−Z²‖≤6τ, ‖SY−xZ‖≤3τ를 각각 곱의 순서를 유지하며 증명한다. 따라서 W_s와 지정된 끝의 t² 사이 오차는 9τ/2 이하이다. 실수 격자는 비가환 곱이나 뒤에 곱하는 다항식을 검증하지 않는다.",
+    "refs": [
+      "IspMinimal.sigma",
+      "IspMinimal.Zop",
+      "IspMinimal.x2E",
+      "IspMinimal.Wop",
+      "IspMinimal.sigma_rel_plus",
+      "IspMinimal.sigma_rel_minus",
+      "IspMinimal.Z_sq_add_smul_xZ",
+      "IspMinimal.Wop_mem",
+      "IspMinimal.norm_y_sub_Z_le",
+      "IspMinimal.norm_W_sub_aux",
+      "IspMinimal.norm_W_sub_le"
+    ],
+    "trials": [
+      "selector"
+    ]
+  },
+  {
+    "need": "기존 단계의 두 작용 A₊, A₋∈I1(t)를 다음 단계의 하나의 작용으로 합친다.",
+    "attempt": "각 부호에 대해 A_s=t²p_s(t), l₁(p_s)+ℓ(p_s)≤L(t)인 표현을 고르고 G_s=p_s(S)W_s로 둔다. 목표 C는 마지막 좌표에 A₊, 첫 좌표에 A₋, 나머지 좌표에 영을 놓은 sepOp이다.",
+    "obstacle": "한쪽의 오차는 선택식에서 (9/2)L(t)τ, p_s(S)와 p_s(x)의 차이에서 L(t)τ가 발생한다. 두 작용을 더하면 Alg2(S)에는 속하지만 노름이 1을 넘을 수 있다.",
+    "move": "두 오차의 합을 β=12L(t)τ로 상계한다. ‖C‖≤1이므로 G=(G₊+G₋)/(1+β)는 I1(S)에 속하고 ‖G−C‖≤2β=24L(t)τ이다. C의 행렬계수는 두 복원 방향에서 얻은 행렬계수의 평균이다. 이 분할 근사와 앞의 도달성은 같은 S에서 성립하므로 한 단계의 구성 보조정리가 완성된다.",
+    "refs": [
+      "IspMinimal.sepOp",
+      "IspMinimal.norm_sepOp_le",
+      "IspMinimal.inner_sepOp_V",
+      "IspMinimal.split_one_sign",
+      "IspMinimal.split",
+      "IspMinimal.lemma2"
+    ],
+    "trials": []
+  },
+  {
+    "need": "한 단계의 구성을 무한히 반복하면서 모든 과거 단계의 내적 하한을 보호할 섭동 크기를 정한다.",
+    "attempt": "단계 n의 섭동 한도를 τ_n, 도달 하한을 μ_n, 계수 상수를 L_n=L(T_n)으로 둔다. 우선 τ_(n+1)=τ_n/2로 정해 섭동의 합을 제어한다.",
+    "obstacle": "n=2인 수치 모형에서 (h,m,f,L)=(1/64,1/64,1/4,32)이면 단순 반감은 γ₃=1/256을 주어 h/32=m/32=1/2048을 넘는다. 현재 하한만 추가하면 (1/64,1/8,1/4,32)에서 γ₃=1/256이어서 과거 하한 h에 대한 조건이 깨진다. 반대로 과거 최소 하한만 쓰면 (1/64,1/64,1/128,1)에서 다음 한도 1/49152가 반감 상계 1/6291456을 넘는다.",
+    "move": "m_n=min_{0≤i≤n}μ_i를 유지하고 τ_(n+1)=min(τ_n/2,2^(−n−3)m_n/(24L_n))으로 정한다. 이 후보는 144개 격자점을 모두 통과한다. 일반적으로 γ_(n+1)=24L_nτ_(n+1)≤2^(−n−3)μ_i가 모든 i≤n에 대해 성립한다. 실험은 단계 사이의 수치 부등식만 검사하며 주어진 상수들이 실제 블록에서 함께 실현되는지는 확인하지 않는다. 다른 후보의 실패는 이 충분조건의 실패이다.",
+    "refs": [
+      "IspMinimal.Level",
+      "IspMinimal.Link",
+      "IspMinimal.Level.exists_next",
+      "IspMinimal.μmin_le_μ",
+      "IspMinimal.tower",
+      "IspMinimal.Tower.gam_succ",
+      "IspMinimal.Tower.sum_gam_le"
+    ],
+    "trials": [
+      "budget"
+    ]
+  },
+  {
+    "need": "단계별 공간과 연산자를 탑으로 조립하고 이후에 필요한 모든 국소 추정을 확보한다.",
+    "attempt": "K₀=ℂ, T₀=0, q₀=1, τ₀=μ₀=m₀=1에서 시작한다. 단계 n에서 정한 τ_(n+1)로 한 단계 보조정리를 적용하여 K_(n+1)=Pw(d,K_n), T_(n+1)=S, q_(n+1)=q_n(d+1)을 얻는다.",
+    "obstacle": "다음 단계에서도 섭동을 계속하려면 ‖S‖≤1보다 강한 여유가 필요하다. 또한 같은 공간의 연산자 비교를 서로 다른 공간의 매장에 관한 부등식으로 바꾸어야 한다.",
+    "move": "‖S‖≤‖T_n‖+τ_(n+1)와 2τ_(n+1)≤τ_n으로 ‖S‖+τ_(n+1)≤1을 보인다. xV_n=V_nT_n에서 ‖T_(n+1)V_nv−V_nT_nv‖≤τ_(n+1)‖v‖를 얻는다. 모든 p에 대해 ‖p(T_(n+1))‖≤‖p(T_n)‖+ℓ(p)τ_(n+1)도 얻는다. 차원은 엄격히 증가한다. 두 복원, 도달, 분할 조건을 함께 기록하여 Tower를 만들고 τ_n≤2^(−n), γ_(n+1)≤1/8, ∑_{j=0}^{k−1}γ_(n+1+j)≤μ_n(1/4−2^(−k−2))를 증명한다.",
+    "refs": [
+      "IspMinimal.baseLevel",
+      "IspMinimal.Level.exists_next",
+      "IspMinimal.levelSeq",
+      "IspMinimal.linkSeq",
+      "IspMinimal.tower",
+      "IspMinimal.Tower",
+      "IspMinimal.Tower.τ_le_pow",
+      "IspMinimal.Tower.gam_le",
+      "IspMinimal.Tower.sum_gam_le"
+    ],
+    "trials": []
+  },
+  {
+    "need": "여러 단계에 걸쳐 벡터를 복원할 때 개별 경로의 확대를 평균으로 제어한다.",
+    "attempt": "K_b에서 K_(b+k)로 매장들을 합성한 사상을 U라 하고, 길이 k인 각 부호열 s에 따라 높은 단계부터 V₊ 또는 V₋를 적용한 복원 사상을 D_s라 한다. 매 단계의 왼쪽 역 성질로 D_sU=I이다.",
+    "obstacle": "각 복원의 노름은 √2까지 허용된다. 한 경로만 추적하면 오차 상계에 (√2)^k가 생겨 처음의 작은 근사 오차를 유지하기 어렵다.",
+    "move": "부호열을 첫 부호에 따라 두 집합으로 나누고 한 단계 평균 제곱 노름 부등식을 귀납적으로 적용한다. 그러면 ∑_s‖D_su‖²≤2^k‖u‖²이다. 따라서 v가 Ua에 가까우면 경로별 오차 ‖D_sv−a‖의 평균 제곱도 ‖v−Ua‖² 이하이다. 다음에는 각 경로에서 따로 선택한 작용들을 하나의 연산자로 합쳐야 한다.",
+    "refs": [
+      "IspMinimal.Tower.up",
+      "IspMinimal.Tower.W",
+      "IspMinimal.Tower.Vs",
+      "IspMinimal.Tower.Vs_up",
+      "IspMinimal.Tower.sum_cons",
+      "IspMinimal.Tower.sum_norm_sq_Vs_le",
+      "IspMinimal.Tower.norm_Vm_le",
+      "IspMinimal.Tower.norm_Vp_le"
+    ],
+    "trials": []
+  },
+  {
+    "need": "서로 다른 경로에서 선택한 단위공의 작용들을 누적 오차가 작은 하나의 다항식 작용으로 근사한다.",
+    "attempt": "한 단계에서 sep(B₊,B₋)=(V₊*B₊V₊+V₋*B₋V₋)/2로 정의한다. 이를 재귀적으로 합성한 Cop에 대해 ⟨w,Cop(A)v⟩=2^(−k)∑_s⟨D_sw,A_sD_sv⟩가 성립한다.",
+    "obstacle": "Cop 자체가 높은 단계의 다항식 작용이라는 보장은 없다. 각 부분의 근사 오차를 단순히 두 개씩 합산하면 단계 수에 따라 오차가 증폭될 수 있다.",
+    "move": "한 단계의 평균 제곱 노름 부등식과 두 성분의 코시–슈바르츠 부등식으로 ‖sep(B₊,B₋)‖≤max(‖B₊‖,‖B₋‖)를 증명한다. 차이에도 같은 부등식을 적용하고 한 단계 분할 근사를 더한다. 모든 A_s∈I1(T_b)에 대해 A′∈I1(T_(b+k))가 존재하여 ‖A′−Cop(A)‖≤ρ(b,k)=∑_{j=0}^{k−1}γ_(b+1+j)임을 귀납으로 얻는다.",
+    "refs": [
+      "IspMinimal.Tower.sep",
+      "IspMinimal.Tower.inner_sep",
+      "IspMinimal.Tower.sep_sub",
+      "IspMinimal.Tower.cs2",
+      "IspMinimal.Tower.norm_sep_le",
+      "IspMinimal.Tower.split_op",
+      "IspMinimal.Tower.Cop",
+      "IspMinimal.Tower.inner_Cop",
+      "IspMinimal.Tower.rho",
+      "IspMinimal.Tower.splitting"
+    ],
+    "trials": []
+  },
+  {
+    "need": "많은 복원 경로에서 도달성을 적용하여 경로 평균의 실수부를 고정된 양수 이상으로 유지한다.",
+    "attempt": "K_b의 a₀,b₀가 각각 7/8≤‖·‖≤1을 만족한다고 하자. a=V_ba₀, c=V_bb₀로 두고 K_(b+1+k)의 v,w가 각각 Ua,Uc에서 1/8 이내라고 한다. 경로별 오차를 x_s=‖D_sv−a‖, y_s=‖D_sw−c‖로 두고 두 값이 모두 1/4 미만인 경로에서만 도달성을 적용한다.",
+    "obstacle": "나쁜 경로에 영 연산자를 놓으려면 어느 오차든 1/4 이상일 때 손실이 적어도 1이어야 한다. 네 경로 실험의 u=v=0에서는 모든 오차가 1/8이다. 손실 4(x+y)와 16(x+y)²는 모두 평균에서 남기는 하한이 0이다. 16(x−y)²는 평균 하한을 보존하지만 경계 (x,y)=(1/4,1/8)에서 손실이 1/4뿐이다. 실험의 경계 검사는 별도의 수치 검사이며 실제 네 경로의 동시 실현을 보이지 않는다.",
+    "move": "손실 16(x²+y²)는 25개 격자점에서 모든 검사를 통과한다. 일반적으로 좋은 경로에서는 복원된 두 벡터의 노름이 2 이하이고 필요한 끝의 노름은 7/8−√2/4>1/2이다. 따라서 μ=μ_(b+1)에 대해 적절한 A_s∈I1(T_(b+1))를 고르고 나쁜 경로에서는 A_s=0으로 둔다. 각 실수부는 μ(1−16x_s²−16y_s²) 이상이다. 두 평균 제곱 오차가 각각 1/64 이하이므로 Re⟨w,Cop(A)v⟩≥μ/2이다. 유한 실험에서 생략한 작용의 존재는 탑의 도달 조건으로 확보한다.",
+    "refs": [
+      "IspMinimal.Tower.sum_norm_sq_Vs_le",
+      "IspMinimal.Tower.norm_Vm_le",
+      "IspMinimal.Tower.norm_Vp_le",
+      "IspMinimal.Tower.sqrt2_lt",
+      "IspMinimal.zero_mem_I1",
+      "IspMinimal.Tower.inner_Cop",
+      "IspMinimal.Tower.fibers"
+    ],
+    "trials": [
+      "fibers"
+    ]
+  },
+  {
+    "need": "별도로 구성한 유한차원 탑을 하나의 고정된 힐베르트 공간 ℓ² 안에 조밀하게 실현한다.",
+    "attempt": "각 K_n의 정규직교기저를 ℓ²의 처음 dim K_n개 표준기저벡터로 보내는 등거리 매장 J_n을 사용한다.",
+    "obstacle": "기저를 단계마다 독립적으로 고르면 J_(n+1)V_n=J_n이 보장되지 않는다. 이 호환성이 없으면 같은 벡터의 여러 단계 표현을 비교할 수 없다.",
+    "move": "앞 단계 기저의 V_n에 의한 상을 다음 정규직교기저의 처음 부분으로 연장한다. 이에 따라 J_(n+1)V_n=J_n을 얻고, 차원의 엄격한 증가와 좌표 부분합의 수렴으로 임의의 x와 δ>0에 대해 충분히 큰 모든 n에서 ‖x−J_nv‖≤δ인 v가 존재함을 보인다. J_n*J_n=I, ‖J_n*x‖≤‖x‖를 확인하고 P_n=J_nJ_n*를 둔다. 직교성에 의한 최량근사 성질로 ‖x−P_nx‖→0을 얻는다.",
+    "refs": [
+      "IspMinimal.ℓ2",
+      "IspMinimal.IsEmbed",
+      "IspMinimal.embed_extend",
+      "IspMinimal.embed_iso",
+      "IspMinimal.exists_embed",
+      "IspMinimal.adj_J",
+      "IspMinimal.norm_adj_le",
+      "IspMinimal.proj",
+      "IspMinimal.norm_sub_proj_le",
+      "IspMinimal.Tower.proj_tendsto"
+    ],
+    "trials": []
+  },
+  {
+    "need": "유한차원 연산자들을 ℓ² 위의 하나의 수축연산자 T로 수렴시킨다.",
+    "attempt": "A_n=J_nT_nJ_n*로 두면 ‖A_nx‖≤‖x‖이고 A_nJ_nv=J_nT_nv이다. 먼저 고정된 유한 단계의 벡터에서 뒤 단계의 작용을 비교한다.",
+    "obstacle": "매장 사이의 작용은 정확히 일치하지 않는다. 또한 국소 추정은 새로 추가된 모든 방향에서의 연산자 노름 수렴을 직접 주지 않는다.",
+    "move": "m≥n에서 J_nv를 K_m으로 올려 한 단계 오차들을 합하면 ‖A_mJ_nv−J_nT_nv‖≤(2τ_(n+1)−2τ_(m+1))‖v‖이다. 임의의 x를 충분히 높은 J_n의 상에서 근사하고 두 수축연산자에 의한 근사 오차를 더하여 (A_mx)_m이 코시 수열임을 보인다. 완비성으로 Tx=lim_m A_mx를 정의한다. 점별 극한의 선형성과 ‖T‖≤1을 얻고 ‖TJ_nv−J_nT_nv‖≤2τ_(n+1)‖v‖를 남긴다.",
+    "refs": [
+      "IspMinimal.Tower.τ_tendsto",
+      "IspMinimal.Tower.exists_up'",
+      "IspMinimal.Tower.exists_compress",
+      "IspMinimal.Tower.exists_limit_op",
+      "IspMinimal.Tower.norm_T_le_one"
+    ],
+    "trials": []
+  },
+  {
+    "need": "극한 연산자의 다항식에 대해 매장 위의 오차와 전체 공간의 연산자 노름을 함께 제어한다.",
+    "attempt": "수축연산자의 다항식 추정에 W=J_n을 대입하여 ‖p(T)J_nv−J_np(T_n)v‖≤2ℓ(p)τ_(n+1)‖v‖를 얻는다.",
+    "obstacle": "이 부등식은 J_n의 상에서만 유효하다. 최종 단계에서 사용할 다항식은 단계마다 바뀌므로 고정된 다항식에 대한 점별 수렴만으로 사영 오차에 곱해지는 연산자 노름을 일률적으로 제한할 수 없다.",
+    "move": "m≥n에 대해 ‖p(T_m)‖≤‖p(T_n)‖+2ℓ(p)τ_(n+1)−2ℓ(p)τ_(m+1)을 귀납으로 얻는다. J_m의 상에서 극한과 비교하면 마지막 음의 항이 비교 오차를 상쇄한다. 이 상들의 조밀성과 노름 부등식이 정의하는 집합의 닫힘을 이용해 ‖p(T)‖≤‖p(T_n)‖+2ℓ(p)τ_(n+1)을 전체 공간으로 연장한다. 두 추정을 IsLimit에 함께 기록한다.",
+    "refs": [
+      "IspMinimal.norm_aeval_intertwine",
+      "IspMinimal.Tower.aeval_chain",
+      "IspMinimal.Tower.IsLimit",
+      "IspMinimal.Tower.isLimit_of_inter",
+      "IspMinimal.Tower.exists_limit"
+    ],
+    "trials": []
+  },
+  {
+    "need": "사영 오차를 영으로 보내는 동안 도달 하한을 어느 단계에서 고정해야 하는지 정한다.",
+    "attempt": "두 단위벡터 ξ,ζ의 사영 오차가 모두 1/8 이하인 b를 고른다. 최종 단계에서 새 도달 하한을 얻거나, 중간 단계로 기준을 옮기거나, b+1에서 얻은 하한을 계속 사용하는 방법을 비교한다.",
+    "obstacle": "실험은 μ_(b+1)=m이고 이후 하한이 단계마다 1/4배가 된다고 가정한다. s=2^(−j)일 때 최종 단계는 b+1+2j이고 사영 오차의 합은 es²이다. m=1/16, s=1/4, e=1/32에서 최종 단계와 중간 단계 기준의 남은 하한은 각각 3/32768과 9/8192이다. 둘 다 사영 오차 상계 1/256보다 작고 최초 하한의 사분의 일인 1/64에도 못 미친다. 세 후보 모두 자기 기준의 오차 합 조건은 만족한다.",
+    "move": "b+1을 고정하면 같은 예에서 남은 하한은 m(1/4+s²/8)=33/2048이고 48개 격자점에서 모든 검사를 통과한다. 실제 증명에서는 μ_n이나 사영 오차의 감소율을 가정하지 않는다. μ_(b+1)>0을 한 번 확보하고 이후 분할 횟수 k만 늘린다. 실험은 이 선택의 이점을 보여 주는 유한 수치 모형이며 다른 기준 선택의 일반적 불가능성이나 극한 명제를 증명하지 않는다.",
+    "refs": [
+      "IspMinimal.Tower.fibers",
+      "IspMinimal.Tower.splitting",
+      "IspMinimal.Tower.sum_gam_le",
+      "IspMinimal.Tower.proj_tendsto",
+      "IspMinimal.Tower.limit_step",
+      "IspMinimal.Tower.no_invariant_subspace"
+    ],
+    "trials": [
+      "limit"
+    ]
+  },
+  {
+    "need": "고정된 단계의 도달 하한과 극한의 다항식 추정을 결합하여 모든 k에 유효한 모순 부등식을 얻는다.",
+    "attempt": "모든 복소다항식 Q에 대해 ⟨ζ,Q(T)ξ⟩=0이라고 가정한다. 두 사영 오차가 1/8 이하인 b를 고정하고 N=b+1+k, v=J_N*ξ, w=J_N*ζ로 둔다. a₀=J_b*ξ, b₀=J_b*ζ의 노름은 7/8 이상 1 이하이다.",
+    "obstacle": "경로 평균의 하한을 극한 연산자로 옮기는 동안 경로별 작용의 분할 오차, 다항식의 매장 오차, 두 벡터의 사영 오차가 모두 생긴다. 각 k에서 선택하는 다항식의 계수도 달라진다.",
+    "move": "매장의 호환성으로 v,w가 각각 V_ba₀,V_bb₀를 k단계 올린 벡터에서 1/8 이내임을 보인다. 경로 평균은 실수부가 μ_(b+1)/2 이상이며 이를 오차 ρ(b+1,k)로 A′∈I1(T_N)에 근사한다. Q=X²p, Q(T_N)=A′, ℓ(Q)≤2L_N으로 고르면 2ℓ(Q)τ_(N+1)≤γ_(N+1)≤1/8이므로 ‖Q(T)‖≤2이다. 영인 행렬계수를 경로 평균과 네 오차항으로 전개한다. 두 사영 오차의 기여는 2(‖ξ−P_Nξ‖+‖ζ−P_Nζ‖) 이하이고 나머지 두 오차의 합은 ρ(b+1,k)+γ_(N+1)≤μ_(b+1)/4이다. 실수부를 비교하여 모든 k에 대해 μ_(b+1)/4≤2(‖ξ−P_Nξ‖+‖ζ−P_Nζ‖)를 얻는다.",
+    "refs": [
+      "IspMinimal.Tower.J_up",
+      "IspMinimal.Tower.adj_J_up",
+      "IspMinimal.Tower.fibers",
+      "IspMinimal.Tower.splitting",
+      "IspMinimal.Lconst_spec",
+      "IspMinimal.ell_X2_mul_le",
+      "IspMinimal.Tower.gam_le",
+      "IspMinimal.Tower.sum_gam_le",
+      "IspMinimal.Tower.IsLimit",
+      "IspMinimal.Tower.limit_step"
+    ],
+    "trials": []
+  },
+  {
+    "need": "극한 연산자에 대해 닫힌 불변부분공간이 영공간과 전체 공간뿐임을 증명한다.",
+    "attempt": "닫힌 T-불변부분공간 M이 두 자명한 공간과 모두 다르다고 하자. M의 닫힘으로 완비성을 얻고 M의 직교여공간도 영공간이 아님을 확인한다. 각각에서 단위벡터 ξ,ζ를 고른다.",
+    "obstacle": "T-불변성은 모든 다항식 Q에 대한 Q(T)ξ∈M을 함의하므로 ⟨ζ,Q(T)ξ⟩=0이다. 앞 단계의 부등식에 따르면 두 사영 오차의 합은 고정된 양수보다 작아질 수 없다.",
+    "move": "사영 오차가 각각 영으로 수렴하므로 적절한 b를 한 번 고를 수 있다. 이 b에 대해 k→∞로 보내면 N=b+1+k→∞이고 μ_(b+1)/4≤0을 얻어 μ_(b+1)>0과 모순된다. 따라서 M=⊥ 또는 M=⊤이다. 구체적으로 구성한 tower에 호환 매장과 극한 연산자의 존재 정리를 차례로 적용하여 ℓ² 위에서 이 성질을 가진 T의 존재를 얻는다.",
+    "refs": [
+      "IspMinimal.Tower.exists_unit",
+      "IspMinimal.Tower.aeval_mem",
+      "IspMinimal.Tower.proj_tendsto",
+      "IspMinimal.Tower.limit_step",
+      "IspMinimal.Tower.no_invariant_subspace",
+      "IspMinimal.tower",
+      "IspMinimal.exists_embed",
+      "IspMinimal.Tower.exists_limit",
+      "IspMinimal.exists_no_invariant_subspace"
+    ],
+    "trials": []
+  },
+  {
+    "need": "구성한 반례가 ISP의 모든 공간 가정을 만족함을 확인하고 목표 정리 Solution.not_ISP를 직접 증명한다.",
+    "attempt": "Statement.L2와 IspMinimal.ℓ2는 모두 자연수로 지표화된 복소 ℓ² 공간이다. 표준 단위벡터들의 성질로 가분성과 무한차원성을 확인한다.",
+    "obstacle": "ISP는 완비 가분 복소 내적공간 중 유한차원이 아닌 모든 공간과 그 위의 모든 유계 선형연산자를 양화한다. 특정 연산자의 존재를 이 보편명제의 부정으로 연결하려면 해당 공간의 가정과 불변부분공간에 요구되는 네 조건을 모두 대조해야 한다.",
+    "move": "좌표 부분합의 수렴으로 가산 표준기저의 선형생성공간이 조밀함을 보여 가분성을 얻는다. 표준기저가 무한 정규직교계이므로 유한차원일 수 없다. 이제 ISP를 가정하고 앞서 존재를 증명한 T에 대해 ISP를 L2에서 적용한다. 얻은 M은 닫혀 있고 M≠⊥, M≠⊤이며 모든 x∈M에 대해 Tx∈M이다. T의 성질에 닫힘과 불변성을 대입하면 M=⊥ 또는 M=⊤이다. 각 경우가 해당 비자명성 조건과 모순되므로 ¬ISP가 성립한다.",
+    "refs": [
+      "Statement.L2",
+      "Statement.ISP",
+      "IspMinimal.ℓ2",
+      "IspMinimal.ℓ2_separable",
+      "IspMinimal.ℓ2_not_finiteDimensional",
+      "IspMinimal.exists_no_invariant_subspace",
+      "Solution.not_ISP"
+    ],
+    "trials": []
+  }
+]

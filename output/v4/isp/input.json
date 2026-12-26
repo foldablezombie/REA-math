@@ -1,0 +1,172 @@
+{
+  "version": 4,
+  "target": "Solution.not_ISP",
+  "entry": "Solution.lean",
+  "base": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces",
+  "changes": [
+    {
+      "file": "Solution.lean",
+      "original": "b8e734951c9376337f3f45f4f8915156eaaa0abd9423c7206e52a2574f367674",
+      "stripped": "e59d9ad9374443b63ad2d4826f2c08a6f168adc117fe4f5b33d5c9af27aea0cd",
+      "line": 0,
+      "block": 5,
+      "nested": 0
+    },
+    {
+      "file": "Statement.lean",
+      "original": "d605c443484b76988378ffee38e144337673365b63bb1a11206dc29880e6bb11",
+      "stripped": "8412e14764860258d1644f3a90b4ab6db8837d822115817fe3f5a72c31bd55de",
+      "line": 0,
+      "block": 6,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Main.lean",
+      "original": "0778f5ff33de41d7c912e32d749d4b3d3caf87695559928d0c4864d25d4e655d",
+      "stripped": "aa1e0de68e94a809f6057d009ad3cce941fc0ac836c06158ff5a9211cfa7bba2",
+      "line": 8,
+      "block": 4,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Construction.lean",
+      "original": "8f7e024f2d14828fcdc47376ddd6cf3c64888f4f4b8c3e6e7783b13b9556811e",
+      "stripped": "109f2a9b9216f02302e1774faccafac7a39df813f6161beac42d0e60e82ae382",
+      "line": 6,
+      "block": 9,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Lemma2.lean",
+      "original": "505429681056cff84a10e46f0d1c32a1accdcfead535aa8e25c19aa8c0badf20",
+      "stripped": "b1d6c5d8df5337c42ff89331c9ace75c38344ffc8882369abdaefdd3d4d54f2a",
+      "line": 4,
+      "block": 3,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Lemma2Reach.lean",
+      "original": "580c5465b2119d84ed516d9ef01ba95f03702dd357487caf2600f8fbec6da701",
+      "stripped": "cc7f5001e1918e9d5a01729f96e28707c7f2b579ecf90287c9369974846d3ee5",
+      "line": 0,
+      "block": 4,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Lemma2Setup.lean",
+      "original": "d02925390df4c260f14a912a5a9d8fd309fef71049fcd00cb0895c35e0c8bbba",
+      "stripped": "83ce8915b01407b6573a85c536463cee85feed56fe8fb5491db973a5f3064db4",
+      "line": 6,
+      "block": 10,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Lemma1.lean",
+      "original": "df7ee47daff1a10e6be8b50ec28f06133a464c01ac7097805134e744574034e6",
+      "stripped": "504c0b84720cbd779636502aad0c2554911741729b7fa9f9893f97d1693b0544",
+      "line": 17,
+      "block": 21,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Blocks.lean",
+      "original": "4718d5731c226d5806a270ff4144b1a9ebe526d0b2de45061c8592484444d317",
+      "stripped": "e2fd9cf7487c45124a6b9db4f9831eb7fe9d81875b7d27a5fd497d756aaef8cf",
+      "line": 0,
+      "block": 28,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Slots.lean",
+      "original": "d51c5a64c27a928af443dbe4b0b999bf70436046f70275e1f08ebbc22a117a33",
+      "stripped": "2762cfab97515c12d6a30ceaaddcebf847939810f833959dd0eea54dd01676b5",
+      "line": 5,
+      "block": 23,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Lemma2Split.lean",
+      "original": "a275b5ce0375ab9aaa823bdf7c69586a3d856381dccc964c356d4dea8ba2001c",
+      "stripped": "1710363173a2f99f38b3b349abe3809e009cab2a344b794449c61612c6d00a1f",
+      "line": 14,
+      "block": 18,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Tower.lean",
+      "original": "4f319a3d7d1c7b02cbd1a97f6f4205a98e07838938ea15b05be18e55defb4600",
+      "stripped": "39052b5a55cb334cb1ec4116b36c9a3dda19941eb0d475bf2200d38a6275a57e",
+      "line": 13,
+      "block": 45,
+      "nested": 0
+    },
+    {
+      "file": "Minimal/Limit.lean",
+      "original": "9bd815b04d3e49fd33393657f34992c2ce0f746cc51189437646ba485ee12004",
+      "stripped": "2ade04df8936f679ab4de99b19e8a41e6a31241f10bf4cf3be4c9108f7312f6f",
+      "line": 23,
+      "block": 24,
+      "nested": 0
+    }
+  ],
+  "graph": "7af48729506367480398c21f33fe24e9a1dba5040e142ebb5eff251fe0f7df3e",
+  "sources": [
+    [
+      "Solution.lean",
+      "e59d9ad9374443b63ad2d4826f2c08a6f168adc117fe4f5b33d5c9af27aea0cd"
+    ],
+    [
+      "Statement.lean",
+      "8412e14764860258d1644f3a90b4ab6db8837d822115817fe3f5a72c31bd55de"
+    ],
+    [
+      "Minimal/Main.lean",
+      "aa1e0de68e94a809f6057d009ad3cce941fc0ac836c06158ff5a9211cfa7bba2"
+    ],
+    [
+      "Minimal/Construction.lean",
+      "109f2a9b9216f02302e1774faccafac7a39df813f6161beac42d0e60e82ae382"
+    ],
+    [
+      "Minimal/Lemma2.lean",
+      "b1d6c5d8df5337c42ff89331c9ace75c38344ffc8882369abdaefdd3d4d54f2a"
+    ],
+    [
+      "Minimal/Lemma2Reach.lean",
+      "cc7f5001e1918e9d5a01729f96e28707c7f2b579ecf90287c9369974846d3ee5"
+    ],
+    [
+      "Minimal/Lemma2Setup.lean",
+      "83ce8915b01407b6573a85c536463cee85feed56fe8fb5491db973a5f3064db4"
+    ],
+    [
+      "Minimal/Lemma1.lean",
+      "504c0b84720cbd779636502aad0c2554911741729b7fa9f9893f97d1693b0544"
+    ],
+    [
+      "Minimal/Blocks.lean",
+      "e2fd9cf7487c45124a6b9db4f9831eb7fe9d81875b7d27a5fd497d756aaef8cf"
+    ],
+    [
+      "Minimal/Slots.lean",
+      "2762cfab97515c12d6a30ceaaddcebf847939810f833959dd0eea54dd01676b5"
+    ],
+    [
+      "Minimal/Lemma2Split.lean",
+      "1710363173a2f99f38b3b349abe3809e009cab2a344b794449c61612c6d00a1f"
+    ],
+    [
+      "Minimal/Tower.lean",
+      "39052b5a55cb334cb1ec4116b36c9a3dda19941eb0d475bf2200d38a6275a57e"
+    ],
+    [
+      "Minimal/Limit.lean",
+      "2ade04df8936f679ab4de99b19e8a41e6a31241f10bf4cf3be4c9108f7312f6f"
+    ]
+  ],
+  "prompts": [
+    "2a633420821becaa75b3d3c45ee6613dff003e91712626f2fe21cfcbfe5b0f72",
+    "ce54c28556d95a7c82064ad6785f0a364b441df36ba3c90f883abc26c155580b",
+    "8cfd596d0d81907bc000bb4dec67f4af2fcfe8fc959fe8d0837afca73277d839"
+  ]
+}

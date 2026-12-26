@@ -1,0 +1,24 @@
+{
+  "version": 5,
+  "question": "open",
+  "origin": "codex-exec",
+  "stageInputs": {
+    "directions": [
+      "problem.txt"
+    ],
+    "decision": [
+      "problem.txt",
+      "directions.json",
+      "scores.json"
+    ]
+  },
+  "sha256": {
+    "problem.txt": "fafac17f9b298272bf400539d654ed34070d312c1e1ae53f001f39810e6d0b83",
+    "directions-prompt.txt": "04102cece6ecc4a8fe818efeaefddb209ecd1d0850496d51d8cbc6745ca4358b",
+    "directions.json": "f757fd29d9fa618d9c2798aa5c7dfd4ee0406084f6f26e6f2f0ddebebbb46871",
+    "scores.json": "99e45a56ec11454886ba1f79c9f3b1f9b8f07a207d45f903515c6549c7a1698f",
+    "decision-prompt.txt": "f0cd8ddf9a5e13b0941611df7ee8331f37443c4be7d89a70d58bc38c2624f8fc",
+    "decision.json": "c1fcbdaacae80347b55c3f02cda262cbda6e5fff1a9aac5b7182981be4b63799"
+  },
+  "choice": "Pole"
+}

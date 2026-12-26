@@ -1,0 +1,15 @@
+{
+  "proposalHashes": {
+    "A": "731f0646a698efd61af0cfd69424693153f32d5c92359c0f458d7499e778e134",
+    "B": "6fce921b33b27390ecbc6dbbb8ecb6b38fb70ea2df7c07c3ab97724edf7388fc"
+  },
+  "choice": "B",
+  "withinProposal": "Pole",
+  "files": {
+    "problem.txt": "fafac17f9b298272bf400539d654ed34070d312c1e1ae53f001f39810e6d0b83",
+    "A.json": "66be334618d1cb20363b173f4561dc2cb556fec5ab48c22cdb0c1560cbded084",
+    "B.json": "31077071e0d97074eaa13ae94d7bfceb539951c56df83d9d102e53d97467e397",
+    "referee-prompt.txt": "badb9658c661474cd75b32da47ed05cd73aedc8be22294939211faba20d5b25d",
+    "verdict.json": "e79f4ce15b4d36b54e4f952c285bcc3ce336823a034bdc8791b086cd3992c1f4"
+  }
+}

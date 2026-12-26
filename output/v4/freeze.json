@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-26T16:37:41.437Z",
+  "sha256": {
+    "isp/draft.md": "83f342beb2e446d4bcfcaf4c4d41cd9e87f53bc0fdd7c81198897b5720d2bc96",
+    "isp/evidence.json": "19fe0a90de51bb2c88467c0a461ba767f4c38c4966f8ba05a8ef939bcafc9bcc",
+    "isp/graph.json": "7af48729506367480398c21f33fe24e9a1dba5040e142ebb5eff251fe0f7df3e",
+    "isp/hypotheses-prompt.txt": "2a633420821becaa75b3d3c45ee6613dff003e91712626f2fe21cfcbfe5b0f72",
+    "isp/hypotheses.json": "c3d0b820a36f6464a7e9d9d2f494f565466002b6ab8de42bead625f089610924",
+    "isp/index.txt": "c1782d3f13e95932c6e8b1d549e7c89e007d095dc74502f6f1f597d8c5ca7f0e",
+    "isp/input.json": "d7af16e0ec230a9b3b7e566ebd3b09700899994469bf90e272703e316739a9b1",
+    "isp/paper-prompt.txt": "8cfd596d0d81907bc000bb4dec67f4af2fcfe8fc959fe8d0837afca73277d839",
+    "isp/paper.html": "e719af4cc374efe2f0ad41803f83ce7304559215b3a4b8f4310eeb419c455d53",
+    "isp/paper.md": "dbaeeaeba74b9c5efff984a5ba8a286b34c5abd9b933e57e4bbd4cc82d5dd3e7",
+    "isp/plan-prompt.txt": "ce54c28556d95a7c82064ad6785f0a364b441df36ba3c90f883abc26c155580b",
+    "isp/plan.json": "4a6afb8f1c18d3a2c16c1c2978d2f1fe3882c3264e3c1a46d5e1d48cccd7db44",
+    "isp/results.json": "6e5727bf2e55d668ccab443cd5dfd3edf97766803332200c9c70df15dc2f3acf",
+    "control/draft.md": "8e627a04a1c62b7c3b3c8d7acfea4f9907fc18b1e9d3574429bd6a889718124b",
+    "control/evidence.json": "f05bb12c78a864f88b23ec1b4630af9a38c486321ac280cf94fd31fbd0da0695",
+    "control/graph.json": "7af48729506367480398c21f33fe24e9a1dba5040e142ebb5eff251fe0f7df3e",
+    "control/index.txt": "c1782d3f13e95932c6e8b1d549e7c89e007d095dc74502f6f1f597d8c5ca7f0e",
+    "control/input.json": "f87a1e2fa6d6489e79ba6af6fcb189cafcba26c4f37285e54d96cd3e1e285c2a",
+    "control/paper-prompt.txt": "f7e5451fd5145e4fb7bf1f54dbe9c4b49620b01c9d7a3262cd615affd5eb0b14",
+    "control/paper.html": "c405ff0e6d962be83ddc572f56d3761e331aa10026ca5a5a73d670da87c625c9",
+    "control/paper.md": "75fcf8376b797211e7bde54376d529edbfcb5c28207f835eec49b71bef008988",
+    "control/plan-prompt.txt": "55f02d6509b51f21d1bbd27621410d2bd5dd56a4f2e9ac11eb611ce0922ab13e",
+    "control/plan.json": "970c0a17d59badf13620e117d215bc67b5f2bf948d8d4210cf8791f40cf7dc1e",
+    "experiments.html": "6af1682372cacb274be61135d25a5fb730509a52bca4ec8226007814e2263e8c"
+  }
+}

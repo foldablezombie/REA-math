@@ -1,0 +1,24 @@
+{
+  "version": 5,
+  "question": "open",
+  "origin": "codex-exec",
+  "stageInputs": {
+    "directions": [
+      "problem.txt"
+    ],
+    "decision": [
+      "problem.txt",
+      "directions.json",
+      "scores.json"
+    ]
+  },
+  "sha256": {
+    "problem.txt": "fafac17f9b298272bf400539d654ed34070d312c1e1ae53f001f39810e6d0b83",
+    "directions-prompt.txt": "4b4fc519d9d218f031fb59a0f290c3908b494e17fce98128d3381fda0c4fd5ab",
+    "directions.json": "be3791d1daa027d5c3a879cdd96c01fa875c93a4cff5bbb899d21086c157564c",
+    "scores.json": "8aa380e56ae37f173943c42f4723f1ae8dbce4fca33ec7d0ad14899be97883b2",
+    "decision-prompt.txt": "100a52abc3bb39f8afdc7215283d34d84199f6e2d113fd5693eb68c5f8cfc70c",
+    "decision.json": "f567022a878c4ada55d2b08601be3920f03282455d7f03df66c6102ae3dc90cf"
+  },
+  "choice": "Graph"
+}

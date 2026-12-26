@@ -1,0 +1,386 @@
+[
+  {
+    "name": "run1_fork1_alt1_test1",
+    "trial": "Head",
+    "candidate": "A",
+    "condition": "정규화한 두 모멘트 중 적어도 하나가 절대오차 한계를 넘는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "0",
+        "h": "1/2"
+      },
+      "lhs": "144/25",
+      "op": ">",
+      "rhs": "25/4"
+    }
+  },
+  {
+    "name": "run1_fork1_alt2_test1",
+    "trial": "Head",
+    "candidate": "B",
+    "condition": "정규화한 두 모멘트 중 적어도 하나가 절대오차 한계를 넘는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "0",
+        "h": "1/2"
+      },
+      "lhs": "81/16",
+      "op": ">",
+      "rhs": "25/4"
+    }
+  },
+  {
+    "name": "run1_fork1_alt3_test1",
+    "trial": "Head",
+    "candidate": "C",
+    "condition": "정규화한 두 모멘트 중 적어도 하나가 절대오차 한계를 넘는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "0",
+        "h": "1/4"
+      },
+      "lhs": "576/625",
+      "op": ">",
+      "rhs": "25/16"
+    }
+  },
+  {
+    "name": "run1_fork2_alt1_test1",
+    "trial": "Span",
+    "candidate": "A",
+    "condition": "첫 번째 주대각 소행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "1",
+        "z": "1",
+        "h": "1/4"
+      },
+      "lhs": "-59/200",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt1_test2",
+    "trial": "Span",
+    "candidate": "A",
+    "condition": "모든 직교 방향의 분리를 보장하는 이차형식의 행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "-2",
+        "z": "1",
+        "h": "1/4"
+      },
+      "lhs": "-3324697/500000",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test1",
+    "trial": "Span",
+    "candidate": "B",
+    "condition": "첫 번째 주대각 소행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "0",
+        "z": "0",
+        "h": "1/4"
+      },
+      "lhs": "0",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test2",
+    "trial": "Span",
+    "candidate": "B",
+    "condition": "모든 직교 방향의 분리를 보장하는 이차형식의 행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "0",
+        "z": "-1",
+        "h": "1/4"
+      },
+      "lhs": "-1/32",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test1",
+    "trial": "Span",
+    "candidate": "C",
+    "condition": "첫 번째 주대각 소행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "-2",
+        "z": "-1",
+        "h": "1/4"
+      },
+      "lhs": "-3/40",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test2",
+    "trial": "Span",
+    "candidate": "C",
+    "condition": "모든 직교 방향의 분리를 보장하는 이차형식의 행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "-2",
+        "z": "-1",
+        "h": "1/4"
+      },
+      "lhs": "-5817/20000",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test1",
+    "trial": "Tail",
+    "candidate": "A",
+    "condition": "허용된 모든 연장과 꼬리 오차에 대해 적어도 한 모멘트의 비소멸이 보장된다",
+    "witness": {
+      "point": {
+        "s": "0",
+        "t": "-2",
+        "r": "2/5"
+      },
+      "lhs": "0",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt2_test1",
+    "trial": "Tail",
+    "candidate": "B",
+    "condition": "허용된 모든 연장과 꼬리 오차에 대해 적어도 한 모멘트의 비소멸이 보장된다",
+    "witness": {
+      "point": {
+        "s": "0",
+        "t": "-2",
+        "r": "1/20"
+      },
+      "lhs": "-1/200",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test1",
+    "trial": "Tail",
+    "candidate": "C",
+    "condition": "허용된 모든 연장과 꼬리 오차에 대해 적어도 한 모멘트의 비소멸이 보장된다",
+    "witness": {
+      "point": {
+        "s": "0",
+        "t": "-2",
+        "r": "1/5"
+      },
+      "lhs": "-48/625",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork1_alt1_test1",
+    "trial": "Head",
+    "candidate": "A",
+    "condition": "정규화한 두 모멘트 중 적어도 하나가 절대오차 한계를 넘는다",
+    "witness": {
+      "point": {
+        "a": "-3/2",
+        "b": "-3/2",
+        "h": "3/5"
+      },
+      "lhs": "729/100",
+      "op": ">",
+      "rhs": "1089/100"
+    }
+  },
+  {
+    "name": "run2_fork1_alt2_test1",
+    "trial": "Head",
+    "candidate": "B",
+    "condition": "정규화한 두 모멘트 중 적어도 하나가 절대오차 한계를 넘는다",
+    "witness": {
+      "point": {
+        "a": "-3/2",
+        "b": "-3/2",
+        "h": "2/5"
+      },
+      "lhs": "289/64",
+      "op": ">",
+      "rhs": "121/25"
+    }
+  },
+  {
+    "name": "run2_fork1_alt3_test1",
+    "trial": "Head",
+    "candidate": "C",
+    "condition": "정규화한 두 모멘트 중 적어도 하나가 절대오차 한계를 넘는다",
+    "witness": {
+      "point": {
+        "a": "-3/2",
+        "b": "-3/2",
+        "h": "2/5"
+      },
+      "lhs": "29/20",
+      "op": ">",
+      "rhs": "121/25"
+    }
+  },
+  {
+    "name": "run2_fork2_alt1_test1",
+    "trial": "Span",
+    "candidate": "A",
+    "condition": "첫 번째 주대각 소행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "3/2",
+        "z": "1/2",
+        "h": "1/3"
+      },
+      "lhs": "-323/900",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork2_alt1_test2",
+    "trial": "Span",
+    "candidate": "A",
+    "condition": "모든 직교 방향의 분리를 보장하는 이차형식의 행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "-3/2",
+        "z": "1/2",
+        "h": "1/5"
+      },
+      "lhs": "-823381/1000000",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork2_alt2_test1",
+    "trial": "Span",
+    "candidate": "B",
+    "condition": "첫 번째 주대각 소행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "1/2",
+        "z": "-4/3",
+        "h": "1/3"
+      },
+      "lhs": "-4175/20736",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork2_alt2_test2",
+    "trial": "Span",
+    "candidate": "B",
+    "condition": "모든 직교 방향의 분리를 보장하는 이차형식의 행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "-3/2",
+        "z": "4/3",
+        "h": "1/3"
+      },
+      "lhs": "-55451519/241864704",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork2_alt3_test1",
+    "trial": "Span",
+    "candidate": "C",
+    "condition": "첫 번째 주대각 소행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "-3/2",
+        "z": "-4/3",
+        "h": "1/3"
+      },
+      "lhs": "-70013/101250",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork2_alt3_test2",
+    "trial": "Span",
+    "candidate": "C",
+    "condition": "모든 직교 방향의 분리를 보장하는 이차형식의 행렬식이 양수이다",
+    "witness": {
+      "point": {
+        "t": "-3/2",
+        "z": "-4/3",
+        "h": "1/3"
+      },
+      "lhs": "-6310881937/7381125000",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork3_alt1_test1",
+    "trial": "Tail",
+    "candidate": "A",
+    "condition": "허용된 모든 연장과 꼬리 오차에 대해 적어도 한 모멘트의 비소멸이 보장된다",
+    "witness": {
+      "point": {
+        "s": "0",
+        "t": "-3",
+        "r": "1/2"
+      },
+      "lhs": "0",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork3_alt2_test1",
+    "trial": "Tail",
+    "candidate": "B",
+    "condition": "허용된 모든 연장과 꼬리 오차에 대해 적어도 한 모멘트의 비소멸이 보장된다",
+    "witness": {
+      "point": {
+        "s": "0",
+        "t": "-3",
+        "r": "1/10"
+      },
+      "lhs": "-1/50",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork3_alt3_test1",
+    "trial": "Tail",
+    "candidate": "C",
+    "condition": "허용된 모든 연장과 꼬리 오차에 대해 적어도 한 모멘트의 비소멸이 보장된다",
+    "witness": {
+      "point": {
+        "s": "0",
+        "t": "-3",
+        "r": "1/4"
+      },
+      "lhs": "-903/6400",
+      "op": ">",
+      "rhs": "0"
+    }
+  }
+]

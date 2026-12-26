@@ -1,0 +1,15 @@
+{
+  "proposalHashes": {
+    "A": "84c6429c9493a7e6b7ad4ce7adba32986a34af8fb4ed6b2908861dd3fd456983",
+    "B": "9dceb89ae72c62c143e58d36c3eebef174da416d47df61aac4cc349bce4e5435"
+  },
+  "choice": "A",
+  "withinProposal": "Graph",
+  "files": {
+    "problem.txt": "fafac17f9b298272bf400539d654ed34070d312c1e1ae53f001f39810e6d0b83",
+    "A.json": "c36343d9723e1e3a27fe9505843c846573e78d3d01754d2cdf55779e010b3037",
+    "B.json": "ae823f8f30bab6948cc73e97b0849dbe4f807fc2082b2756f195b20b734e150c",
+    "referee-prompt.txt": "badb9658c661474cd75b32da47ed05cd73aedc8be22294939211faba20d5b25d",
+    "verdict.json": "b2ccf514b1e0fc6142c42c7fa402018fecbc85b4df00c979a0a764342f343253"
+  }
+}

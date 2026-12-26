@@ -1,0 +1,296 @@
+[
+  {
+    "name": "run1_fork1_alt1_test1",
+    "trial": "Line",
+    "candidate": "Chain",
+    "condition": "직선을 불변으로 만드는 최소 섭동 노름이 허용량을 초과한다",
+    "witness": {
+      "point": {
+        "t": "-1",
+        "w": "0",
+        "eps": "1/8"
+      },
+      "lhs": "0",
+      "op": ">",
+      "rhs": "1/16"
+    }
+  },
+  {
+    "name": "run1_fork1_alt2_test1",
+    "trial": "Line",
+    "candidate": "Pole",
+    "condition": "직선을 불변으로 만드는 최소 섭동 노름이 허용량을 초과한다",
+    "witness": {
+      "point": {
+        "t": "1/2",
+        "w": "0",
+        "eps": "1/2"
+      },
+      "lhs": "1/16",
+      "op": ">",
+      "rhs": "25/64"
+    }
+  },
+  {
+    "name": "run1_fork1_alt3_test1",
+    "trial": "Line",
+    "candidate": "Tower",
+    "condition": "직선을 불변으로 만드는 최소 섭동 노름이 허용량을 초과한다",
+    "witness": {
+      "point": {
+        "t": "1/2",
+        "w": "0",
+        "eps": "1/2"
+      },
+      "lhs": "1/16",
+      "op": ">",
+      "rhs": "25/64"
+    }
+  },
+  {
+    "name": "run1_fork2_alt1_test1",
+    "trial": "Cancel",
+    "candidate": "Chain",
+    "condition": "허용된 세 번째 좌표로 두 모멘트를 동시에 상쇄할 수 없다",
+    "witness": {
+      "point": {
+        "t": "-3/4",
+        "R": "1",
+        "e": "1/16"
+      },
+      "lhs": "-3/32",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test1",
+    "trial": "Cancel",
+    "candidate": "Pole",
+    "condition": "허용된 세 번째 좌표로 두 모멘트를 동시에 상쇄할 수 없다",
+    "witness": {
+      "point": {
+        "t": "1/2",
+        "R": "1/4",
+        "e": "1/4"
+      },
+      "lhs": "0",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test1",
+    "trial": "Cancel",
+    "candidate": "Tower",
+    "condition": "허용된 세 번째 좌표로 두 모멘트를 동시에 상쇄할 수 없다",
+    "witness": {
+      "point": {
+        "t": "1/2",
+        "R": "1/4",
+        "e": "1/4"
+      },
+      "lhs": "0",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test1",
+    "trial": "Tail",
+    "candidate": "Chain",
+    "condition": "세 모멘트의 공통 하계가 꼬리와 블록 연결의 전체 오차 상계를 초과한다",
+    "witness": {
+      "point": {
+        "t": "-1",
+        "z": "-1",
+        "h": "1/512",
+        "r": "1/32"
+      },
+      "lhs": "49",
+      "op": ">",
+      "rhs": "3291673/65536"
+    }
+  },
+  {
+    "name": "run1_fork3_alt2_test1",
+    "trial": "Tail",
+    "candidate": "Pole",
+    "condition": "세 모멘트의 공통 하계가 꼬리와 블록 연결의 전체 오차 상계를 초과한다",
+    "witness": {
+      "point": {
+        "t": "-1",
+        "z": "-1",
+        "h": "1/8",
+        "r": "1/512"
+      },
+      "lhs": "900",
+      "op": ">",
+      "rhs": "58258521/16384"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test1",
+    "trial": "Tail",
+    "candidate": "Tower",
+    "condition": "세 모멘트의 공통 하계가 꼬리와 블록 연결의 전체 오차 상계를 초과한다",
+    "witness": {
+      "point": {
+        "t": "-1",
+        "z": "-1",
+        "h": "1/512",
+        "r": "1/32"
+      },
+      "lhs": "64",
+      "op": ">",
+      "rhs": "2351195/32768"
+    }
+  },
+  {
+    "name": "run2_fork1_alt1_test1",
+    "trial": "Line",
+    "candidate": "Chain",
+    "condition": "직선을 불변으로 만드는 최소 섭동 노름이 허용량을 초과한다",
+    "witness": {
+      "point": {
+        "t": "-5/4",
+        "w": "-3/4",
+        "eps": "2/3"
+      },
+      "lhs": "225/64",
+      "op": ">",
+      "rhs": "625/144"
+    }
+  },
+  {
+    "name": "run2_fork1_alt2_test1",
+    "trial": "Line",
+    "candidate": "Pole",
+    "condition": "직선을 불변으로 만드는 최소 섭동 노름이 허용량을 초과한다",
+    "witness": {
+      "point": {
+        "t": "1/3",
+        "w": "-1/4",
+        "eps": "2/3"
+      },
+      "lhs": "10897/20736",
+      "op": ">",
+      "rhs": "28561/46656"
+    }
+  },
+  {
+    "name": "run2_fork1_alt3_test1",
+    "trial": "Line",
+    "candidate": "Tower",
+    "condition": "직선을 불변으로 만드는 최소 섭동 노름이 허용량을 초과한다",
+    "witness": {
+      "point": {
+        "t": "1/3",
+        "w": "-3/4",
+        "eps": "2/3"
+      },
+      "lhs": "21025/20736",
+      "op": ">",
+      "rhs": "58081/46656"
+    }
+  },
+  {
+    "name": "run2_fork2_alt1_test1",
+    "trial": "Cancel",
+    "candidate": "Chain",
+    "condition": "허용된 세 번째 좌표로 두 모멘트를 동시에 상쇄할 수 없다",
+    "witness": {
+      "point": {
+        "t": "-4/5",
+        "R": "1/2",
+        "e": "1/6"
+      },
+      "lhs": "-2/75",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork2_alt2_test1",
+    "trial": "Cancel",
+    "candidate": "Pole",
+    "condition": "허용된 세 번째 좌표로 두 모멘트를 동시에 상쇄할 수 없다",
+    "witness": {
+      "point": {
+        "t": "3/5",
+        "R": "1/2",
+        "e": "1/32"
+      },
+      "lhs": "-33/2000",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork2_alt3_test1",
+    "trial": "Cancel",
+    "candidate": "Tower",
+    "condition": "허용된 세 번째 좌표로 두 모멘트를 동시에 상쇄할 수 없다",
+    "witness": {
+      "point": {
+        "t": "3/5",
+        "R": "1/2",
+        "e": "1/6"
+      },
+      "lhs": "-1/375",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run2_fork3_alt1_test1",
+    "trial": "Tail",
+    "candidate": "Chain",
+    "condition": "세 모멘트의 공통 하계가 꼬리와 블록 연결의 전체 오차 상계를 초과한다",
+    "witness": {
+      "point": {
+        "t": "-3/4",
+        "z": "-1/2",
+        "h": "1/256",
+        "r": "1/64"
+      },
+      "lhs": "7921/4096",
+      "op": ">",
+      "rhs": "88549963/33554432"
+    }
+  },
+  {
+    "name": "run2_fork3_alt2_test1",
+    "trial": "Tail",
+    "candidate": "Pole",
+    "condition": "세 모멘트의 공통 하계가 꼬리와 블록 연결의 전체 오차 상계를 초과한다",
+    "witness": {
+      "point": {
+        "t": "-3/4",
+        "z": "-1/2",
+        "h": "1/16",
+        "r": "1/1024"
+      },
+      "lhs": "600625/4096",
+      "op": ">",
+      "rhs": "5427042075/33554432"
+    }
+  },
+  {
+    "name": "run2_fork3_alt3_test1",
+    "trial": "Tail",
+    "candidate": "Tower",
+    "condition": "세 모멘트의 공통 하계가 꼬리와 블록 연결의 전체 오차 상계를 초과한다",
+    "witness": {
+      "point": {
+        "t": "-3/4",
+        "z": "-1/2",
+        "h": "1/16",
+        "r": "1/1024"
+      },
+      "lhs": "117649/4096",
+      "op": ">",
+      "rhs": "1514081075/33554432"
+    }
+  }
+]

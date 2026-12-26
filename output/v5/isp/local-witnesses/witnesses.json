@@ -1,0 +1,573 @@
+[
+  {
+    "name": "run1_fork1_alt1_test1",
+    "trial": "OrbitWitness",
+    "candidate": "한 번 이동한 뒤 노름 정규화",
+    "condition": "다항식에 일차항이 없어 앞의 두 차수가 모두 사라진다",
+    "witness": {
+      "point": {
+        "a": "3/8",
+        "b": "-1",
+        "c": "-1",
+        "h": "3/8",
+        "t": "-1",
+        "tau": "1/8"
+      },
+      "lhs": "1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork1_alt1_test3",
+    "trial": "OrbitWitness",
+    "candidate": "한 번 이동한 뒤 노름 정규화",
+    "condition": "내적의 실수부가 양 끝 좌표 조건에서 얻는 하한 이상이다",
+    "witness": {
+      "point": {
+        "a": "3/8",
+        "b": "-1",
+        "c": "-1",
+        "h": "3/8",
+        "t": "0",
+        "tau": "1/8"
+      },
+      "lhs": "-15/64",
+      "op": ">=",
+      "rhs": "1/8"
+    }
+  },
+  {
+    "name": "run1_fork1_alt2_test3",
+    "trial": "OrbitWitness",
+    "candidate": "두 번 이동한 다항식 그대로 사용",
+    "condition": "내적의 실수부가 양 끝 좌표 조건에서 얻는 하한 이상이다",
+    "witness": {
+      "point": {
+        "a": "3/8",
+        "b": "-1",
+        "c": "-1",
+        "h": "3/8",
+        "t": "-1",
+        "tau": "1/8"
+      },
+      "lhs": "0",
+      "op": ">=",
+      "rhs": "1/8"
+    }
+  },
+  {
+    "name": "run1_fork1_alt3_test3",
+    "trial": "OrbitWitness",
+    "candidate": "두 번 이동한 뒤 노름만 정규화",
+    "condition": "내적의 실수부가 양 끝 좌표 조건에서 얻는 하한 이상이다",
+    "witness": {
+      "point": {
+        "a": "3/8",
+        "b": "-1",
+        "c": "-1",
+        "h": "3/8",
+        "t": "-1",
+        "tau": "1/8"
+      },
+      "lhs": "0",
+      "op": ">=",
+      "rhs": "1/8"
+    }
+  },
+  {
+    "name": "run1_fork2_alt1_test1",
+    "trial": "SmallMultipliers",
+    "candidate": "내부 승수를 모두 0으로 선택",
+    "condition": "전체 곱의 이차항이 사라진다",
+    "witness": {
+      "point": {
+        "m": "1"
+      },
+      "lhs": "-1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test3",
+    "trial": "SmallMultipliers",
+    "candidate": "역급수를 사차항까지 한 번에 보정",
+    "condition": "사차 보정 인자의 역근 크기가 허용 범위에 있다",
+    "witness": {
+      "point": {
+        "m": "2"
+      },
+      "lhs": "1",
+      "op": "<=",
+      "rhs": "1/16"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test2",
+    "trial": "SmallMultipliers",
+    "candidate": "작은 이차 보정 인자를 반복",
+    "condition": "전체 곱의 사차항이 사라진다",
+    "witness": {
+      "point": {
+        "m": "1"
+      },
+      "lhs": "-2/3",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test1",
+    "trial": "ChainJoin",
+    "candidate": "모든 사슬 위치에 같은 방향의 이동을 추가",
+    "condition": "여섯 차원의 마지막 기저 방향까지 순환 궤도가 도달한다",
+    "witness": {
+      "point": {
+        "tau": "1/64"
+      },
+      "lhs": "0",
+      "op": "!=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test2",
+    "trial": "ChainJoin",
+    "candidate": "모든 사슬 위치에 같은 방향의 이동을 추가",
+    "condition": "두 번 작용한 결과가 모든 기저 벡터에서 eps Φ와 일치한다",
+    "witness": {
+      "point": {
+        "tau": "1/64"
+      },
+      "lhs": "40961/134217728",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt2_test3",
+    "trial": "ChainJoin",
+    "candidate": "끝과 시작을 크기 조정 없이 연결",
+    "condition": "섭동의 두 열의 노름이 각각 허용 크기 이하이다",
+    "witness": {
+      "point": {
+        "tau": "1/64"
+      },
+      "lhs": "1",
+      "op": "<=",
+      "rhs": "1/4096"
+    }
+  },
+  {
+    "name": "run1_fork3_alt2_test4",
+    "trial": "ChainJoin",
+    "candidate": "끝과 시작을 크기 조정 없이 연결",
+    "condition": "두 열의 선형결합에서도 섭동의 노름 상한이 유지된다",
+    "witness": {
+      "point": {
+        "tau": "1/64"
+      },
+      "lhs": "-4095/16777216",
+      "op": ">=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test2",
+    "trial": "ChainJoin",
+    "candidate": "끝과 시작을 연결하고 두 위치에 반대 방향 보정을 추가",
+    "condition": "두 번 작용한 결과가 모든 기저 벡터에서 eps Φ와 일치한다",
+    "witness": {
+      "point": {
+        "tau": "1/64"
+      },
+      "lhs": "1/134217728",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork4_alt1_test1",
+    "trial": "BlockReach",
+    "candidate": "시작 차수만 이동하고 목표 계수를 그대로 사용",
+    "condition": "여섯째 차수의 목표 성분을 얻는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "d": "-1",
+        "e": "-1"
+      },
+      "lhs": "-3",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork4_alt1_test2",
+    "trial": "BlockReach",
+    "candidate": "시작 차수만 이동하고 목표 계수를 그대로 사용",
+    "condition": "일곱째 차수의 목표 성분을 얻는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "d": "-1",
+        "e": "-1"
+      },
+      "lhs": "0",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork4_alt1_test3",
+    "trial": "BlockReach",
+    "candidate": "시작 차수만 이동하고 목표 계수를 그대로 사용",
+    "condition": "여덟째 차수의 목표 성분을 얻는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "d": "-1",
+        "e": "-1"
+      },
+      "lhs": "2",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork4_alt2_test2",
+    "trial": "BlockReach",
+    "candidate": "상수항에서 벗어난 부분을 한 번 빼서 보정",
+    "condition": "일곱째 차수의 목표 성분을 얻는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "d": "-1",
+        "e": "-1"
+      },
+      "lhs": "-5",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork4_alt2_test3",
+    "trial": "BlockReach",
+    "candidate": "상수항에서 벗어난 부분을 한 번 빼서 보정",
+    "condition": "여덟째 차수의 목표 성분을 얻는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "0",
+        "d": "-1",
+        "e": "-1"
+      },
+      "lhs": "-5",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork4_alt3_test2",
+    "trial": "BlockReach",
+    "candidate": "일차항만 반영한 역다항식으로 보정",
+    "condition": "일곱째 차수의 목표 성분을 얻는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "d": "-1",
+        "e": "-1"
+      },
+      "lhs": "-2",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork4_alt3_test3",
+    "trial": "BlockReach",
+    "candidate": "일차항만 반영한 역다항식으로 보정",
+    "condition": "여덟째 차수의 목표 성분을 얻는다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "d": "-1",
+        "e": "-1"
+      },
+      "lhs": "-2",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork5_alt1_test2",
+    "trial": "EndpointSplit",
+    "candidate": "양 끝의 부호에 대한 일차 보간",
+    "condition": "섭동과 정규화 이전에 내부 좌표가 사라진다",
+    "witness": {
+      "point": {
+        "ap": "-1",
+        "am": "-1",
+        "tau": "1/256",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "-1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork5_alt1_test4",
+    "trial": "EndpointSplit",
+    "candidate": "양 끝의 부호에 대한 일차 보간",
+    "condition": "양 끝과 내부를 함께 고려한 오차가 분리 정리의 상한 이내이다",
+    "witness": {
+      "point": {
+        "ap": "-1",
+        "am": "-1",
+        "tau": "1/256",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "16129/17152",
+      "op": "<=",
+      "rhs": "3/32"
+    }
+  },
+  {
+    "name": "run1_fork5_alt2_test2",
+    "trial": "EndpointSplit",
+    "candidate": "합과 차를 각각 제곱하여 분리",
+    "condition": "섭동과 정규화 이전에 내부 좌표가 사라진다",
+    "witness": {
+      "point": {
+        "ap": "-1",
+        "am": "-1",
+        "tau": "1/256",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "-1/2",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork5_alt2_test4",
+    "trial": "EndpointSplit",
+    "candidate": "합과 차를 각각 제곱하여 분리",
+    "condition": "양 끝과 내부를 함께 고려한 오차가 분리 정리의 상한 이내이다",
+    "witness": {
+      "point": {
+        "ap": "-1",
+        "am": "-1",
+        "tau": "1/256",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "8065/17152",
+      "op": "<=",
+      "rhs": "3/32"
+    }
+  },
+  {
+    "name": "run1_fork5_alt3_test3",
+    "trial": "EndpointSplit",
+    "candidate": "제곱항과 혼합항으로 분리한 뒤 크기를 유지",
+    "condition": "섭동 이후 결합한 연산자의 노름이 1 이하이다",
+    "witness": {
+      "point": {
+        "ap": "-1",
+        "am": "-1",
+        "tau": "1/256",
+        "u": "-1",
+        "v": "-1"
+      },
+      "lhs": "66049/65536",
+      "op": "<=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork6_alt1_test3",
+    "trial": "FiberAverage",
+    "candidate": "두 오차의 산술합에 비례하여 하한을 감소",
+    "condition": "전체 평균에서 단계별 도달 하한의 절반 이상을 확보한다",
+    "witness": {
+      "point": {
+        "a": "1/4",
+        "b": "0",
+        "c": "1/16",
+        "d": "1/16"
+      },
+      "lhs": "15/32",
+      "op": ">=",
+      "rhs": "1/2"
+    }
+  },
+  {
+    "name": "run1_fork6_alt2_test1",
+    "trial": "FiberAverage",
+    "candidate": "두 오차의 평균 제곱에 비례하여 하한을 감소",
+    "condition": "영 연산자를 배정한 부호열에서는 하한이 0을 넘지 않는다",
+    "witness": {
+      "point": {
+        "a": "1/4",
+        "b": "0",
+        "c": "0",
+        "d": "0"
+      },
+      "lhs": "1/2",
+      "op": "<=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork7_alt1_test2",
+    "trial": "LimitBudget",
+    "candidate": "섭동 크기를 매번 절반으로 축소",
+    "condition": "각 단계의 오차가 앞서 얻은 모든 도달 하한에 대한 기하급수적 배분 조건을 만족한다",
+    "witness": {
+      "point": {
+        "m": "1/8",
+        "y": "1/8",
+        "z": "1/8",
+        "j": "1",
+        "h": "1",
+        "r": "0"
+      },
+      "lhs": "8",
+      "op": "<=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork7_alt1_test3",
+    "trial": "LimitBudget",
+    "candidate": "섭동 크기를 매번 절반으로 축소",
+    "condition": "세 단계 오차의 합이 유한 기하합으로 얻는 상한 이내이다",
+    "witness": {
+      "point": {
+        "m": "1/8",
+        "y": "1/8",
+        "z": "1/8",
+        "j": "1",
+        "h": "1",
+        "r": "0"
+      },
+      "lhs": "7/64",
+      "op": "<=",
+      "rhs": "7/256"
+    }
+  },
+  {
+    "name": "run1_fork7_alt1_test5",
+    "trial": "LimitBudget",
+    "candidate": "섭동 크기를 매번 절반으로 축소",
+    "condition": "분리 오차와 극한 전달 오차 및 두 사영 꼬리를 차감한 뒤에도 내적의 양의 하한이 남는다",
+    "witness": {
+      "point": {
+        "m": "1/8",
+        "y": "1/8",
+        "z": "1/8",
+        "j": "1",
+        "h": "1",
+        "r": "0"
+      },
+      "lhs": "-3/64",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork7_alt2_test2",
+    "trial": "LimitBudget",
+    "candidate": "직전 단계의 도달 하한과 계수 상한만 반영",
+    "condition": "각 단계의 오차가 앞서 얻은 모든 도달 하한에 대한 기하급수적 배분 조건을 만족한다",
+    "witness": {
+      "point": {
+        "m": "1/8",
+        "y": "1/64",
+        "z": "1/8",
+        "j": "1",
+        "h": "16",
+        "r": "0"
+      },
+      "lhs": "8",
+      "op": "<=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork7_alt2_test3",
+    "trial": "LimitBudget",
+    "candidate": "직전 단계의 도달 하한과 계수 상한만 반영",
+    "condition": "세 단계 오차의 합이 유한 기하합으로 얻는 상한 이내이다",
+    "witness": {
+      "point": {
+        "m": "1/64",
+        "y": "1/8",
+        "z": "1/8",
+        "j": "8",
+        "h": "1",
+        "r": "0"
+      },
+      "lhs": "21/4096",
+      "op": "<=",
+      "rhs": "7/2048"
+    }
+  },
+  {
+    "name": "run1_fork7_alt2_test5",
+    "trial": "LimitBudget",
+    "candidate": "직전 단계의 도달 하한과 계수 상한만 반영",
+    "condition": "분리 오차와 극한 전달 오차 및 두 사영 꼬리를 차감한 뒤에도 내적의 양의 하한이 남는다",
+    "witness": {
+      "point": {
+        "m": "1/64",
+        "y": "1/8",
+        "z": "1/8",
+        "j": "8",
+        "h": "1",
+        "r": "7/64"
+      },
+      "lhs": "-3/4096",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork7_alt3_test2",
+    "trial": "LimitBudget",
+    "candidate": "첫 도달 단계의 하한을 고정하여 이후 오차를 배분",
+    "condition": "각 단계의 오차가 앞서 얻은 모든 도달 하한에 대한 기하급수적 배분 조건을 만족한다",
+    "witness": {
+      "point": {
+        "m": "1/8",
+        "y": "1/8",
+        "z": "1/64",
+        "j": "1",
+        "h": "1",
+        "r": "0"
+      },
+      "lhs": "8",
+      "op": "<=",
+      "rhs": "1"
+    }
+  }
+]
