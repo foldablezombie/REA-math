@@ -4,12 +4,6 @@ Lean 4 증명을 읽고 **왜 이런 증명 전략과 정의가 필요했는지*
 
 [첫 공개 릴리스 v0.1](https://github.com/foldablezombie/REA-lean4/releases/tag/v0.1) · [Codex 스킬 다운로드](https://github.com/foldablezombie/REA-lean4/releases/download/v0.1/REA-lean4-v0.1-skill.zip) · [전체 예제 포함 ZIP](https://github.com/foldablezombie/REA-lean4/releases/download/v0.1/REA-lean4-v0.1.zip)
 
-## 테렌스 타오의 아이디어 — 이 증명을 어떻게 떠올릴 수 있었을까?
-
-테렌스 타오는 [불변부분공간 문제의 해설을 소개한 블로그 글](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)에서 AI가 쓴 5쪽짜리 증명을 읽고 35쪽의 해설을 쓰게 된 과정을 설명합니다. 타오는 여러 선택이 가능한 지점마다 멈춰, 다른 길을 택하면 어디까지 갈 수 있고 무엇이 막히는지 보여 줍니다.
-
-가령 무한차원 반례를 유한차원 행렬의 극한으로 만들려면 **왜 대각행렬보다 멱영 조르당 블록에서 시작하는 편이 유리할까요?** 3차원에서 고유값이 모두 다른 대각행렬의 불변부분공간은 영공간과 전체 공간을 포함해 8개입니다. 같은 차원의 멱영 조르당 블록 하나에는 4개뿐입니다. 타오는 불변부분공간이 적고 작은 섭동에 민감하다는 점에서 이 블록이 반례를 찾기에 유리하다고 설명합니다.
-
 ## Lean 4와 REA가 만나는 지점
 
 [Lean 4](https://lean-lang.org/doc/reference/latest/)에서는 정의와 가정, 보조정리를 조합해 증명을 구성하고 커널이 그 증명을 검사합니다. [REA(Reverse Engineer Anything)](https://github.com/morluto/rea)는 완성된 소프트웨어에서 구성 요소와 그 관계를 추적해 작동 원리를 복원합니다. REA-lean4는 이 역설계 방법을 수학에 적용해 **같은 증명의 의존 관계를 양방향으로 읽습니다.**
@@ -29,6 +23,12 @@ $$
 REA-lean4는 먼저 모델에 문제만 보여 주고 여러 전략을 비교한 뒤 선택 근거를 저장합니다. 그다음 실제 증명을 공개해 처음 예상과 달라진 지점을 해설합니다. 이렇게 하면 증명을 읽기 전에 떠올린 발상과 읽은 뒤에 이해한 발상을 구분할 수 있습니다.
 
 [비교 보고서 PDF](output/v5/comparison.pdf) · [대화형 보고서](output/v5/index.html) · [해설 논문 PDF](output/v5/targeted/paper.pdf) · [전략 실험실](output/v5/isp/pathways.html)
+
+## 테렌스 타오의 아이디어 — 이 증명을 어떻게 떠올릴 수 있었을까?
+
+테렌스 타오는 [불변부분공간 문제의 해설을 소개한 블로그 글](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)에서 AI가 쓴 5쪽짜리 증명을 읽고 35쪽의 해설을 쓰게 된 과정을 설명합니다. 타오는 여러 선택이 가능한 지점마다 멈춰, 다른 길을 택하면 어디까지 갈 수 있고 무엇이 막히는지 보여 줍니다.
+
+가령 무한차원 반례를 유한차원 행렬의 극한으로 만들려면 **왜 대각행렬보다 멱영 조르당 블록에서 시작하는 편이 유리할까요?** 3차원에서 고유값이 모두 다른 대각행렬의 불변부분공간은 영공간과 전체 공간을 포함해 8개입니다. 같은 차원의 멱영 조르당 블록 하나에는 4개뿐입니다. 타오는 불변부분공간이 적고 작은 섭동에 민감하다는 점에서 이 블록이 반례를 찾기에 유리하다고 설명합니다.
 
 ## 먼저 예제 살펴보기
 
