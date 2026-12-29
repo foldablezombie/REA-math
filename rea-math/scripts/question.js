@@ -1,7 +1,7 @@
 'use strict';
 const {mask}=require('./lean');
-// Read the statement only. Never traverse the proof-term dependency graph.
-function statementOf(graph,sources,open=false){
+// Keep the original splitter only for historical reports and checkpoints.
+function legacySignature(graph,sources){
   const node=graph.nodes.find(n=>n.name===graph.target);
   const text=n=>mask(sources[n.file].replace(/\r\n?/g,'\n')).split('\n').slice(n.start-1,n.end).join('\n');
   const source=text(node);
@@ -16,7 +16,12 @@ function statementOf(graph,sources,open=false){
     if(')]}⦄'.includes(source[i]))depth--;
   }
   if(end<0||depth!==0)throw Error('증명과 명제의 경계가 불분명합니다. 명시적인 := 형식을 사용하세요.');
-  let statement=source.slice(start,end).trim().replace(/^:\s*/,'');
+  return source.slice(start,end).trim();
+}
+
+// Only the signature may seed a blind question.
+function statementOf(graph,sources,open=false,syntax=require('./declaration').targetDeclaration(graph,sources)){
+  let statement=(syntax ? syntax.signature : legacySignature(graph,sources)).replace(/^:\s*/,'');
   if(!statement||/\b(?:by|where|sorry|admit|termination_by)\b/u.test(statement))throw Error('문제에 증명 코드가 섞여 있습니다.');
   if(open){
     if(!/^(?:¬\s*)?[\p{L}_][\p{L}\p{M}\p{N}_.'!?]*$/u.test(statement))throw Error('--open-question은 명제 이름 하나 또는 그 부정에만 사용하세요.');
@@ -24,8 +29,8 @@ function statementOf(graph,sources,open=false){
   }
   return statement;
 }
-function question(graph,sources,open=false){
-  const statement=statementOf(graph,sources,open);
+function question(graph,sources,open=false,syntax){
+  const statement=statementOf(graph,sources,open,syntax);
   const text=n=>mask(sources[n.file].replace(/\r\n?/g,'\n')).split('\n').slice(n.start-1,n.end).join('\n');
   const defs=[],seen=new Set();
   const eligible=graph.nodes.filter(n=>['def','abbrev','structure','inductive'].includes(n.kind));

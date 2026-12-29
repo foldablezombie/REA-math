@@ -91,3 +91,5 @@ function replay(release, sample, expectedReceipt) {
 replay('0.2.3', sample, 'a506452a2b8dd9597d7eb0c8ac527bdbb4b003b894a6aaf68e8135fed89ff496');
 replay('0.2.4', require('./reverse-provider')(false, '0.2.4'),
   'cf4cf086ce8cfda86f7be2870ac213d4028e31877607edf60906b1cba14b4c46');
+replay('0.2.5', require('./reverse-provider')(false, '0.2.5'),
+  'd0a02cdba88959978ddb53e46c539d5df36f50cee75e94a488dc6a2a06a9dd2d');

@@ -29,7 +29,12 @@ async function loadLean(files){
         index.full.set(n.name,n);
         const key=leaf(n.name);
         index.short.set(key,index.short.has(key)?null:n);
-        if(['theorem','lemma'].includes(n.kind))index.nodes.push(n);
+        if(['theorem','lemma'].includes(n.kind)){
+          // A failed split must not show proof text in the question preview.
+          try{n.statement=declarations.declaration(n.quote).header}
+          catch{n.statement=n.name}
+          index.nodes.push(n);
+        }
       }
     }
     if(!index.nodes.length)return warn(t.noLean);

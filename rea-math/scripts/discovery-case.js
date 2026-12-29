@@ -54,10 +54,11 @@ function design(run,ctx,prior){
   const adaptive=require('./release').adaptive(ctx.meta.release);
   if(forecast)material['problem.txt']=ctx.get('problem.txt');
   const prompt=require('./prompts/research').caseStudy(!!ctx.structure,adaptive)
-    +(forecast?require('./prompts/forecast').study:'');
+    +(forecast?require('./prompts/forecast').studyFor(ctx.meta.declarationSyntax):'');
+  const complete=ctx.meta.declarationSyntax ? w=>windowOf(ctx,w.name,Infinity).code : null;
   let turn;
   const v=run.request('discovery-case',prompt,material,x=>{
-    if(forecast)turn=require('./discovery-path').bind(x.turn,prior,ctx.structure,windows);
+    if(forecast)turn=require('./discovery-path').bind(x.turn,prior,ctx.structure,windows,complete);
     requireText(x,'title need problem derivation root rootQuote');
     if(!adaptive||x.comparison!=null)requireText(x,'comparison');
     const locate=k=>{const s=windows.find(v=>v.name===k);check(s,'Missing declaration '+k);return s};

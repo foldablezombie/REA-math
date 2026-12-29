@@ -23,9 +23,8 @@ function prediction(route, context) {
   return { ...location, quote: basis };
 }
 
-// A hypothesis in the declaration header cannot witness a proof move.
-// Skip assignments inside explicit binders and return no evidence on ambiguity.
-function value(text) {
+// Reproduce the substring check recorded by pre-syntax books.
+function legacyValue(text) {
   const code = mask(text);
   let depth = 0;
   for (let i = 0; i < code.length; i++) {
@@ -36,7 +35,7 @@ function value(text) {
   return '';
 }
 
-function bind(turn, prior, structure, windows) {
+function bind(turn, prior, structure, windows, complete = w => w.code) {
   requireText(turn, 'route clause status constraint retained idea');
   const { route, clause, status, constraint, retained, obstacle, idea, cost, action } = turn;
   check(prior.routes.some(r => r.id === route) && (prior.preferred === null || route === prior.preferred), 'Use the frozen preferred route');
@@ -62,9 +61,11 @@ function bind(turn, prior, structure, windows) {
     requireText(action, 'source quote');
     const w = windows.find(x => x.name === action.source);
     check(w && [condition.source, claim.anchor, claim.consumer].includes(w.name), 'Unrelated proof action');
-    const q = norm(action.quote), body = value(w.code);
+    const q = norm(action.quote);
+    const body = complete ? null : legacyValue(w.code);
     check(q.length <= 280 && !/^(?:by|exact|apply|refine|show|sorry|admit|_)$/.test(q) &&
-      (q.length >= 3 || q === body) && body.includes(q), 'Quote the actual proof or definition body');
+      (complete ? require('./declaration').quotedValue(w, q, complete(w))
+        : (q.length >= 3 || q === body) && body.includes(q)), 'Quote the actual proof or definition body');
     passage = { name: w.name, file: w.file, start: w.start, end: w.end, quote: q };
   }
   return { route, selectedBeforeProof: prior.preferred !== null, clause, claimId: claim.id,

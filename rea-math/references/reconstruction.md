@@ -10,6 +10,20 @@
 
 외부 라이브러리에 정의된 명제는 첫 실행 때 `--manifest lake-manifest.json --library CHECKOUT`으로 보강할 수 있다. 로컬 Git 리비전과 파일 내용을 검사하고 import 범위에서 이름을 찾는다. Lean을 실행하지 않는 제한적인 이름 검색이다. 암시적 인스턴스와 모든 표기법을 해석할 수는 없다. 이름만 주어진 명제의 정의가 없으면 가정한 의미를 명시하고 경로 판정을 보류한다. 저장된 분석의 재개와 검산에는 이 사전 입력을 다시 사용한다.
 
+### 명제와 증명의 경계
+
+새 분석은 [LeanDojo의 선언 노드 구분](https://github.com/lean-dojo/LeanDojo/blob/main/src/lean_dojo/data_extraction/ast.py#L1070-L1107)을 참고해 명제와 본문을 따로 읽는다. 예를 들어 `let m := n + 1; n < m`은 마지막 부등식까지 문제에 남는다. 그 뒤의 증명이 `by exact Nat.lt_succ_self n`이면 `turn.action`에는 `Nat.lt_succ_self n`을 인용할 수 있다. 명제에만 있는 `n < m`과 식별자의 일부인 `Nat`은 근거로 인정하지 않는다.
+
+기본 분석기는 Lean을 실행하지 않는다. 일반적인 `:=` 선언, 방정식 절, `where` 필드를 구분하며 일부 재귀 바인딩과 사용자 정의 문법에는 한계가 있다. 목표 정리의 경계를 판단할 수 없으면 문제 생성을 중단한다. 인용할 수 있는 본문이 없으면 발견 동기 판정은 `unresolved`로 남긴다.
+
+목표 정리가 있는 파일에서 미리 추출한 LeanDojo 기록이 있으면 첫 실행에 다음 옵션을 쓸 수 있다.
+
+```sh
+node rea-math/scripts/cli.js decompile PROJECT Main.lean Theorem.name BOOK --until question --lean-ast Main.ast.json
+```
+
+`commandASTs`에서 목표 선언의 이름, 명제, 본문 노드와 원본 UTF-8 위치를 대조한다. 범위가 맞지 않으면 재시도 없이 중단한다. `input.json`의 `leanAst`에는 두 파일의 해시와 대조한 경계만 저장한다. 재개와 검산은 보관된 소스에서 경계를 다시 계산한다. 이 과정은 제공된 기록의 진위, 자연어 해석의 정확성, Lean 커널의 검증 여부를 판정하지 않는다. `declarationSyntax`가 없는 기존 보고서에는 당시의 경계 판정과 인용 규칙을 적용한다.
+
 ## 발견 과정과 검토
 
 1. `problem.txt`에서 한 가지에서 세 가지 연구 방향을 만들고 `discovery/directions-lock.json`에 고정한다. 각 방향에 출발점의 원문과 검증할 수 있는 수학적 예상을 기록한다. 별도의 유한 모형 후보와 연구 방향의 식별자는 독립적이다. 엔진의 별도 유한 모형이 모두 실패하면 선택을 보류할 수 있다.

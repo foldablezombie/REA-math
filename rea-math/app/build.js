@@ -14,7 +14,8 @@ const shared="const Edition="+moduleBody('../app/language')+";\nconst Brief="+mo
   "const asReport=("+moduleBody('../app/records').replace("require('./brief')","Brief").replace("require('../versions.json')",()=>pack(require('../versions.json')))+");\n"+
   "const katexLicense="+pack(read('../assets/katex/LICENSE'))+";\n";
 const data=shared+'const LANG='+pack(appLocales)+',EXAMPLE='+pack(JSON.parse(read('sample.json')))+';\n'+
-  'const strip='+moduleBody('strip')+';\nconst parser='+moduleBody('lean-parser')+'(strip,()=>null);';
+  'const strip='+moduleBody('strip')+';\nconst parser='+moduleBody('lean-parser')+'(strip,()=>null);\n'+
+  'const declarations='+moduleBody('declaration').replace("require('./lean')","parser")+';';
 const katex=require('./fonts')();
 const html=read('shell.html').replace('{{DEFAULT_LANG}}',defaultLang).replace('/* KATEX CSS */',()=>katex).replace('/* BRIEF CSS */',()=>read('brief.css')).replace('/* CSS */',()=>read('style.css')).replace('<!-- MARK -->',()=>read('mark.svg').trim())
   .replace('/* KATEX */',()=>read('../assets/katex/katex.min.js')).replace('/* DATA */',()=>data).replace('/* APP */',()=>['models','input','report','ui'].map(file=>read(file+'.js')).join('\n'));

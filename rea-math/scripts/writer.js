@@ -17,6 +17,15 @@ const paperPrompt=instructions+`
 Second pass. Write a self-contained Korean expository paper in Markdown from the supplied Lean proof and plan. No outer code fences or commentary. Write like a teacher constructing the mathematics together with the reader. Use a single # title and an unheaded abstract, then ## headings without numbering. Each ## section ends with a standalone line starting @lean followed by space-separated exact declaration names from index.txt supporting the claims. Cite the target itself at least once and represent each planned part. Include no other citation syntax. Use paragraphs, $...$ inline math and $$...$$ display math (LaTeX valid in KaTeX). No tables, HTML, or external links. Avoid colons and semicolons in prose.
 Start with the actual problem and audience prerequisites. Motivate a natural goal before each surprising definition. Let a simple trial fail by calculation when informative, then derive the repair, its cost and how it changes the next task. Where helpful, give a small worked example. Recover connections the proof uses implicitly. Explicitly separate educational reconstructions and local models from proved steps. Before introducing a restriction, show what would break in an easier model, the precise cost of the restriction and why the original goal survives. Check that each symbol has exactly one meaning locally and remove scratch notation. Give a precise closing proof pulling the estimates and quantifiers together, and identify what technical proofs have only been outlined. Never turn the article into a ledger, a list of code names, or a claim about machine verification. For a large project aim at 8–14 substantive sections with explicit derivations. For a simple proof keep it compact and do not invent dead ends.`;
 const reverseStages=['scout','decide','hypotheses','design'];
+// The release and the syntax marker are separate so earlier development
+// checkpoints also replay with their original parser and prompt bytes.
+function parseTarget(graph,sources,version){
+  if(version===undefined)return null;
+  if(version!==1)throw Error('Unsupported declaration syntax version');
+  const parsed=require('./declaration').targetDeclaration(graph,sources);
+  graph.nodes.find(n=>n.name===graph.target).statement=parsed.header;
+  return parsed;
+}
 function prepare(root,entry,target,out,base='',options={}){
   if(base && !/^https:\/\/[A-Za-z0-9._/-]+$/.test(base))throw Error('출처 URL은 https://로 시작해야 합니다.');
   const changes=[];
@@ -41,9 +50,16 @@ function prepare(root,entry,target,out,base='',options={}){
     }
     for(const k of ['hypotheses','plan','paper'])prompts[k]=prompts[k].replace('Read only index.txt','Also read the four strategy files specified below. Read index.txt')+(k==='hypotheses'?next.source:next[k]);
   }
+  const syntax=parseTarget(graph,sources,require('./release').forecast(release)&&release!=='0.2.5'?1:undefined);
   const enriched=require('./release').forecast(release)
-    ? require('./statement-context').build(graph,sources,open,options) : null;
-  const problem=enriched ? enriched.problem : [5,7,8].includes(version)?require('./question')(graph,sources,open):null;
+    ? require('./statement-context').build(graph,sources,open,{...options,syntax}) : null;
+  const problem=enriched ? enriched.problem : [5,7,8].includes(version)?require('./question')(graph,sources,open,null):null;
+  let ast;
+  if(options.leanAst){
+    if(!syntax)throw Error('LeanDojo requires versioned declaration syntax');
+    const goal=graph.nodes.find(n=>n.name===target);
+    ast=require('./lean-ast').inspect(options.leanAst,root,goal,changes.find(c=>c.file===goal.file).original,syntax);
+  }
   fs.mkdirSync(out);
   const write=(name,s)=>save(path.join(out,name),s);
   for(const [name,s] of Object.entries(sources)){
@@ -58,6 +74,8 @@ function prepare(root,entry,target,out,base='',options={}){
     const context=json(enriched.context);
     write('question-context.json',context);
     metadata.questionContext=digest(context);
+    if(syntax)metadata.declarationSyntax=1;
+    if(ast)metadata.leanAst=ast;
   }
   if(options.proofMap)require('./proof-index').attach(out,metadata,graph,options.proofMap);
   write('input.json',json(metadata));
@@ -66,6 +84,11 @@ function prepare(root,entry,target,out,base='',options={}){
 function input(dir){
   const get=f=>read(path.join(dir,f)), meta=JSON.parse(get('input.json'));
   const {graph,sources}=scan(path.join(dir,'src'),meta.entry,meta.target);
+  const syntax=parseTarget(graph,sources,meta.declarationSyntax);
+  if(meta.leanAst){
+    const goal=graph.nodes.find(n=>n.name===graph.target);
+    require('./lean-ast').verify(meta.leanAst,syntax,meta.changes.find(c=>c.file===goal.file).original);
+  }
   if(meta.version===8&&meta.layout>=4){
     const locale=require('./locales');
     const expected=locale.prompts(meta.lang,meta.layout);
@@ -76,8 +99,8 @@ function input(dir){
   }
   if([5,7,8].includes(meta.version)){
     const expected=require('./release').freshForecast(meta)
-      ? require('./statement-context').replay(graph,sources,meta,get('question-context.json'),json)
-      : require('./question')(graph,sources,meta.open);
+      ? require('./statement-context').replay(graph,sources,meta,get('question-context.json'),json,syntax)
+      : require('./question')(graph,sources,meta.open,null);
     if(digest(get('problem.txt'))!==meta.problem||expected!==get('problem.txt'))throw Error('문제 명제가 변경되었습니다.');
   }
   if(digest(json(graph))!==meta.graph||json(graph)!==get('graph.json')||brief(graph)!==get('index.txt')||

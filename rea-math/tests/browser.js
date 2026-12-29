@@ -64,10 +64,11 @@ async function run(){
         assert.equal(await page.textContent('#why'),locales[lang==='ko'?'en':'ko'].r31);
         await page.selectOption('#language',lang);
         await page.click('a[href="#new"]');
-        await page.setInputFiles('#lean',upload("O'Brien.lean","namespace Demo\n/- one /- two -/ -/\n-- theorem hidden : False := by sorry\ntheorem chain : True := by trivial\nlemma second : True := chain\nend Demo"));
+        await page.setInputFiles('#lean',upload("O'Brien.lean","namespace Demo\n/- one /- two -/ -/\n-- theorem hidden : False := by sorry\ntheorem chain : True := by trivial\nlemma second : let p := True; p := chain\nend Demo"));
         await page.waitForSelector('#target option[value="Demo.second"]',{state:'attached'});
         assert.equal(await page.locator('#target option').count(),2);
         await page.selectOption('#target','Demo.second');
+        assert.equal(await page.textContent('#snippet'),'lemma second : let p := True; p');
         await page.fill('#root',"folder's name");
         await page.selectOption('#provider','claude');
         await page.selectOption('#reviewer','gemini');

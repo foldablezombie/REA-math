@@ -5,7 +5,7 @@ const { check } = require('./arithmetic');
 // Inject the executor so option parsing never needs to import the pipeline.
 module.exports = function cli(cmd, raw, execute) {
   const args = raw.flatMap((x) =>
-    /^--(provider|writer|reviewer|lang|base|until|proof-map|plan|archive|manifest|library|translation-cache)=/.test(
+    /^--(provider|writer|reviewer|lang|base|until|proof-map|lean-ast|plan|archive|manifest|library|translation-cache)=/.test(
       x,
     )
       ? [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)]
@@ -86,6 +86,7 @@ module.exports = function cli(cmd, raw, execute) {
   } else {
     const publication = { languages: language.selection(take('--lang') || 'en'), tokenizer: 2 },
       base = take('--base'),
+      leanAst = take('--lean-ast'),
       proofMap = take('--proof-map');
     check(args.length === 4, 'decompile <root> <entry> <target> <book>');
     const [root, entry, target, out] = args;
@@ -97,7 +98,7 @@ module.exports = function cli(cmd, raw, execute) {
       target,
       out,
       base,
-      { eight: true, reverse: true, proofMap, lang: 'en', publication, providers: roles, manifest, library },
+      { eight: true, reverse: true, proofMap, leanAst, lang: 'en', publication, providers: roles, manifest, library },
     );
     dir = out;
   }

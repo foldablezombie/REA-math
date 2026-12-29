@@ -33,7 +33,7 @@ function resolve(name, owner, opened, candidates) {
 // of node.deps, proof routes, exported maps, or the target proof text.
 function build(graph, sources, open, options = {}) {
   const goal = graph.nodes.find(n => n.name === graph.target);
-  const statement = statementOf(graph, sources, open);
+  const statement = statementOf(graph, sources, open, options.syntax);
   const files = new Map(), modules = new Map(graph.modules.map(m => [m.file, m]));
   const lines = file => {
     if (!files.has(file)) files.set(file, mask(sources[file].replace(/\r\n?/g, '\n')).split('\n'));
@@ -142,9 +142,9 @@ function build(graph, sources, open, options = {}) {
   return { context, problem };
 }
 
-function replay(graph, sources, meta, raw, json) {
+function replay(graph, sources, meta, raw, json, syntax) {
   check(digest(raw) === meta.questionContext, 'Changed statement context');
-  const result = build(graph, sources, meta.open, { snapshot: JSON.parse(raw) });
+  const result = build(graph, sources, meta.open, { snapshot: JSON.parse(raw), syntax });
   check(json(result.context) === raw, 'Statement context mismatch');
   return result.problem;
 }

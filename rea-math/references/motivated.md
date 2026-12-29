@@ -18,6 +18,10 @@ The first command audits the existing book and publishes into a new directory. B
 
 ## From the initial prediction to the proof
 
+New analyses use the same declaration boundaries for the blind question and the later proof action. Local assignments in the proposition stay in the question. A proof action must quote complete tokens visible in a declaration value. A header, a fragment of a qualified name and an unseen continuation of a clipped excerpt cannot support a move.
+
+Optionally add `--lean-ast Main.ast.json` to the first command for a target declared in `Main.lean`. This checks the target against the original UTF-8 positions in a precomputed [LeanDojo command tree](https://github.com/lean-dojo/LeanDojo/blob/main/src/lean_dojo/data_extraction/ast.py#L1070-L1107). The offline reader handles a subset of Lean syntax. It stops on a detected ambiguity or a conflicting trace. The book saves the trace and source hashes and the matched positions in `input.json`. Replay checks these positions against the saved source without loading Lean or the trace. Earlier books without `declarationSyntax` retain their recorded extraction and citation rules.
+
 ```sh
 node rea-math/scripts/cli.js decompile PROJECT Main.lean Theorem.name BOOK --until question \
   --manifest lake-manifest.json --library LIBRARY_CHECKOUT
