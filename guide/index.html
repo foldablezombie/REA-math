@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Lean checks 6174. REA-math explains why 8532 also gives 6174 in one step. The outer digits differ by 6 and the inner digits by 2.">
+<meta property="og:image:alt" content="REA-math explains why 7641 minus 1467 gives 6174. The outer gap is 6, the inner gap is 2, and 999 × 6 + 90 × 2 = 6174.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to explain a Lean 4 proof with REA-math | REA-math">
 <meta name="twitter:description" content="Start with a saved example or open a Lean file in your browser. Use local Studio with Codex, Claude Code or Gemini CLI to generate a new explanation.">
@@ -50,7 +50,7 @@
 <div class="links"><a href="../#colour">No test → Low bit → By block</a>
 <a href="../palette/paper.html?lang=en">Read article</a></div>
 <h2>Can I use it without an AI account?</h2><p>Yes. The gallery replays saved analyses. The browser workspace can inspect local files and infer dependencies by name. Generating new prose in local Studio sends relevant inputs to the selected provider after confirmation. Charges may apply.</p>
-<h2>How do I analyse my own proof?</h2><p>From the repository root with Node.js 22+ and Python 3.9+, start Studio. Open the printed URL, select a Lean project, check the target theorem and choose a signed-in provider.</p><pre>node rea-math/scripts/studio.js</pre>
+<h2 id="setup">How do I analyse my own proof?</h2><p>From the repository root with Node.js 22+ and Python 3.9+, start Studio. Open the printed URL, select a Lean project, check the target theorem and choose a signed-in provider.</p><pre>node rea-math/scripts/studio.js</pre>
 <div class="links"><a href="https://github.com/foldablezombie/REA-math/releases">GitHub Releases ↗</a>
 <a href="https://github.com/foldablezombie/REA-math/blob/main/rea-math/references/providers.md">Codex · Claude Code · Gemini CLI ↗</a></div>
 <h2>What does Lean verify?</h2><p>The Lean kernel checks formal statements. Neither the browser calculation nor replaying a saved analysis proves the explanation. Follow each deduction in PROOF.md to its declaration and check open.json for unresolved objections.</p>

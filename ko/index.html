@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Lean은 6174를 확인합니다. REA-math는 8532도 한 번에 6174가 되는 이유를 설명합니다. 양 끝의 차이는 6, 가운데 차이는 2입니다.">
+<meta property="og:image:alt" content="7641에서 1467을 빼면 왜 6174가 될까요? 양 끝의 차이는 6, 가운데 차이는 2이고 999 × 6 + 90 × 2 = 6174입니다.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lean 4 증명 해설 도구와 수학 디컴파일러 | REA-math">
 <meta name="twitter:description" content="REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요.">
@@ -43,32 +43,48 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean이 증명합니다.<br><span>REA-math가 이유를 설명합니다.</span></h1>
-<p>REA-math는 Lean 4 증명의 핵심 발상을 풀어 쓰고, 그 근거가 되는 코드를 보여 줍니다.</p>
-<div class="k-source"><a href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">Lean 4 증명 · Solution.lean ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
-<pre><span>theorem</span> kaprekar_ten_6174 :
-  kaprekar 10 6174 = 6174 := <span>by decide</span></pre></div>
-<p class="k-lead">Lean은 6174가 다시 6174가 됨을 확인합니다. REA-math는 결과에서 거꾸로 출발해 어떤 자리의 차이가 답을 결정하는지 보여 줍니다.</p>
-<div class="links"><a class="primary" hreflang="en" href="../kaprekar/paper.html">자동 해설 읽기 (EN) →</a>
-<a hreflang="en" href="../kaprekar/report.html">증명 근거 보기 (EN) ↗</a></div>
+<p>Lean 4 증명을 넣으면 REA-math가 증명의 발상을 어떻게 떠올릴 수 있었는지 설명하고, 각 단계의 근거를 코드에서 짚어 줍니다.</p>
+<div class="k-source">
+<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">01 · Lean 4 증명 ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
+<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
+<p>6174의 숫자를 큰 순서로 놓고 거꾸로 쓴 수를 뺍니다. Lean은 계산으로 답을 확인합니다.</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
 </div>
-<div class="k-panel" data-yes="두 조건이 모두 맞습니다." data-no="양 끝의 차이를 6, 가운데 차이를 2로 맞춰 보세요." data-same="네 자리가 모두 같으면 0000이 됩니다." data-error="숫자 네 자리를 입력하세요. 0으로 시작해도 됩니다.">
-<div class="tag">REA-math 해설</div>
-<h2>어떤 수가 한 번에 6174가 될까요?</h2><p>숫자를 큰 순서로 놓고 거꾸로 쓴 수를 빼세요. 양 끝의 차이가 6, 가운데 차이가 2이면 됩니다.</p>
-<div id="k-result" aria-live="polite" aria-atomic="true">
-<div class="k-digits" aria-hidden="true"><b>8</b><b>5</b><b>3</b><b>2</b></div>
+<div class="links"><a class="primary" href="guide/#setup">내 증명 분석하는 법 →</a>
+<a hreflang="en" href="../kaprekar/paper.html">자동 해설 읽기 (EN) ↗</a></div>
+</div>
+<div class="k-panel">
+<div class="tag">02 · 자동 생성 해설에서 발췌 · 번역</div>
+<blockquote cite="../kaprekar/paper.html">“… 뺄셈 결과는 두 쌍의 숫자 차이로만 결정됩니다.”</blockquote>
+<div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
-<div>양 끝의 차이<strong id="k-outer">8 − 2 = 6</strong></div>
-<div>가운데 차이<strong id="k-inner">5 − 3 = 2</strong></div>
+<div>양 끝의 차이<strong>7 − 1 = 6</strong></div>
+<div>가운데 차이<strong>6 − 4 = 2</strong></div>
 </div>
+<div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+<p>6174가 나오려면 양 끝의 차이는 6, 가운데 두 자리의 차이는 2여야 합니다.</p>
+<details><summary>왜 하필 6과 2일까요?</summary><p>숫자를 뒤집으면 천의 자리와 일의 자리, 백의 자리와 십의 자리가 맞바뀝니다. 양 끝과 가운데의 차이를 x, y라 하면 뺄셈 결과는 999x + 90y입니다. 결과가 6174일 때 양변을 9로 나누면 111x + 10y = 686입니다. 일의 자리를 비교하면 x = 6이고, 이를 대입하면 y = 2입니다.</p><p>이 예시는 뺄셈 한 번을 보여 줍니다. 보고서는 6174가 고정점인 이유를 다룹니다. 브라우저에서 Lean을 실행하지 않습니다.</p>
+<a href="../kaprekar/paper.html#unit-entry" hreflang="en">코드에서 두 조건을 유도하는 과정 (EN) ↗</a><br>
+<a href="../kaprekar/report.html#discovery-path" hreflang="en">예상과 실제 증명 비교하기 (EN) ↗</a></details>
+<a href="../kaprekar/report.html" hreflang="en">Lean 근거 보기 (EN) ↗</a>
+</div>
+<div id="k-try" data-changed="양 끝의 차이가 1 커져서 답도 999만큼 커졌습니다." data-yes="두 조건이 모두 맞아 6174가 됩니다." data-no="양 끝의 차이가 6인지, 가운데 차이가 2인지 비교해 보세요." data-same="네 자리가 모두 같으면 0000이 됩니다." data-error="숫자 네 자리를 입력하세요. 0으로 시작해도 됩니다.">
+<div class="k-compare">
+<h2>숫자가 달라도 두 차이가 같으면?</h2><p>8532와 9753도 답은 6174입니다. 8532의 끝자리만 1로 바꾸면 무엇이 달라질까요?</p>
+<div id="k-presets" role="group" aria-label="예시 숫자" hidden>
+<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">8531</button>
+</div>
+</div>
+<div class="k-output">
+<div id="k-result" aria-live="polite" aria-atomic="true">
+<div class="k-values"><span id="k-outer">8 − 2 = 6</span><span id="k-inner">5 − 3 = 2</span></div>
 <div class="k-sum"><span id="k-sub">8532 − 2358</span> = <b id="k-value">6174</b></div>
 </div>
 <form id="k-form" hidden>
-<label for="k-seed">네 자리 수 입력</label><input id="k-seed" inputmode="numeric" value="8532" autocomplete="off" spellcheck="false" aria-describedby="k-feedback">
-<button type="submit">계산하기</button>
+<label for="k-seed">네 자리 수</label><input id="k-seed" inputmode="numeric" value="8532" autocomplete="off" spellcheck="false" aria-describedby="k-feedback">
+<button type="submit">확인</button>
 </form>
 <div id="k-feedback" role="status"></div>
-<details><summary>왜 하필 6과 2일까요?</summary><p>숫자를 뒤집으면 천의 자리와 일의 자리, 백의 자리와 십의 자리가 맞바뀝니다. 양 끝과 가운데의 차이를 x, y라 하면 뺄셈 결과는 999x + 90y입니다. 결과가 6174일 때 양변을 9로 나누면 111x + 10y = 686입니다. 일의 자리를 비교하면 x = 6이고, 이를 대입하면 y = 2입니다.</p><p>이 예시는 뺄셈 한 번을 보여 줍니다. 보고서는 6174가 고정점인 이유를 다룹니다. 브라우저에서 Lean을 실행하지 않습니다.</p></details>
-</div></section>
+</div></div></section>
 <section id="riemann" aria-labelledby="rh-title">
 <div><div class="tag"><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5">v0.2.5 ↗</a>　인터랙티브 사례 연구</div>
 <h2 id="rh-title">리만가설</h2><p>소수에 가중치를 준 합의 상계로 어떻게 영점의 존재를 배제할까요? 부호와 극점의 위치를 바꿔 보고, 그 조건이 Lean 증명에서 어디에 쓰이는지 확인하세요.</p><div class="links rh-links"><a class="primary" href="../ko/riemann-hypothesis/demo/">데모 체험하기 →</a>

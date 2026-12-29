@@ -6,7 +6,7 @@ A Lean proof records how to derive a theorem. REA-math works backwards to propos
 
 ## Start here
 
-- [Kaprekar’s constant 6174](https://foldablezombie.github.io/REA-math/#kaprekar) — Which four digits produce 6174 in one subtraction?
+- [Kaprekar’s constant 6174](https://foldablezombie.github.io/REA-math/#kaprekar) — How REA-math explains a one-line Lean proof using two digit gaps.
 - [Automatic explanation](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) and [Lean evidence](https://foldablezombie.github.io/REA-math/kaprekar/report.html) for PalomarKaprekar.kaprekar_ten_6174.
 
 - [Guide and FAQ](https://foldablezombie.github.io/REA-math/guide/): Local Studio, supported providers and verification scope.

@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Lean checks 6174. REA-math explains why 8532 also gives 6174 in one step. The outer digits differ by 6 and the inner digits by 2.">
+<meta property="og:image:alt" content="REA-math explains why 7641 minus 1467 gives 6174. The outer gap is 6, the inner gap is 2, and 999 × 6 + 90 × 2 = 6174.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lean 4 proof explainer and mathematical decompiler | REA-math">
 <meta name="twitter:description" content="REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations.">
@@ -43,32 +43,48 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean proves it.<br><span>REA-math explains why.</span></h1>
-<p>REA-math turns Lean 4 proofs into mathematical explanations you can trace back to the code.</p>
-<div class="k-source"><a href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">Lean 4 proof · Solution.lean ↗</a> · <a href="kaprekar/LICENSE.txt">MIT</a>
-<pre><span>theorem</span> kaprekar_ten_6174 :
-  kaprekar 10 6174 = 6174 := <span>by decide</span></pre></div>
-<p class="k-lead">Lean checks that 6174 returns to itself. REA-math works backwards from 6174 to find the two digit gaps that make it happen.</p>
-<div class="links"><a class="primary" hreflang="en" href="kaprekar/paper.html">Read the explanation →</a>
-<a hreflang="en" href="kaprekar/report.html">View evidence ↗</a></div>
+<p>Give REA-math a Lean 4 proof. It explains how you might have found the proof and links each step to the code.</p>
+<div class="k-source">
+<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">01 · Lean 4 proof ↗</a> · <a href="kaprekar/LICENSE.txt">MIT</a>
+<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
+<p>Sort the digits of 6174 from largest to smallest, then subtract the reverse. Lean checks the result by computation.</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
 </div>
-<div class="k-panel" data-yes="Both gaps match." data-no="Try a gap of 6 outside and 2 inside." data-same="Identical digits give 0000." data-error="Enter exactly four digits. Leading zeros are allowed.">
-<div class="tag">REA-math explanation</div>
-<h2>Which numbers give 6174 in one step?</h2><p>Sort the digits high to low, then subtract the reverse. Look for a gap of 6 outside and 2 inside.</p>
-<div id="k-result" aria-live="polite" aria-atomic="true">
-<div class="k-digits" aria-hidden="true"><b>8</b><b>5</b><b>3</b><b>2</b></div>
+<div class="links"><a class="primary" href="guide/#setup">How to analyze your own proof →</a>
+<a hreflang="en" href="kaprekar/paper.html">Read the explanation ↗</a></div>
+</div>
+<div class="k-panel">
+<div class="tag">02 · From the generated explanation</div>
+<blockquote cite="kaprekar/paper.html">“… their difference depends only on two digit gaps.”</blockquote>
+<div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
-<div>Outer gap<strong id="k-outer">8 − 2 = 6</strong></div>
-<div>Inner gap<strong id="k-inner">5 − 3 = 2</strong></div>
+<div>Outer gap<strong>7 − 1 = 6</strong></div>
+<div>Inner gap<strong>6 − 4 = 2</strong></div>
 </div>
+<div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+<p>The only gaps that give 6174 are 6 on the outside and 2 on the inside.</p>
+<details><summary>Where do 6 and 2 come from?</summary><p>Reversing the digits swaps thousands with units and hundreds with tens. For outer and inner gaps x and y, the difference is 999x + 90y. Set this to 6174 and divide by 9 to get 111x + 10y = 686. The last digit forces x = 6. Substitution gives y = 2.</p><p>This demo tests one subtraction. The report explains the fixed point. The browser does not run Lean.</p>
+<a href="kaprekar/paper.html#unit-entry" hreflang="en">How the gaps follow from the code ↗</a><br>
+<a href="kaprekar/report.html#discovery-path" hreflang="en">Compare the prediction with the proof ↗</a></details>
+<a href="kaprekar/report.html" hreflang="en">Trace it to Lean ↗</a>
+</div>
+<div id="k-try" data-changed="The outer gap grew by 1, so the result grew by 999." data-yes="Both gaps match. The result is 6174." data-no="Compare the gaps with 6 and 2." data-same="Identical digits give 0000." data-error="Enter exactly four digits. Leading zeros are allowed.">
+<div class="k-compare">
+<h2>Same gaps, same answer</h2><p>8532 and 9753 work too. Change just one digit of 8532 to see why 8531 misses.</p>
+<div id="k-presets" role="group" aria-label="Example numbers" hidden>
+<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">8531</button>
+</div>
+</div>
+<div class="k-output">
+<div id="k-result" aria-live="polite" aria-atomic="true">
+<div class="k-values"><span id="k-outer">8 − 2 = 6</span><span id="k-inner">5 − 3 = 2</span></div>
 <div class="k-sum"><span id="k-sub">8532 − 2358</span> = <b id="k-value">6174</b></div>
 </div>
 <form id="k-form" hidden>
-<label for="k-seed">Try four digits</label><input id="k-seed" inputmode="numeric" value="8532" autocomplete="off" spellcheck="false" aria-describedby="k-feedback">
-<button type="submit">Try it</button>
+<label for="k-seed">Four digits</label><input id="k-seed" inputmode="numeric" value="8532" autocomplete="off" spellcheck="false" aria-describedby="k-feedback">
+<button type="submit">Check</button>
 </form>
 <div id="k-feedback" role="status"></div>
-<details><summary>Where do 6 and 2 come from?</summary><p>Reversing the digits swaps thousands with units and hundreds with tens. For outer and inner gaps x and y, the difference is 999x + 90y. Set this to 6174 and divide by 9 to get 111x + 10y = 686. The last digit forces x = 6. Substitution gives y = 2.</p><p>This demo tests one subtraction. The report explains the fixed point. The browser does not run Lean.</p></details>
-</div></section>
+</div></div></section>
 <section id="riemann" aria-labelledby="rh-title">
 <div><div class="tag"><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5">v0.2.5 ↗</a>　Interactive case study</div>
 <h2 id="rh-title">The Riemann hypothesis</h2><p>How does a bound on a weighted sum over primes rule out zeros? Change the sign and move the pole, then trace the argument back to Lean.</p><div class="links rh-links"><a class="primary" href="riemann-hypothesis/demo/">Try the demo →</a>

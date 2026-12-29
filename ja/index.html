@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Lean が確かめた 6174 に、なぜ 8532 からも 1 回で到達できるのか。両端の差は 6、中央の差は 2 です。">
+<meta property="og:image:alt" content="7641 − 1467 では両端の差が 6、中央の差が 2 なので、999 × 6 + 90 × 2 = 6174 となります。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lean 4 の証明解説ツールと数学デコンパイラ | REA-math">
 <meta name="twitter:description" content="REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。">
@@ -43,32 +43,48 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean が証明し、<br><span>REA-math が理由を解説します。</span></h1>
-<p>REA-math は Lean 4 の証明にある数学的な発想を解説し、根拠となるコードを示します。</p>
-<div class="k-source"><a href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">Lean 4 の証明 · Solution.lean ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
-<pre><span>theorem</span> kaprekar_ten_6174 :
-  kaprekar 10 6174 = 6174 := <span>by decide</span></pre></div>
-<p class="k-lead">Lean は 6174 が再び 6174 になることを確かめます。REA-math はそこから逆算し、同じ結果になる数の条件を導きます。</p>
-<div class="links"><a class="primary" hreflang="en" href="../kaprekar/paper.html">自動解説を読む (EN) →</a>
-<a hreflang="en" href="../kaprekar/report.html">根拠を見る (EN) ↗</a></div>
+<p>Lean 4 の証明を渡すと、どうすればその証明を思いつけるかを説明し、各ステップの根拠をコードで示します。</p>
+<div class="k-source">
+<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">01 · Lean 4 の証明 ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
+<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
+<p>6174 の各桁を大きい順に並べ、逆順の数を引きます。Lean は計算で結果を確かめます。</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
 </div>
-<div class="k-panel" data-yes="両方の条件を満たします。" data-no="両端の差を 6、中央の差を 2 にしてみましょう。" data-same="全桁が同じなら 0000 になります。" data-error="数字を 4 桁入力してください。先頭の 0 も使えます。">
-<div class="tag">REA-math の解説</div>
-<h2>どの数が 1 回で 6174 になる？</h2><p>数字を大きい順に並べ、逆順の数を引きます。両端の差が 6、中央の差が 2 なら 6174 になります。</p>
-<div id="k-result" aria-live="polite" aria-atomic="true">
-<div class="k-digits" aria-hidden="true"><b>8</b><b>5</b><b>3</b><b>2</b></div>
+<div class="links"><a class="primary" href="guide/#setup">自分の証明を分析する方法 →</a>
+<a hreflang="en" href="../kaprekar/paper.html">解説を読む (EN) ↗</a></div>
+</div>
+<div class="k-panel">
+<div class="tag">02 · 自動生成した解説から抜粋・翻訳</div>
+<blockquote cite="../kaprekar/paper.html">“… その差は、二組の数字の差だけで決まります。”</blockquote>
+<div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
-<div>両端の差<strong id="k-outer">8 − 2 = 6</strong></div>
-<div>中央の差<strong id="k-inner">5 − 3 = 2</strong></div>
+<div>両端の差<strong>7 − 1 = 6</strong></div>
+<div>中央の差<strong>6 − 4 = 2</strong></div>
 </div>
+<div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+<p>6174 になるのは、両端の差が 6、中央の差が 2 のときだけです。</p>
+<details><summary>なぜ 6 と 2 なのか？</summary><p>桁を逆順にすると千の位と一の位、百の位と十の位が入れ替わります。両端と中央の差を x、y とすれば結果は 999x + 90y です。これが 6174 なら、9 で割ると 111x + 10y = 686。一の位から x = 6 とわかり、代入すると y = 2 です。</p><p>ここでは引き算を 1 回だけ行います。レポートでは 6174 が不動点である理由を説明します。ブラウザで Lean は実行しません。</p>
+<a href="../kaprekar/paper.html#unit-entry" hreflang="en">コードから二つの条件を導く過程 (EN) ↗</a><br>
+<a href="../kaprekar/report.html#discovery-path" hreflang="en">予想と証明を比較する (EN) ↗</a></details>
+<a href="../kaprekar/report.html" hreflang="en">Lean の根拠を見る (EN) ↗</a>
+</div>
+<div id="k-try" data-changed="両端の差が 1 増えたので、答えは 999 増えます。" data-yes="両方の条件を満たします。" data-no="両端の差を 6、中央の差を 2 にしてみましょう。" data-same="全桁が同じなら 0000 になります。" data-error="数字を 4 桁入力してください。先頭の 0 も使えます。">
+<div class="k-compare">
+<h2>数字が違っても、二つの差が同じなら？</h2><p>8532 と 9753 でも答えは 6174 です。8532 の末尾だけを 1 に変えるとどうなるでしょうか。</p>
+<div id="k-presets" role="group" aria-label="例の数" hidden>
+<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">8531</button>
+</div>
+</div>
+<div class="k-output">
+<div id="k-result" aria-live="polite" aria-atomic="true">
+<div class="k-values"><span id="k-outer">8 − 2 = 6</span><span id="k-inner">5 − 3 = 2</span></div>
 <div class="k-sum"><span id="k-sub">8532 − 2358</span> = <b id="k-value">6174</b></div>
 </div>
 <form id="k-form" hidden>
-<label for="k-seed">4 桁の数を入力</label><input id="k-seed" inputmode="numeric" value="8532" autocomplete="off" spellcheck="false" aria-describedby="k-feedback">
-<button type="submit">計算する</button>
+<label for="k-seed">4 桁の数</label><input id="k-seed" inputmode="numeric" value="8532" autocomplete="off" spellcheck="false" aria-describedby="k-feedback">
+<button type="submit">確認</button>
 </form>
 <div id="k-feedback" role="status"></div>
-<details><summary>なぜ 6 と 2 なのか？</summary><p>桁を逆順にすると千の位と一の位、百の位と十の位が入れ替わります。両端と中央の差を x、y とすれば結果は 999x + 90y です。これが 6174 なら、9 で割ると 111x + 10y = 686。一の位から x = 6 とわかり、代入すると y = 2 です。</p><p>ここでは引き算を 1 回だけ行います。レポートでは 6174 が不動点である理由を説明します。ブラウザで Lean は実行しません。</p></details>
-</div></section>
+</div></div></section>
 <section id="riemann" aria-labelledby="rh-title">
 <div><div class="tag"><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5">v0.2.5 ↗</a>　体験型の解説</div>
 <h2 id="rh-title">リーマン予想</h2><p>素数の重み付き和の上界から、なぜ零点の存在を排除できるのでしょうか。符号と極の位置を変えて、Lean 証明のどこで条件を使うか調べてみましょう。</p><div class="links rh-links"><a class="primary" href="../ja/riemann-hypothesis/demo/">デモを試す →</a>

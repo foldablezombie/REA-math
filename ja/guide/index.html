@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Lean が確かめた 6174 に、なぜ 8532 からも 1 回で到達できるのか。両端の差は 6、中央の差は 2 です。">
+<meta property="og:image:alt" content="7641 − 1467 では両端の差が 6、中央の差が 2 なので、999 × 6 + 90 × 2 = 6174 となります。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="REA-math で Lean 4 の証明を解説する方法 | REA-math">
 <meta name="twitter:description" content="保存済みの例を読むか、ブラウザで Lean ファイルを開きます。新しい解説はローカルの Studio から Codex、Claude Code、Gemini CLI で生成できます。">
@@ -50,7 +50,7 @@
 <div class="links"><a href="../#colour">比較なし → 下位ビット → ブロック別</a>
 <a href="../../palette/paper.html?lang=ja">解説論文</a></div>
 <h2>AI のアカウントがなくても使えますか？</h2><p>保存済みの分析を読んだり、ブラウザでローカルファイルの名前から依存関係を推定したりできます。ローカルの Studio で解説を生成すると、確認後に関連する入力が選択したプロバイダーへ送られます。料金が発生する場合があります。</p>
-<h2>自分の証明を分析するには？</h2><p>Node.js 22 以上と Python 3.9 以上を用意し、リポジトリのルートで Studio を起動します。表示された URL を開いて Lean プロジェクトと対象の定理を確認し、ログイン済みのプロバイダーを選択します。</p><pre>node rea-math/scripts/studio.js</pre>
+<h2 id="setup">自分の証明を分析するには？</h2><p>Node.js 22 以上と Python 3.9 以上を用意し、リポジトリのルートで Studio を起動します。表示された URL を開いて Lean プロジェクトと対象の定理を確認し、ログイン済みのプロバイダーを選択します。</p><pre>node rea-math/scripts/studio.js</pre>
 <div class="links"><a href="https://github.com/foldablezombie/REA-math/releases">GitHub Releases ↗</a>
 <a href="https://github.com/foldablezombie/REA-math/blob/main/rea-math/references/providers.md">Codex · Claude Code · Gemini CLI ↗</a></div>
 <h2>Lean は何を検証しますか？</h2><p>Lean カーネルが検査するのは形式化された命題です。ブラウザの計算や保存済みの分析の再現だけでは解説の正しさは保証されません。PROOF.md から宣言をたどり、open.json の未解決項目を確認してください。</p>

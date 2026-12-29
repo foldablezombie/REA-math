@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Lean 验证了 6174。REA-math 解释为何 8532 也能一步得到 6174。首尾相差 6，中间相差 2。">
+<meta property="og:image:alt" content="7641 − 1467 的首尾相差 6，中间相差 2，所以 999 × 6 + 90 × 2 = 6174。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lean 4 证明解释工具与数学反编译器 | REA-math">
 <meta name="twitter:description" content="REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。">
@@ -43,32 +43,48 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean 给出证明，<br><span>REA-math 解释原因。</span></h1>
-<p>REA-math 把 Lean 4 证明背后的数学思路讲清楚，并标出每一步对应的代码。</p>
-<div class="k-source"><a href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">Lean 4 证明 · Solution.lean ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
-<pre><span>theorem</span> kaprekar_ten_6174 :
-  kaprekar 10 6174 = 6174 := <span>by decide</span></pre></div>
-<p class="k-lead">Lean 验证了 6174 经过一次运算仍是 6174。REA-math 从结果反推，找出所有能得到相同答案的输入。</p>
-<div class="links"><a class="primary" hreflang="en" href="../kaprekar/paper.html">阅读自动解析 (EN) →</a>
-<a hreflang="en" href="../kaprekar/report.html">查看证明依据 (EN) ↗</a></div>
+<p>输入一份 Lean 4 证明，REA-math 会解释如何想到这种证法，并指出每一步对应的代码。</p>
+<div class="k-source">
+<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">01 · Lean 4 证明 ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
+<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
+<p>把 6174 的四个数字从大到小排列，再减去倒序排列的数。Lean 通过计算验证结果。</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
 </div>
-<div class="k-panel" data-yes="两个条件都满足。" data-no="试着让首尾相差 6，中间相差 2。" data-same="四位数字相同时，结果是 0000。" data-error="请输入四位数字，可以用 0 开头。">
-<div class="tag">REA-math 解析</div>
-<h2>哪些数只需一步就能得到 6174？</h2><p>将四个数字从大到小排列，再减去倒序排列的数。首尾相差 6、中间相差 2，就能得到 6174。</p>
-<div id="k-result" aria-live="polite" aria-atomic="true">
-<div class="k-digits" aria-hidden="true"><b>8</b><b>5</b><b>3</b><b>2</b></div>
+<div class="links"><a class="primary" href="guide/#setup">如何分析自己的证明 →</a>
+<a hreflang="en" href="../kaprekar/paper.html">阅读自动解析 (EN) ↗</a></div>
+</div>
+<div class="k-panel">
+<div class="tag">02 · 自动生成的解析节选 · 译文</div>
+<blockquote cite="../kaprekar/paper.html">“… 两数之差只取决于两对数字各自的差。”</blockquote>
+<div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
-<div>首尾之差<strong id="k-outer">8 − 2 = 6</strong></div>
-<div>中间之差<strong id="k-inner">5 − 3 = 2</strong></div>
+<div>首尾之差<strong>7 − 1 = 6</strong></div>
+<div>中间之差<strong>6 − 4 = 2</strong></div>
 </div>
+<div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+<p>只有首尾相差 6、中间相差 2，结果才会是 6174。</p>
+<details><summary>为什么是 6 和 2？</summary><p>反转数字时，千位与个位互换，百位与十位互换。设首尾之差为 x，中间之差为 y，则相减得到 999x + 90y。若结果为 6174，两边除以 9 得 111x + 10y = 686。比较个位可知 x = 6，代入得 y = 2。</p><p>此处只演示一次减法。报告解释了为何 6174 是不动点。浏览器不会运行 Lean。</p>
+<a href="../kaprekar/paper.html#unit-entry" hreflang="en">查看如何从代码推导出两个条件 (EN) ↗</a><br>
+<a href="../kaprekar/report.html#discovery-path" hreflang="en">对照预测与证明 (EN) ↗</a></details>
+<a href="../kaprekar/report.html" hreflang="en">查看 Lean 依据 (EN) ↗</a>
+</div>
+<div id="k-try" data-changed="首尾之差增加了 1，所以结果增加了 999。" data-yes="两个条件都满足。" data-no="试着让首尾相差 6，中间相差 2。" data-same="四位数字相同时，结果是 0000。" data-error="请输入四位数字，可以用 0 开头。">
+<div class="k-compare">
+<h2>换一组数字，两处差值相同会怎样？</h2><p>8532 和 9753 也能得到 6174。把 8532 的末位改为 1，看看哪里变了。</p>
+<div id="k-presets" role="group" aria-label="示例数字" hidden>
+<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">8531</button>
+</div>
+</div>
+<div class="k-output">
+<div id="k-result" aria-live="polite" aria-atomic="true">
+<div class="k-values"><span id="k-outer">8 − 2 = 6</span><span id="k-inner">5 − 3 = 2</span></div>
 <div class="k-sum"><span id="k-sub">8532 − 2358</span> = <b id="k-value">6174</b></div>
 </div>
 <form id="k-form" hidden>
-<label for="k-seed">输入四位数字</label><input id="k-seed" inputmode="numeric" value="8532" autocomplete="off" spellcheck="false" aria-describedby="k-feedback">
-<button type="submit">计算</button>
+<label for="k-seed">四位数字</label><input id="k-seed" inputmode="numeric" value="8532" autocomplete="off" spellcheck="false" aria-describedby="k-feedback">
+<button type="submit">验证</button>
 </form>
 <div id="k-feedback" role="status"></div>
-<details><summary>为什么是 6 和 2？</summary><p>反转数字时，千位与个位互换，百位与十位互换。设首尾之差为 x，中间之差为 y，则相减得到 999x + 90y。若结果为 6174，两边除以 9 得 111x + 10y = 686。比较个位可知 x = 6，代入得 y = 2。</p><p>此处只演示一次减法。报告解释了为何 6174 是不动点。浏览器不会运行 Lean。</p></details>
-</div></section>
+</div></div></section>
 <section id="riemann" aria-labelledby="rh-title">
 <div><div class="tag"><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5">v0.2.5 ↗</a>　交互式案例</div>
 <h2 id="rh-title">黎曼猜想</h2><p>为什么素数加权和的上界能排除零点的存在？改变符号和极点的位置，看看 Lean 证明在哪里用到了这些条件。</p><div class="links rh-links"><a class="primary" href="../zh/riemann-hypothesis/demo/">体验演示 →</a>
