@@ -19,8 +19,8 @@ Lean 4 증명을 넣으면 풀이를 어떻게 떠올릴 수 있었는지 설명
 
 <a href="https://foldablezombie.github.io/REA-math/ko/#kaprekar">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-ko.svg">
-    <img src="../docs/kaprekar-ko.gif" width="580" alt="6174 = 999x + 90y에서 거꾸로 찾은 조건은 양 끝 차이 6, 가운데 차이 2입니다. 0000부터 9999까지 별도로 검사해 384개 입력을 확인했습니다.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-ko.svg">
+    <img src="../docs/kaprekar-384-ko.gif" width="580" alt="6174 = 999x + 90y에서 거꾸로 찾은 조건은 양 끝 차이 6, 가운데 차이 2입니다. 0000부터 9999까지 별도로 검사해 384개 입력을 확인했습니다.">
   </picture>
 </a>
 

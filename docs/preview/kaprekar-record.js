@@ -59,7 +59,7 @@ async function record() {
           reader.readAsDataURL(new Blob([gif.bytes()]));
         });
       },{url,labels,duration});
-      const file = path.join(__dirname,'..','kaprekar-'+lang+'.gif');
+      const file = path.join(__dirname,'..','kaprekar-384-'+lang+'.gif');
       fs.writeFileSync(file,Buffer.from(result,'base64'));
       console.log(file,fs.statSync(file).size);
     }

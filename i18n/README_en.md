@@ -19,8 +19,8 @@ Sort the digits of 6174 from largest to smallest, then subtract the reverse. Lea
 
 <a href="https://foldablezombie.github.io/REA-math/#kaprekar">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-en.svg">
-    <img src="../docs/kaprekar-en.gif" width="580" alt="Working backwards from 6174 = 999x + 90y gives an outer gap of 6 and an inner gap of 2. A separate check found 384 matching inputs from 0000 to 9999.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-en.svg">
+    <img src="../docs/kaprekar-384-en.gif" width="580" alt="Working backwards from 6174 = 999x + 90y gives an outer gap of 6 and an inner gap of 2. A separate check found 384 matching inputs from 0000 to 9999.">
   </picture>
 </a>
 

@@ -19,8 +19,8 @@ Lean 4 の証明を渡すと、どうすればその証明を思いつけるか�
 
 <a href="https://foldablezombie.github.io/REA-math/ja/#kaprekar">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-ja.svg">
-    <img src="../docs/kaprekar-ja.gif" width="580" alt="6174 = 999x + 90y から逆算すると両端の差は 6、中央の差は 2。0000 から 9999 までの別の検算で 384 通りが該当しました。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-ja.svg">
+    <img src="../docs/kaprekar-384-ja.gif" width="580" alt="6174 = 999x + 90y から逆算すると両端の差は 6、中央の差は 2。0000 から 9999 までの別の検算で 384 通りが該当しました。">
   </picture>
 </a>
 

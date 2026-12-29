@@ -19,8 +19,8 @@
 
 <a href="https://foldablezombie.github.io/REA-math/zh/#kaprekar">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-zh.svg">
-    <img src="../docs/kaprekar-zh.gif" width="580" alt="从 6174 = 999x + 90y 反推出首尾相差 6、中间相差 2。单独枚举 0000 到 9999 得到 384 组符合条件的输入。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-zh.svg">
+    <img src="../docs/kaprekar-384-zh.gif" width="580" alt="从 6174 = 999x + 90y 反推出首尾相差 6、中间相差 2。单独枚举 0000 到 9999 得到 384 组符合条件的输入。">
   </picture>
 </a>
 

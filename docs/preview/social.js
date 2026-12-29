@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   try{
     const page=await browser.newPage({viewport:{width:1280,height:640}});
     const logo=fs.readFileSync(path.join(__dirname,'../../rea-math/app/mark.svg'),'utf8');
-    const diagram=fs.readFileSync(path.join(__dirname,'../kaprekar-en.svg'),'utf8');
+    const diagram=fs.readFileSync(path.join(__dirname,'../kaprekar-384-en.svg'),'utf8');
     await page.setContent(`<style>
       body{background:#faf9f4;margin:0;color:#16393e;font:700 34px system-ui}
       header{display:flex;gap:16px;align-items:center;letter-spacing:-1px}header svg{width:52px}

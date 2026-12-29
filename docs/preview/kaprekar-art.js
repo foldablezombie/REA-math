@@ -21,7 +21,7 @@ function picture(t) {
 </svg>\n`;
 }
 for (const [lang,t] of Object.entries(copy)) {
-  const file = path.join(__dirname,'..','kaprekar-'+lang+'.svg');
+  const file = path.join(__dirname,'..','kaprekar-384-'+lang+'.svg');
   if (process.argv.includes('--check')) {
     if (picture(t)!==fs.readFileSync(file,'utf8')) throw new Error('Outdated '+file);
   } else fs.writeFileSync(file,picture(t));
