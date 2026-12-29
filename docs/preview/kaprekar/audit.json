@@ -1,0 +1,85 @@
+{
+  "version": "0.2.5",
+  "analysis": "reverse",
+  "target": "PalomarKaprekar.kaprekar_ten_6174",
+  "lang": "en",
+  "graph": "ae1d8aed4679aeaf601c104b07f1672b467c641a7b84371d6e4005b61b900b0b",
+  "basis": "source-lexical",
+  "pivots": 6,
+  "paths": 6,
+  "levels": 6,
+  "modules": 15,
+  "decls": 263,
+  "routes": 1,
+  "preferred": "A",
+  "trials": 0,
+  "points": 0,
+  "witness": null,
+  "interval": "[686/121, 686/111]",
+  "depth": 3,
+  "reviews": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+  ],
+  "issues": 0,
+  "status": "REVIEWED",
+  "semanticCheck": "NOT_FORMALLY_VERIFIED",
+  "discovery": {
+    "status": "aligned",
+    "claimId": "entry",
+    "selectedBeforeProof": true,
+    "review": "supported"
+  },
+  "motivations": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+  ],
+  "holdout": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+  ],
+  "rewritten": 1,
+  "attempted": 1,
+  "article": "b7f37fed422fe693663b9400a118c1acc6256e43acf4ff02ce2f61aa231a94fd",
+  "shared": 0,
+  "coverage": 18,
+  "exponents": null,
+  "proof": {
+    "basis": "source-lexical",
+    "reachable": 6
+  },
+  "lock": "79b8b382b1069d72e076b1ff6706b454b03a012cd9a181882df03f9d8f5eaf08",
+  "clauses": 18,
+  "forks": 0,
+  "sources": 6,
+  "readers": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+  ],
+  "rechecked": 1,
+  "definitionMissing": false,
+  "plan": "generated",
+  "sourceLang": "en",
+  "languages": [
+    "en"
+  ],
+  "paper": "ef64bcca1ff0d0c28286cb42d0693152395008991a950874f518c2f5c983d147",
+  "page": "f5c8368863822422a7526dd6306c5ee88e228e534202aa224c2c128970ecb7c9",
+  "record": "51cf41bbdbeb6c323dfa0f7f95ef5aab61456c28b756cac729f31702ffb97f22"
+}

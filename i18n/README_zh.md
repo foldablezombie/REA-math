@@ -2,18 +2,22 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
-  <img src="../docs/wordmark-light.svg" width="320" alt="REA-math">
+  <img src="../docs/wordmark-light.svg" width="240" alt="REA-math">
 </picture>
 
-**从 Lean 4 证明逆向还原数学思路。**
+**Lean 给出证明，REA-math 解释原因。**
 
-还原整体策略，找出简单方案失败的原因，追溯每一步的 Lean 依据。
+Lean 验证了 6174 经过一次运算仍是 6174。为什么 **8532** 也能一步得到 **6174**？
 
-[思路还原与审阅](../rea-math/references/motivated.md) · [英文论文](../output/rh-0.2.3-auto/paper.md)
+[![Lean 验证了 6174。REA-math 解释为何 8532 也能一步得到 6174。首尾相差 6，中间相差 2。](../docs/kaprekar-zh.svg)](https://foldablezombie.github.io/REA-math/zh/#kaprekar)
+
+将四个数字从大到小排列，再减去倒序排列的数。REA-math 从 6174 反推出两个条件，首尾相差 **6**，中间相差 **2**。
+
+[**体验 6174 →**](https://foldablezombie.github.io/REA-math/zh/#kaprekar) · [阅读自动解析 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [查看证明依据 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 源码 **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**体验交互演示**](https://foldablezombie.github.io/REA-math/zh/) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
+[三角形染色](https://foldablezombie.github.io/REA-math/zh/#colour) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
 
@@ -22,6 +26,10 @@
 </div>
 
 ## 如何还原数学思路
+
+还原整体策略，找出简单方案失败的原因，追溯每一步的 Lean 依据。
+
+[思路还原与审阅](../rea-math/references/motivated.md) · [黎曼猜想相关解读（英文）](../output/rh-0.2.3-auto/paper.md)
 
 [陶哲轩的博客](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)和[解说论文](https://arxiv.org/abs/2612.21477v2)围绕不变子空间问题提出了一个问题。**如果从头开始，怎样才能想到这样的构造？** REA-math 把这个问题带到 Lean 证明中，运用 [REA](https://github.com/morluto/rea) 的方法，从完成的证明反推构造背后的规则。
 
@@ -53,7 +61,7 @@ $$
 
 把 12 个顶点分成 3 组，每组 4 个。将每对顶点相连，能否用三种颜色给所有边着色，使每个三角形的三条边都不完全同色？Lean 会检查全部 220 个三角形。**为什么要根据另一端所在的组来选择比较的比特？** 把规则简化，就能看到哪些三角形会再次变成单色。
 
-[![开启比特比较、查看 Lean 证据、打开论文并切换语言的实际操作](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/zh/)
+[![开启比特比较、查看 Lean 证据、打开论文并切换语言的实际操作](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/zh/#colour)
 
 220 个三角形中的单色三角形从 **40 个减至 12 个，最后归零**。只比较最低位时仍有 (0, 2, 8)。按对方所在块选择比特，余下 12 个也消失了。
 

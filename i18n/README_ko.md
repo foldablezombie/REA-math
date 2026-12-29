@@ -2,18 +2,22 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
-  <img src="../docs/wordmark-light.svg" width="320" alt="REA-math">
+  <img src="../docs/wordmark-light.svg" width="240" alt="REA-math">
 </picture>
 
-**Lean 4 증명에 담긴 수학적 발상을 역공학합니다.**
+**Lean이 증명합니다. REA-math가 이유를 설명합니다.**
 
-전체 전략을 복원하고, 단순한 대안이 실패하는 이유와 각 추론의 Lean 근거를 추적합니다.
+Lean은 6174가 다시 6174가 된다는 걸 확인합니다. 그런데 **8532**도 왜 한 번에 **6174**가 될까요?
 
-[발상 복원과 검토](../rea-math/references/motivated.md) · [영문 논문](../output/rh-0.2.3-auto/paper.md)
+[![Lean은 6174를 확인합니다. REA-math는 8532도 한 번에 6174가 되는 이유를 설명합니다. 양 끝의 차이는 6, 가운데 차이는 2입니다.](../docs/kaprekar-ko.svg)](https://foldablezombie.github.io/REA-math/ko/#kaprekar)
+
+숫자를 큰 순서로 놓고 거꾸로 쓴 수를 뺍니다. REA-math가 6174에서 거꾸로 찾아낸 조건은 두 가지입니다. 양 끝의 차이는 **6**, 가운데 두 자리의 차이는 **2**입니다.
+
+[**6174 체험하기 →**](https://foldablezombie.github.io/REA-math/ko/#kaprekar) · [자동 해설 읽기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [증명 근거 보기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 소스 **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**데모 직접 실행**](https://foldablezombie.github.io/REA-math/ko/) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
+[삼각형 색칠 문제](https://foldablezombie.github.io/REA-math/ko/#colour) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 [English](../README.md)　·　**한국어**　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
 
@@ -22,6 +26,10 @@
 </div>
 
 ## 수학적 발상을 복원하는 과정
+
+전체 전략을 복원하고, 단순한 대안이 실패하는 이유와 각 추론의 Lean 근거를 추적합니다.
+
+[발상 복원과 검토](../rea-math/references/motivated.md) · [리만 가설 관련 영문 해설](../output/rh-0.2.3-auto/paper.md)
 
 테렌스 타오는 불변부분공간 문제를 다룬 [블로그](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)와 [해설 논문](https://arxiv.org/abs/2612.21477v2)에서 한 가지 질문을 던집니다. **완성된 증명을 보기 전이라면 어떻게 이런 구성을 떠올릴 수 있었을까요?**
 
@@ -57,7 +65,7 @@ $G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다.
 
 **그런데 왜 선의 반대쪽 꼭짓점이 어느 묶음에 속하는지에 따라 비교할 비트를 바꿨을까요?** 규칙을 하나씩 단순화해 보면 어떤 삼각형에서 문제가 생기는지 드러납니다.
 
-[![비트 비교를 켜고 Lean 근거를 펼친 뒤 해설 논문에서 언어를 바꾸는 실제 화면](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ko/)
+[![비트 비교를 켜고 Lean 근거를 펼친 뒤 해설 논문에서 언어를 바꾸는 실제 화면](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ko/#colour)
 
 삼각형 220개 중 단색 삼각형이 **40 → 12 → 0개**로 줄어듭니다. 최하위 비트만 비교하면 (0, 2, 8)이 남습니다. 상대 블록에 따라 비트를 선택하면 나머지 12개까지 사라집니다.
 

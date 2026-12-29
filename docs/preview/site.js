@@ -20,6 +20,7 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 const rh=require('./rh');
 const landau=require('./landau');
+const kaprekar=require('./kaprekar');
 const gallery=fs.readFileSync(path.join(__dirname,'gallery.html'),'utf8');
 const studio='node rea-math/scripts/studio.js';
 const check='python3 benchmarks/recovery/check.py';
@@ -121,7 +122,7 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${tag(l)}" href="${base+dir(
 <meta property="og:image" content="${image}">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="${isDemo?escape(title):'REA-math · Lean 4 · 40 → 12 → 0'}">
+<meta property="og:image:alt" content="${isDemo?escape(title):escape(kaprekar.copy[k].alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escape(title)}">
 <meta name="twitter:description" content="${escape(description)}">
@@ -130,7 +131,9 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${tag(l)}" href="${base+dir(
 <link rel="icon" href="${root}mark.svg">
 <link rel="stylesheet" href="${root}style.css?v=${version}">
 ${isDemo?`<link rel="stylesheet" href="${root}landau.css">
-`:''}${slug?'':`<script src="${root}colour.js" defer></script>`}
+`:''}${slug?'':`<link rel="stylesheet" href="${root}kaprekar.css">
+<script src="${root}kaprekar-demo.js" defer></script>
+<script src="${root}colour.js" defer></script>`}
 <script src="${root}gallery.js" defer></script>
 </head>`;
 }
@@ -166,7 +169,7 @@ function publish(write,result,excerpts){
 <a href="${github}">GitHub ↗</a>
 <select id="lang" aria-label="${t.language}">${languages.map(l=>`<option value="${l}" lang="${tag(l)}"${k===l?' selected':''}>${names[l]}</option>`).join('')}</select>
 </nav></header>
-<main><div class="hero">${isDemo?`<div class="tag">${study.tag}</div>`:''}<h1>${escape(heading)}</h1><p>${escape(summary)}</p></div>
+<main>${!slug?kaprekar.feature(k,root):`<div class="hero">${isDemo?`<div class="tag">${study.tag}</div>`:''}<h1>${escape(heading)}</h1><p>${escape(summary)}</p></div>`}
 ${body}
 <footer>${isDemo?`<b>${study.scope}</b><p>${study.note}</p><a href="${root}${rh.prefix}report.html" hreflang="en">${rh.copy[k].report} →</a>`:`<b>${t.scope}</b><p>${t.note}</p><a href="${github}/blob/v0.2.3/output/i18n-test/verification.json">${t.record} ↗</a>`}
 <div class="links">${nav}</div>
@@ -180,7 +183,7 @@ ${body}
       urls.push(base+route);
     }
   }
-  for(const proof of ['palette','chain'])for(const file of ['paper','report'])urls.push(base+proof+'/'+file+'.html');
+  for(const proof of ['kaprekar','palette','chain'])for(const file of ['paper','report'])urls.push(base+proof+'/'+file+'.html');
   for(const file of ['report','paper','comparison'])urls.push(base+rh.prefix+file+'.html');
   write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -195,6 +198,9 @@ ${urls.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')}
 ${t.explanation}
 
 ## Start here
+
+- [Kaprekar’s constant 6174](${base}#kaprekar) — Which four digits produce 6174 in one subtraction?
+- [Automatic explanation](${base}kaprekar/paper.html) and [Lean evidence](${base}kaprekar/report.html) for PalomarKaprekar.kaprekar_ten_6174.
 
 - [Guide and FAQ](${base}guide/): Local Studio, supported providers and verification scope.
 - [Source and installation](${github}): Codex, Claude Code and Gemini CLI.
@@ -254,6 +260,10 @@ ${landau.copy.en.integral}
 ${landau.copy.en.example}
 
 ${landau.copy.en.note}
+
+## Why 6174 is a fixed point
+
+Sort four decimal digits as a ≥ b ≥ c ≥ d, preserving leading zeros. One step gives 999(a − d) + 90(b − c). It gives 6174 exactly when a − d = 6 and b − c = 2. Both 7641 − 1467 and 8532 − 2358 give 6174. The Lean theorem checks K(6174) = 6174. Convergence from other inputs is a separate question.
 
 ## Triangle colouring
 

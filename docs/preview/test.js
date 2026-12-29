@@ -18,6 +18,28 @@ async function test(){
         if(await page.inputValue('#lang')!==k)await page.selectOption('#lang',k);
         await page.waitForURL(new URL(k==='en'?'./':k+'/',root).href);
         await fit();
+        const result = page.locator('#k-value');
+        assert.equal(await result.textContent(),'6174');
+        assert.equal(await page.textContent('#k-outer'),'8 − 2 = 6');
+        assert.equal(await page.textContent('#k-inner'),'5 − 3 = 2');
+        const seed = page.locator('#k-seed');
+        await seed.fill('12a3');
+        await page.click('#k-form button');
+        assert.equal(await seed.getAttribute('aria-invalid'),'true');
+        for (const [input,difference,answer] of [
+          ['6174','7641 − 1467','6174'],['3524','5432 − 2345','3087'],
+          ['0014','4100 − 0014','4086'],['1111','1111 − 1111','0000'],
+          ['８５３２','8532 − 2358','6174']
+        ]) {
+          await seed.fill(input);
+          await seed.press('Enter');
+          assert.equal(await seed.getAttribute('aria-invalid'),null);
+          assert.equal(await page.textContent('#k-sub'),difference);
+          assert.equal(await result.textContent(),answer);
+        }
+        await page.click('#kaprekar summary');
+        assert.match(await page.innerText('#kaprekar details'),/999x \+ 90y/);
+        await fit();
         assert.equal(await page.locator('#grid i').count(),220);
         await page.click('#off');
         assert.equal(await page.locator('#grid .bad').count(),40);

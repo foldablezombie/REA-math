@@ -2,18 +2,22 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg">
-  <img src="docs/wordmark-light.svg" width="320" alt="REA-math">
+  <img src="docs/wordmark-light.svg" width="240" alt="REA-math">
 </picture>
 
-**Reverse-engineer the mathematics behind Lean 4 proofs.**
+**Lean proves it. REA-math explains why.**
 
-REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a possible strategy, test simpler alternatives and trace the natural language explanation to Lean.
+Lean checks that 6174 returns to itself. Why does **8532** also give **6174** in one step?
 
-[Motivated reconstruction](rea-math/references/motivated.md) · [English paper](output/rh-0.2.3-auto/paper.md)
+[![Lean checks 6174. REA-math explains why 8532 also gives 6174 in one step. The outer digits differ by 6 and the inner digits by 2.](docs/kaprekar-en.svg)](https://foldablezombie.github.io/REA-math/#kaprekar)
+
+Sort the digits high to low and subtract the reverse. REA-math finds the rule for 6174. The outer digits must differ by **6** and the inner digits by **2**.
+
+[**Try 6174 →**](https://foldablezombie.github.io/REA-math/#kaprekar) · [Read the explanation](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [View evidence](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · Source **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**Try the live demo**](https://foldablezombie.github.io/REA-math/) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
+[Triangle puzzle](https://foldablezombie.github.io/REA-math/#colour) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 **English**　·　[한국어](i18n/README_ko.md)　·　[日本語](i18n/README_ja.md)　·　[简体中文](i18n/README_zh.md)
 
@@ -22,6 +26,10 @@ REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a poss
 </div>
 
 ## How a reconstruction is built
+
+REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a possible strategy, test simpler alternatives and trace the natural language explanation to Lean.
+
+[Motivated reconstruction](rea-math/references/motivated.md) · [Riemann hypothesis paper](output/rh-0.2.3-auto/paper.md)
 
 In his [blog](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/) and [expository paper](https://arxiv.org/abs/2612.21477v2) on the invariant subspace problem, Terence Tao asks how someone might have found the construction in the first place. REA-math applies that question to Lean proofs. It uses [REA](https://github.com/morluto/rea) to work backwards from a finished proof to the choices that make it work.
 
@@ -53,7 +61,7 @@ Why choose this parameter? What fails if we try a simpler construction? REA-math
 
 Divide 12 vertices into three blocks of four. Can we colour every edge with one of three colours so that no triangle has all three edges the same colour? Lean checks all 220 triangles. **Why does the proof choose a different bit to compare depending on the opposite block?** We simplify the rule and see which triangles turn a single colour.
 
-[![Switch the bit comparison on, inspect the Lean evidence, then open the article and change languages](docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/)
+[![Switch the bit comparison on, inspect the Lean evidence, then open the article and change languages](docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/#colour)
 
 **40 → 12 → 0** monochromatic triangles out of 220. Comparing the low bit fixes some failures but leaves (0, 2, 8). Choosing the bit by the opposite block eliminates the remaining twelve.
 

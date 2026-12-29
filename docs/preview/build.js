@@ -29,7 +29,7 @@ const license=fs.readFileSync(path.join(root,'LICENSE'));
 if(!license.equals(fs.readFileSync(path.join(root,'rea-math','LICENSE'))))throw Error('Standalone license differs from root LICENSE');
 write('license.txt',license);
 write('.nojekyll','');
-for(const file of ['gallery.js','style.css','colour.js','social.png','landau.css','landau.png'])write(file,fs.readFileSync(path.join(__dirname,file)));
+for(const file of ['kaprekar.css','kaprekar-demo.js','gallery.js','style.css','colour.js','social.png','landau.css','landau.png'])write(file,fs.readFileSync(path.join(__dirname,file)));
 for(const [file,src] of Object.entries({'mark.svg':'app/mark.svg','studio.html':'REA-math.html','ledger.html':'ledger.html'})){
   write(file,fs.readFileSync(path.join(root,'rea-math',src)));
 }
@@ -43,5 +43,15 @@ for(const name of ['palette','chain']){
     if(crypto.createHash('sha256').update(bytes).digest('hex')!==audit[key])throw Error(file);
     write(name+'/'+file,bytes);
   }
+}
+// Publish the two audited articles and the source attribution.
+write('kaprekar/LICENSE.txt',fs.readFileSync(path.join(__dirname,'kaprekar/LICENSE')));
+const kaprekar = require('./kaprekar/audit.json');
+if (kaprekar.target !== 'PalomarKaprekar.kaprekar_ten_6174') throw Error('Wrong Kaprekar example');
+for (const [file,key] of [['paper.html','paper'],['report.html','page']]) {
+  const html = fs.readFileSync(path.join(__dirname,'kaprekar',file));
+  if (crypto.createHash('sha256').update(html).digest('hex') !== kaprekar[key])
+    throw Error('Kaprekar publication differs from its audit: '+file);
+  write('kaprekar/'+file,html);
 }
 console.log(dest);

@@ -2,6 +2,10 @@
 
 [Open the gallery](https://foldablezombie.github.io/REA-math/) · [Project README](../../README.md)
 
+[6174 one-step demo](https://foldablezombie.github.io/REA-math/#kaprekar) · [English explanation](kaprekar/paper.html) · [Evidence report](kaprekar/report.html) · [Proof index](kaprekar/PROOF.md) · [Audit](kaprekar/audit.json)
+
+The homepage illustrates one subtraction on four decimal digits. The REA-math 0.2.5 article derives the two gaps from the [fixed-point theorem and its definitions](https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L34-L58). The 8532 example is an editorial application. The interactive calculation runs locally. The build checks the two HTML digests against the saved audit. This record does not certify the English explanation or run the Lean kernel.
+
 [Interactive Riemann hypothesis demo](https://foldablezombie.github.io/REA-math/riemann-hypothesis/demo/) · [Riemann hypothesis report](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [English paper](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [Comparison of three editions](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
 
 The interactive demo illustrates the sign hypothesis in `IsPolar.landau` with six exponential examples. All four languages have their own demo. The build renders each graph and its exact test results in HTML. Radio buttons select the examples even without JavaScript.
@@ -60,3 +64,5 @@ node docs/preview/check-rh.js
 ```
 
 This checks English defaults, language selection and navigation across both proofs, the three counts, all three Tao comparisons, the benchmark, page widths at 320, 390 and 1280 pixels, and byte equality with the saved report and article files.
+
+Regenerate the four localized README diagrams with `node docs/preview/kaprekar-art.js`. Use `--check` to detect stale SVGs. Refresh the social image with `node docs/preview/social.js` after changing the English diagram.

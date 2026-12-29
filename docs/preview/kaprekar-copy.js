@@ -1,0 +1,67 @@
+'use strict';
+module.exports = {
+  en: {
+    slogan: ['Lean proves it.', 'REA-math explains why.'],
+    summary: 'REA-math turns Lean 4 proofs into mathematical explanations you can trace back to the code.',
+    input: 'Lean 4 proof', output: 'REA-math explanation',
+    question: 'Which numbers give 6174 in one step?',
+    rule: 'Sort the digits high to low, then subtract the reverse. Look for a gap of 6 outside and 2 inside.',
+    lead: 'Lean checks that 6174 returns to itself. REA-math works backwards from 6174 to find the two digit gaps that make it happen.',
+    outer: 'Outer gap', inner: 'Inner gap',
+    label: 'Try four digits', run: 'Try it', error: 'Enter exactly four digits. Leading zeros are allowed.',
+    yes: 'Both gaps match.', no: 'Try a gap of 6 outside and 2 inside.', same: 'Identical digits give 0000.',
+    why: 'Where do 6 and 2 come from?',
+    reason: 'Reversing the digits swaps thousands with units and hundreds with tens. For outer and inner gaps x and y, the difference is 999x + 90y. Set this to 6174 and divide by 9 to get 111x + 10y = 686. The last digit forces x = 6. Substitution gives y = 2.',
+    scope: 'This demo tests one subtraction. The report explains the fixed point. The browser does not run Lean.',
+    article: 'Read the explanation', report: 'View evidence',
+    alt: 'Lean checks 6174. REA-math explains why 8532 also gives 6174 in one step. The outer digits differ by 6 and the inner digits by 2.'
+  },
+  ko: {
+    slogan: ['Lean이 증명합니다.', 'REA-math가 이유를 설명합니다.'],
+    summary: 'REA-math는 Lean 4 증명의 핵심 발상을 풀어 쓰고, 그 근거가 되는 코드를 보여 줍니다.',
+    input: 'Lean 4 증명', output: 'REA-math 해설',
+    question: '어떤 수가 한 번에 6174가 될까요?',
+    rule: '숫자를 큰 순서로 놓고 거꾸로 쓴 수를 빼세요. 양 끝의 차이가 6, 가운데 차이가 2이면 됩니다.',
+    lead: 'Lean은 6174가 다시 6174가 됨을 확인합니다. REA-math는 결과에서 거꾸로 출발해 어떤 자리의 차이가 답을 결정하는지 보여 줍니다.',
+    outer: '양 끝의 차이', inner: '가운데 차이',
+    label: '네 자리 수 입력', run: '계산하기', error: '숫자 네 자리를 입력하세요. 0으로 시작해도 됩니다.',
+    yes: '두 조건이 모두 맞습니다.', no: '양 끝의 차이를 6, 가운데 차이를 2로 맞춰 보세요.', same: '네 자리가 모두 같으면 0000이 됩니다.',
+    why: '왜 하필 6과 2일까요?',
+    reason: '숫자를 뒤집으면 천의 자리와 일의 자리, 백의 자리와 십의 자리가 맞바뀝니다. 양 끝과 가운데의 차이를 x, y라 하면 뺄셈 결과는 999x + 90y입니다. 결과가 6174일 때 양변을 9로 나누면 111x + 10y = 686입니다. 일의 자리를 비교하면 x = 6이고, 이를 대입하면 y = 2입니다.',
+    scope: '이 예시는 뺄셈 한 번을 보여 줍니다. 보고서는 6174가 고정점인 이유를 다룹니다. 브라우저에서 Lean을 실행하지 않습니다.',
+    article: '자동 해설 읽기', report: '증명 근거 보기',
+    alt: 'Lean은 6174를 확인합니다. REA-math는 8532도 한 번에 6174가 되는 이유를 설명합니다. 양 끝의 차이는 6, 가운데 차이는 2입니다.'
+  },
+  ja: {
+    slogan: ['Lean が証明し、', 'REA-math が理由を解説します。'],
+    summary: 'REA-math は Lean 4 の証明にある数学的な発想を解説し、根拠となるコードを示します。',
+    input: 'Lean 4 の証明', output: 'REA-math の解説',
+    question: 'どの数が 1 回で 6174 になる？',
+    rule: '数字を大きい順に並べ、逆順の数を引きます。両端の差が 6、中央の差が 2 なら 6174 になります。',
+    lead: 'Lean は 6174 が再び 6174 になることを確かめます。REA-math はそこから逆算し、同じ結果になる数の条件を導きます。',
+    outer: '両端の差', inner: '中央の差',
+    label: '4 桁の数を入力', run: '計算する', error: '数字を 4 桁入力してください。先頭の 0 も使えます。',
+    yes: '両方の条件を満たします。', no: '両端の差を 6、中央の差を 2 にしてみましょう。', same: '全桁が同じなら 0000 になります。',
+    why: 'なぜ 6 と 2 なのか？',
+    reason: '桁を逆順にすると千の位と一の位、百の位と十の位が入れ替わります。両端と中央の差を x、y とすれば結果は 999x + 90y です。これが 6174 なら、9 で割ると 111x + 10y = 686。一の位から x = 6 とわかり、代入すると y = 2 です。',
+    scope: 'ここでは引き算を 1 回だけ行います。レポートでは 6174 が不動点である理由を説明します。ブラウザで Lean は実行しません。',
+    article: '自動解説を読む', report: '根拠を見る',
+    alt: 'Lean が確かめた 6174 に、なぜ 8532 からも 1 回で到達できるのか。両端の差は 6、中央の差は 2 です。'
+  },
+  zh: {
+    slogan: ['Lean 给出证明，', 'REA-math 解释原因。'],
+    summary: 'REA-math 把 Lean 4 证明背后的数学思路讲清楚，并标出每一步对应的代码。',
+    input: 'Lean 4 证明', output: 'REA-math 解析',
+    question: '哪些数只需一步就能得到 6174？',
+    rule: '将四个数字从大到小排列，再减去倒序排列的数。首尾相差 6、中间相差 2，就能得到 6174。',
+    lead: 'Lean 验证了 6174 经过一次运算仍是 6174。REA-math 从结果反推，找出所有能得到相同答案的输入。',
+    outer: '首尾之差', inner: '中间之差',
+    label: '输入四位数字', run: '计算', error: '请输入四位数字，可以用 0 开头。',
+    yes: '两个条件都满足。', no: '试着让首尾相差 6，中间相差 2。', same: '四位数字相同时，结果是 0000。',
+    why: '为什么是 6 和 2？',
+    reason: '反转数字时，千位与个位互换，百位与十位互换。设首尾之差为 x，中间之差为 y，则相减得到 999x + 90y。若结果为 6174，两边除以 9 得 111x + 10y = 686。比较个位可知 x = 6，代入得 y = 2。',
+    scope: '此处只演示一次减法。报告解释了为何 6174 是不动点。浏览器不会运行 Lean。',
+    article: '阅读自动解析', report: '查看证明依据',
+    alt: 'Lean 验证了 6174。REA-math 解释为何 8532 也能一步得到 6174。首尾相差 6，中间相差 2。'
+  }
+};

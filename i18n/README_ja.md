@@ -2,18 +2,22 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
-  <img src="../docs/wordmark-light.svg" width="320" alt="REA-math">
+  <img src="../docs/wordmark-light.svg" width="240" alt="REA-math">
 </picture>
 
-**Lean 4 証明から数学的な発想を逆解析します。**
+**Lean が証明し、REA-math が理由を解説します。**
 
-方針を復元し、単純な代案が失敗する理由と各推論の Lean 上の根拠を追います。
+Lean は 6174 が再び 6174 になることを確かめます。では、なぜ **8532** からも一度で **6174** になるのでしょうか？
 
-[着想の復元と検討](../rea-math/references/motivated.md) · [英語の論文](../output/rh-0.2.3-auto/paper.md)
+[![Lean が確かめた 6174 に、なぜ 8532 からも 1 回で到達できるのか。両端の差は 6、中央の差は 2 です。](../docs/kaprekar-ja.svg)](https://foldablezombie.github.io/REA-math/ja/#kaprekar)
+
+数字を大きい順に並べ、逆順の数を引きます。REA-math が 6174 から逆算した条件は、両端の差が **6**、中央の差が **2** になることです。
+
+[**6174 を試す →**](https://foldablezombie.github.io/REA-math/ja/#kaprekar) · [自動解説を読む (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [根拠を見る (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · ソース **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**デモを試す**](https://foldablezombie.github.io/REA-math/ja/) · [**タオと比較**](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/) · [使い方とよくある質問](https://foldablezombie.github.io/REA-math/ja/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ja/benchmarks/) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
+[三角形の塗り分け](https://foldablezombie.github.io/REA-math/ja/#colour) · [**タオと比較**](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/) · [使い方とよくある質問](https://foldablezombie.github.io/REA-math/ja/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ja/benchmarks/) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　**日本語**　·　[简体中文](README_zh.md)
 
@@ -22,6 +26,10 @@
 </div>
 
 ## 数学的な着想を復元する仕組み
+
+方針を復元し、単純な代案が失敗する理由と各推論の Lean 上の根拠を追います。
+
+[着想の復元と検討](../rea-math/references/motivated.md) · [リーマン予想に関する解説（英語）](../output/rh-0.2.3-auto/paper.md)
 
 不変部分空間問題を扱った[テレンス・タオのブログ](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)と[解説論文](https://arxiv.org/abs/2612.21477v2)では、最初から問題に取り組んだとき、どうすればこの構成を思いつけるかを問います。REA-math はこの問いを Lean の証明に当てはめ、[REA](https://github.com/morluto/rea) の方法で完成した証明から構成の規則をたどります。
 
@@ -53,7 +61,7 @@ $$
 
 12 個の頂点を 4 個ずつ 3 組に分けます。すべての頂点対を辺で結び、3 辺が同じ色の三角形が一つもできないように 3 色で塗れるでしょうか。Lean は 220 個の三角形をすべて調べます。**なぜ相手の組に応じて比較するビットを変えるのでしょうか。** 規則を単純にすると、どの三角形で失敗するかが見えてきます。
 
-[![ビット比較を有効にし、Lean の根拠を展開して解説論文の言語を切り替える画面](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ja/)
+[![ビット比較を有効にし、Lean の根拠を展開して解説論文の言語を切り替える画面](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ja/#colour)
 
 220 個の三角形のうち単色は **40 → 12 → 0 個**。最下位ビットだけでは (0, 2, 8) が残ります。相手のブロックによってビットを選ぶと残りの 12 個も消えます。
 

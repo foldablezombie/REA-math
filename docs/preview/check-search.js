@@ -14,9 +14,10 @@ async function check(){
       assert.equal(r.status(),200,path);
       return r.text();
     };
+    assert.match(await get('kaprekar/LICENSE.txt'),/Rustem Galyavin/);
     const xml=await get('sitemap.xml');
     const urls=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
-    assert.equal(urls.size,27);
+    assert.equal(urls.size,29);
     const titles=new Set();
     for(const url of urls){
       assert(url.startsWith(base));
@@ -48,10 +49,13 @@ async function check(){
         if(new URL(link).origin!==new URL(root).origin)continue;
         const path=link.split(/[?#]/)[0];
         assert(path.startsWith(root),link);
-        assert(urls.has(base+path.slice(root.length))||[root+'studio.html',root+'llms.txt',root+'license.txt'].includes(path),link);
+        assert(urls.has(base+path.slice(root.length))||[root+'studio.html',root+'llms.txt',root+'license.txt',root+'kaprekar/LICENSE.txt'].includes(path),link);
       }
       if(await page.locator('#grid').count()){
         assert.equal(await page.locator('#records tr').count(),3);
+        assert.equal(await page.textContent('#k-value'),'6174');
+        assert.equal(await page.textContent('#k-sub'),'8532 − 2358');
+        assert.equal(await page.locator('#k-form').isVisible(),false);
         assert((await page.innerText('body')).includes('40 → 12 → 0'));
       }
     }
@@ -61,7 +65,7 @@ async function check(){
     const js=await browser.newPage();
     await js.goto(root+'?lang=ko#tao');
     await js.waitForURL(root+'ko/#tao');
-    console.log('27 sitemap URLs, 20 static documents, language links, metadata, text indexes and legacy URL OK');
+    console.log('29 sitemap URLs, 20 static documents, language links, metadata, text indexes and legacy URL OK');
   }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1});
