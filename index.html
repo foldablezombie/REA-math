@@ -1,42 +1,62 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore Lean 4 proofs with REA-math. Inspect the mathematical idea, the original declarations and the limits of each reconstruction.">
-<title>Proof gallery · REA-math</title>
+<title>Lean 4 proof explainer and mathematical decompiler | REA-math</title>
+<meta name="description" content="REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Lean 4 proof explainer and mathematical decompiler | REA-math">
+<meta property="og:description" content="REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations.">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lean 4 proof explainer and mathematical decompiler | REA-math">
+<meta name="twitter:description" content="REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations.">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/#page","url":"https://foldablezombie.github.io/REA-math/","name":"Lean 4 proof explainer and mathematical decompiler | REA-math","description":"REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations.","inLanguage":"en","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script src="colour.js" defer></script>
-<script src="cases.js" defer></script>
-<script src="excerpts.js" defer></script>
-<script src="results.js" defer></script>
 <script src="gallery.js" defer></script>
 </head>
-<body>
-<header><nav>
+<body><header><nav>
 <a class="brand" href="./"><img width="32" height="32" src="mark.svg" alt="">REA-math</a>
-<a data-page="studio.html" href="studio.html" data-t="workspace">Workspace</a>
+<a href="./guide/">Guide</a>
+<a data-page="studio.html" href="studio.html?lang=en">Workspace</a>
 <a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
-<select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
+<select id="lang" aria-label="Language"><option value="en" lang="en" selected>English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
 </nav></header>
-<main>
-<section>
+<main><div class="hero"><h1>How does a Lean 4 proof work?</h1><p>REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations.</p></div>
+<section id="colour">
 <div class="intro">
 <div class="tag" data-t="first">01 / Combinatorics</div>
-<h1 data-t="title">Why change the bit?</h1>
+<h2 data-t="title">Why change the bit?</h2>
 <p data-t="lead">Colour every edge between 12 vertices using three colours. Can any triangle have all three edges the same colour?</p>
 <pre><span>theorem</span> no_monochromatic :
   violations true = [] := <span>by</span> decide +kernel</pre>
-<p data-t="why">Compare three rules for colouring the edges.</p>
+<p class="outcome">Monochromatic triangles &nbsp; <b>40 → 12 → 0</b></p>
+<p data-t="why">Compare three rules. The middle one is our experiment. Only the first and last are switches in the Lean file.</p>
 <div class="links">
-<a class="primary" data-page="palette/report.html" href="palette/report.html" data-t="report">Open report →</a>
-<a data-page="palette/paper.html" href="palette/paper.html" data-t="paper">Read article</a>
+<a class="primary" data-page="palette/report.html" href="palette/report.html?lang=en" data-t="report">Open report →</a>
+<a data-page="palette/paper.html" href="palette/paper.html?lang=en" data-t="paper">Read article</a>
 <a data-source="palette" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Lean ↗</a>
 </div>
 </div>
 <figure>
-<div class="bar"><div role="group" aria-label="A / B / C"><button id="off"></button><button id="low"></button><button id="on"></button></div></div>
+<script type="application/json" id="rules">{"modes":["No test","Low bit","By block"],"reasons":["All three edges have colour 1. Each orange dot marks one failure.","0 and 2 are both even. The low bit cannot separate them, so all three edges have colour 2.","Against block 2, compare the next bit. It separates 0 from 2 and changes edge 2–8 to colour 0."]}</script>
+<div class="bar"><div role="group" aria-label="A / B / C"><button id="off">No test</button><button id="low">Low bit</button><button id="on">By block</button></div></div>
 <svg viewBox="0 0 410 202" role="img" aria-labelledby="triangle">
 <title id="triangle">Triangle 0, 1, 4</title>
 <g fill="none" stroke-width="5" stroke-linecap="round">
@@ -48,45 +68,66 @@
 </svg>
 <div aria-live="polite"><div class="score"><span data-t="count">Monochromatic triangles</span><b><strong id="count">40</strong> / 220</b></div>
 <div id="grid" aria-hidden="true"></div>
-<figcaption id="reason"></figcaption></div>
+<figcaption id="reason">All three edges have colour 1. Each orange dot marks one failure.</figcaption></div>
 </figure>
 </section>
 <section class="wide" id="tao">
-<div class="tag" id="field"></div>
-<h2 id="compare"></h2>
-<p id="about"></p>
-<div class="switch" role="group" aria-label="Q2 / Q3 / Q5"><button></button><button></button><button></button></div>
-<div aria-live="polite">
-<h3 id="question"></h3>
-<div class="cards" id="readings"></div>
-<p id="verdict"></p>
-</div></section>
+<div class="tag" id="field">Invariant subspaces</div>
+<h2 id="compare">Where does the draft fall short of Tao?</h2>
+<p id="about">Anthropic’s Lean proof, stripped of comments, and Terence Tao’s exposition address the same construction. These are editorial summaries. The archived REA 8 draft predates the Tao-informed revision.</p>
+<div class="switch" role="group" aria-label="Q2 / Q3 / Q5"><button aria-pressed="true">01 · Choice</button><button aria-pressed="false">02 · Perturbation</button><button aria-pressed="false">03 · Uniformity</button></div>
+<div id="comparison" aria-live="polite"><h3>Why a shift?</h3><div class="cards readings" id="readings"><article><b>Lean source</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>Literal reading</b><p>One vector generates the block under polynomials. Its annihilator is generated by Xᵈ.</p></article>
+<article><b>REA draft</b><p>The three-coordinate model rejects cyclic feedback. A one-way chain preserves nilpotence and transmits a signal.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>Tao’s explanation</b><p>A diagonal matrix with distinct entries needs overlapping supports. A right shift can reach a later coordinate. In dimension d the examples have 2ᵈ versus d+1 invariant subspaces.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">Partial · The draft tests the chain but misses this comparison.</p></div><template id="reading-0"><h3>Why a shift?</h3><div class="cards readings" id="readings"><article><b>Lean source</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>Literal reading</b><p>One vector generates the block under polynomials. Its annihilator is generated by Xᵈ.</p></article>
+<article><b>REA draft</b><p>The three-coordinate model rejects cyclic feedback. A one-way chain preserves nilpotence and transmits a signal.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>Tao’s explanation</b><p>A diagonal matrix with distinct entries needs overlapping supports. A right shift can reach a later coordinate. In dimension d the examples have 2ᵈ versus d+1 invariant subspaces.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">Partial · The draft tests the chain but misses this comparison.</p></template><template id="reading-1"><h3>What can a tiny change buy?</h3><div class="cards readings" id="readings"><article><b>Lean source</b><code>exists_S</code><small>∃ R : Pw d K →L[ℂ] Pw d K, ∀ ε : ℂ, ε ≠ 0 →
+IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε • yOp T u η := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Setup.lean#L427-L430">Lemma2Setup.lean ↗</a></article>
+<article><b>Literal reading</b><p>A suitable R turns copies of a block into a longer block for every nonzero ε.</p></article>
+<article><b>REA draft</b><p>Small links join the copies. Later errors have to preserve the positive lower bounds already earned.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L51-L57">8.0 · 한국어 ↗</a></article>
+<article><b>Tao’s explanation</b><p>With a minimal polynomial, old reach has a lower stability bound. Yet for T = I + εE₂₁, (T − I)/ε connects e₁ to e₂ with norm one for any ε ≠ 0. Reach jumps from 0 to 1.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=9">§7 · pp. 9–10 ↗</a></article></div>
+<p class="verdict">Partial · The draft lacks the contrast between retaining old reach and gaining new reach.</p></template><template id="reading-2"><h3>Why can one bound serve many pairs?</h3><div class="cards readings" id="readings"><article><b>Lean source</b><code>reach_of_qual</code><small>∃ μ : ℝ, 0 &lt; μ ∧ ∀ ξ η : E, ‖ξ‖ ≤ 2 → ‖η‖ ≤ 2 → 1 / 2 ≤ ‖Pm ξ‖ → 1 / 2 ≤ ‖Pp η‖ →
+∃ S ∈ I1 T, μ ≤ (⟪η, S ξ⟫_ℂ).re := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Reach.lean#L86-L96">Lemma2Reach.lean ↗</a></article>
+<article><b>Literal reading</b><p>There is one positive μ for all eligible pairs. The witness S can depend on the pair.</p></article>
+<article><b>REA draft</b><p>Normalize each witness and adjust its phase. Compactness of the allowed pairs turns local estimates into one positive bound.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L113-L125">8.0 · 한국어 ↗</a></article>
+<article><b>Tao’s explanation</b><p>Corollary 8.4 uses continuity on a compact set in a fixed finite block. Bounds on both norms and lower bounds on the endpoint projections keep the set compact.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=12">8.4 · p. 12 ↗</a></article></div>
+<p class="verdict">Shared idea · The witnesses and exact hypotheses differ.</p></template>
+<div class="links"><a href="invariant-subspace-problem/">Read all three comparisons →</a></div></section>
 <section>
 <div class="intro">
-<div class="tag" data-t="second">02 / Order theory</div>
+<div class="tag" data-t="second">03 / Order theory</div>
 <h2 data-t="chain">Which inequality is missing?</h2>
 <p data-t="middle">To reach d using c ≤ d, the first comparison must end at c. An intermediate lemma turns a ≤ b and b ≤ c into exactly the missing premise.</p>
 <div class="links">
-<a class="primary" data-page="chain/report.html" href="chain/report.html" data-t="report">Open report →</a>
-<a data-page="chain/paper.html" href="chain/paper.html" data-t="paper">Read article</a>
+<a class="primary" data-page="chain/report.html" href="chain/report.html?lang=en" data-t="report">Open report →</a>
+<a data-page="chain/paper.html" href="chain/paper.html?lang=en" data-t="paper">Read article</a>
 <a data-source="chain" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/examples/order/Example.lean">Lean ↗</a>
 </div>
 </div>
 <div class="equation"><div>a ≤ b　 b ≤ c</div><div><b>a ≤ c</b>　 c ≤ d</div><div>a ≤ d</div></div>
 </section>
 <section id="ramsey">
-<div><div class="tag">04 / Erdős 183</div><h2 id="limit"></h2><p id="growth"></p>
-<div class="links"><a href="https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040">Lean ↗</a><a id="archive" href="https://github.com/foldablezombie/REA-math/blob/main/output/ramsey/rea/paper.md#L885-L924"></a></div></div>
+<div><div class="tag">04 / Erdős 183</div><h2 id="limit">How do sparse bounds cover all colour counts?</h2><p id="growth">Fix a target B and choose M ≥ 3 with M ≥ B e³⁸. For every k ≥ K(M), bracket k between K(H) and K(H+1). Monotonicity forces H ≥ M, so R(k)¹ᐟᵏ ≥ H/e³⁸ ≥ B.</p>
+<div class="links"><a href="https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040">Lean ↗</a><a id="archive" href="https://github.com/foldablezombie/REA-math/blob/main/output/ramsey/rea/paper.md#L885-L924">Archive · Korean</a></div></div>
 <div class="equation"><div>K(H) ≤ k &lt; K(H+1)</div><div>H ≥ M</div><div>R(k)<sup>1/k</sup> ≥ H/e<sup>38</sup> ≥ B</div></div>
 </section>
-<section class="wide" id="bench">
-<div class="tag">REA-math Bench / 01</div><h2 id="what"></h2>
-<p id="history"></p><div id="scores" class="cards"></div>
-<p id="current"></p><div id="records"></div>
-<div class="links"><a class="primary" id="protocol" href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery"></a>
-<a id="data" href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json"></a></div></section>
-<footer><b data-t="scope">Verification limits</b>
-<p data-t="note">These are saved analyses. The diagram recomputes the 220 triples in your browser. Neither analysis includes a new Lean kernel check. Both have open review items.</p>
-<a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json" data-t="record">Verification record ↗</a>
-</footer>
+<section class="wide" id="bench"><div class="tag">REA-math Bench / 01</div><h2>What did the checks establish?</h2>
+<p>Saved model judgments on eight questions about one proof. Questions 2 and 3 were partial in the draft. The revision used Tao. These scores cannot estimate general accuracy.</p><div id="scores" class="cards"><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-v8.json">Draft ↗<b>6 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-tao.json">Tao v2 ↗<b>8 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-edited.json">Edited with Tao ↗<b>8 / 8</b></a></div>
+<p>The two current books still have open issues. Anchor counts measure names in PROOF.md. The 660 triangle checks compare two implementations of three finite rules.</p><div id="records"><table><tr><th>Proof</th><th>Source paths</th><th>Index anchors</th><th>Open items</th></tr><tr><td>SmallPalette.no_monochromatic</td><td>5/5</td><td>5/5</td><td>2</td></tr><tr><td>Example.chain</td><td>3/3</td><td>2/2</td><td>1</td></tr></table></div>
+
+<div class="links"><a class="primary" href="benchmarks/">Benchmarks →</a>
+<a href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery">Run the benchmark ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json">Results ↗</a></div></section>
+
+<footer><b>Verification limits</b><p>Both saved analyses have open review items. The browser checks 220 triangles without running the Lean kernel.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">Verification record ↗</a>
+<div class="links"><a href="./guide/">Guide</a><a href="./benchmarks/">Benchmarks</a><a href="./invariant-subspace-problem/">The invariant subspace problem in Lean 4</a></div>
+<div class="links"><a lang="en" data-lang="en" href="./">English</a><a lang="ko" data-lang="ko" href="ko/">한국어</a><a lang="ja" data-lang="ja" href="ja/">日本語</a><a lang="zh-Hans" data-lang="zh" href="zh/">简体中文</a>
+<a href="llms.txt">llms.txt</a></div></footer>
 </main></body></html>

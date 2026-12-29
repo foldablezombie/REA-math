@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从 Lean 4 证明理解不变子空间问题 · Terence Tao | REA-math</title>
+<meta name="description" content="这里对照并概述去掉注释的 Anthropic Lean 证明与陶哲轩的解说。比较使用参考陶哲轩修改之前的 REA 8 初稿。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="从 Lean 4 证明理解不变子空间问题 · Terence Tao | REA-math">
+<meta property="og:description" content="这里对照并概述去掉注释的 Anthropic Lean 证明与陶哲轩的解说。比较使用参考陶哲轩修改之前的 REA 8 初稿。">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="从 Lean 4 证明理解不变子空间问题 · Terence Tao | REA-math">
+<meta name="twitter:description" content="这里对照并概述去掉注释的 Anthropic Lean 证明与陶哲轩的解说。比较使用参考陶哲轩修改之前的 REA 8 初稿。">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/#page","url":"https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/","name":"从 Lean 4 证明理解不变子空间问题 · Terence Tao | REA-math","description":"这里对照并概述去掉注释的 Anthropic Lean 证明与陶哲轩的解说。比较使用参考陶哲轩修改之前的 REA 8 初稿。","inLanguage":"zh-Hans","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math</a>
+<a href="../guide/">使用指南</a>
+<a data-page="studio.html" href="../../studio.html?lang=zh">工作区</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="语言"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans" selected>简体中文</option></select>
+</nav></header>
+<main><div class="hero"><h1>从 Lean 4 证明理解不变子空间问题</h1><p>这里对照并概述去掉注释的 Anthropic Lean 证明与陶哲轩的解说。比较使用参考陶哲轩修改之前的 REA 8 初稿。</p></div>
+<section class="wide" id="q2"><h2>为何选择移位？</h2><div class="cards readings"><article><b>Lean 源码</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>直译</b><p>一个向量在多项式作用下生成整个块，其零化理想由 Xᵈ 生成。</p></article>
+<article><b>REA 初稿</b><p>三坐标模型排除了循环反馈。单向链保留幂零性并传递信号。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>陶哲轩的解说</b><p>特征值互异的对角矩阵要求支集重叠，右移却能到达后面的坐标。在 d 维中，两例分别有 2ᵈ 和 d+1 个不变子空间。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">部分还原 · 检验了链，但遗漏了这组比较。</p></section><section class="wide" id="q3"><h2>微小扰动能带来什么？</h2><div class="cards readings"><article><b>Lean 源码</b><code>exists_S</code><small>∃ R : Pw d K →L[ℂ] Pw d K, ∀ ε : ℂ, ε ≠ 0 →
+IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε • yOp T u η := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Setup.lean#L427-L430">Lemma2Setup.lean ↗</a></article>
+<article><b>直译</b><p>选取适当的 R 后，任意非零 ε 都能把各副本连成更长的块。</p></article>
+<article><b>REA 初稿</b><p>用微小连接串起副本。后续误差不能破坏已有的正下界。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L51-L57">8.0 · 한국어 ↗</a></article>
+<article><b>陶哲轩的解说</b><p>若存在最小多项式，就能控制原有可达量的下降。但对 T = I + εE₂₁，只要 ε ≠ 0，(T − I)/ε 就能以范数 1 把 e₁ 送到 e₂。可达量从 0 跃升至 1。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=9">§7 · pp. 9–10 ↗</a></article></div>
+<p class="verdict">部分还原 · 未说明维持旧可达量与新可达量突增之间的对比。</p></section><section class="wide" id="q5"><h2>为什么很多向量对能共用一个下界？</h2><div class="cards readings"><article><b>Lean 源码</b><code>reach_of_qual</code><small>∃ μ : ℝ, 0 &lt; μ ∧ ∀ ξ η : E, ‖ξ‖ ≤ 2 → ‖η‖ ≤ 2 → 1 / 2 ≤ ‖Pm ξ‖ → 1 / 2 ≤ ‖Pp η‖ →
+∃ S ∈ I1 T, μ ≤ (⟪η, S ξ⟫_ℂ).re := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Reach.lean#L86-L96">Lemma2Reach.lean ↗</a></article>
+<article><b>直译</b><p>所有允许的向量对都有同一个正下界 μ。见证 S 可以随向量对变化。</p></article>
+<article><b>REA 初稿</b><p>将见证归一化并调整相位。利用允许向量对的紧性，将局部估计转化为一致的正下界。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L113-L125">8.0 · 한국어 ↗</a></article>
+<article><b>陶哲轩的解说</b><p>推论 8.4 在固定的有限块上使用连续性。两个范数的上界及两端投影的下界给出了紧集。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=12">8.4 · p. 12 ↗</a></article></div>
+<p class="verdict">共同思路 · 见证和具体假设有所不同。</p></section><div class="links"><a href="../benchmarks/">基准测试 →</a></div>
+<footer><b>验证范围</b><p>这里展示的是已保存的分析。浏览器会重新计算图中的 220 个三角形。两项分析均未重新运行 Lean 内核，仍有待审查的项目。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">验证记录 ↗</a>
+<div class="links"><a href="../">证明示例</a><a href="../guide/">使用指南</a><a href="../benchmarks/">基准测试</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../../invariant-subspace-problem/">English</a><a lang="ko" data-lang="ko" href="../../ko/invariant-subspace-problem/">한국어</a><a lang="ja" data-lang="ja" href="../../ja/invariant-subspace-problem/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../../zh/invariant-subspace-problem/">简体中文</a>
+<a href="../../llms.txt">llms.txt</a></div></footer>
+</main></body></html>

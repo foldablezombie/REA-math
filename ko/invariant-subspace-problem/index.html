@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean 4로 살펴보는 불변부분공간 문제 · Terence Tao | REA-math</title>
+<meta name="description" content="주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Lean 4로 살펴보는 불변부분공간 문제 · Terence Tao | REA-math">
+<meta property="og:description" content="주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lean 4로 살펴보는 불변부분공간 문제 · Terence Tao | REA-math">
+<meta name="twitter:description" content="주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/#page","url":"https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/","name":"Lean 4로 살펴보는 불변부분공간 문제 · Terence Tao | REA-math","description":"주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.","inLanguage":"ko","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math</a>
+<a href="../guide/">사용법</a>
+<a data-page="studio.html" href="../../studio.html?lang=ko">작업 공간</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="언어"><option value="en" lang="en">English</option><option value="ko" lang="ko" selected>한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
+</nav></header>
+<main><div class="hero"><h1>Lean 4로 살펴보는 불변부분공간 문제</h1><p>주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.</p></div>
+<section class="wide" id="q2"><h2>왜 이동 연산자인가?</h2><div class="cards readings"><article><b>Lean 원문</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>직역</b><p>한 벡터에 다항식을 작용시켜 블록 전체를 생성한다. 이 벡터를 소멸시키는 다항식은 Xᵈ의 배수다.</p></article>
+<article><b>REA 초고</b><p>세 좌표 모형에서 순환 되먹임을 배제한다. 한 방향 사슬은 멱영성을 유지하면서 신호를 전달한다.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>타오의 해설</b><p>고윳값이 서로 다른 대각행렬은 두 벡터의 지지가 겹쳐야 한다. 오른쪽 이동은 더 뒤의 좌표에 도달할 수 있다. d차원에서 두 예의 불변부분공간은 각각 2ᵈ개와 d+1개다.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">부분 복원 · 사슬을 검사했지만 두 후보를 비교하는 이유가 빠졌다.</p></section><section class="wide" id="q3"><h2>작은 섭동으로 무엇을 얻을까?</h2><div class="cards readings"><article><b>Lean 원문</b><code>exists_S</code><small>∃ R : Pw d K →L[ℂ] Pw d K, ∀ ε : ℂ, ε ≠ 0 →
+IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε • yOp T u η := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Setup.lean#L427-L430">Lemma2Setup.lean ↗</a></article>
+<article><b>직역</b><p>적절한 R을 고르면 0이 아닌 모든 ε에 대해 블록의 복사본들이 더 긴 블록을 이룬다.</p></article>
+<article><b>REA 초고</b><p>작은 연결로 복사본들을 잇는다. 이미 확보한 양의 하한을 이후의 오차로부터 보호해야 한다.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L51-L57">8.0 · 한국어 ↗</a></article>
+<article><b>타오의 해설</b><p>최소다항식이 있으면 기존 도달량의 감소폭을 제한할 수 있다. 한편 T = I + εE₂₁이면 ε ≠ 0일 때 (T − I)/ε는 노름 1로 e₁을 e₂로 보낸다. 도달량은 0에서 1로 뛴다.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=9">§7 · pp. 9–10 ↗</a></article></div>
+<p class="verdict">부분 복원 · 기존 도달량의 보존과 새 도달량의 급증을 함께 설명하지 못했다.</p></section><section class="wide" id="q5"><h2>여러 쌍에 같은 하한을 쓸 수 있는 이유는?</h2><div class="cards readings"><article><b>Lean 원문</b><code>reach_of_qual</code><small>∃ μ : ℝ, 0 &lt; μ ∧ ∀ ξ η : E, ‖ξ‖ ≤ 2 → ‖η‖ ≤ 2 → 1 / 2 ≤ ‖Pm ξ‖ → 1 / 2 ≤ ‖Pp η‖ →
+∃ S ∈ I1 T, μ ≤ (⟪η, S ξ⟫_ℂ).re := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Reach.lean#L86-L96">Lemma2Reach.lean ↗</a></article>
+<article><b>직역</b><p>허용되는 모든 쌍에 공통인 양수 μ가 있다. 이를 보이는 S는 쌍마다 달라도 된다.</p></article>
+<article><b>REA 초고</b><p>각 쌍의 증인을 정규화하고 위상을 조절한다. 허용된 쌍들의 콤팩트성을 이용해 국소 추정을 공통 양수 하한으로 바꾼다.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L113-L125">8.0 · 한국어 ↗</a></article>
+<article><b>타오의 해설</b><p>따름정리 8.4는 고정된 유한 블록에서 연속성과 콤팩트성을 이용한다. 두 노름의 상한과 양 끝 투영의 하한으로 콤팩트한 집합을 얻는다.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=12">8.4 · p. 12 ↗</a></article></div>
+<p class="verdict">공통 발상 · 증인의 형태와 정확한 가정은 다르다.</p></section><div class="links"><a href="../benchmarks/">벤치마크 →</a></div>
+<footer><b>검증 범위</b><p>저장된 분석 결과입니다. 그림은 브라우저에서 삼각형 220개를 다시 계산합니다. 두 분석 모두 Lean 커널을 새로 실행하지 않았으며 검토할 항목이 남아 있습니다.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">검증 기록 ↗</a>
+<div class="links"><a href="../">증명 갤러리</a><a href="../guide/">사용법</a><a href="../benchmarks/">벤치마크</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../../invariant-subspace-problem/">English</a><a lang="ko" data-lang="ko" href="../../ko/invariant-subspace-problem/">한국어</a><a lang="ja" data-lang="ja" href="../../ja/invariant-subspace-problem/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../../zh/invariant-subspace-problem/">简体中文</a>
+<a href="../../llms.txt">llms.txt</a></div></footer>
+</main></body></html>

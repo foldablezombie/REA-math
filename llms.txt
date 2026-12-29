@@ -1,0 +1,28 @@
+# REA-math
+
+> REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations.
+
+A Lean proof records how to derive a theorem. REA-math works backwards to propose why a particular lemma or construction helps. This form of informalization can suggest several strategies. The original author’s intentions remain unknown.
+
+## Start here
+
+- [Guide and FAQ](https://foldablezombie.github.io/REA-math/guide/): Local Studio, supported providers and verification scope.
+- [Source and installation](https://github.com/foldablezombie/REA-math): Codex, Claude Code and Gemini CLI.
+- [Releases](https://github.com/foldablezombie/REA-math/releases): Studio, agent plugins and skills.
+- [Proof index format](https://github.com/foldablezombie/REA-math/blob/main/docs/proof-index.md): How to follow evidence back to Lean.
+
+## Examples and evidence
+
+- [Triangle colouring](https://foldablezombie.github.io/REA-math/palette/paper.html): Why comparing parity leaves 12 of 220 triangles monochromatic.
+- [Triangle evidence](https://foldablezombie.github.io/REA-math/palette/report.html): Compare strategies and open review items.
+- [Order theory](https://foldablezombie.github.io/REA-math/chain/paper.html): Why the intermediate inequality must end at c.
+- [Invariant subspaces](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/): Compare the archived REA 8 draft with Terence Tao’s exposition.
+- [Benchmarks](https://foldablezombie.github.io/REA-math/benchmarks/): Archived judgments on one proof, replay instructions and limitations.
+- [Results JSON](https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json): Stored counts and review status.
+
+## Languages
+
+- [English](https://foldablezombie.github.io/REA-math/): Lean 4 proof explainer and mathematical decompiler
+- [한국어](https://foldablezombie.github.io/REA-math/ko/): Lean 4 증명 해설 도구와 수학 디컴파일러
+- [日本語](https://foldablezombie.github.io/REA-math/ja/): Lean 4 の証明解説ツールと数学デコンパイラ
+- [简体中文](https://foldablezombie.github.io/REA-math/zh/): Lean 4 证明解释工具与数学反编译器

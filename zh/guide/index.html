@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如何用 REA-math 解读 Lean 4 证明 | REA-math</title>
+<meta name="description" content="阅读已保存的示例，或在浏览器中打开 Lean 文件。使用本地 Studio 和 Codex、Claude Code 或 Gemini CLI 生成新解说。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/zh/guide/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/guide/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/guide/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/guide/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/guide/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="如何用 REA-math 解读 Lean 4 证明 | REA-math">
+<meta property="og:description" content="阅读已保存的示例，或在浏览器中打开 Lean 文件。使用本地 Studio 和 Codex、Claude Code 或 Gemini CLI 生成新解说。">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/zh/guide/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何用 REA-math 解读 Lean 4 证明 | REA-math">
+<meta name="twitter:description" content="阅读已保存的示例，或在浏览器中打开 Lean 文件。使用本地 Studio 和 Codex、Claude Code 或 Gemini CLI 生成新解说。">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/zh/guide/#page","url":"https://foldablezombie.github.io/REA-math/zh/guide/","name":"如何用 REA-math 解读 Lean 4 证明 | REA-math","description":"阅读已保存的示例，或在浏览器中打开 Lean 文件。使用本地 Studio 和 Codex、Claude Code 或 Gemini CLI 生成新解说。","inLanguage":"zh-Hans","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math</a>
+<a href="../">证明示例</a>
+<a data-page="studio.html" href="../../studio.html?lang=zh">工作区</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="语言"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans" selected>简体中文</option></select>
+</nav></header>
+<main><div class="hero"><h1>如何用 REA-math 解读 Lean 4 证明</h1><p>阅读已保存的示例，或在浏览器中打开 Lean 文件。使用本地 Studio 和 Codex、Claude Code 或 Gemini CLI 生成新解说。</p></div>
+<article class="guide">
+<h2>什么是数学反编译？</h2><p>Lean 证明记录了推导定理的过程。REA-math 从结果反向分析，解释选取某个引理或构造的可能原因。同一证明可以有多种思路，无法据此确定作者当时的真实想法。</p>
+<h2>选择哪一位为什么重要？</h2><p>观察三角形 (0, 2, 8)。只比较奇偶性时三条边的颜色都是 2。按分块选择时，次低位区分了 0 和 2，使边 2–8 改变颜色，三角形不再同色。</p>
+<div class="links"><a href="../#colour">不比较 → 最低位 → 按块选择</a>
+<a href="../../palette/paper.html?lang=zh">解说论文</a></div>
+<h2>没有 AI 账户可以使用吗？</h2><p>可以阅读已保存的分析，在浏览器中查看本地文件并按名称推断依赖关系。在本地 Studio 生成解说时，经你确认后，相关输入会发送给所选的服务商，可能产生费用。</p>
+<h2>如何分析自己的证明？</h2><p>安装 Node.js 22 及以上版本和 Python 3.9 及以上版本，在仓库根目录启动 Studio。打开终端显示的网址，选择 Lean 项目，核对目标定理并选择已登录的服务商。</p><pre>node rea-math/scripts/studio.js</pre>
+<div class="links"><a href="https://github.com/foldablezombie/REA-math/releases">GitHub Releases ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/rea-math/references/providers.md">Codex · Claude Code · Gemini CLI ↗</a></div>
+<h2>Lean 验证了什么？</h2><p>Lean 内核检查形式化命题。浏览器中的计算和已保存分析的复现都不能保证解说正确。请从 PROOF.md 追溯声明，并查看 open.json 中尚未解决的异议。</p>
+<div class="links"><a href="https://github.com/foldablezombie/REA-math/blob/main/output/i18n-test/palette-fixed/PROOF.md">PROOF.md ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Example.lean ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/output/i18n-test/palette-fixed/open.json">open.json ↗</a><a href="../benchmarks/">基准测试 →</a></div></article>
+<footer><b>验证范围</b><p>这里展示的是已保存的分析。浏览器会重新计算图中的 220 个三角形。两项分析均未重新运行 Lean 内核，仍有待审查的项目。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">验证记录 ↗</a>
+<div class="links"><a href="../">证明示例</a><a href="../benchmarks/">基准测试</a><a href="../invariant-subspace-problem/">从 Lean 4 证明理解不变子空间问题</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../../guide/">English</a><a lang="ko" data-lang="ko" href="../../ko/guide/">한국어</a><a lang="ja" data-lang="ja" href="../../ja/guide/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../../zh/guide/">简体中文</a>
+<a href="../../llms.txt">llms.txt</a></div></footer>
+</main></body></html>

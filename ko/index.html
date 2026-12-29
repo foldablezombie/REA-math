@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean 4 증명 해설 도구와 수학 디컴파일러 | REA-math</title>
+<meta name="description" content="REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/ko/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Lean 4 증명 해설 도구와 수학 디컴파일러 | REA-math">
+<meta property="og:description" content="REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요.">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/ko/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lean 4 증명 해설 도구와 수학 디컴파일러 | REA-math">
+<meta name="twitter:description" content="REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요.">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ko/#page","url":"https://foldablezombie.github.io/REA-math/ko/","name":"Lean 4 증명 해설 도구와 수학 디컴파일러 | REA-math","description":"REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요.","inLanguage":"ko","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<script src="../colour.js" defer></script>
+<script src="../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="./"><img width="32" height="32" src="../mark.svg" alt="">REA-math</a>
+<a href="./guide/">사용법</a>
+<a data-page="studio.html" href="../studio.html?lang=ko">작업 공간</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="언어"><option value="en" lang="en">English</option><option value="ko" lang="ko" selected>한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
+</nav></header>
+<main><div class="hero"><h1>Lean 4 증명은 왜 이렇게 풀었을까?</h1><p>REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요.</p></div>
+<section id="colour">
+<div class="intro">
+<div class="tag" data-t="first">01 / 조합론</div>
+<h2 data-t="title">왜 비교할 비트를 바꿀까?</h2>
+<p data-t="lead">꼭짓점 12개를 서로 잇는 모든 변을 세 가지 색으로 칠합니다. 세 변의 색이 같은 삼각형이 생길까요?</p>
+<pre><span>theorem</span> no_monochromatic :
+  violations true = [] := <span>by</span> decide +kernel</pre>
+<p class="outcome">단색 삼각형 &nbsp; <b>40 → 12 → 0</b></p>
+<p data-t="why">세 규칙을 비교하세요. 가운데는 별도로 추가한 실험입니다. Lean 파일의 스위치는 첫째와 셋째 규칙에 해당합니다.</p>
+<div class="links">
+<a class="primary" data-page="palette/report.html" href="../palette/report.html?lang=ko" data-t="report">보고서 열기 →</a>
+<a data-page="palette/paper.html" href="../palette/paper.html?lang=ko" data-t="paper">해설 논문</a>
+<a data-source="palette" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Lean ↗</a>
+</div>
+</div>
+<figure>
+<script type="application/json" id="rules">{"modes":["비교 없음","하위 비트","블록별 선택"],"reasons":["세 변의 색이 모두 1입니다. 주황색 점 하나가 반례 하나를 나타냅니다.","0과 2는 모두 짝수입니다. 최하위 비트로 구분할 수 없어 세 변의 색이 모두 2가 됩니다.","블록 2를 상대할 때는 두 번째 비트를 씁니다. 0과 2가 구분되면서 변 2–8의 색이 0으로 바뀝니다."]}</script>
+<div class="bar"><div role="group" aria-label="A / B / C"><button id="off">비교 없음</button><button id="low">하위 비트</button><button id="on">블록별 선택</button></div></div>
+<svg viewBox="0 0 410 202" role="img" aria-labelledby="triangle">
+<title id="triangle">Triangle 0, 1, 4</title>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M68 158L205 36" /><path d="M68 158H342"/><path id="edge" d="M205 36L342 158"/>
+</g>
+<g class="vertices"><circle cx="68" cy="158" r="21"/><circle cx="205" cy="36" r="21"/><circle cx="342" cy="158" r="21"/></g>
+<g class="numbers"><text x="68" y="165">0</text><text x="205" y="43" id="mid">1</text><text x="342" y="165" id="end">4</text></g>
+<g class="values"><text x="112" y="91">1</text><text x="205" y="144">1</text><text id="value" x="298" y="91">1</text></g>
+</svg>
+<div aria-live="polite"><div class="score"><span data-t="count">단색 삼각형</span><b><strong id="count">40</strong> / 220</b></div>
+<div id="grid" aria-hidden="true"></div>
+<figcaption id="reason">세 변의 색이 모두 1입니다. 주황색 점 하나가 반례 하나를 나타냅니다.</figcaption></div>
+</figure>
+</section>
+<section class="wide" id="tao">
+<div class="tag" id="field">불변부분공간 문제</div>
+<h2 id="compare">타오와 비교하면 초고에서 무엇이 빠졌을까?</h2>
+<p id="about">주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.</p>
+<div class="switch" role="group" aria-label="Q2 / Q3 / Q5"><button aria-pressed="true">01 · 선택</button><button aria-pressed="false">02 · 섭동</button><button aria-pressed="false">03 · 균일성</button></div>
+<div id="comparison" aria-live="polite"><h3>왜 이동 연산자인가?</h3><div class="cards readings" id="readings"><article><b>Lean 원문</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>직역</b><p>한 벡터에 다항식을 작용시켜 블록 전체를 생성한다. 이 벡터를 소멸시키는 다항식은 Xᵈ의 배수다.</p></article>
+<article><b>REA 초고</b><p>세 좌표 모형에서 순환 되먹임을 배제한다. 한 방향 사슬은 멱영성을 유지하면서 신호를 전달한다.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>타오의 해설</b><p>고윳값이 서로 다른 대각행렬은 두 벡터의 지지가 겹쳐야 한다. 오른쪽 이동은 더 뒤의 좌표에 도달할 수 있다. d차원에서 두 예의 불변부분공간은 각각 2ᵈ개와 d+1개다.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">부분 복원 · 사슬을 검사했지만 두 후보를 비교하는 이유가 빠졌다.</p></div><template id="reading-0"><h3>왜 이동 연산자인가?</h3><div class="cards readings" id="readings"><article><b>Lean 원문</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>직역</b><p>한 벡터에 다항식을 작용시켜 블록 전체를 생성한다. 이 벡터를 소멸시키는 다항식은 Xᵈ의 배수다.</p></article>
+<article><b>REA 초고</b><p>세 좌표 모형에서 순환 되먹임을 배제한다. 한 방향 사슬은 멱영성을 유지하면서 신호를 전달한다.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>타오의 해설</b><p>고윳값이 서로 다른 대각행렬은 두 벡터의 지지가 겹쳐야 한다. 오른쪽 이동은 더 뒤의 좌표에 도달할 수 있다. d차원에서 두 예의 불변부분공간은 각각 2ᵈ개와 d+1개다.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">부분 복원 · 사슬을 검사했지만 두 후보를 비교하는 이유가 빠졌다.</p></template><template id="reading-1"><h3>작은 섭동으로 무엇을 얻을까?</h3><div class="cards readings" id="readings"><article><b>Lean 원문</b><code>exists_S</code><small>∃ R : Pw d K →L[ℂ] Pw d K, ∀ ε : ℂ, ε ≠ 0 →
+IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε • yOp T u η := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Setup.lean#L427-L430">Lemma2Setup.lean ↗</a></article>
+<article><b>직역</b><p>적절한 R을 고르면 0이 아닌 모든 ε에 대해 블록의 복사본들이 더 긴 블록을 이룬다.</p></article>
+<article><b>REA 초고</b><p>작은 연결로 복사본들을 잇는다. 이미 확보한 양의 하한을 이후의 오차로부터 보호해야 한다.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L51-L57">8.0 · 한국어 ↗</a></article>
+<article><b>타오의 해설</b><p>최소다항식이 있으면 기존 도달량의 감소폭을 제한할 수 있다. 한편 T = I + εE₂₁이면 ε ≠ 0일 때 (T − I)/ε는 노름 1로 e₁을 e₂로 보낸다. 도달량은 0에서 1로 뛴다.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=9">§7 · pp. 9–10 ↗</a></article></div>
+<p class="verdict">부분 복원 · 기존 도달량의 보존과 새 도달량의 급증을 함께 설명하지 못했다.</p></template><template id="reading-2"><h3>여러 쌍에 같은 하한을 쓸 수 있는 이유는?</h3><div class="cards readings" id="readings"><article><b>Lean 원문</b><code>reach_of_qual</code><small>∃ μ : ℝ, 0 &lt; μ ∧ ∀ ξ η : E, ‖ξ‖ ≤ 2 → ‖η‖ ≤ 2 → 1 / 2 ≤ ‖Pm ξ‖ → 1 / 2 ≤ ‖Pp η‖ →
+∃ S ∈ I1 T, μ ≤ (⟪η, S ξ⟫_ℂ).re := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Reach.lean#L86-L96">Lemma2Reach.lean ↗</a></article>
+<article><b>직역</b><p>허용되는 모든 쌍에 공통인 양수 μ가 있다. 이를 보이는 S는 쌍마다 달라도 된다.</p></article>
+<article><b>REA 초고</b><p>각 쌍의 증인을 정규화하고 위상을 조절한다. 허용된 쌍들의 콤팩트성을 이용해 국소 추정을 공통 양수 하한으로 바꾼다.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L113-L125">8.0 · 한국어 ↗</a></article>
+<article><b>타오의 해설</b><p>따름정리 8.4는 고정된 유한 블록에서 연속성과 콤팩트성을 이용한다. 두 노름의 상한과 양 끝 투영의 하한으로 콤팩트한 집합을 얻는다.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=12">8.4 · p. 12 ↗</a></article></div>
+<p class="verdict">공통 발상 · 증인의 형태와 정확한 가정은 다르다.</p></template>
+<div class="links"><a href="invariant-subspace-problem/">세 가지 비교 모두 읽기 →</a></div></section>
+<section>
+<div class="intro">
+<div class="tag" data-t="second">03 / 순서론</div>
+<h2 data-t="chain">어떤 부등식이 빠졌을까?</h2>
+<p data-t="middle">마지막에 c ≤ d를 쓰려면 첫 부등식의 오른쪽 끝이 c여야 합니다. 보조정리가 a ≤ b와 b ≤ c에서 필요한 전제 a ≤ c를 만듭니다.</p>
+<div class="links">
+<a class="primary" data-page="chain/report.html" href="../chain/report.html?lang=ko" data-t="report">보고서 열기 →</a>
+<a data-page="chain/paper.html" href="../chain/paper.html?lang=ko" data-t="paper">해설 논문</a>
+<a data-source="chain" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/examples/order/Example.lean">Lean ↗</a>
+</div>
+</div>
+<div class="equation"><div>a ≤ b　 b ≤ c</div><div><b>a ≤ c</b>　 c ≤ d</div><div>a ≤ d</div></div>
+</section>
+<section id="ramsey">
+<div><div class="tag">04 / Erdős 183</div><h2 id="limit">일부 색 개수에서 얻은 하한을 어떻게 전체로 확장할까?</h2><p id="growth">목표값 B를 고정하고 M ≥ 3, M ≥ B e³⁸로 잡습니다. 모든 k ≥ K(M)에 대해 K(H) ≤ k &lt; K(H+1)인 H를 잡으면 단조성에 의해 H ≥ M입니다. 따라서 R(k)¹ᐟᵏ ≥ H/e³⁸ ≥ B입니다.</p>
+<div class="links"><a href="https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040">Lean ↗</a><a id="archive" href="https://github.com/foldablezombie/REA-math/blob/main/output/ramsey/rea/paper.md#L885-L924">한국어 보관본</a></div></div>
+<div class="equation"><div>K(H) ≤ k &lt; K(H+1)</div><div>H ≥ M</div><div>R(k)<sup>1/k</sup> ≥ H/e<sup>38</sup> ≥ B</div></div>
+</section>
+<section class="wide" id="bench"><div class="tag">REA-math Bench / 01</div><h2>무엇을 검증했을까?</h2>
+<p>증명 한 건에 대한 질문 8개를 모델이 판정한 기존 기록입니다. 초고는 2번과 3번에서 부분 충족이었습니다. 편집본은 타오를 참고했습니다. 이 수치로 일반적인 정확도를 추정할 수 없습니다.</p><div id="scores" class="cards"><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-v8.json">초고 ↗<b>6 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-tao.json">타오 v2 ↗<b>8 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-edited.json">타오 참고 편집본 ↗<b>8 / 8</b></a></div>
+<p>현재 두 분석에는 미해결 항목이 있습니다. 색인 수치는 PROOF.md에 등장하는 선언 이름의 수입니다. 삼각형 검사는 유한한 세 규칙을 두 방식으로 구현해 660건을 대조합니다.</p><div id="records"><table><tr><th>증명</th><th>원문 경로</th><th>색인 선언</th><th>미해결</th></tr><tr><td>SmallPalette.no_monochromatic</td><td>5/5</td><td>5/5</td><td>2</td></tr><tr><td>Example.chain</td><td>3/3</td><td>2/2</td><td>1</td></tr></table></div>
+
+<div class="links"><a class="primary" href="benchmarks/">벤치마크 →</a>
+<a href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery">벤치마크 실행 ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json">결과 ↗</a></div></section>
+
+<footer><b>검증 범위</b><p>저장된 분석 결과입니다. 그림은 브라우저에서 삼각형 220개를 다시 계산합니다. 두 분석 모두 Lean 커널을 새로 실행하지 않았으며 검토할 항목이 남아 있습니다.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">검증 기록 ↗</a>
+<div class="links"><a href="./guide/">사용법</a><a href="./benchmarks/">벤치마크</a><a href="./invariant-subspace-problem/">Lean 4로 살펴보는 불변부분공간 문제</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../">English</a><a lang="ko" data-lang="ko" href="../ko/">한국어</a><a lang="ja" data-lang="ja" href="../ja/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../zh/">简体中文</a>
+<a href="../llms.txt">llms.txt</a></div></footer>
+</main></body></html>

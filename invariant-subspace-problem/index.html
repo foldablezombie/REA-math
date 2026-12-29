@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The invariant subspace problem in Lean 4 · Terence Tao | REA-math</title>
+<meta name="description" content="Anthropic’s Lean proof, stripped of comments, and Terence Tao’s exposition address the same construction. These are editorial summaries. The archived REA 8 draft predates the Tao-informed revision.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The invariant subspace problem in Lean 4 · Terence Tao | REA-math">
+<meta property="og:description" content="Anthropic’s Lean proof, stripped of comments, and Terence Tao’s exposition address the same construction. These are editorial summaries. The archived REA 8 draft predates the Tao-informed revision.">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The invariant subspace problem in Lean 4 · Terence Tao | REA-math">
+<meta name="twitter:description" content="Anthropic’s Lean proof, stripped of comments, and Terence Tao’s exposition address the same construction. These are editorial summaries. The archived REA 8 draft predates the Tao-informed revision.">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/invariant-subspace-problem/#page","url":"https://foldablezombie.github.io/REA-math/invariant-subspace-problem/","name":"The invariant subspace problem in Lean 4 · Terence Tao | REA-math","description":"Anthropic’s Lean proof, stripped of comments, and Terence Tao’s exposition address the same construction. These are editorial summaries. The archived REA 8 draft predates the Tao-informed revision.","inLanguage":"en","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+
+<script src="../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="../"><img width="32" height="32" src="../mark.svg" alt="">REA-math</a>
+<a href="../guide/">Guide</a>
+<a data-page="studio.html" href="../studio.html?lang=en">Workspace</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="Language"><option value="en" lang="en" selected>English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
+</nav></header>
+<main><div class="hero"><h1>The invariant subspace problem in Lean 4</h1><p>Anthropic’s Lean proof, stripped of comments, and Terence Tao’s exposition address the same construction. These are editorial summaries. The archived REA 8 draft predates the Tao-informed revision.</p></div>
+<section class="wide" id="q2"><h2>Why a shift?</h2><div class="cards readings"><article><b>Lean source</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>Literal reading</b><p>One vector generates the block under polynomials. Its annihilator is generated by Xᵈ.</p></article>
+<article><b>REA draft</b><p>The three-coordinate model rejects cyclic feedback. A one-way chain preserves nilpotence and transmits a signal.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>Tao’s explanation</b><p>A diagonal matrix with distinct entries needs overlapping supports. A right shift can reach a later coordinate. In dimension d the examples have 2ᵈ versus d+1 invariant subspaces.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">Partial · The draft tests the chain but misses this comparison.</p></section><section class="wide" id="q3"><h2>What can a tiny change buy?</h2><div class="cards readings"><article><b>Lean source</b><code>exists_S</code><small>∃ R : Pw d K →L[ℂ] Pw d K, ∀ ε : ℂ, ε ≠ 0 →
+IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε • yOp T u η := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Setup.lean#L427-L430">Lemma2Setup.lean ↗</a></article>
+<article><b>Literal reading</b><p>A suitable R turns copies of a block into a longer block for every nonzero ε.</p></article>
+<article><b>REA draft</b><p>Small links join the copies. Later errors have to preserve the positive lower bounds already earned.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L51-L57">8.0 · 한국어 ↗</a></article>
+<article><b>Tao’s explanation</b><p>With a minimal polynomial, old reach has a lower stability bound. Yet for T = I + εE₂₁, (T − I)/ε connects e₁ to e₂ with norm one for any ε ≠ 0. Reach jumps from 0 to 1.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=9">§7 · pp. 9–10 ↗</a></article></div>
+<p class="verdict">Partial · The draft lacks the contrast between retaining old reach and gaining new reach.</p></section><section class="wide" id="q5"><h2>Why can one bound serve many pairs?</h2><div class="cards readings"><article><b>Lean source</b><code>reach_of_qual</code><small>∃ μ : ℝ, 0 &lt; μ ∧ ∀ ξ η : E, ‖ξ‖ ≤ 2 → ‖η‖ ≤ 2 → 1 / 2 ≤ ‖Pm ξ‖ → 1 / 2 ≤ ‖Pp η‖ →
+∃ S ∈ I1 T, μ ≤ (⟪η, S ξ⟫_ℂ).re := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Reach.lean#L86-L96">Lemma2Reach.lean ↗</a></article>
+<article><b>Literal reading</b><p>There is one positive μ for all eligible pairs. The witness S can depend on the pair.</p></article>
+<article><b>REA draft</b><p>Normalize each witness and adjust its phase. Compactness of the allowed pairs turns local estimates into one positive bound.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L113-L125">8.0 · 한국어 ↗</a></article>
+<article><b>Tao’s explanation</b><p>Corollary 8.4 uses continuity on a compact set in a fixed finite block. Bounds on both norms and lower bounds on the endpoint projections keep the set compact.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=12">8.4 · p. 12 ↗</a></article></div>
+<p class="verdict">Shared idea · The witnesses and exact hypotheses differ.</p></section><div class="links"><a href="../benchmarks/">Benchmarks →</a></div>
+<footer><b>Verification limits</b><p>Both saved analyses have open review items. The browser checks 220 triangles without running the Lean kernel.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">Verification record ↗</a>
+<div class="links"><a href="../">Proof gallery</a><a href="../guide/">Guide</a><a href="../benchmarks/">Benchmarks</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../invariant-subspace-problem/">English</a><a lang="ko" data-lang="ko" href="../ko/invariant-subspace-problem/">한국어</a><a lang="ja" data-lang="ja" href="../ja/invariant-subspace-problem/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../zh/invariant-subspace-problem/">简体中文</a>
+<a href="../llms.txt">llms.txt</a></div></footer>
+</main></body></html>

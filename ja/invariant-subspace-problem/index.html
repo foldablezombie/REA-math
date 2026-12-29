@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean 4 で読む不変部分空間問題 · Terence Tao | REA-math</title>
+<meta name="description" content="コメントを除いた Anthropic の Lean 証明とテレンス・タオの解説を比較した要約です。REA 8 の初稿はタオを参照した改訂より前のものです。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/invariant-subspace-problem/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Lean 4 で読む不変部分空間問題 · Terence Tao | REA-math">
+<meta property="og:description" content="コメントを除いた Anthropic の Lean 証明とテレンス・タオの解説を比較した要約です。REA 8 の初稿はタオを参照した改訂より前のものです。">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lean 4 で読む不変部分空間問題 · Terence Tao | REA-math">
+<meta name="twitter:description" content="コメントを除いた Anthropic の Lean 証明とテレンス・タオの解説を比較した要約です。REA 8 の初稿はタオを参照した改訂より前のものです。">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/#page","url":"https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/","name":"Lean 4 で読む不変部分空間問題 · Terence Tao | REA-math","description":"コメントを除いた Anthropic の Lean 証明とテレンス・タオの解説を比較した要約です。REA 8 の初稿はタオを参照した改訂より前のものです。","inLanguage":"ja","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math</a>
+<a href="../guide/">使い方</a>
+<a data-page="studio.html" href="../../studio.html?lang=ja">作業画面</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="言語"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja" selected>日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
+</nav></header>
+<main><div class="hero"><h1>Lean 4 で読む不変部分空間問題</h1><p>コメントを除いた Anthropic の Lean 証明とテレンス・タオの解説を比較した要約です。REA 8 の初稿はタオを参照した改訂より前のものです。</p></div>
+<section class="wide" id="q2"><h2>なぜシフトか？</h2><div class="cards readings"><article><b>Lean 原文</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>逐語訳</b><p>一つのベクトルが多項式の作用でブロックを生成し、その零化イデアルは Xᵈ で生成される。</p></article>
+<article><b>REA 初稿</b><p>3 座標のモデルで循環を棄却する。一方向の鎖なら冪零性を保って信号を伝えられる。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>タオの解説</b><p>固有値が相異なる対角行列では台の重なりが必要だが、右シフトなら後方の座標に届く。d 次元で両例の不変部分空間はそれぞれ 2ᵈ 個と d+1 個。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">部分的 · 鎖の検査はあるが、この比較が欠けている。</p></section><section class="wide" id="q3"><h2>微小な摂動で何が変わるか？</h2><div class="cards readings"><article><b>Lean 原文</b><code>exists_S</code><small>∃ R : Pw d K →L[ℂ] Pw d K, ∀ ε : ℂ, ε ≠ 0 →
+IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε • yOp T u η := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Setup.lean#L427-L430">Lemma2Setup.lean ↗</a></article>
+<article><b>逐語訳</b><p>適切な R を選ぶと、任意の非零 ε で複製がより長いブロックになる。</p></article>
+<article><b>REA 初稿</b><p>小さな結合で複製をつなぎ、既存の正の下界を後の誤差から守る。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L51-L57">8.0 · 한국어 ↗</a></article>
+<article><b>タオの解説</b><p>最小多項式があれば既存の到達度の低下を抑えられる。一方 T = I + εE₂₁ では ε ≠ 0 のとき (T − I)/ε がノルム 1 で e₁ を e₂ に移す。到達度は 0 から 1 に跳ね上がる。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=9">§7 · pp. 9–10 ↗</a></article></div>
+<p class="verdict">部分的 · 既存の到達度の保持と新しい到達度の急増の対比が欠けている。</p></section><section class="wide" id="q5"><h2>多数の組に同じ下界を使える理由は？</h2><div class="cards readings"><article><b>Lean 原文</b><code>reach_of_qual</code><small>∃ μ : ℝ, 0 &lt; μ ∧ ∀ ξ η : E, ‖ξ‖ ≤ 2 → ‖η‖ ≤ 2 → 1 / 2 ≤ ‖Pm ξ‖ → 1 / 2 ≤ ‖Pp η‖ →
+∃ S ∈ I1 T, μ ≤ (⟪η, S ξ⟫_ℂ).re := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Reach.lean#L86-L96">Lemma2Reach.lean ↗</a></article>
+<article><b>逐語訳</b><p>全ての許容対に共通する正の μ があり、証人 S は対ごとに異なってよい。</p></article>
+<article><b>REA 初稿</b><p>証人を正規化して位相を調整する。許容対のコンパクト性により局所評価を一様な正の下界に変える。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L113-L125">8.0 · 한국어 ↗</a></article>
+<article><b>タオの解説</b><p>系 8.4 は固定した有限ブロック上で連続性を用いる。両ノルムの上界と両端への射影の下界でコンパクト集合を得る。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=12">8.4 · p. 12 ↗</a></article></div>
+<p class="verdict">共通の発想 · 証人と仮定の詳細は異なる。</p></section><div class="links"><a href="../benchmarks/">ベンチマーク →</a></div>
+<footer><b>検証範囲</b><p>保存済みの分析です。図ではブラウザが 220 個の三角形を再計算します。どちらも Lean カーネルによる再検証は行っておらず、未確認の項目が残っています。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">検証記録 ↗</a>
+<div class="links"><a href="../">証明ギャラリー</a><a href="../guide/">使い方</a><a href="../benchmarks/">ベンチマーク</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../../invariant-subspace-problem/">English</a><a lang="ko" data-lang="ko" href="../../ko/invariant-subspace-problem/">한국어</a><a lang="ja" data-lang="ja" href="../../ja/invariant-subspace-problem/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../../zh/invariant-subspace-problem/">简体中文</a>
+<a href="../../llms.txt">llms.txt</a></div></footer>
+</main></body></html>

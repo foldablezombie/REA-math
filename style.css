@@ -65,13 +65,13 @@ button{font:600 .87rem/1.4 system-ui,sans-serif;flex:1;min-width:0;padding:.62em
 .switch button{background:#e2eee9;color:#204943}
 .switch button[aria-pressed=true]{background:#0e4f4a;color:white}
 .cards>*{flex:1 1 190px;min-width:0;padding:18px;border-radius:14px;background:#edf2ed;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:12px;font-size:.94rem}
-#readings article:first-child{background:#112f36;color:#f5faf7}
-#readings article:first-child a{color:#7ee9cc}
-#readings article:last-child{background:#ffeedb}
-#readings a{margin-top:auto;font-size:.83rem}
-#readings code{font-size:1.13rem}
-#readings small{font: .82rem/1.6 ui-monospace,monospace;white-space:pre-line;color:#cce7db}
-#verdict{border-left:3px solid #c97c3d;padding-left:16px;font-weight:600}
+.readings article:first-child{background:#112f36;color:#f5faf7}
+.readings article:first-child a{color:#7ee9cc}
+.readings article:last-child{background:#ffeedb}
+.readings a{margin-top:auto;font-size:.83rem}
+.readings code{font-size:1.13rem}
+.readings small{font: .82rem/1.6 ui-monospace,monospace;white-space:pre-line;color:#cce7db}
+.verdict{border-left:3px solid #c97c3d;padding-left:16px;font-weight:600}
 #scores b{font:600 2.15rem Georgia,serif;color:#16393e}
 table{border-collapse:collapse;margin:20px 0;width:100%;font-size:.92rem}
 td,th{text-align:left;border-bottom:1px solid var(--line);padding:12px 6px;overflow-wrap:anywhere}
@@ -82,3 +82,17 @@ td,th{text-align:left;border-bottom:1px solid var(--line);padding:12px 6px;overf
 button,table{font-size:.79rem}
 td,th{padding:9px 3px}td:first-child{width:36%}
 }
+.hero{padding:clamp(24px,3.2vw,44px) 0 clamp(24px,2.6vw,36px);border-bottom:1px solid var(--line)}
+.hero h1{margin:0 0 12px;font-size:clamp(2rem,3.9vw,3.15rem)}
+.hero p{max-width:82ch;font-size:1.04rem}
+#colour{padding-top:clamp(26px,3vw,44px)}
+#colour h2{font-size:clamp(1.85rem,3.5vw,2.8rem)}
+.outcome{margin-bottom:8px;color:var(--green)}
+.guide{max-width:75ch;padding-bottom:42px}
+.guide h2{font-size:clamp(1.5rem,3vw,2rem);margin-top:42px}
+.context{margin-top:28px}
+footer{border-top:1px solid var(--line);margin-top:40px}
+#bench+footer{border:0;margin:0}
+#bench .links,.guide .links,footer .links{gap:12px 22px}
+@media(max-width:540px){nav{gap:10px}nav select{padding:.45em .3em}nav a{white-space:nowrap}}
+@media(max-width:385px){nav{font-size:.74rem;gap:8px}}

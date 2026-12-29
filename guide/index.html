@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to explain a Lean 4 proof with REA-math | REA-math</title>
+<meta name="description" content="Start with a saved example or open a Lean file in your browser. Use local Studio with Codex, Claude Code or Gemini CLI to generate a new explanation.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/guide/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/guide/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/guide/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/guide/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/guide/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to explain a Lean 4 proof with REA-math | REA-math">
+<meta property="og:description" content="Start with a saved example or open a Lean file in your browser. Use local Studio with Codex, Claude Code or Gemini CLI to generate a new explanation.">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/guide/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to explain a Lean 4 proof with REA-math | REA-math">
+<meta name="twitter:description" content="Start with a saved example or open a Lean file in your browser. Use local Studio with Codex, Claude Code or Gemini CLI to generate a new explanation.">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/guide/#page","url":"https://foldablezombie.github.io/REA-math/guide/","name":"How to explain a Lean 4 proof with REA-math | REA-math","description":"Start with a saved example or open a Lean file in your browser. Use local Studio with Codex, Claude Code or Gemini CLI to generate a new explanation.","inLanguage":"en","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+
+<script src="../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="../"><img width="32" height="32" src="../mark.svg" alt="">REA-math</a>
+<a href="../">Proof gallery</a>
+<a data-page="studio.html" href="../studio.html?lang=en">Workspace</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="Language"><option value="en" lang="en" selected>English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
+</nav></header>
+<main><div class="hero"><h1>How to explain a Lean 4 proof with REA-math</h1><p>Start with a saved example or open a Lean file in your browser. Use local Studio with Codex, Claude Code or Gemini CLI to generate a new explanation.</p></div>
+<article class="guide">
+<h2>What is mathematical decompilation?</h2><p>A Lean proof records how to derive a theorem. REA-math works backwards to propose why a particular lemma or construction helps. This form of informalization can suggest several strategies. The original author’s intentions remain unknown.</p>
+<h2>Why does the choice of bit matter?</h2><p>Inspect the triangle (0, 2, 8). Comparing parity gives three edges of colour 2. With the block rule, the second bit distinguishes 0 from 2. Edge 2–8 changes colour and the triangle passes the test.</p>
+<div class="links"><a href="../#colour">No test → Low bit → By block</a>
+<a href="../palette/paper.html?lang=en">Read article</a></div>
+<h2>Can I use it without an AI account?</h2><p>Yes. The gallery replays saved analyses. The browser workspace can inspect local files and infer dependencies by name. Generating new prose in local Studio sends relevant inputs to the selected provider after confirmation. Charges may apply.</p>
+<h2>How do I analyse my own proof?</h2><p>From the repository root with Node.js 22+ and Python 3.9+, start Studio. Open the printed URL, select a Lean project, check the target theorem and choose a signed-in provider.</p><pre>node rea-math/scripts/studio.js</pre>
+<div class="links"><a href="https://github.com/foldablezombie/REA-math/releases">GitHub Releases ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/rea-math/references/providers.md">Codex · Claude Code · Gemini CLI ↗</a></div>
+<h2>What does Lean verify?</h2><p>The Lean kernel checks formal statements. Neither the browser calculation nor replaying a saved analysis proves the explanation. Follow each deduction in PROOF.md to its declaration and check open.json for unresolved objections.</p>
+<div class="links"><a href="https://github.com/foldablezombie/REA-math/blob/main/output/i18n-test/palette-fixed/PROOF.md">PROOF.md ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Example.lean ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/output/i18n-test/palette-fixed/open.json">open.json ↗</a><a href="../benchmarks/">Benchmarks →</a></div></article>
+<footer><b>Verification limits</b><p>Both saved analyses have open review items. The browser checks 220 triangles without running the Lean kernel.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">Verification record ↗</a>
+<div class="links"><a href="../">Proof gallery</a><a href="../benchmarks/">Benchmarks</a><a href="../invariant-subspace-problem/">The invariant subspace problem in Lean 4</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../guide/">English</a><a lang="ko" data-lang="ko" href="../ko/guide/">한국어</a><a lang="ja" data-lang="ja" href="../ja/guide/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../zh/guide/">简体中文</a>
+<a href="../llms.txt">llms.txt</a></div></footer>
+</main></body></html>

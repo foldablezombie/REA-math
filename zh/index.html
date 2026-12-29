@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean 4 证明解释工具与数学反编译器 | REA-math</title>
+<meta name="description" content="REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/zh/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Lean 4 证明解释工具与数学反编译器 | REA-math">
+<meta property="og:description" content="REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/zh/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lean 4 证明解释工具与数学反编译器 | REA-math">
+<meta name="twitter:description" content="REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/zh/#page","url":"https://foldablezombie.github.io/REA-math/zh/","name":"Lean 4 证明解释工具与数学反编译器 | REA-math","description":"REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。","inLanguage":"zh-Hans","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<script src="../colour.js" defer></script>
+<script src="../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="./"><img width="32" height="32" src="../mark.svg" alt="">REA-math</a>
+<a href="./guide/">使用指南</a>
+<a data-page="studio.html" href="../studio.html?lang=zh">工作区</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="语言"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans" selected>简体中文</option></select>
+</nav></header>
+<main><div class="hero"><h1>Lean 4 证明为什么成立？</h1><p>REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。</p></div>
+<section id="colour">
+<div class="intro">
+<div class="tag" data-t="first">01 / 组合数学</div>
+<h2 data-t="title">为什么要换一个比特来比较？</h2>
+<p data-t="lead">用三种颜色给 12 个顶点之间的所有边着色。会出现三条边同色的三角形吗？</p>
+<pre><span>theorem</span> no_monochromatic :
+  violations true = [] := <span>by</span> decide +kernel</pre>
+<p class="outcome">单色三角形 &nbsp; <b>40 → 12 → 0</b></p>
+<p data-t="why">比较三种规则。中间一项是额外实验。Lean 文件中的开关对应第一项和第三项。</p>
+<div class="links">
+<a class="primary" data-page="palette/report.html" href="../palette/report.html?lang=zh" data-t="report">打开报告 →</a>
+<a data-page="palette/paper.html" href="../palette/paper.html?lang=zh" data-t="paper">解说论文</a>
+<a data-source="palette" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Lean ↗</a>
+</div>
+</div>
+<figure>
+<script type="application/json" id="rules">{"modes":["不比较","最低位","按块选择"],"reasons":["三条边都是颜色 1。每个橙色点表示一个反例。","0 和 2 都是偶数。最低位无法区分它们，三条边都是颜色 2。","对方为块 2 时使用次低位。这样能区分 0 和 2，边 2–8 变为颜色 0。"]}</script>
+<div class="bar"><div role="group" aria-label="A / B / C"><button id="off">不比较</button><button id="low">最低位</button><button id="on">按块选择</button></div></div>
+<svg viewBox="0 0 410 202" role="img" aria-labelledby="triangle">
+<title id="triangle">Triangle 0, 1, 4</title>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M68 158L205 36" /><path d="M68 158H342"/><path id="edge" d="M205 36L342 158"/>
+</g>
+<g class="vertices"><circle cx="68" cy="158" r="21"/><circle cx="205" cy="36" r="21"/><circle cx="342" cy="158" r="21"/></g>
+<g class="numbers"><text x="68" y="165">0</text><text x="205" y="43" id="mid">1</text><text x="342" y="165" id="end">4</text></g>
+<g class="values"><text x="112" y="91">1</text><text x="205" y="144">1</text><text id="value" x="298" y="91">1</text></g>
+</svg>
+<div aria-live="polite"><div class="score"><span data-t="count">单色三角形</span><b><strong id="count">40</strong> / 220</b></div>
+<div id="grid" aria-hidden="true"></div>
+<figcaption id="reason">三条边都是颜色 1。每个橙色点表示一个反例。</figcaption></div>
+</figure>
+</section>
+<section class="wide" id="tao">
+<div class="tag" id="field">不变子空间问题</div>
+<h2 id="compare">与陶哲轩的解说相比，初稿遗漏了什么？</h2>
+<p id="about">这里对照并概述去掉注释的 Anthropic Lean 证明与陶哲轩的解说。比较使用参考陶哲轩修改之前的 REA 8 初稿。</p>
+<div class="switch" role="group" aria-label="Q2 / Q3 / Q5"><button aria-pressed="true">01 · 选择</button><button aria-pressed="false">02 · 扰动</button><button aria-pressed="false">03 · 一致性</button></div>
+<div id="comparison" aria-live="polite"><h3>为何选择移位？</h3><div class="cards readings" id="readings"><article><b>Lean 源码</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>直译</b><p>一个向量在多项式作用下生成整个块，其零化理想由 Xᵈ 生成。</p></article>
+<article><b>REA 初稿</b><p>三坐标模型排除了循环反馈。单向链保留幂零性并传递信号。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>陶哲轩的解说</b><p>特征值互异的对角矩阵要求支集重叠，右移却能到达后面的坐标。在 d 维中，两例分别有 2ᵈ 和 d+1 个不变子空间。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">部分还原 · 检验了链，但遗漏了这组比较。</p></div><template id="reading-0"><h3>为何选择移位？</h3><div class="cards readings" id="readings"><article><b>Lean 源码</b><code>IsBlock</code><small>def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=
+∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧
+∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Blocks.lean#L42-L44">Blocks.lean ↗</a></article>
+<article><b>直译</b><p>一个向量在多项式作用下生成整个块，其零化理想由 Xᵈ 生成。</p></article>
+<article><b>REA 初稿</b><p>三坐标模型排除了循环反馈。单向链保留幂零性并传递信号。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L47-L55">8.0 · 한국어 ↗</a></article>
+<article><b>陶哲轩的解说</b><p>特征值互异的对角矩阵要求支集重叠，右移却能到达后面的坐标。在 d 维中，两例分别有 2ᵈ 和 d+1 个不变子空间。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=10">§8 · pp. 10–11 ↗</a></article></div>
+<p class="verdict">部分还原 · 检验了链，但遗漏了这组比较。</p></template><template id="reading-1"><h3>微小扰动能带来什么？</h3><div class="cards readings" id="readings"><article><b>Lean 源码</b><code>exists_S</code><small>∃ R : Pw d K →L[ℂ] Pw d K, ∀ ε : ℂ, ε ≠ 0 →
+IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε • yOp T u η := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Setup.lean#L427-L430">Lemma2Setup.lean ↗</a></article>
+<article><b>直译</b><p>选取适当的 R 后，任意非零 ε 都能把各副本连成更长的块。</p></article>
+<article><b>REA 初稿</b><p>用微小连接串起副本。后续误差不能破坏已有的正下界。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L51-L57">8.0 · 한국어 ↗</a></article>
+<article><b>陶哲轩的解说</b><p>若存在最小多项式，就能控制原有可达量的下降。但对 T = I + εE₂₁，只要 ε ≠ 0，(T − I)/ε 就能以范数 1 把 e₁ 送到 e₂。可达量从 0 跃升至 1。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=9">§7 · pp. 9–10 ↗</a></article></div>
+<p class="verdict">部分还原 · 未说明维持旧可达量与新可达量突增之间的对比。</p></template><template id="reading-2"><h3>为什么很多向量对能共用一个下界？</h3><div class="cards readings" id="readings"><article><b>Lean 源码</b><code>reach_of_qual</code><small>∃ μ : ℝ, 0 &lt; μ ∧ ∀ ξ η : E, ‖ξ‖ ≤ 2 → ‖η‖ ≤ 2 → 1 / 2 ≤ ‖Pm ξ‖ → 1 / 2 ≤ ‖Pp η‖ →
+∃ S ∈ I1 T, μ ≤ (⟪η, S ξ⟫_ℂ).re := by</small><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/src/Minimal/Lemma2Reach.lean#L86-L96">Lemma2Reach.lean ↗</a></article>
+<article><b>直译</b><p>所有允许的向量对都有同一个正下界 μ。见证 S 可以随向量对变化。</p></article>
+<article><b>REA 初稿</b><p>将见证归一化并调整相位。利用允许向量对的紧性，将局部估计转化为一致的正下界。</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L113-L125">8.0 · 한국어 ↗</a></article>
+<article><b>陶哲轩的解说</b><p>推论 8.4 在固定的有限块上使用连续性。两个范数的上界及两端投影的下界给出了紧集。</p><a href="https://arxiv.org/pdf/2612.21477v2#page=12">8.4 · p. 12 ↗</a></article></div>
+<p class="verdict">共同思路 · 见证和具体假设有所不同。</p></template>
+<div class="links"><a href="invariant-subspace-problem/">阅读全部三组对照 →</a></div></section>
+<section>
+<div class="intro">
+<div class="tag" data-t="second">03 / 序理论</div>
+<h2 data-t="chain">缺少哪个不等式？</h2>
+<p data-t="middle">若最后要使用 c ≤ d，第一个不等式的右端必须是 c。引理从 a ≤ b 和 b ≤ c 推出所需的前提 a ≤ c。</p>
+<div class="links">
+<a class="primary" data-page="chain/report.html" href="../chain/report.html?lang=zh" data-t="report">打开报告 →</a>
+<a data-page="chain/paper.html" href="../chain/paper.html?lang=zh" data-t="paper">解说论文</a>
+<a data-source="chain" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/examples/order/Example.lean">Lean ↗</a>
+</div>
+</div>
+<div class="equation"><div>a ≤ b　 b ≤ c</div><div><b>a ≤ c</b>　 c ≤ d</div><div>a ≤ d</div></div>
+</section>
+<section id="ramsey">
+<div><div class="tag">04 / Erdős 183</div><h2 id="limit">怎样把部分颜色数的下界推广到所有足够大的颜色数？</h2><p id="growth">固定目标 B，取 M ≥ 3 且 M ≥ B e³⁸。对任意 k ≥ K(M)，取 K(H) ≤ k &lt; K(H+1)。单调性给出 H ≥ M，因此 R(k)¹ᐟᵏ ≥ H/e³⁸ ≥ B。</p>
+<div class="links"><a href="https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040">Lean ↗</a><a id="archive" href="https://github.com/foldablezombie/REA-math/blob/main/output/ramsey/rea/paper.md#L885-L924">韩语存档</a></div></div>
+<div class="equation"><div>K(H) ≤ k &lt; K(H+1)</div><div>H ≥ M</div><div>R(k)<sup>1/k</sup> ≥ H/e<sup>38</sup> ≥ B</div></div>
+</section>
+<section class="wide" id="bench"><div class="tag">REA-math Bench / 01</div><h2>验证了哪些内容？</h2>
+<p>这是模型对同一证明的八个问题所作的历史判断。初稿在第 2、3 问上仅部分满足。修订版参考了陶哲轩。分数不能推断一般准确率。</p><div id="scores" class="cards"><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-v8.json">初稿 ↗<b>6 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-tao.json">陶哲轩 v2 ↗<b>8 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-edited.json">参考陶哲轩的修订版 ↗<b>8 / 8</b></a></div>
+<p>当前两个案例仍有待审查项。索引数字统计 PROOF.md 中出现的声明名。三角形测试用两份独立实现核对三种有限规则的 660 项结果。</p><div id="records"><table><tr><th>证明</th><th>源码路径</th><th>索引声明</th><th>待审查</th></tr><tr><td>SmallPalette.no_monochromatic</td><td>5/5</td><td>5/5</td><td>2</td></tr><tr><td>Example.chain</td><td>3/3</td><td>2/2</td><td>1</td></tr></table></div>
+
+<div class="links"><a class="primary" href="benchmarks/">基准测试 →</a>
+<a href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery">运行基准测试 ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json">结果 ↗</a></div></section>
+
+<footer><b>验证范围</b><p>这里展示的是已保存的分析。浏览器会重新计算图中的 220 个三角形。两项分析均未重新运行 Lean 内核，仍有待审查的项目。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">验证记录 ↗</a>
+<div class="links"><a href="./guide/">使用指南</a><a href="./benchmarks/">基准测试</a><a href="./invariant-subspace-problem/">从 Lean 4 证明理解不变子空间问题</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../">English</a><a lang="ko" data-lang="ko" href="../ko/">한국어</a><a lang="ja" data-lang="ja" href="../ja/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../zh/">简体中文</a>
+<a href="../llms.txt">llms.txt</a></div></footer>
+</main></body></html>

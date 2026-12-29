@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基准测试 · Lean 4 | REA-math</title>
+<meta name="description" content="已保存的初稿为 8 个问题中的 6 个提供了充分依据。查看其余两个问题和两个 Lean 4 示例的待审核项，并复现有限计算。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/zh/benchmarks/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/benchmarks/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/benchmarks/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/benchmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/benchmarks/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/benchmarks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="基准测试 · Lean 4 | REA-math">
+<meta property="og:description" content="已保存的初稿为 8 个问题中的 6 个提供了充分依据。查看其余两个问题和两个 Lean 4 示例的待审核项，并复现有限计算。">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/zh/benchmarks/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="基准测试 · Lean 4 | REA-math">
+<meta name="twitter:description" content="已保存的初稿为 8 个问题中的 6 个提供了充分依据。查看其余两个问题和两个 Lean 4 示例的待审核项，并复现有限计算。">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/zh/benchmarks/#page","url":"https://foldablezombie.github.io/REA-math/zh/benchmarks/","name":"基准测试 · Lean 4 | REA-math","description":"已保存的初稿为 8 个问题中的 6 个提供了充分依据。查看其余两个问题和两个 Lean 4 示例的待审核项，并复现有限计算。","inLanguage":"zh-Hans","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math</a>
+<a href="../guide/">使用指南</a>
+<a data-page="studio.html" href="../../studio.html?lang=zh">工作区</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="语言"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans" selected>简体中文</option></select>
+</nav></header>
+<main><div class="hero"><h1>基准测试</h1><p>已保存的初稿为 8 个问题中的 6 个提供了充分依据。查看其余两个问题和两个 Lean 4 示例的待审核项，并复现有限计算。</p></div>
+<section class="wide"><div class="tag">REA-math Bench / 01</div><h2>不变子空间问题的评估结果</h2>
+<p>这是模型对同一证明的八个问题所作的历史判断。初稿在第 2、3 问上仅部分满足。修订版参考了陶哲轩。分数不能推断一般准确率。</p><div id="scores" class="cards"><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-v8.json">初稿 ↗<b>6 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-tao.json">陶哲轩 v2 ↗<b>8 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-edited.json">参考陶哲轩的修订版 ↗<b>8 / 8</b></a></div>
+<p>当前两个案例仍有待审查项。索引数字统计 PROOF.md 中出现的声明名。三角形测试用两份独立实现核对三种有限规则的 660 项结果。</p><div id="records"><table><tr><th>证明</th><th>源码路径</th><th>索引声明</th><th>待审查</th></tr><tr><td>SmallPalette.no_monochromatic</td><td>5/5</td><td>5/5</td><td>2</td></tr><tr><td>Example.chain</td><td>3/3</td><td>2/2</td><td>1</td></tr></table></div>
+<h2>复现检查</h2><p>Node.js ≥ 22 · Python ≥ 3.9 · <a href="https://github.com/foldablezombie/REA-math">GitHub</a></p><pre>python3 benchmarks/recovery/check.py</pre>
+<div class="links">
+<a href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery">运行基准测试 ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json">结果 ↗</a></div><p class="context">Lean 内核检查形式化命题。浏览器中的计算和已保存分析的复现都不能保证解说正确。请从 PROOF.md 追溯声明，并查看 open.json 中尚未解决的异议。</p><a href="../invariant-subspace-problem/">阅读全部三组对照 →</a></section>
+<footer><b>验证范围</b><p>这里展示的是已保存的分析。浏览器会重新计算图中的 220 个三角形。两项分析均未重新运行 Lean 内核，仍有待审查的项目。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">验证记录 ↗</a>
+<div class="links"><a href="../">证明示例</a><a href="../guide/">使用指南</a><a href="../invariant-subspace-problem/">从 Lean 4 证明理解不变子空间问题</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../../benchmarks/">English</a><a lang="ko" data-lang="ko" href="../../ko/benchmarks/">한국어</a><a lang="ja" data-lang="ja" href="../../ja/benchmarks/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../../zh/benchmarks/">简体中文</a>
+<a href="../../llms.txt">llms.txt</a></div></footer>
+</main></body></html>
