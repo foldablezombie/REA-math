@@ -21,16 +21,6 @@ REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a poss
 
 </div>
 
-## What’s new in 0.2.3
-
-Why choose this parameter? What fails if we try a simpler construction? REA-math now plans the explanation around these questions and links each claim to a passage and its Lean evidence. Separate reviews check the sources, the reasoning and the motivation. The writer can revise a passage twice. A revision must improve at least one judgment without weakening any other.
-
-**English only by default.** Add `--lang ko`, `--lang ja` or `--lang zh` to request one translation. A run without a language flag makes no translation calls.
-
-**Riemann hypothesis case study.** On six reading tasks, the automatic 0.2.3 article scored **9/12**, compared with 6/12 for the automatic 0.2.2 article and 8/12 for the edited one. The new article received no manual edits. Three review items remain open. These are model judgments on texts of different lengths and languages. This run did not independently verify the Lean proof.
-
-[Report ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [Three editions ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [Evaluation](../benchmarks/v023/README.md)
-
 ## How a reconstruction is built
 
 In his [blog](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/) and [expository paper](https://arxiv.org/abs/2612.21477v2) on the invariant subspace problem, Terence Tao asks how someone might have found the construction in the first place. REA-math applies that question to Lean proofs. It uses [REA](https://github.com/morluto/rea) to work backwards from a finished proof to the choices that make it work.
@@ -44,6 +34,16 @@ $$
 $$
 
 A strategy $G$ combines definitions and lemmas into a proof $X$. Starting from $X$, REA-math reconstructs a possible strategy $\hat{G}$ that explains why each step matters. Several strategies can explain the same proof. The author’s actual thought process remains unknown.
+
+## What’s new in 0.2.3
+
+Why choose this parameter? What fails if we try a simpler construction? REA-math now plans the explanation around these questions and links each claim to a passage and its Lean evidence. Separate reviews check the sources, the reasoning and the motivation. The writer can revise a passage twice. A revision must improve at least one judgment without weakening any other.
+
+**English only by default.** Add `--lang ko`, `--lang ja` or `--lang zh` to request one translation. A run without a language flag makes no translation calls.
+
+**Riemann hypothesis case study.** On six reading tasks, the automatic 0.2.3 article scored **9/12**, compared with 6/12 for the automatic 0.2.2 article and 8/12 for the edited one. The new article received no manual edits. Three review items remain open. These are model judgments on texts of different lengths and languages. This run did not independently verify the Lean proof.
+
+[Report ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [Three editions ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [Evaluation](../benchmarks/v023/README.md)
 
 ## How does this work on a small proof?
 

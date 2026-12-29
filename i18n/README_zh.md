@@ -21,16 +21,6 @@
 
 </div>
 
-## 0.2.3 的变化
-
-为什么要这样选择参数？更简单的方法在哪一步遇到困难？新版本围绕这些问题安排讲解顺序，并将每项主张与正文段落和 Lean 依据关联起来。系统分别审阅来源、推理和动机，最多重写相关章节两次。只有至少一项评价改善且其余评价没有下降时，才采用改稿。
-
-**默认只生成英文版。** 需要翻译时再指定 `--lang zh`、`--lang ko` 或 `--lang ja`。默认运行不会调用翻译模型。
-
-**黎曼猜想案例**中，六项阅读任务的得分分别为 0.2.2 自动版 6/12、编辑版 8/12、未经人工编辑的 0.2.3 自动版 **9/12**。仍有三项待审阅。评分由模型给出，各版的语言和篇幅不同。本次运行没有独立验证 Lean 证明。
-
-[报告 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [三版对比 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [评估方法](../benchmarks/v023/README.md)
-
 ## 如何还原数学思路
 
 [陶哲轩的博客](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)和[解说论文](https://arxiv.org/abs/2612.21477v2)围绕不变子空间问题提出了一个问题。**如果从头开始，怎样才能想到这样的构造？** REA-math 把这个问题带到 Lean 证明中，运用 [REA](https://github.com/morluto/rea) 的方法，从完成的证明反推构造背后的规则。
@@ -44,6 +34,16 @@ $$
 $$
 
 按照规则 $G$ 组合定义和引理，就能得到证明 $X$。REA-math 从 $X$ 出发，还原能够解释每一步为何必要的策略 $\hat{G}$。同一个证明可以有多种合理的解释。还原出的策略是一种假设，作者实际的思考过程仍然未知。
+
+## 0.2.3 的变化
+
+为什么要这样选择参数？更简单的方法在哪一步遇到困难？新版本围绕这些问题安排讲解顺序，并将每项主张与正文段落和 Lean 依据关联起来。系统分别审阅来源、推理和动机，最多重写相关章节两次。只有至少一项评价改善且其余评价没有下降时，才采用改稿。
+
+**默认只生成英文版。** 需要翻译时再指定 `--lang zh`、`--lang ko` 或 `--lang ja`。默认运行不会调用翻译模型。
+
+**黎曼猜想案例**中，六项阅读任务的得分分别为 0.2.2 自动版 6/12、编辑版 8/12、未经人工编辑的 0.2.3 自动版 **9/12**。仍有三项待审阅。评分由模型给出，各版的语言和篇幅不同。本次运行没有独立验证 Lean 证明。
+
+[报告 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [三版对比 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [评估方法](../benchmarks/v023/README.md)
 
 ## 如何从一个小证明还原思路？
 

@@ -21,16 +21,6 @@
 
 </div>
 
-## 0.2.3의 변화
-
-왜 이 매개변수를 선택했을까요? 더 단순한 방법은 어디에서 막힐까요? 이제 이런 질문을 중심으로 설명 순서를 정하고 각 명제를 본문 문단과 Lean 근거에 연결합니다. 출처와 추론, 발상의 동기를 각각 검토하고 필요한 단원을 최대 두 번 다시 씁니다. 기존 판정이 나빠지지 않으면서 개선된 수정안만 채택합니다.
-
-**기본 결과물은 영어판 하나입니다.** 번역이 필요할 때만 `--lang ko`, `--lang ja`, `--lang zh`를 지정하세요. 기본 실행에서는 번역 모델을 호출하지 않습니다.
-
-**리만가설 사례**에서 여섯 독해 과제의 점수는 0.2.2 자동판 6/12점, 편집판 8/12점, 수동 편집 없이 생성한 0.2.3 자동판 **9/12점**이었습니다. 미해결 검토 항목은 세 건입니다. 언어와 분량이 다른 글을 모델이 평가한 결과이며, 이번 실행에서 Lean 증명을 독립 검증하지 않았습니다.
-
-[보고서 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [세 판 비교 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [평가 방법](../benchmarks/v023/README.md)
-
 ## 수학적 발상을 복원하는 과정
 
 테렌스 타오는 불변부분공간 문제를 다룬 [블로그](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)와 [해설 논문](https://arxiv.org/abs/2612.21477v2)에서 한 가지 질문을 던집니다. **완성된 증명을 보기 전이라면 어떻게 이런 구성을 떠올릴 수 있었을까요?**
@@ -46,6 +36,16 @@ $$
 $$
 
 $G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다. REA-math는 $X$에서 출발해 각 단계가 왜 필요한지 설명하는 전략 $\hat{G}$를 복원합니다. 같은 증명을 설명하는 전략은 여럿일 수 있습니다. 복원한 전략은 하나의 가설이며, 저자가 실제로 어떤 생각을 했는지는 알 수 없습니다.
+
+## 0.2.3의 변화
+
+왜 이 매개변수를 선택했을까요? 더 단순한 방법은 어디에서 막힐까요? 이제 이런 질문을 중심으로 설명 순서를 정하고 각 명제를 본문 문단과 Lean 근거에 연결합니다. 출처와 추론, 발상의 동기를 각각 검토하고 필요한 단원을 최대 두 번 다시 씁니다. 기존 판정이 나빠지지 않으면서 개선된 수정안만 채택합니다.
+
+**기본 결과물은 영어판 하나입니다.** 번역이 필요할 때만 `--lang ko`, `--lang ja`, `--lang zh`를 지정하세요. 기본 실행에서는 번역 모델을 호출하지 않습니다.
+
+**리만가설 사례**에서 여섯 독해 과제의 점수는 0.2.2 자동판 6/12점, 편집판 8/12점, 수동 편집 없이 생성한 0.2.3 자동판 **9/12점**이었습니다. 미해결 검토 항목은 세 건입니다. 언어와 분량이 다른 글을 모델이 평가한 결과이며, 이번 실행에서 Lean 증명을 독립 검증하지 않았습니다.
+
+[보고서 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [세 판 비교 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [평가 방법](../benchmarks/v023/README.md)
 
 ## 작은 예로 보는 증명 역공학
 

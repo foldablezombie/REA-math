@@ -21,16 +21,6 @@
 
 </div>
 
-## 0.2.3 の変更点
-
-なぜこのパラメータを選ぶのか。もっと簡単な方法はどこで行き詰まるのか。こうした問いに沿って説明を組み立て、各主張を本文の段落と Lean の根拠に結びつけます。出典、推論、動機を個別に検討し、該当箇所を最大 2 回書き直します。他の判定が悪化せず、改善があった場合だけ採用します。
-
-**既定では英語版のみを生成します。** 翻訳が必要な場合だけ `--lang ja`、`--lang ko`、`--lang zh` を指定してください。
-
-**リーマン予想の事例**では、6 問の読解評価で 0.2.2 自動版が 6/12、編集版が 8/12、手作業で編集していない 0.2.3 自動版が **9/12** でした。未解決の指摘は 3 件です。言語や分量の異なる文章をモデルが評価したもので、Lean 証明の独立検証は行っていません。
-
-[レポート ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [3 版の比較 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [評価方法](../benchmarks/v023/README.md)
-
 ## 数学的な着想を復元する仕組み
 
 不変部分空間問題を扱った[テレンス・タオのブログ](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)と[解説論文](https://arxiv.org/abs/2612.21477v2)では、最初から問題に取り組んだとき、どうすればこの構成を思いつけるかを問います。REA-math はこの問いを Lean の証明に当てはめ、[REA](https://github.com/morluto/rea) の方法で完成した証明から構成の規則をたどります。
@@ -44,6 +34,16 @@ $$
 $$
 
 規則 $G$ に従って定義と補題を組み合わせると、証明 $X$ ができます。REA-math は $X$ から各段階の必要性を説明する方針 $\hat{G}$ を復元します。同じ証明を説明できる方針は複数あり得ます。復元した方針は一つの仮説であり、著者の実際の思考過程は分かりません。
+
+## 0.2.3 の変更点
+
+なぜこのパラメータを選ぶのか。もっと簡単な方法はどこで行き詰まるのか。こうした問いに沿って説明を組み立て、各主張を本文の段落と Lean の根拠に結びつけます。出典、推論、動機を個別に検討し、該当箇所を最大 2 回書き直します。他の判定が悪化せず、改善があった場合だけ採用します。
+
+**既定では英語版のみを生成します。** 翻訳が必要な場合だけ `--lang ja`、`--lang ko`、`--lang zh` を指定してください。
+
+**リーマン予想の事例**では、6 問の読解評価で 0.2.2 自動版が 6/12、編集版が 8/12、手作業で編集していない 0.2.3 自動版が **9/12** でした。未解決の指摘は 3 件です。言語や分量の異なる文章をモデルが評価したもので、Lean 証明の独立検証は行っていません。
+
+[レポート ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [3 版の比較 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [評価方法](../benchmarks/v023/README.md)
 
 ## 小さな証明からどう着想を復元するか
 
