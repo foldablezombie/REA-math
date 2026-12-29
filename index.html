@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore two Lean 4 proofs with REA-math. Inspect the mathematical idea, the original declarations and the limits of each reconstruction.">
+<meta name="description" content="Explore Lean 4 proofs with REA-math. Inspect the mathematical idea, the original declarations and the limits of each reconstruction.">
 <title>Proof gallery · REA-math</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
+<script src="colour.js" defer></script>
+<script src="cases.js" defer></script>
+<script src="excerpts.js" defer></script>
+<script src="results.js" defer></script>
 <script src="gallery.js" defer></script>
 </head>
 <body>
@@ -20,11 +24,11 @@
 <section>
 <div class="intro">
 <div class="tag" data-t="first">01 / Combinatorics</div>
-<h1 data-t="title">Why compare one bit?</h1>
+<h1 data-t="title">Why change the bit?</h1>
 <p data-t="lead">Colour every edge between 12 vertices using three colours. Can any triangle have all three edges the same colour?</p>
 <pre><span>theorem</span> no_monochromatic :
   violations true = [] := <span>by</span> decide +kernel</pre>
-<p data-t="why">Lean checks a finite list. To see what makes it empty, switch on the bit comparison and watch the edge from 1 to 4.</p>
+<p data-t="why">Compare three rules for colouring the edges.</p>
 <div class="links">
 <a class="primary" data-page="palette/report.html" href="palette/report.html" data-t="report">Open report →</a>
 <a data-page="palette/paper.html" href="palette/paper.html" data-t="paper">Read article</a>
@@ -32,14 +36,14 @@
 </div>
 </div>
 <figure>
-<div class="bar"><code>matchBits</code><div role="group" aria-label="matchBits"><button aria-pressed="true" id="off">false</button><button aria-pressed="false" id="on">true</button></div></div>
+<div class="bar"><div role="group" aria-label="A / B / C"><button id="off"></button><button id="low"></button><button id="on"></button></div></div>
 <svg viewBox="0 0 410 202" role="img" aria-labelledby="triangle">
 <title id="triangle">Triangle 0, 1, 4</title>
 <g fill="none" stroke-width="5" stroke-linecap="round">
 <path d="M68 158L205 36" /><path d="M68 158H342"/><path id="edge" d="M205 36L342 158"/>
 </g>
 <g class="vertices"><circle cx="68" cy="158" r="21"/><circle cx="205" cy="36" r="21"/><circle cx="342" cy="158" r="21"/></g>
-<g class="numbers"><text x="68" y="165">0</text><text x="205" y="43">1</text><text x="342" y="165">4</text></g>
+<g class="numbers"><text x="68" y="165">0</text><text x="205" y="43" id="mid">1</text><text x="342" y="165" id="end">4</text></g>
 <g class="values"><text x="112" y="91">1</text><text x="205" y="144">1</text><text id="value" x="298" y="91">1</text></g>
 </svg>
 <div aria-live="polite"><div class="score"><span data-t="count">Monochromatic triangles</span><b><strong id="count">40</strong> / 220</b></div>
@@ -47,6 +51,16 @@
 <figcaption id="reason"></figcaption></div>
 </figure>
 </section>
+<section class="wide" id="tao">
+<div class="tag" id="field"></div>
+<h2 id="compare"></h2>
+<p id="about"></p>
+<div class="switch" role="group" aria-label="Q2 / Q3 / Q5"><button></button><button></button><button></button></div>
+<div aria-live="polite">
+<h3 id="question"></h3>
+<div class="cards" id="readings"></div>
+<p id="verdict"></p>
+</div></section>
 <section>
 <div class="intro">
 <div class="tag" data-t="second">02 / Order theory</div>
@@ -60,6 +74,17 @@
 </div>
 <div class="equation"><div>a ≤ b　 b ≤ c</div><div><b>a ≤ c</b>　 c ≤ d</div><div>a ≤ d</div></div>
 </section>
+<section id="ramsey">
+<div><div class="tag">04 / Erdős 183</div><h2 id="limit"></h2><p id="growth"></p>
+<div class="links"><a href="https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040">Lean ↗</a><a id="archive" href="https://github.com/foldablezombie/REA-math/blob/main/output/ramsey/rea/paper.md#L885-L924"></a></div></div>
+<div class="equation"><div>K(H) ≤ k &lt; K(H+1)</div><div>H ≥ M</div><div>R(k)<sup>1/k</sup> ≥ H/e<sup>38</sup> ≥ B</div></div>
+</section>
+<section class="wide" id="bench">
+<div class="tag">REA-math Bench / 01</div><h2 id="what"></h2>
+<p id="history"></p><div id="scores" class="cards"></div>
+<p id="current"></p><div id="records"></div>
+<div class="links"><a class="primary" id="protocol" href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery"></a>
+<a id="data" href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json"></a></div></section>
 <footer><b data-t="scope">Verification limits</b>
 <p data-t="note">These are saved analyses. The diagram recomputes the 220 triples in your browser. Neither analysis includes a new Lean kernel check. Both have open review items.</p>
 <a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json" data-t="record">Verification record ↗</a>
