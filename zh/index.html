@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="7641 − 1467 的首尾相差 6，中间相差 2，所以 999 × 6 + 90 × 2 = 6174。">
+<meta property="og:image:alt" content="从 6174 = 999x + 90y 反推出首尾相差 6、中间相差 2。单独枚举 0000 到 9999 得到 384 组符合条件的输入。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lean 4 证明解释工具与数学反编译器 | REA-math">
 <meta name="twitter:description" content="REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。">
@@ -55,7 +55,7 @@
 </div>
 <div class="k-panel">
 <div class="tag">02 · 自动生成的解析节选 · 译文</div>
-<blockquote cite="../kaprekar/paper.html">“… 两数之差只取决于两对数字各自的差。”</blockquote>
+<blockquote cite="../kaprekar/paper.html">“从目标值反推，就能确定两处差值……”</blockquote>
 <div class="k-player" hidden>
 <canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
 <div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
@@ -69,8 +69,9 @@
 </div>
 <div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
 </div>
-<p>只有首尾相差 6、中间相差 2，结果才会是 6174。</p>
-<details><summary>为什么是 6 和 2？</summary><p>反转数字时，千位与个位互换，百位与十位互换。设首尾之差为 x，中间之差为 y，则相减得到 999x + 90y。若结果为 6174，两边除以 9 得 111x + 10y = 686。比较个位可知 x = 6，代入得 y = 2。</p><p>此处只演示一次减法。报告解释了为何 6174 是不动点。浏览器不会运行 Lean。</p>
+<p>按降序排列后，首尾相差 6、中间相差 2，就能一步得到 6174。</p>
+<p class="k-count">单独检验 · 0000–9999　<a href="../kaprekar/inputs.txt">查看全部 384 组输入 ↗</a></p>
+<details><summary>为什么是 6、2 和 384？</summary><p>原文通过缩小取值范围求解，动画用个位数字求解同一方程。 反转数字时，千位与个位互换，百位与十位互换。设首尾之差为 x，中间之差为 y，则相减得到 999x + 90y。若结果为 6174，两边除以 9 得 111x + 10y = 686。比较个位可知 x = 6，代入得 y = 2。</p><p>单独检验 0000 到 9999，符合条件的共有 384 组，其中 27 组以 0 开头。 Lean 验证了 6174 经过一次运算仍是 6174。384 组来自单独的枚举。按降序排列后有 20 种组合。12 种数字互异，各有 24 种排列。另 8 种有一对相同的数字，各有 12 种排列。</p><p>12 × 24 + 8 × 12 = 384</p>
 <a href="../kaprekar/paper.html#unit-entry" hreflang="en">查看如何从代码推导出两个条件 (EN) ↗</a><br>
 <a href="../kaprekar/report.html#discovery-path" hreflang="en">对照预测与证明 (EN) ↗</a></details>
 <a href="../kaprekar/report.html" hreflang="en">查看 Lean 依据 (EN) ↗</a>
@@ -79,7 +80,7 @@
 <div class="k-compare">
 <h2>换一组数字，两处差值相同会怎样？</h2><p>8532 和 9753 也能得到 6174。把 8532 的末位改为 1，看看哪里变了。</p>
 <div id="k-presets" role="group" aria-label="示例数字" hidden>
-<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">8531</button>
+<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">0062</button><button type="button" aria-pressed="false">8531</button>
 </div>
 </div>
 <div class="k-output">

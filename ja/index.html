@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="7641 − 1467 では両端の差が 6、中央の差が 2 なので、999 × 6 + 90 × 2 = 6174 となります。">
+<meta property="og:image:alt" content="6174 = 999x + 90y から逆算すると両端の差は 6、中央の差は 2。0000 から 9999 までの別の検算で 384 通りが該当しました。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lean 4 の証明解説ツールと数学デコンパイラ | REA-math">
 <meta name="twitter:description" content="REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。">
@@ -55,7 +55,7 @@
 </div>
 <div class="k-panel">
 <div class="tag">02 · 自動生成した解説から抜粋・翻訳</div>
-<blockquote cite="../kaprekar/paper.html">“… その差は、二組の数字の差だけで決まります。”</blockquote>
+<blockquote cite="../kaprekar/paper.html">“目標の値から逆算すると、二つの差が決まります…”</blockquote>
 <div class="k-player" hidden>
 <canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
 <div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
@@ -69,8 +69,9 @@
 </div>
 <div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
 </div>
-<p>6174 になるのは、両端の差が 6、中央の差が 2 のときだけです。</p>
-<details><summary>なぜ 6 と 2 なのか？</summary><p>桁を逆順にすると千の位と一の位、百の位と十の位が入れ替わります。両端と中央の差を x、y とすれば結果は 999x + 90y です。これが 6174 なら、9 で割ると 111x + 10y = 686。一の位から x = 6 とわかり、代入すると y = 2 です。</p><p>ここでは引き算を 1 回だけ行います。レポートでは 6174 が不動点である理由を説明します。ブラウザで Lean は実行しません。</p>
+<p>降順に並べて両端の差が 6、中央の差が 2 なら、一度で 6174 になります。</p>
+<p class="k-count">別途検算 · 0000–9999　<a href="../kaprekar/inputs.txt">全 384 通りを見る ↗</a></p>
+<details><summary>なぜ 6 と 2 で 384 通り？</summary><p>原文は値の範囲を絞り、動画は同じ式を一の位に注目して解きます。 桁を逆順にすると千の位と一の位、百の位と十の位が入れ替わります。両端と中央の差を x、y とすれば結果は 999x + 90y です。これが 6174 なら、9 で割ると 111x + 10y = 686。一の位から x = 6 とわかり、代入すると y = 2 です。</p><p>0000 から 9999 まで別途調べると、先頭が 0 の 27 通りを含む 384 通りが該当しました。 Lean は 6174 が再び 6174 になることを確認します。384 通りは別途数えた結果です。降順にすると 20 通りにまとまります。4 桁が異なる 12 通りは各 24 通り、1 組が同じ 8 通りは各 12 通りに並べ替えられます。</p><p>12 × 24 + 8 × 12 = 384</p>
 <a href="../kaprekar/paper.html#unit-entry" hreflang="en">コードから二つの条件を導く過程 (EN) ↗</a><br>
 <a href="../kaprekar/report.html#discovery-path" hreflang="en">予想と証明を比較する (EN) ↗</a></details>
 <a href="../kaprekar/report.html" hreflang="en">Lean の根拠を見る (EN) ↗</a>
@@ -79,7 +80,7 @@
 <div class="k-compare">
 <h2>数字が違っても、二つの差が同じなら？</h2><p>8532 と 9753 でも答えは 6174 です。8532 の末尾だけを 1 に変えるとどうなるでしょうか。</p>
 <div id="k-presets" role="group" aria-label="例の数" hidden>
-<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">8531</button>
+<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">0062</button><button type="button" aria-pressed="false">8531</button>
 </div>
 </div>
 <div class="k-output">

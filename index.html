@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="REA-math explains why 7641 minus 1467 gives 6174. The outer gap is 6, the inner gap is 2, and 999 × 6 + 90 × 2 = 6174.">
+<meta property="og:image:alt" content="Working backwards from 6174 = 999x + 90y gives an outer gap of 6 and an inner gap of 2. A separate check found 384 matching inputs from 0000 to 9999.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lean 4 proof explainer and mathematical decompiler | REA-math">
 <meta name="twitter:description" content="REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations.">
@@ -55,7 +55,7 @@
 </div>
 <div class="k-panel">
 <div class="tag">02 · From the generated explanation</div>
-<blockquote cite="kaprekar/paper.html">“… their difference depends only on two digit gaps.”</blockquote>
+<blockquote cite="kaprekar/paper.html">“Working backwards from the target determines both gaps…”</blockquote>
 <div class="k-player" hidden>
 <canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
 <div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
@@ -69,8 +69,9 @@
 </div>
 <div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
 </div>
-<p>The only gaps that give 6174 are 6 on the outside and 2 on the inside.</p>
-<details><summary>Where do 6 and 2 come from?</summary><p>Reversing the digits swaps thousands with units and hundreds with tens. For outer and inner gaps x and y, the difference is 999x + 90y. Set this to 6174 and divide by 9 to get 111x + 10y = 686. The last digit forces x = 6. Substitution gives y = 2.</p><p>This demo tests one subtraction. The report explains the fixed point. The browser does not run Lean.</p>
+<p>Sort the digits. An outer gap of 6 and an inner gap of 2 give 6174 in one step.</p>
+<p class="k-count">Separate check · 0000–9999　<a href="kaprekar/inputs.txt">See all 384 inputs ↗</a></p>
+<details><summary>Why 6, 2 and 384?</summary><p>The article bounds the possible gaps. This animation uses the units digit to solve the same equation. Reversing the digits swaps thousands with units and hundreds with tens. For outer and inner gaps x and y, the difference is 999x + 90y. Set this to 6174 and divide by 9 to get 111x + 10y = 686. The last digit forces x = 6. Substitution gives y = 2.</p><p>A separate check of 0000–9999 found 384 matches, including 27 with a leading zero. Lean checks that 6174 returns to itself. The count comes from a separate enumeration. Sorting the 384 inputs gives 20 distinct digit arrangements. Twelve have four distinct digits and eight have one repeated pair.</p><p>12 × 24 + 8 × 12 = 384</p>
 <a href="kaprekar/paper.html#unit-entry" hreflang="en">How the gaps follow from the code ↗</a><br>
 <a href="kaprekar/report.html#discovery-path" hreflang="en">Compare the prediction with the proof ↗</a></details>
 <a href="kaprekar/report.html" hreflang="en">Trace it to Lean ↗</a>
@@ -79,7 +80,7 @@
 <div class="k-compare">
 <h2>Same gaps, same answer</h2><p>8532 and 9753 work too. Change just one digit of 8532 to see why 8531 misses.</p>
 <div id="k-presets" role="group" aria-label="Example numbers" hidden>
-<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">8531</button>
+<button type="button" aria-pressed="false">6174</button><button type="button" aria-pressed="true">8532</button><button type="button" aria-pressed="false">9753</button><button type="button" aria-pressed="false">0062</button><button type="button" aria-pressed="false">8531</button>
 </div>
 </div>
 <div class="k-output">
