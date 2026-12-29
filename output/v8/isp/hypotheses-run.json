@@ -1,0 +1,25 @@
+{
+  "provider": "codex-exec",
+  "attempt": 1,
+  "inputs": {
+    "prompt": "94a0125104d520292d10ed2803326d474d9b659d1b137d6f7ea5cb4e45a86033",
+    "files": {
+      "index.txt": "c1782d3f13e95932c6e8b1d549e7c89e007d095dc74502f6f1f597d8c5ca7f0e",
+      "src/Solution.lean": "e59d9ad9374443b63ad2d4826f2c08a6f168adc117fe4f5b33d5c9af27aea0cd",
+      "src/Statement.lean": "8412e14764860258d1644f3a90b4ab6db8837d822115817fe3f5a72c31bd55de",
+      "src/Minimal/Main.lean": "aa1e0de68e94a809f6057d009ad3cce941fc0ac836c06158ff5a9211cfa7bba2",
+      "src/Minimal/Construction.lean": "109f2a9b9216f02302e1774faccafac7a39df813f6161beac42d0e60e82ae382",
+      "src/Minimal/Lemma2.lean": "b1d6c5d8df5337c42ff89331c9ace75c38344ffc8882369abdaefdd3d4d54f2a",
+      "src/Minimal/Lemma2Reach.lean": "cc7f5001e1918e9d5a01729f96e28707c7f2b579ecf90287c9369974846d3ee5",
+      "src/Minimal/Lemma2Setup.lean": "83ce8915b01407b6573a85c536463cee85feed56fe8fb5491db973a5f3064db4",
+      "src/Minimal/Lemma1.lean": "504c0b84720cbd779636502aad0c2554911741729b7fa9f9893f97d1693b0544",
+      "src/Minimal/Blocks.lean": "e2fd9cf7487c45124a6b9db4f9831eb7fe9d81875b7d27a5fd497d756aaef8cf",
+      "src/Minimal/Slots.lean": "2762cfab97515c12d6a30ceaaddcebf847939810f833959dd0eea54dd01676b5",
+      "src/Minimal/Lemma2Split.lean": "1710363173a2f99f38b3b349abe3809e009cab2a344b794449c61612c6d00a1f",
+      "src/Minimal/Tower.lean": "39052b5a55cb334cb1ec4116b36c9a3dda19941eb0d475bf2200d38a6275a57e",
+      "src/Minimal/Limit.lean": "2ade04df8936f679ab4de99b19e8a41e6a31241f10bf4cf3be4c9108f7312f6f",
+      "prior-lock.json": "b842c2a43528195b687a05b2bb29519d45a51886b8a273510486e522e9453d02"
+    }
+  },
+  "output": "7e497cfa845b266cfa398378be51efc21b405ba489fe1c7b40d9b7581c737789"
+}

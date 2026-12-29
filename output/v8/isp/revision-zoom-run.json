@@ -1,0 +1,11 @@
+{
+  "provider": "codex-exec",
+  "attempt": 1,
+  "inputs": {
+    "prompt": "25415a814d61b4c82f70b33594f8ec560d86849d915388f42ff1703c70eda0b6",
+    "files": {
+      "revision-focus.json": "d29b677e78b4defb7fcb7cc24de81c5742ba566051687f813d31dad4350368ae"
+    }
+  },
+  "output": "fd1c7b54e65c890408965655c6158d9677ba580bde7f0fe291a3b8c93e6afc84"
+}

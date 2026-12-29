@@ -1,0 +1,236 @@
+{
+  "count": {
+    "files": 13,
+    "lines": 3713,
+    "line": 96,
+    "block": 200
+  },
+  "verify": {
+    "version": 8,
+    "target": "Solution.not_ISP",
+    "levels": 6,
+    "pivots": 11,
+    "paths": 11,
+    "basis": "lean-constants",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "trials": 4,
+    "pairs": 12,
+    "refined": 1,
+    "fields": 54,
+    "focused": 5,
+    "expanded": 0,
+    "original": {
+      "supported": 11,
+      "gaps": 3,
+      "first": 9,
+      "rebuilt": 10,
+      "transfer": 9
+    },
+    "edition": true,
+    "outcome": {
+      "supported": 11,
+      "gaps": 0,
+      "first": 11,
+      "rebuilt": 8,
+      "transfer": 7
+    },
+    "issues": 8,
+    "status": "REVIEW_REQUIRED",
+    "semanticCheck": "NOT_FORMALLY_VERIFIED",
+    "record": "e849358fa5f3114a08fd72c1b476dc25900dfa424264d373ed6dfbbfaa16d808"
+  },
+  "graph": "7af48729506367480398c21f33fe24e9a1dba5040e142ebb5eff251fe0f7df3e",
+  "declarations": 286,
+  "trace": {
+    "reachable": 258,
+    "constants": 459,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+  },
+  "witnesses": 9,
+  "prior": "78b7b1069d841dc01b1bf8163b9e24f01b8a4b7524ecb0f1a7395560ed954947",
+  "checks": {
+    "control": {
+      "supported": 0,
+      "read": 0,
+      "correct": 6,
+      "attempted": 6,
+      "tests": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "v7": {
+      "supported": 8,
+      "read": 8,
+      "correct": 6,
+      "attempted": 6,
+      "tests": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "v8": {
+      "supported": 6,
+      "read": 8,
+      "correct": 6,
+      "attempted": 6,
+      "tests": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "tao": {
+      "supported": 8,
+      "read": 8,
+      "correct": 6,
+      "attempted": 6,
+      "tests": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "edited": {
+      "supported": 8,
+      "read": 8,
+      "correct": 6,
+      "attempted": 6,
+      "tests": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "samples": [
+    {
+      "id": "orbit3",
+      "points": 9,
+      "results": [
+        4,
+        8,
+        5
+      ],
+      "conditions": 54
+    },
+    {
+      "id": "chain3",
+      "points": 27,
+      "results": [
+        0,
+        0,
+        27
+      ],
+      "conditions": 324
+    },
+    {
+      "id": "sign_split",
+      "points": 25,
+      "results": [
+        5,
+        5,
+        25
+      ],
+      "conditions": 300
+    },
+    {
+      "id": "fiber_budget",
+      "points": 25,
+      "results": [
+        1,
+        17,
+        25
+      ],
+      "conditions": 225
+    }
+  ],
+  "reconstruction": [
+    {
+      "id": "orbit3",
+      "total": 18,
+      "matched": 18,
+      "unknown": 0
+    },
+    {
+      "id": "chain3",
+      "total": 36,
+      "matched": 36,
+      "unknown": 0
+    },
+    {
+      "id": "sign_split",
+      "total": 36,
+      "matched": 36,
+      "unknown": 0
+    },
+    {
+      "id": "fiber_budget",
+      "total": 27,
+      "matched": 27,
+      "unknown": 0
+    }
+  ],
+  "mutations": {
+    "detected": 3,
+    "falseAlarm": 0,
+    "confirmed": 3,
+    "uncertain": 0
+  },
+  "context": {
+    "rebuilt": 9,
+    "transfer": 11
+  },
+  "promptChanges": [
+    "q02",
+    "q03",
+    "q06"
+  ],
+  "checksums": {
+    "output/v8/test-control.json": "9efb859305a1fa2d0fa0b8c02ad37a718d7a3c4052820d52696518bf98d238e5",
+    "output/v8/test-v7.json": "3c1fe25e50e1fa8d12f9bdaaf42f51f639c386714dfb9fe3b3e01066e5a6ae6d",
+    "output/v8/test-v8.json": "7beaa5410f326c0a309476855c207917beabed8aa8570d5b6cb316d3c7a7366b",
+    "output/v8/test-tao.json": "61283921cbb967c23117407fd07c0ba268ac30c11e6cacb8fa3164e140d4a3c8",
+    "output/v8/test-edited.json": "18b9e554707bf2aecd3fb0ed997f4fd21c977fd0759a00f8322ff3b7409d3647",
+    "output/v8/context-rebuild.json": "2d50b0905f6b150746bac77f7b47bb5887c7300f8cbf9e628789085d7c83568f",
+    "output/v8/context-grade.json": "fb2fed43730fba2d88edd0a98019cfee4b25da21f6d2d8b8afb66318e9ee7d1c",
+    "output/v8/mutations.json": "12d9d1f4287f2dfd3f164b6dd13d571c4559e8945e012feb894e3680f921ff4f",
+    "output/v8/replay.json": "b1a43a6db1ad27488c6cd81791cbe3e2ebfce94d508825145a4b7516b74607f7",
+    "output/v8/isp/paper.pdf": "ee4a40351facff41be8b6d8b84b91308cfc3ae7038c45e4f4494add1b14d7097",
+    "output/v8/isp/witnesses/report.json": "e5902eded2ba76b1e191dddb0ba30f75f093ae43839165195e16ec4e7f44ccb9",
+    "output/v8/isp/witnesses/lean.log": "cbdb8ddf5d7a2c84d47af3223eee1a13ba27a362330e4319179aab20e8ca8f6a",
+    "output/v8/isp/witnesses/Witnesses.lean": "7f4a326dad59443240ddb369b60aea269c54c75cb90f23cdb6655d0be4c3edfe",
+    "output/v8/isp/witnesses/witnesses.json": "4758bf850a4c061dcea9d69a6526d556f82ad7faf2f280fe8b7270996161cb6e",
+    "output/v8/isp/src/lake-manifest.json": "9cffea8c003e66317e360bd26f2ed0dda226720079bac20469fb4be3255031aa",
+    "output/v8/isp/src/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "output/v8/isp/src/lakefile.toml": "91b8ffe4317e41e71e5a76b86e00c0efa1f35820a1d8657e320ca6fdc5163dba",
+    "output/v8/isp/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "output/v8/protocol.sha256": "d3920159a5f2800ca1947079af7bf89b13b288af6dcaebf803b75da1bb9e9a43"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "rea-math",
+  "version": "0.2.0",
+  "description": "Explain Lean 4 proofs by reconstructing strategies, testing alternatives and tracing the evidence for each step.",
+  "author": {
+    "name": "foldablezombie"
+  },
+  "repository": "https://github.com/foldablezombie/REA-math",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "REA-math",
+    "shortDescription": "Reconstruct the ideas behind a Lean 4 proof",
+    "category": "Productivity"
+  }
+}

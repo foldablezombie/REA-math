@@ -1,0 +1,276 @@
+{
+  "receipt": {
+    "manuscript": "40e9b40beed68450f07f5329085676f2842ef9ae1e26ed52917be31a19496848",
+    "prompt": "40d3199901dda4aacace156e4169acf5a4a84be4ddbcbdbc3096c289ac78dc08",
+    "models": "df8fa2e08919e8fca42c5bac5cc6b14597c92aa4fec48f0b5353f298d65b8ee8"
+  },
+  "predicted": [
+    {
+      "id": "orbit3",
+      "law": "시작 벡터 x에 대해 [x,Tx,T²x]의 행렬식이 0이 아닌지 검사하고 T의 전치행렬에도 같은 판정을 적용한다.",
+      "predictions": [
+        [
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "chain3",
+      "law": "max(|h|,|r|)≤t, h≠0, rh²=0, h²+abrh≠0을 차례로 검사한다.",
+      "predictions": [
+        [
+          [
+            true,
+            false,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            false,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            false,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "sign_split",
+      "law": "각 슬롯의 계수는 cσ²+dσ+f이다. 양 끝 계수가 각각 a,b인지, 내부 계수가 0인지, 계수의 절댓값 최댓값이 1 이하인지 검사한다.",
+      "predictions": [
+        [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "fiber_budget",
+      "law": "각 가지에서 1−손실이 두 오차 모두 1/4 미만이라는 조건의 지시값 이하인지 검사하고 네 가지의 평균 손실이 1/2 이하인지 판정한다.",
+      "predictions": [
+        [
+          [
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ]
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "orbit3",
+      "total": 18,
+      "matched": 18,
+      "unknown": 0,
+      "missed": []
+    },
+    {
+      "id": "chain3",
+      "total": 36,
+      "matched": 36,
+      "unknown": 0,
+      "missed": []
+    },
+    {
+      "id": "sign_split",
+      "total": 36,
+      "matched": 36,
+      "unknown": 0,
+      "missed": []
+    },
+    {
+      "id": "fiber_budget",
+      "total": 27,
+      "matched": 27,
+      "unknown": 0,
+      "missed": []
+    }
+  ]
+}

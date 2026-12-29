@@ -1,4 +1,4 @@
-# REA-lean4 5.0 검증 자료
+# REA-math 5.0 검증 자료
 
 [프로젝트 README](../../README.md) · [대화형 비교 보고서](../../output/v5/index.html) · [검산 결과](../../output/v5/verification.json)
 

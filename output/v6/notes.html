@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>불변부분공간 문제 · 검토 뒤의 보충 설명</title>
+<style>body{background:#fcfbf7;color:#16353d;font:17px/1.9 "Apple SD Gothic Neo",sans-serif;max-width:760px;margin:3em auto;padding-inline:5%;word-break:keep-all;overflow-wrap:anywhere}header{border-top:4px solid #144b49;padding-top:1em}a{color:#046459}h1,h2{line-height:1.42;letter-spacing:-.035em}h2{margin-top:2em;border-top:1px solid #c6d3cc;padding-top:1em;font-size:1.34em}p.eq{font:1.1em/1.7 Georgia,serif;background:#e9f1ed;padding:1em}small{color:#456761}td,th{padding:.4em;border-bottom:1px solid #b9d3c9;text-align:left}</style>
+<header><a href="index.html">← 비교 보고서</a>　 /　 REA-math 6.0</header>
+<h1>원고를 읽고 남은 세 가지 질문</h1>
+<p>6.0의 독자 검토 후 작성한 편집자 보충이다. 비교에 사용한 생성 원고와 검토 판정은 그대로 두었다. 아래의 두 번째 계산은 유한 실험의 해설에 속한다.</p>
+<h2>1. 왜 표본이 972개인가</h2>
+<p><a href="isp/paper.html#s-orbit">2절</a>의 예에서 X¹⁰ 이상의 항을 버린다. 입력은 X³(a+bX+cX²), 목표는 X⁶(1+uX+vX²+wX³)다. a는 −2, −1, 1, 2 중 하나다. b, c, u, v, w는 각각 −1, 0, 1 중 하나다. 따라서 조합은 4 × 3⁵ = 972개다.</p>
+<p>입력에 X³(r+sX+tX²+zX³)을 곱해 목표와 계수를 맞춘다. X⁶부터 X⁹까지 한 차수씩 읽으면 다음 재귀식이 나온다.</p>
+<p class="eq">r = 1/a　　s = (u − br)/a<br>t = (v − bs − cr)/a　　z = (w − bt − cs)/a</p>
+<p>각 단계에서 새로 정할 계수의 앞에 0이 아닌 a가 있다. 이 조건 덕분에 네 식을 모두 풀 수 있다. 마지막 후보가 모든 표본에서 성공하는 이유도 여기에 있다. 목표와 일치하면 내적은 목표의 노름 제곱이므로 양수다. 이 계산은 대표 다항식의 계수나 노름에 대한 균일한 상한까지 주지 않는다.</p>
+<p>처음 세 후보는 (1,0,0,0), (1,u,v,w)/a, 그리고 (1+uX+vX²+wX³)(1/a−(bX+cX²)/a²)의 3차 이하 계수를 차례로 쓴다. 마지막 후보는 위 재귀식을 쓴다. <a href="isp/hypotheses.json">전체 표본 규격</a>과 <a href="../../benchmarks/v6/replay.py">다항식 곱셈으로 한 재검산</a>에서 확인할 수 있다.</p>
+<h2>2. 두 부등식이면 왜 충분한가</h2>
+<p><a href="isp/paper.html#s-roots">3절</a>에서 a, b ≥ 0이고 R &gt; 0이라 하자. 이차식 Y²+aY+b의 두 근의 절댓값이 모두 R 이하일 조건은 다음과 같다.</p>
+<p class="eq">b ≤ R²　　aR ≤ R² + b</p>
+<p>두 근이 실수가 아니면 서로 켤레다. 두 근의 절댓값 제곱이 모두 b이고, 두 번째 부등식은 Y = −R에서의 함숫값이 음이 아니라는 뜻이므로 자동으로 성립한다.</p>
+<p>두 근이 실수이면 합이 −a이고 곱이 b이므로 −s, −t로 쓸 수 있다. 여기서 0 ≤ s ≤ t다. 두 조건은 st ≤ R²과 (R−s)(R−t) ≥ 0이 된다. t ≤ R이면 둘 다 성립한다. 반대로 t &gt; R이면 두 번째 조건 때문에 s ≥ R이어야 하며, 이때 st &gt; R²이 되어 첫 조건에 모순이다. b = 0인 경우도 포함된다.</p>
+<h2>3. 벡터쌍이 하나도 없으면 어떻게 하는가</h2>
+<p><a href="isp/paper.html#s-uniform">5절</a>에서 네 노름 조건을 만족하는 쌍의 집합 C가 비어 있다면 μ = 1로 두어도 된다. 모든 허용된 쌍에 대해 양의 하한을 요구하는 명제는 이 경우 자동으로 성립한다. C가 비어 있지 않을 때만 유한 부분덮개의 최대 지수를 고르면 된다.</p>
+<p>더 간단하게는 유한 부분덮개의 지수 집합에 0을 추가한 뒤 최댓값을 택해도 된다. 열린집합들이 증가하므로 어느 경우에나 이 지수 하나로 충분하다. <a href="https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Reach.lean#L86-L130">Lean 증명</a>은 증가하는 열린 덮개에서 한 항을 얻는 정리를 직접 사용한다.</p>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경쟁 가설 실험실 · REA-math 4.0</title>
+<style>
+:root{--teal:#126754;--ink:#173335;--muted:#586e70;--border:#d1dfdc;--paper:#f7f8f4;--clay:#9c3923}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.62 "Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{margin:0 auto;width:min(1150px,93%);padding:2.4rem 0}
+header{border-top:4px solid var(--teal);padding:1.1em 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font:600 .82em/1.5 ui-monospace,monospace;color:var(--teal)}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.35;margin:0 0 .6em}h1{font-size:clamp(28px,4.3vw,44px)}h2{font-size:clamp(21px,2vw,26px);max-width:880px}h3{font-size:1.04em}
+p{margin:.4em 0 1em}#idea,footer{font-size:.94em;color:var(--muted);max-width:950px}nav,.toolbar,#pickers,.split{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{padding:1.1em 0 1.45em;border-bottom:1px solid var(--border);margin-bottom:1.4em}
+button,select{cursor:pointer;border:1px solid #b7c9c5;color:var(--ink);background:white;border-radius:7px;font:inherit;font-size:.91rem;padding:.38em .76em}
+button:hover,select:hover{border-color:var(--teal);background:#edf5f2}button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}button:disabled{cursor:default;color:#768680;border-color:var(--border)}
+button:focus-visible,select:focus-visible{outline:3px solid #d59645;outline-offset:2px}
+.toolbar{background:#e5efeb;border-radius:9px;padding:13px 17px;justify-content:space-between;margin:1.4em 0}
+label{font:600 .88em ui-monospace,monospace}label select{margin-left:6px;font-weight:400}#position{color:var(--teal);font-weight:600;font-size:.9em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:1.2em}
+article{background:white;border:1px solid var(--border);padding:1.15em 1.35em;border-radius:10px}
+.split{justify-content:space-between;font-size:.86em;margin:.2em 0 1em}
+.bar{height:6px;background:#f1d4c9;border-radius:3px;overflow:hidden;margin:.5em 0 1em;display:flex}
+.bar span{background:#23806a}.bar i{background:#a4b0b1}.bad{color:var(--clay)}.ok{color:var(--teal)}
+.test{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,auto);align-items:center;gap:12px;padding:.5em 0;border-top:1px solid #e1e9e5;font-size:.9em}
+.test strong{text-align:right;max-width:180px;font-variant-numeric:tabular-nums}
+code{display:block;white-space:pre-wrap;font:13px/1.75 ui-monospace,monospace;color:#3e6262}
+summary{cursor:pointer;margin:.45em 0;color:var(--teal);font-weight:600}
+footer{margin:2em 0;border-top:1px solid var(--border);padding:1.3em 0}
+@media(max-width:750px){main{padding:1em 0;width:91%}.grid{grid-template-columns:1fr}article{padding:1em}.test{grid-template-columns:1fr}.test strong{text-align:left;max-width:100%}}
+</style></head>
+<body><main><header><span>REA-math　 /　 4.0</span><span id="target"></span></header>
+<h1>경쟁 가설 실험실</h1><p>입력값을 바꾸면 모든 후보를 같은 조건에서 비교할 수 있습니다. 각 후보의 첫 실패 예로 이동해 다른 후보의 결과도 살펴보세요.</p>
+<nav id="nav" aria-label="실험 고르기"></nav>
+<h2 id="question"></h2><p id="idea"></p><div class="toolbar"><div id="pickers"></div><div class="split" style="margin:0"><button id="prev" aria-label="이전 표본">←</button><span id="position" aria-live="polite"></span><button id="next" aria-label="다음 표본">→</button></div></div>
+<div class="grid" id="cards"></div><p id="notes"></p><details><summary>판정식과 Lean 근거 보기</summary><code id="details"></code></details>
+<footer>초록색 막대는 모든 조건을 동시에 만족한 표본의 비율입니다. 주황색은 실패, 회색은 미정의입니다. 각 수식은 해당 입력에서 요구 조건이 성립하는지를 보여 줍니다. 모든 표본을 정밀 유리수로 두 번 계산했습니다. 유한 실험의 결과만으로 일반 명제나 실험 가정의 타당성을 결론지을 수 없습니다.</footer>
+</main><script>
+'use strict';
+const pack=/*DATA*/;
+const $=id=>document.getElementById(id);
+const add=(parent,tag,txt,cl='')=>{let x=document.createElement(tag);x.textContent=txt;x.className=cl;parent.appendChild(x);return x};
+const bindings=obj=>Object.entries(obj).map(([k,v])=>k+' = '+v).join('   ');
+let selected,idx;
+$('target').textContent=pack.target;
+function show(index){
+  const {h,t,samples}=pack.data[selected];
+  idx=(index+samples.length)%samples.length;
+  const {point,rows}=samples[idx];
+  $('position').textContent='표본 '+(idx+1)+' / '+samples.length;
+  [...$('pickers').querySelectorAll('select')].forEach(s=>s.value=point[s.name]);
+  $('cards').replaceChildren();
+  h.candidates.forEach((c,j)=>{
+    const r=t.results[j],row=rows[j];
+    const card=add($('cards'),'article','');
+    add(card,'h3',c.label);
+    add(card,'code',bindings(c.values));
+    const bar=add(card,'div','','bar');
+    add(bar,'span','').style.width=(r.passed/t.points*100)+'%';
+    add(bar,'i','').style.width=(r.undefinedPoints/t.points*100)+'%';
+    const part=add(card,'div','','split');
+    add(part,'span','통과 '+r.passed+'　실패 '+r.failed+(r.undefinedPoints?'　미정의 '+r.undefinedPoints:''),'');
+    const go=add(part,'button',r.failed?'첫 실패 예':'반례 미발견');
+    go.disabled=!r.failed;
+    go.onclick=()=>show(samples.findIndex(p=>p.rows[j]?.some(x=>!x[2])));
+    if(!row){add(card,'p','0으로 나누는 식이 있어 이 입력은 판정할 수 없습니다.');return}
+    row.forEach(([a,b,ok],k)=>{
+      const test=add(card,'div','','test'),u=h.tests[k];
+      const op=(ok?{'==':'=','!=':'≠','<=':'≤','>=':'≥','<':'<','>':'>'}:{'==':'≠','!=':'=','<=':'>','>=':'<','<':'≥','>':'≤'})[u.op];
+      add(test,'span',u.label);
+      add(test,'strong',(ok?'충족　':'실패　')+a+' '+op+' '+b,ok?'ok':'bad');
+    });
+  });
+}
+function choose(i){
+  selected=i;
+  const {h,t,samples}=pack.data[i];
+  [...$('nav').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+  $('question').textContent=h.question;$('idea').textContent=h.bridge;
+  $('notes').textContent=t.unresolved.join(' ');
+  $('pickers').replaceChildren();
+  Object.keys(h.domain).forEach(k=>{
+    const label=add($('pickers'),'label',k),picker=add(label,'select','');picker.name=k;
+    for(const v of new Set(samples.map(p=>p.point[k])))add(picker,'option',v).value=v;
+    picker.onchange=()=>{
+      const point={...samples[idx].point,[k]:picker.value};
+      show(samples.findIndex(p=>Object.keys(point).every(key=>p.point[key]===point[key])));
+    };
+  });
+  $('details').textContent=[bindings(h.metrics),...h.tests.map(u=>u.label+'　'+u.lhs+' '+u.op+' '+u.rhs),'',...h.refs].join('\n');
+  const score=p=>p.rows.some(r=>r?.every(x=>x[2]))?p.rows.filter(r=>r?.some(x=>!x[2])).length:-1;
+  show(samples.reduce((best,p,k)=>score(p)>score(samples[best])?k:best,0));
+}
+pack.data.forEach(({h},i)=>add($('nav'),'button',(i+1)+'　'+h.id).onclick=()=>choose(i));
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);choose(0);
+</script></body></html>

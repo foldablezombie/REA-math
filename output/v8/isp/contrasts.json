@@ -1,0 +1,338 @@
+{
+  "prior": [
+    {
+      "id": "orbit3",
+      "points": 9,
+      "pairs": [
+        {
+          "candidates": [
+            "한쪽 이동",
+            "순환 되먹임"
+          ],
+          "count": 6,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "0",
+              "b": "-1"
+            },
+            "shared": 1,
+            "pass": "순환 되먹임",
+            "fail": "한쪽 이동",
+            "condition": "원래 연산자의 궤도가 세 차원을 생성한다",
+            "op": "!=",
+            "positive": [
+              "-1",
+              "0"
+            ],
+            "negative": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "한쪽 이동",
+            "양방향 이웃 결합"
+          ],
+          "count": 5,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "0",
+              "b": "-1"
+            },
+            "shared": 1,
+            "pass": "양방향 이웃 결합",
+            "fail": "한쪽 이동",
+            "condition": "원래 연산자의 궤도가 세 차원을 생성한다",
+            "op": "!=",
+            "positive": [
+              "1",
+              "0"
+            ],
+            "negative": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "순환 되먹임",
+            "양방향 이웃 결합"
+          ],
+          "count": 3,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "-1",
+              "b": "0"
+            },
+            "shared": 0,
+            "pass": "순환 되먹임",
+            "fail": "양방향 이웃 결합",
+            "condition": "원래 연산자의 궤도가 세 차원을 생성한다",
+            "op": "!=",
+            "positive": [
+              "-1",
+              "0"
+            ],
+            "negative": [
+              "0",
+              "0"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "proof": [
+    {
+      "id": "chain3",
+      "points": 27,
+      "pairs": [
+        {
+          "candidates": [
+            "독립 복사",
+            "순환 되먹임"
+          ],
+          "count": 0,
+          "undefinedPairs": 0,
+          "best": null
+        },
+        {
+          "candidates": [
+            "독립 복사",
+            "끝에서 멈추는 이동"
+          ],
+          "count": 27,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "t": "1/8",
+              "a": "-1",
+              "b": "-1"
+            },
+            "shared": 2,
+            "pass": "끝에서 멈추는 이동",
+            "fail": "독립 복사",
+            "condition": "첫 표준기저벡터의 궤도가 세 차원을 생성한다",
+            "op": "!=",
+            "positive": [
+              "1/512",
+              "0"
+            ],
+            "negative": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "순환 되먹임",
+            "끝에서 멈추는 이동"
+          ],
+          "count": 27,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "t": "1/8",
+              "a": "-1",
+              "b": "-1"
+            },
+            "shared": 3,
+            "pass": "끝에서 멈추는 이동",
+            "fail": "순환 되먹임",
+            "condition": "세제곱 연산자가 영이다",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1/512",
+              "0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sign_split",
+      "points": 25,
+      "pairs": [
+        {
+          "candidates": [
+            "제곱항으로 양 끝에 평균 배치",
+            "전체 복사에 부호별 차이 추가"
+          ],
+          "count": 8,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "-1",
+              "b": "-1"
+            },
+            "shared": 3,
+            "pass": "제곱항으로 양 끝에 평균 배치",
+            "fail": "전체 복사에 부호별 차이 추가",
+            "condition": "내부 슬롯에 작용이 남지 않는다",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "-1",
+              "0"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "제곱항으로 양 끝에 평균 배치",
+            "제곱항과 혼합항으로 양 끝 분리"
+          ],
+          "count": 20,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "-1",
+              "b": "-1/2"
+            },
+            "shared": 2,
+            "pass": "제곱항과 혼합항으로 양 끝 분리",
+            "fail": "제곱항으로 양 끝에 평균 배치",
+            "condition": "첫 칸에서 요구한 작용을 구현한다",
+            "op": "==",
+            "positive": [
+              "-1",
+              "-1"
+            ],
+            "negative": [
+              "-3/4",
+              "-1"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "전체 복사에 부호별 차이 추가",
+            "제곱항과 혼합항으로 양 끝 분리"
+          ],
+          "count": 20,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "-1",
+              "b": "-1"
+            },
+            "shared": 3,
+            "pass": "제곱항과 혼합항으로 양 끝 분리",
+            "fail": "전체 복사에 부호별 차이 추가",
+            "condition": "내부 슬롯에 작용이 남지 않는다",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "-1",
+              "0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fiber_budget",
+      "points": 25,
+      "pairs": [
+        {
+          "candidates": [
+            "두 오차의 선형 손실 합산",
+            "두 제곱오차의 평균으로 손실 계산"
+          ],
+          "count": 16,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "0",
+              "b": "0"
+            },
+            "shared": 2,
+            "pass": "두 제곱오차의 평균으로 손실 계산",
+            "fail": "두 오차의 선형 손실 합산",
+            "condition": "평균 하한이 원래 도달 하한의 절반 이상이다",
+            "op": ">=",
+            "positive": [
+              "13/16",
+              "1/2"
+            ],
+            "negative": [
+              "1/4",
+              "1/2"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "두 오차의 선형 손실 합산",
+            "각 오차의 제곱 손실 합산"
+          ],
+          "count": 24,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "0",
+              "b": "0"
+            },
+            "shared": 2,
+            "pass": "각 오차의 제곱 손실 합산",
+            "fail": "두 오차의 선형 손실 합산",
+            "condition": "평균 하한이 원래 도달 하한의 절반 이상이다",
+            "op": ">=",
+            "positive": [
+              "5/8",
+              "1/2"
+            ],
+            "negative": [
+              "1/4",
+              "1/2"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "두 제곱오차의 평균으로 손실 계산",
+            "각 오차의 제곱 손실 합산"
+          ],
+          "count": 8,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "0",
+              "b": "4"
+            },
+            "shared": 2,
+            "pass": "각 오차의 제곱 손실 합산",
+            "fail": "두 제곱오차의 평균으로 손실 계산",
+            "condition": "첫 가지의 하한이 실제 보장값을 넘지 않는다",
+            "op": "<=",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1/2",
+              "0"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

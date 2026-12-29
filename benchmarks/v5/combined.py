@@ -20,7 +20,7 @@ def load(k):
 load(g['entry'])
 assert len(seen)==13
 blocks.append('#print axioms Solution.not_ISP')
-trace=(here/'rea-lean4/scripts/trace.lean').read_text().replace('import Lean','').replace('TARGET_HERE',g['target'])
+trace=(here/'rea-math/scripts/trace.lean').read_text().replace('import Lean','').replace('TARGET_HERE',g['target'])
 trace=trace.replace('let modules : Array String := #[] -- modules here','').replace('| none => false','| none => true').replace('| some idx => modules.contains env.header.moduleNames[idx.toNat]!.toString','| some _ => false')
 blocks.append(trace)
 print('\n'.join(blocks))

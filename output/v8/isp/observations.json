@@ -1,0 +1,122 @@
+{
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "orbit3",
+      "points": 9,
+      "results": [
+        {
+          "label": "한쪽 이동",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 4,
+          "failed": 5,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "원래 연산자의 궤도가 세 차원을 생성한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "0"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "수반연산자의 궤도가 세 차원을 생성한다",
+              "failures": 3,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "0"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "순환 되먹임",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 8,
+          "failed": 1,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "원래 연산자의 궤도가 세 차원을 생성한다",
+              "failures": 1,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "수반연산자의 궤도가 세 차원을 생성한다",
+              "failures": 1,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "양방향 이웃 결합",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 5,
+          "failed": 4,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "원래 연산자의 궤도가 세 차원을 생성한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "수반연산자의 궤도가 세 차원을 생성한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [
+        "모든 조건을 매번 만족한 후보가 없습니다."
+      ],
+      "trace": "bf92380ce95b488432329df112f1278ed66a5d7bc30b819ca494fd0f329f347f"
+    }
+  ]
+}

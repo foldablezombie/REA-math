@@ -1,0 +1,13 @@
+{
+  "provider": "codex-exec",
+  "attempt": 1,
+  "inputs": {
+    "prompt": "82378319db76bd6c7cb77432c7d43efa2fbc07e048244e42026a171e1be04dd4",
+    "files": {
+      "problem.txt": "5ab753a87ede1bcc2de96830764a72619a4aca60438f0a40473d73997dfcf709",
+      "scout.json": "45fe492e533f186d1156a3908de96f39da076d3b827ff79ea89d125b86007347",
+      "observations.json": "e879198abf40d0402a5b3b966e646ec963e675d8ace9896785e53dde3f6a82f1"
+    }
+  },
+  "output": "87829a74bdc0bf28bf27d119a8578f1a887d14459b732af9629de8cc70ddca75"
+}

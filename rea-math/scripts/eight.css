@@ -1,0 +1,11 @@
+.pivot8{font-size:.88em;background:#eaf1ee;color:#194a45;border-top:2px solid #408373;margin:1.5em 0 2em;padding:.8em 1.2em}
+.pivot8>div{display:grid;grid-template-columns:9.4em 1fr;padding:.58em 0;gap:.45em;line-height:1.7}
+.pivot8>div+div{border-top:1px solid #d3e1dd}
+.pivot8>div>:last-child{min-width:0;margin:0}
+.pivot8>div:nth-child(3){color:#8a4325}
+.edit8{padding:1em 1.2em;font-size:.86em;line-height:1.65;border-left:3px solid #b2723d;background:#f5eee4}
+.edit8 details{margin-top:.3em}
+#s-entry,section,.edit8,.pivot8,article{overflow-wrap:anywhere}
+@media(max-width:600px){.pivot8>div{display:block}.pivot8 strong{display:block;margin-bottom:.36em}header code{overflow-wrap:anywhere;max-width:60%}}
+@media print{.pivot8{break-inside:avoid;margin:1em 0 1.3em;font-size:9pt}.pivot8>div{padding:.35em 0}.edit8 details,.cta{display:none!important}#s-entry h3{break-after:avoid}.edit8{break-inside:avoid}}
+@media print{#s-entry>strong{display:block;break-after:avoid}#s-entry>strong+p{break-before:avoid}.layer>b{display:block;break-after:avoid}}

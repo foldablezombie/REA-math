@@ -1,4 +1,4 @@
-# REA-lean4 5.0 재현 절차
+# REA-math 5.0 재현 절차
 
 대상은 [Anthropic Lean 프로젝트](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces)의 `Solution.not_ISP`다. 4.0과 5.0 모두 같은 13개 파일을 사용한다. 원본은 `output/isp/src`, 주석을 공백으로 바꾼 입력은 각 실험 폴더의 `src`에 있다. 선언명과 증명 본문은 유지한다.
 
@@ -8,7 +8,7 @@
 
 ```sh
 node benchmarks/v5/verify.js
-for t in check trials paper strategy; do node "rea-lean4/tests/$t.js"; done
+for t in check trials paper strategy; do node "rea-math/tests/$t.js"; done
 ```
 
 동일한 원본에서 주석을 다시 제거한 뒤 해시와 원문을 비교한다. 두 해설과 이전 해설의 인용, 사전 입력과 결정, 별도 심사, 격자 계산과 첫 실패 사례를 재현한다. 좌표별 독립 검산에는 Python Fraction을 사용한다. 저장된 Lean 검증 자료와 해시, 생성되는 명제의 동일성도 확인한다. 로컬 기록은 외부 시각 인증을 제공하지 않는다. `node benchmarks/v5/browser.js`는 별도 설치된 Playwright와 Chromium으로 모바일과 데스크톱 화면을 확인한다.
@@ -16,7 +16,7 @@ for t in check trials paper strategy; do node "rea-lean4/tests/$t.js"; done
 ## 새로 생성하는 경우
 
 ```sh
-cli=rea-lean4/scripts/cli.js
+cli=rea-math/scripts/cli.js
 src=output/isp/src
 base=$(node -p "require('./output/isp/input.json').base")
 node "$cli" paper "$src" Solution.lean Solution.not_ISP run-open --open-question --base "$base"

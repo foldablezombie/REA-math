@@ -1,0 +1,1292 @@
+{
+  "hypotheses": "54f2863dd04e3844f2743638df765d4d3042faefa9789285a397b10a45ed1e23",
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "orbit_reach",
+      "points": 972,
+      "results": [
+        {
+          "label": "세 칸 이동",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 9,
+          "failed": 963,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "목표와의 내적이 0이 아니어야 한다",
+              "failures": 144,
+              "witness": {
+                "point": {
+                  "a": "-2",
+                  "b": "-1",
+                  "c": "-1",
+                  "u": "-1",
+                  "v": "-1",
+                  "w": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "목표의 첫 계수를 재현해야 한다",
+              "failures": 729,
+              "witness": {
+                "point": {
+                  "a": "-2",
+                  "b": "-1",
+                  "c": "-1",
+                  "u": "-1",
+                  "v": "-1",
+                  "w": "-1"
+                },
+                "lhs": "-2",
+                "op": "==",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "그다음 두 계수의 오차가 없어야 한다",
+              "failures": 864,
+              "witness": {
+                "point": {
+                  "a": "-2",
+                  "b": "-1",
+                  "c": "-1",
+                  "u": "-1",
+                  "v": "0",
+                  "w": "-1"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "블록의 마지막 계수까지 재현해야 한다",
+              "failures": 648,
+              "witness": {
+                "point": {
+                  "a": "-2",
+                  "b": "-1",
+                  "c": "-1",
+                  "u": "-1",
+                  "v": "-1",
+                  "w": "-1"
+                },
+                "lhs": "0",
+                "op": "==",
+                "rhs": "-1"
+              }
+            }
+          ]
+        },
+        {
+          "label": "첫 계수로 목표 전체를 정규화",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 108,
+          "failed": 864,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "목표와의 내적이 0이 아니어야 한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "-1",
+                  "c": "1",
+                  "u": "-1",
+                  "v": "1",
+                  "w": "0"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "목표의 첫 계수를 재현해야 한다",
+              "failures": 0
+            },
+            {
+              "label": "그다음 두 계수의 오차가 없어야 한다",
+              "failures": 864,
+              "witness": {
+                "point": {
+                  "a": "-2",
+                  "b": "-1",
+                  "c": "-1",
+                  "u": "-1",
+                  "v": "-1",
+                  "w": "-1"
+                },
+                "lhs": "1/4",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "블록의 마지막 계수까지 재현해야 한다",
+              "failures": 576,
+              "witness": {
+                "point": {
+                  "a": "-2",
+                  "b": "-1",
+                  "c": "-1",
+                  "u": "-1",
+                  "v": "-1",
+                  "w": "-1"
+                },
+                "lhs": "-2",
+                "op": "==",
+                "rhs": "-1"
+              }
+            }
+          ]
+        },
+        {
+          "label": "상수항 이외의 부분을 한 번만 보정",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 324,
+          "failed": 648,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "목표와의 내적이 0이 아니어야 한다",
+              "failures": 32,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "-1",
+                  "c": "-1",
+                  "u": "0",
+                  "v": "0",
+                  "w": "1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "목표의 첫 계수를 재현해야 한다",
+              "failures": 0
+            },
+            {
+              "label": "그다음 두 계수의 오차가 없어야 한다",
+              "failures": 648,
+              "witness": {
+                "point": {
+                  "a": "-2",
+                  "b": "-1",
+                  "c": "-1",
+                  "u": "-1",
+                  "v": "-1",
+                  "w": "-1"
+                },
+                "lhs": "1/16",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "블록의 마지막 계수까지 재현해야 한다",
+              "failures": 576,
+              "witness": {
+                "point": {
+                  "a": "-2",
+                  "b": "-1",
+                  "c": "-1",
+                  "u": "-1",
+                  "v": "-1",
+                  "w": "-1"
+                },
+                "lhs": "-5/4",
+                "op": "==",
+                "rhs": "-1"
+              }
+            }
+          ]
+        },
+        {
+          "label": "차수별로 역다항식의 효과를 반영",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 972,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "목표와의 내적이 0이 아니어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "목표의 첫 계수를 재현해야 한다",
+              "failures": 0
+            },
+            {
+              "label": "그다음 두 계수의 오차가 없어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "블록의 마지막 계수까지 재현해야 한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "00ba9fa3892be1b8aa8c25a46ed9815b748f8fdbec59e6d72371cf9b2f22f2eb"
+    },
+    {
+      "id": "multipliers",
+      "points": 5,
+      "results": [
+        {
+          "label": "이차항만 한 번 보정",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 5,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 사라져야 한다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항도 사라져야 한다",
+              "failures": 5,
+              "witness": {
+                "point": {
+                  "h": "1"
+                },
+                "lhs": "-1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "두 근의 곱이 허용 반지름의 제곱 이하여야 한다",
+              "failures": 0
+            },
+            {
+              "label": "음의 실근이 허용 구간을 벗어나지 않아야 한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "h": "2"
+                },
+                "lhs": "1/4",
+                "op": "<=",
+                "rhs": "1/16"
+              }
+            }
+          ]
+        },
+        {
+          "label": "절단한 역다항식의 변수를 축소",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 1,
+          "failed": 4,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 사라져야 한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "h": "2"
+                },
+                "lhs": "-3/4",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "전체 곱의 사차항도 사라져야 한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "h": "2"
+                },
+                "lhs": "-3/16",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "두 근의 곱이 허용 반지름의 제곱 이하여야 한다",
+              "failures": 0
+            },
+            {
+              "label": "음의 실근이 허용 구간을 벗어나지 않아야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "이차항의 크기에 맞춰 반복한 이항급수",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 1,
+          "failed": 4,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 사라져야 한다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항도 사라져야 한다",
+              "failures": 0
+            },
+            {
+              "label": "두 근의 곱이 허용 반지름의 제곱 이하여야 한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "h": "2"
+                },
+                "lhs": "5/32",
+                "op": "<=",
+                "rhs": "1/16"
+              }
+            },
+            {
+              "label": "음의 실근이 허용 구간을 벗어나지 않아야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "근의 크기 추정에 맞춰 반복한 이항급수",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 5,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 사라져야 한다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항도 사라져야 한다",
+              "failures": 0
+            },
+            {
+              "label": "두 근의 곱이 허용 반지름의 제곱 이하여야 한다",
+              "failures": 0
+            },
+            {
+              "label": "음의 실근이 허용 구간을 벗어나지 않아야 한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "b6a37137dd24a814fd1fea97f8fc7bc66dd7c983f7128d1c1c793fc373106244"
+    },
+    {
+      "id": "chain",
+      "points": 324,
+      "results": [
+        {
+          "label": "두 사슬에 같은 방향의 이동을 더하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 324,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "한 벡터의 궤도가 네 차원을 생성해야 한다",
+              "failures": 324,
+              "witness": {
+                "point": {
+                  "eps": "-1",
+                  "x": "-1",
+                  "y": "-1",
+                  "j": "-1",
+                  "k": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "네제곱을 적용하면 영벡터가 되어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "제곱의 작용이 지정된 Φ의 eps배와 일치해야 한다",
+              "failures": 288,
+              "witness": {
+                "point": {
+                  "eps": "-1",
+                  "x": "-1",
+                  "y": "-1",
+                  "j": "-1",
+                  "k": "-1"
+                },
+                "lhs": "2",
+                "op": "==",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "사슬의 끝을 다음 사슬의 처음에 연결",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 324,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "한 벡터의 궤도가 네 차원을 생성해야 한다",
+              "failures": 0
+            },
+            {
+              "label": "네제곱을 적용하면 영벡터가 되어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "제곱의 작용이 지정된 Φ의 eps배와 일치해야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "마지막 끝도 처음으로 되돌리는 순환 연결",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 4,
+          "failed": 320,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "한 벡터의 궤도가 네 차원을 생성해야 한다",
+              "failures": 0
+            },
+            {
+              "label": "네제곱을 적용하면 영벡터가 되어야 한다",
+              "failures": 320,
+              "witness": {
+                "point": {
+                  "eps": "-1",
+                  "x": "-1",
+                  "y": "-1",
+                  "j": "-1",
+                  "k": "-1"
+                },
+                "lhs": "4",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "제곱의 작용이 지정된 Φ의 eps배와 일치해야 한다",
+              "failures": 288,
+              "witness": {
+                "point": {
+                  "eps": "-1",
+                  "x": "-1",
+                  "y": "-1",
+                  "j": "-1",
+                  "k": "-1"
+                },
+                "lhs": "2",
+                "op": "==",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "끝을 연결하고 두 이동을 반대 부호로 보정",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 324,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "한 벡터의 궤도가 네 차원을 생성해야 한다",
+              "failures": 0
+            },
+            {
+              "label": "네제곱을 적용하면 영벡터가 되어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "제곱의 작용이 지정된 Φ의 eps배와 일치해야 한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [
+        [
+          "사슬의 끝을 다음 사슬의 처음에 연결",
+          "끝을 연결하고 두 이동을 반대 부호로 보정"
+        ]
+      ],
+      "unresolved": [
+        "같은 조건에서 통과와 실패 양상이 같은 후보들이 있습니다."
+      ],
+      "trace": "b82e2f5c0333e1992e38b7da0c7ee0e4b3b85990e54c02c0271e62c6acbbd9a2"
+    },
+    {
+      "id": "separator",
+      "points": 50,
+      "results": [
+        {
+          "label": "부호를 붙인 혼합항",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 50,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+              "failures": 25,
+              "witness": {
+                "point": {
+                  "sg": "1",
+                  "eta": "0",
+                  "frac": "-1"
+                },
+                "lhs": "-1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "마지막 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+              "failures": 25,
+              "witness": {
+                "point": {
+                  "sg": "-1",
+                  "eta": "0",
+                  "frac": "-1"
+                },
+                "lhs": "-1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "내부 대각과 이동이 모두 사라지면 가운데 슬롯을 소거해야 한다",
+              "failures": 0
+            },
+            {
+              "label": "세 입력이 생성하는 부분공간에서 한 부호의 섭동 오차 한계를 지켜야 한다",
+              "failures": 30,
+              "witness": {
+                "point": {
+                  "sg": "-1",
+                  "eta": "0",
+                  "frac": "-1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "대각 부호를 제곱하는 방식",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 50,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+              "failures": 25,
+              "witness": {
+                "point": {
+                  "sg": "1",
+                  "eta": "0",
+                  "frac": "-1"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "마지막 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+              "failures": 25,
+              "witness": {
+                "point": {
+                  "sg": "-1",
+                  "eta": "0",
+                  "frac": "-1"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "내부 대각과 이동이 모두 사라지면 가운데 슬롯을 소거해야 한다",
+              "failures": 0
+            },
+            {
+              "label": "세 입력이 생성하는 부분공간에서 한 부호의 섭동 오차 한계를 지켜야 한다",
+              "failures": 30,
+              "witness": {
+                "point": {
+                  "sg": "-1",
+                  "eta": "0",
+                  "frac": "-1"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "양 끝에서 선형 보간",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 50,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "마지막 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "내부 대각과 이동이 모두 사라지면 가운데 슬롯을 소거해야 한다",
+              "failures": 50,
+              "witness": {
+                "point": {
+                  "sg": "-1",
+                  "eta": "0",
+                  "frac": "-1"
+                },
+                "lhs": "1/2",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "세 입력이 생성하는 부분공간에서 한 부호의 섭동 오차 한계를 지켜야 한다",
+              "failures": 30,
+              "witness": {
+                "point": {
+                  "sg": "-1",
+                  "eta": "0",
+                  "frac": "-1"
+                },
+                "lhs": "1/4",
+                "op": "<=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "제곱항과 부호를 붙인 혼합항의 평균",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 50,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "마지막 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "내부 대각과 이동이 모두 사라지면 가운데 슬롯을 소거해야 한다",
+              "failures": 0
+            },
+            {
+              "label": "세 입력이 생성하는 부분공간에서 한 부호의 섭동 오차 한계를 지켜야 한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [
+        [
+          "부호를 붙인 혼합항",
+          "대각 부호를 제곱하는 방식"
+        ]
+      ],
+      "unresolved": [
+        "같은 조건에서 통과와 실패 양상이 같은 후보들이 있습니다."
+      ],
+      "trace": "e0a33b075bb43a05be436c54ecdea860049b6349abe45d3ae2dfcae800efc8e9"
+    },
+    {
+      "id": "fibers",
+      "points": 81,
+      "results": [
+        {
+          "label": "두 편차의 합에 비례하는 손실",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 15,
+          "failed": 66,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "끝 좌표를 복원할 때 노름 하한 1/2을 보장할 여유가 있어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "영연산자를 쓰는 곳에서는 양의 기여를 요구하지 않아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "모든 부호열을 평균한 기여가 하한의 절반 이상이어야 한다",
+              "failures": 66,
+              "witness": {
+                "point": {
+                  "dx": "0",
+                  "dy": "0"
+                },
+                "lhs": "1/16",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            }
+          ]
+        },
+        {
+          "label": "두 편차의 곱에 비례하는 손실",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 49,
+          "failed": 32,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "끝 좌표를 복원할 때 노름 하한 1/2을 보장할 여유가 있어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "영연산자를 쓰는 곳에서는 양의 기여를 요구하지 않아야 한다",
+              "failures": 32,
+              "witness": {
+                "point": {
+                  "dx": "0",
+                  "dy": "1/4"
+                },
+                "lhs": "0",
+                "op": ">=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "모든 부호열을 평균한 기여가 하한의 절반 이상이어야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "넓은 문턱에서 편차의 합을 제곱한 손실",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 81,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "끝 좌표를 복원할 때 노름 하한 1/2을 보장할 여유가 있어야 한다",
+              "failures": 81,
+              "witness": {
+                "point": {
+                  "dx": "0",
+                  "dy": "0"
+                },
+                "lhs": "9/32",
+                "op": "<=",
+                "rhs": "9/64"
+              }
+            },
+            {
+              "label": "영연산자를 쓰는 곳에서는 양의 기여를 요구하지 않아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "모든 부호열을 평균한 기여가 하한의 절반 이상이어야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "두 편차의 제곱합에 비례하는 손실",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 81,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "끝 좌표를 복원할 때 노름 하한 1/2을 보장할 여유가 있어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "영연산자를 쓰는 곳에서는 양의 기여를 요구하지 않아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "모든 부호열을 평균한 기여가 하한의 절반 이상이어야 한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "d97ddf96a958b17de393b8d61bb4f43bbc47139972a921bc247f1d0a9b2bb2c0"
+    },
+    {
+      "id": "polynomial_error",
+      "points": 972,
+      "results": [
+        {
+          "label": "계수 절댓값의 합",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 900,
+          "failed": 72,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 50,
+              "witness": {
+                "point": {
+                  "scale": "1/2",
+                  "first": "1",
+                  "last": "1/2",
+                  "pa": "0",
+                  "pb": "-1",
+                  "pc": "0"
+                },
+                "lhs": "49/64",
+                "op": "<=",
+                "rhs": "9/16"
+              }
+            },
+            {
+              "label": "둘째 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 44,
+              "witness": {
+                "point": {
+                  "scale": "1/2",
+                  "first": "1/2",
+                  "last": "1/2",
+                  "pa": "0",
+                  "pb": "-1",
+                  "pc": "0"
+                },
+                "lhs": "225/256",
+                "op": "<=",
+                "rhs": "9/16"
+              }
+            },
+            {
+              "label": "두 입력의 선형결합에서도 오차 한계를 지켜야 한다",
+              "failures": 54,
+              "witness": {
+                "point": {
+                  "scale": "1/2",
+                  "first": "1/2",
+                  "last": "1/2",
+                  "pa": "0",
+                  "pb": "-1",
+                  "pc": "0"
+                },
+                "lhs": "-2187/16384",
+                "op": ">=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "원래 다항식의 계수 예산 두 배를 넘지 않아야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "X²을 붙이기 전의 차수로 가중",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 750,
+          "failed": 222,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 174,
+              "witness": {
+                "point": {
+                  "scale": "0",
+                  "first": "-1",
+                  "last": "-1",
+                  "pa": "-1",
+                  "pb": "-1",
+                  "pc": "0"
+                },
+                "lhs": "2",
+                "op": "<=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "둘째 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 144,
+              "witness": {
+                "point": {
+                  "scale": "0",
+                  "first": "-1",
+                  "last": "-1",
+                  "pa": "-1",
+                  "pb": "-1",
+                  "pc": "0"
+                },
+                "lhs": "2",
+                "op": "<=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "두 입력의 선형결합에서도 오차 한계를 지켜야 한다",
+              "failures": 102,
+              "witness": {
+                "point": {
+                  "scale": "0",
+                  "first": "1/2",
+                  "last": "-1",
+                  "pa": "-1",
+                  "pb": "-1",
+                  "pc": "0"
+                },
+                "lhs": "-1/2",
+                "op": ">=",
+                "rhs": "1/4"
+              }
+            },
+            {
+              "label": "원래 다항식의 계수 예산 두 배를 넘지 않아야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "차수별 기여의 최댓값",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 956,
+          "failed": 16,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "scale": "7/8",
+                  "first": "1",
+                  "last": "1",
+                  "pa": "-1",
+                  "pb": "-1",
+                  "pc": "-1"
+                },
+                "lhs": "5622529/16777216",
+                "op": "<=",
+                "rhs": "1/4"
+              }
+            },
+            {
+              "label": "둘째 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "scale": "7/8",
+                  "first": "1",
+                  "last": "1",
+                  "pa": "-1",
+                  "pb": "-1",
+                  "pc": "0"
+                },
+                "lhs": "42961/262144",
+                "op": "<=",
+                "rhs": "9/64"
+              }
+            },
+            {
+              "label": "두 입력의 선형결합에서도 오차 한계를 지켜야 한다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "scale": "7/8",
+                  "first": "1",
+                  "last": "1",
+                  "pa": "-1",
+                  "pb": "-1",
+                  "pc": "-1"
+                },
+                "lhs": "-32242179375/4398046511104",
+                "op": ">=",
+                "rhs": "201327203025/4398046511104"
+              }
+            },
+            {
+              "label": "원래 다항식의 계수 예산 두 배를 넘지 않아야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "이동한 차수별 기여의 합",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 972,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "둘째 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "두 입력의 선형결합에서도 오차 한계를 지켜야 한다",
+              "failures": 0
+            },
+            {
+              "label": "원래 다항식의 계수 예산 두 배를 넘지 않아야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "모든 계수에 최고차수를 적용",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 756,
+          "failed": 216,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "둘째 기저벡터의 교환 오차를 덮어야 한다",
+              "failures": 0
+            },
+            {
+              "label": "두 입력의 선형결합에서도 오차 한계를 지켜야 한다",
+              "failures": 0
+            },
+            {
+              "label": "원래 다항식의 계수 예산 두 배를 넘지 않아야 한다",
+              "failures": 216,
+              "witness": {
+                "point": {
+                  "scale": "0",
+                  "first": "-1",
+                  "last": "-1",
+                  "pa": "-1",
+                  "pb": "-1",
+                  "pc": "0"
+                },
+                "lhs": "8",
+                "op": "<=",
+                "rhs": "6"
+              }
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "edd7b6a1704ccd8124453872c2da1187a8fcd0d934fb8cb0d8ce0af00397f2b0"
+    },
+    {
+      "id": "tail_budget",
+      "points": 100,
+      "results": [
+        {
+          "label": "이전 섭동 크기를 절반으로 축소",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 45,
+          "failed": 55,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 크기가 이전 단계의 절반 이하여야 한다",
+              "failures": 0
+            },
+            {
+              "label": "새 오차가 가장 최근의 도달성 하한에 배정된 몫을 넘지 않아야 한다",
+              "failures": 43,
+              "witness": {
+                "point": {
+                  "old": "1/1024",
+                  "ratio": "4",
+                  "recent": "1/16"
+                },
+                "lhs": "1/512",
+                "op": "<=",
+                "rhs": "1/1024"
+              }
+            },
+            {
+              "label": "새 오차가 고정된 이전 하한에 배정된 몫도 넘지 않아야 한다",
+              "failures": 45,
+              "witness": {
+                "point": {
+                  "old": "1/1024",
+                  "ratio": "64",
+                  "recent": "1/16"
+                },
+                "lhs": "1/32",
+                "op": "<=",
+                "rhs": "1/64"
+              }
+            },
+            {
+              "label": "분할과 극한 이행의 오차를 빼고도 기준 하한의 4분의 1이 남아야 한다",
+              "failures": 20,
+              "witness": {
+                "point": {
+                  "old": "1/128",
+                  "ratio": "64",
+                  "recent": "1/16"
+                },
+                "lhs": "31/128",
+                "op": ">=",
+                "rhs": "1/4"
+              }
+            }
+          ]
+        },
+        {
+          "label": "과거 하한의 최솟값만으로 결정",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 64,
+          "failed": 36,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 크기가 이전 단계의 절반 이하여야 한다",
+              "failures": 36,
+              "witness": {
+                "point": {
+                  "old": "1/1024",
+                  "ratio": "1/4",
+                  "recent": "1/16"
+                },
+                "lhs": "1/256",
+                "op": "<=",
+                "rhs": "1/2048"
+              }
+            },
+            {
+              "label": "새 오차가 가장 최근의 도달성 하한에 배정된 몫을 넘지 않아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "새 오차가 고정된 이전 하한에 배정된 몫도 넘지 않아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "분할과 극한 이행의 오차를 빼고도 기준 하한의 4분의 1이 남아야 한다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "이전 섭동과 가장 최근의 하한을 함께 사용",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 82,
+          "failed": 18,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 크기가 이전 단계의 절반 이하여야 한다",
+              "failures": 0
+            },
+            {
+              "label": "새 오차가 가장 최근의 도달성 하한에 배정된 몫을 넘지 않아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "새 오차가 고정된 이전 하한에 배정된 몫도 넘지 않아야 한다",
+              "failures": 18,
+              "witness": {
+                "point": {
+                  "old": "1/1024",
+                  "ratio": "64",
+                  "recent": "4"
+                },
+                "lhs": "1/32",
+                "op": "<=",
+                "rhs": "1/64"
+              }
+            },
+            {
+              "label": "분할과 극한 이행의 오차를 빼고도 기준 하한의 4분의 1이 남아야 한다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "old": "1/128",
+                  "ratio": "64",
+                  "recent": "32"
+                },
+                "lhs": "31/128",
+                "op": ">=",
+                "rhs": "1/4"
+              }
+            }
+          ]
+        },
+        {
+          "label": "이전 섭동과 누적된 하한의 최솟값을 함께 사용",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 100,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 크기가 이전 단계의 절반 이하여야 한다",
+              "failures": 0
+            },
+            {
+              "label": "새 오차가 가장 최근의 도달성 하한에 배정된 몫을 넘지 않아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "새 오차가 고정된 이전 하한에 배정된 몫도 넘지 않아야 한다",
+              "failures": 0
+            },
+            {
+              "label": "분할과 극한 이행의 오차를 빼고도 기준 하한의 4분의 1이 남아야 한다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "1b69cf6bfb7abd0d978d68e89497298321ebdd095ea3da125cc32729306fe39e"
+    }
+  ]
+}

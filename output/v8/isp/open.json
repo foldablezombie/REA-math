@@ -1,0 +1,42 @@
+[
+  {
+    "id": "entry",
+    "kind": "rebuild",
+    "reason": "발상 복원 partial"
+  },
+  {
+    "id": "reach",
+    "kind": "rebuild",
+    "reason": "발상 복원 partial"
+  },
+  {
+    "id": "split",
+    "kind": "transfer",
+    "reason": "응용 partial"
+  },
+  {
+    "id": "budget",
+    "kind": "rebuild",
+    "reason": "발상 복원 partial"
+  },
+  {
+    "id": "budget",
+    "kind": "transfer",
+    "reason": "응용 partial"
+  },
+  {
+    "id": "limit",
+    "kind": "transfer",
+    "reason": "응용 partial"
+  },
+  {
+    "id": "orth",
+    "kind": "transfer",
+    "reason": "응용 partial"
+  },
+  {
+    "trial": "orbit3",
+    "kind": "sample",
+    "reason": "모든 조건을 매번 만족한 후보가 없습니다."
+  }
+]

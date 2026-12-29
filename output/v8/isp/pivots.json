@@ -1,0 +1,303 @@
+[
+  {
+    "before": "각 x ≠ 0에 대해 x, Tx, T²x, …의 복소선형 생성공간의 폐포는 T의 연속성으로 닫힌 불변부분공간이다. 반대로 x를 포함하는 닫힌 불변부분공간은 이 폐포를 포함한다.",
+    "temptation": "h=r=0으로 두고 세 복사본의 작용을 그대로 유지한다.",
+    "failure": "서로 다른 복사본 사이에 전달이 없어 하나의 순환 블록을 만들 수 없다.",
+    "repair": "h=1/4, r=0으로 두고 첫 좌표에서 마지막 좌표까지 한 방향으로 연결한다.",
+    "after": "이전 벡터를 양 끝에 같은 크기로 넣고 두 끝에서 서로 다른 다항식 작용을 근사해야 한다. 이를 위해 내부 계수는 작게 유지하면서 멱영성을 보장하는 곱의 합동식을 먼저 풀어야 한다.",
+    "anchor": "IspMinimal.lemma2",
+    "consumer": "IspMinimal.Level.exists_next",
+    "quote": "IsBlock S (q * (d + 1)) ∧",
+    "refs": [],
+    "risk": "representation",
+    "controls": [],
+    "trials": [],
+    "use": "일반 단계에서는 기존 멱영 블록을 여러 칸에 복사하고 작은 섭동으로 하나의 더 긴 멱영 블록을 만든다. 양 끝 성분이 충분한 벡터쌍에 한정하면 양의 전달 하한을 얻는다. 그 대가로 차원이 늘어나고 단계마다 달라지는 하한과 섭동 오차를 함께 관리해야 한다.",
+    "demand": "비자명한 닫힌 불변부분공간이 있으면 그 안과 직교여공간에서 단위벡터 ξ, ζ를 골라 모든 다항식 p에 대해 ⟨ζ,p(T)ξ⟩=0을 얻는다. 이를 배제하려면 유한 단계에서 얻은 양의 내적 하한을 이후에도 보존해야 한다. 반복할 블록에는 순환 생성성과 멱영성이 필요하다. 세 좌표 모형 S(x,y,z)=(rz,hx,hy)에서는 max(|h|,|r|)≤1/4, h³≠0, rh²=0, h²−rh≠0을 함께 검사한다."
+  },
+  {
+    "before": "양 끝의 곱은 $1-X^2$로 정해져 있다.",
+    "temptation": "역수의 절단다항식을 곧바로 인수분해한다.",
+    "failure": "낮은 차수의 소거만으로는 역근의 크기가 제한되지 않는다.",
+    "repair": "분수 지수의 급수를 절단하고 충분히 큰 $\\nu$제곱을 취한다.",
+    "after": "합동식과 모든 내부 계수의 크기 조건을 동시에 만족시킨다.",
+    "anchor": "IspMinimal.exists_multipliers",
+    "consumer": "IspMinimal.lemma2",
+    "quote": "(X : ℂ[X]) ^ q ∣ (∏ t, (1 - C (u t) * X)) - 1",
+    "refs": [
+      "IspMinimal.gPoly_dvd",
+      "IspMinimal.gPoly_inv_root_le",
+      "IspMinimal.eq_prod_one_sub_inv_roots",
+      "IspMinimal.rootsGood_pow"
+    ],
+    "risk": "representation",
+    "trials": [],
+    "controls": [
+      [
+        "2*q",
+        "d",
+        "≤"
+      ],
+      [
+        "1",
+        "d",
+        "≤"
+      ]
+    ],
+    "use": "이 합동식은 다음 단계에서 가환하는 두 연산자의 동차식으로 바뀐다. 내부 계수의 크기 제한은 나중에 두 끝을 분리할 때 오차를 작게 만드는 데 쓰인다.",
+    "demand": "모든 자연수 q와 실수 r>0에 대해 d≥2q, d≥1을 택하고 양 끝을 고정한 채 내부 계수의 절댓값을 r 이하로 하여 전체 곱이 Xᑫ를 법으로 1이 되게 한다.",
+    "given": "$q\\in\\mathbb N$이고 $r>0$이다. 내부 계수는 복소수로 선택할 수 있다.",
+    "claim": "$d\\ge 2q$, $d\\ge1$이고 $u_0=-1$, $u_d=1$, $|u_j|\\le r$ $(0<j<d)$이며 $\\prod_{j=0}^d(1-u_jX)\\equiv1\\pmod{X^q}$인 자료가 존재한다.",
+    "derivation": "형식적 이항급수 $B(Y)=(1+Y)^{-1/\\nu}$는 $B(Y)^\\nu(1+Y)=1$을 만족한다. 차수 $N$까지 절단해도 $Y^{N+1}$을 법으로 이 등식이 유지된다. $Y=-X^2$를 대입하면 $g^\\nu(1-X^2)\\equiv1\\pmod{X^{2(N+1)}}$이다.\n\n$i\\ge1$일 때 이항계수의 절댓값은 $\\prod_{j=0}^{i-1}(1/\\nu+j)/i!\\le1/\\nu$이다. 따라서 $|z|\\le s^{-1}$이면 $|g(z)-1|\\le N(s^{-2})^N/\\nu<1$이다. 모든 근 $\\alpha$에 대해 $|\\alpha^{-1}|\\le s$이고 상수항이 $1$이므로 중복도를 포함해 $g=\\prod_\\alpha(1-\\alpha^{-1}X)$이다. 이 목록을 $\\nu$번 반복하고 필요한 만큼 영계수를 덧붙이면 곱을 바꾸지 않고 길이 조건까지 맞춘다."
+  },
+  {
+    "before": "$B^q=0$이고 $Y$는 $B$와 가환한다.",
+    "temptation": "복사본 전체를 작은 순환 이동으로 연결한다.",
+    "failure": "끝에서 처음으로 돌아가면 거듭제곱이 영이 되지 않을 수 있다.",
+    "repair": "$Y^D=0$을 증명하고 공동 기저에서 사슬의 끝에만 $R$을 적용한다.",
+    "after": "$R$을 바꾸지 않고 섭동 크기를 줄이면서 $S^q=\\varepsilon Y$를 유지한다.",
+    "anchor": "IspMinimal.exists_S",
+    "consumer": "IspMinimal.lemma2",
+    "quote": "(lift d T + ε • R) ^ q = ε • yOp T u η",
+    "refs": [
+      "IspMinimal.baseLevel",
+      "IspMinimal.IsBlock",
+      "IspMinimal.lift",
+      "IspMinimal.shift",
+      "IspMinimal.yOp",
+      "IspMinimal.yOp_pow_eq_zero",
+      "IspMinimal.span_lift_yOp",
+      "IspMinimal.exists_chain",
+      "IspMinimal.step_eps"
+    ],
+    "risk": "quantifier",
+    "trials": [
+      "chain3"
+    ],
+    "controls": [],
+    "use": "$R$을 고정한 뒤 허용량 $\\tau>0$에 맞춰 $\\varepsilon=\\tau/(\\|R\\|+1)$로 택하면 $\\|S-B\\|\\le\\tau$이다. $\\eta=\\tau$로 두어도 두 비영 조건은 유지된다.",
+    "demand": "q≥1인 길이 q의 블록, 곱의 합동식을 만족하는 u, η≠0에 대해 하나의 R을 먼저 구해 모든 ε≠0에서 길이 q(d+1)의 블록과 지정된 q제곱을 동시에 얻는다.",
+    "given": "$K$는 유한차원 복소 내적공간이고 $t$는 길이 $q\\ge1$의 블록이다. $u_0,\\ldots,u_d$는 앞의 곱 합동식을 만족하고 $\\eta\\in\\mathbb C\\setminus\\{0\\}$이다.",
+    "claim": "하나의 $R$이 존재하여 모든 $\\varepsilon\\ne0$에 대해 $S=B+\\varepsilon R$은 길이 $qD$의 블록이고 $S^q=\\varepsilon Y$이다.",
+    "derivation": "$BY=YB$이고 $B^q=0$이다. $P(X)=\\prod_j(1-u_jX)$라 하면 $\\prod_j(Y-u_jB)=\\sum_{a=0}^D P_aB^aY^{D-a}=Y^D$이다. $0<a<q$인 계수는 합동식으로 사라지고 $a\\ge q$인 항은 멱영성으로 사라진다. 한편 인자를 첫 칸부터 차례로 적용하면 매번 앞쪽의 영인 칸이 하나씩 늘어나므로 $Y^D=0$이다.\n\n첫 칸에만 $x_0$을 넣은 벡터를 $e$라 하자. $Y^ie$의 $i$번째 칸은 $\\eta^ix_0$이고 그 뒤는 영이다. 앞 칸을 차례로 제거하면 $b_{a,i}=B^aY^ie$ $(a<q,i<D)$가 전 공간을 생성한다. 차원도 $qD$이므로 기저이다. $R b_{q-1,i}=Y^{i+1}e$로 두고 나머지 기저에서는 영으로 둔다. 그러면 $S^qb_{a,i}=\\varepsilon Yb_{a,i}$이고 $S^{a+qi}e=\\varepsilon^ib_{a,i}$이다. 따라서 $S^{qD}=0$이며 처음 $qD$개의 궤도 벡터가 기저이다."
+  },
+  {
+    "before": "각 허용쌍마다 비영 내적을 주는 작용이 존재한다.",
+    "temptation": "각 내적의 절댓값이 양수이므로 곧바로 공통 하한을 잡는다.",
+    "failure": "점별 양수는 양의 하한을 보장하지 않으며 복소 내적은 서로 상쇄될 수 있다.",
+    "repair": "위상을 맞추고 노름을 제한한 뒤 증가하는 열린 덮개에 콤팩트성을 적용한다.",
+    "after": "작용의 선택을 쌍마다 달리하면서 같은 양의 실수부 하한을 얻는다.",
+    "anchor": "IspMinimal.reach_of_qual",
+    "consumer": "IspMinimal.lemma2",
+    "quote": "∃ S ∈ I1 T, μ ≤ (⟪η, S ξ⟫_ℂ).re",
+    "refs": [
+      "IspMinimal.qual_reach",
+      "IspMinimal.IsBlock.reach",
+      "IspMinimal.Alg2",
+      "IspMinimal.I1",
+      "IspMinimal.rescale_phase",
+      "IspMinimal.Vminus",
+      "IspMinimal.Vplus"
+    ],
+    "risk": "quantifier",
+    "trials": [],
+    "controls": [
+      [
+        "0",
+        "μ",
+        "<"
+      ]
+    ],
+    "use": "이때의 $\\mu=1/(n+1)$은 새 단계 전체에서 공통이다. 이후 갈래마다 서로 다른 작용을 골라도 이 하한을 평균에 사용할 수 있다.",
+    "demand": "유한차원에서 Pm ξ≠0, Pp η≠0인 모든 쌍에 대한 정성적 도달성을 가정한다. 두 벡터의 노름이 각각 2 이하이고 두 투영값의 노름이 각각 1/2 이상이면 노름 1 이하의 작용으로 공통 μ>0을 확보한다.",
+    "given": "유한차원 복소 내적공간 $E$에서 $S$는 선형 연산자이고 $P_-,P_+$는 복소 노름공간으로 가는 연속선형 사상이다. $P_-v\\ne0$, $P_+w\\ne0$이면 어떤 $A\\in\\mathcal A_2(S)$에 대해 $\\langle w,Av\\rangle\\ne0$이라고 가정한다.",
+    "claim": "어떤 $\\mu>0$가 존재하여 $\\|v\\|,\\|w\\|\\le2$, $\\|P_-v\\|,\\|P_+w\\|\\ge1/2$인 모든 쌍마다 $\\operatorname{Re}\\langle w,Av\\rangle\\ge\\mu$인 $A\\in\\mathcal I(S)$를 고를 수 있다.",
+    "derivation": "앞의 블록에서 정성적 가정을 확인하자. $k=q^2$, $Q=q(d+1)$로 두면 $d\\ge2q$에서 $Q\\ge2k+1$이다. $S^k=\\varepsilon^qY^q$의 상은 첫 칸이 영이고, 마지막 칸에만 $w_d$를 넣은 $z$는 그 핵에 속한다. 따라서 $v_0\\ne0$이면 $v\\notin\\operatorname{ran}S^k$이다. 블록을 $\\mathbb C[X]/(X^Q)$로 표시하면 $v=X^lg$, $l<k$, $g(0)\\ne0$이고 $z=X^{Q-k}h$이다. $Q-k-l\\ge2$이고 $g$는 가역이므로 $X^{Q-k-l}hg^{-1}$로 $v$를 $z$에 보낸다. 내적은 $\\|w_d\\|^2>0$이다.\n\n일반 가정에서 $c=\\langle w,Av\\rangle\\ne0$이면 $A$에 $\\bar c/(|c|\\|A\\|)$를 곱해 내적을 양의 실수로 만든다. 허용쌍은 닫힌 유계집합이므로 콤팩트하다. 어떤 $A\\in\\mathcal I(S)$로 실수부가 $1/(n+1)$보다 커지는 쌍들의 증가하는 열린 덮개에서 한 집합이 전체를 덮는다."
+  },
+  {
+    "before": "이상적 부호는 $-1,0,1$이고 실제 $Y$는 $Z$에 가깝다.",
+    "temptation": "부호의 제곱만으로 원하는 끝을 고른다.",
+    "failure": "$(-1)^2=1^2$이므로 두 끝을 구별하지 못한다.",
+    "repair": "혼합항 $SY$를 더하거나 빼고 계수 상계로 근사한 뒤 정규화한다.",
+    "after": "서로 다른 두 축약을 한 다항식 축약으로 오차 $24L\\tau$ 안에서 구현한다.",
+    "anchor": "IspMinimal.split",
+    "consumer": "IspMinimal.lemma2",
+    "quote": "∃ G ∈ I1 S, ‖G - sepOp d Ap Am‖ ≤ 24 * L * τ",
+    "refs": [
+      "IspMinimal.sigma",
+      "IspMinimal.Zop",
+      "IspMinimal.Wop",
+      "IspMinimal.Z_sq_add_smul_xZ",
+      "IspMinimal.split_one_sign",
+      "IspMinimal.sepOp",
+      "IspMinimal.CoeffBound"
+    ],
+    "risk": "sign",
+    "trials": [
+      "sign_split"
+    ],
+    "controls": [],
+    "use": "이 근사는 한 단계의 분할 오차를 정한다. 필요한 $L$은 $p\\mapsto t^2p(t)$의 유한차원 상에서 기저와 그 다항식 원상을 고른 뒤 연속인 기저 좌표함수의 노름으로 계수합을 제한하여 얻는다.",
+    "demand": "양 끝 계수가 −1과 1이고 내부 계수와 이동 크기가 τ 이하이며 S가 복사 연산자에서 τ 이내인 축약이라고 하자. 지정된 q제곱 관계와 계수 상계 L 아래 임의의 Ap, Am∈I1 t를 마지막 칸과 첫 칸에 각각 오차 24Lτ 이내로 구현한다.",
+    "given": "$K$는 유한차원 복소 내적공간이고 $d,q\\ge1$, $\\|t\\|,\\|S\\|\\le1$, $\\|S-B\\|\\le\\tau\\le1$이다. $u_0=-1$, $u_d=1$이고 내부의 $|u_j|$와 $|\\eta|$는 $\\tau$ 이하이다. $S^q=\\varepsilon Y$, $\\varepsilon\\ne0$이며 $L\\ge1$은 모든 $A\\in\\mathcal I(t)$에 대해 $A=t^2p(t)$, $l(p)+\\ell(p)\\le L$인 표현을 허용한다.",
+    "claim": "임의의 $A_+,A_-\\in\\mathcal I(t)$에 대해 마지막 칸에 $A_+$, 첫 칸에 $A_-$, 내부에 영을 놓은 $C$와 $\\|G-C\\|\\le24L\\tau$를 만족하는 $G\\in\\mathcal I(S)$가 존재한다.",
+    "derivation": "$(Z^2\\pm BZ)/2$는 $(\\sigma_j^2\\pm\\sigma_j)/2$에 의해 해당 끝에만 $t^2$를 남긴다. $Y=\\varepsilon^{-1}S^q$이므로 $W_\\pm$의 두 항은 차수 $2q,q+1$로 모두 $\\mathcal A_2(S)$에 속한다. 대각항과 이동항을 나누면 $\\|Y-Z\\|\\le2\\tau$, $\\|Y\\|\\le2$, $\\|Z\\|\\le1$이다. 따라서 $\\|Y^2-Z^2\\|\\le6\\tau$, $\\|SY-BZ\\|\\le3\\tau$이다.\n\n축약의 거듭제곱 차이를 전개하면 $\\|p(S)-p(B)\\|\\le\\ell(p)\\tau$이다. $\\|p(S)\\|\\le l(p)$이므로 한 끝의 오차는 $(9/2+1)L\\tau$ 이하이다. 두 작용의 합 $G_0$에 대해 $\\|G_0-C\\|\\le12L\\tau=\\beta$로 잡는다. $\\|C\\|\\le1$이므로 $G=G_0/(1+\\beta)$는 축약이고 오차는 $2\\beta/(1+\\beta)\\le24L\\tau$이다."
+  },
+  {
+    "before": "현재 블록과 양의 노름 여유 및 계수 상계가 주어져 있다.",
+    "temptation": "섭동의 크기만 절반씩 줄인다.",
+    "failure": "분할 오차에는 단계마다 달라지는 $24L_n$이 곱해진다.",
+    "repair": "과거 최소 하한을 $24L_n$으로 나눈 기하급수적 상계도 적용한다.",
+    "after": "아무 기준 단계에서 출발해도 이후 오차의 합을 그 기준 하한으로 평가한다.",
+    "anchor": "IspMinimal.Level.exists_next",
+    "consumer": "IspMinimal.levelSeq",
+    "quote": "24 * Lconst a.T * τ' ≤ (1 / 2) ^ (n + 3) * a.μmin",
+    "refs": [
+      "IspMinimal.Level",
+      "IspMinimal.Link",
+      "IspMinimal.lemma2",
+      "IspMinimal.Vmap",
+      "IspMinimal.μmin_le_μ",
+      "IspMinimal.tower",
+      "IspMinimal.Tower.sum_gam_le"
+    ],
+    "risk": "scope",
+    "trials": [],
+    "controls": [],
+    "use": "이 선택을 재귀적으로 반복하면 모든 시작점에서 분할 오차의 합이 해당 하한의 사분의 일 이내이다. 동시에 $\\tau_n\\le2^{-n}$이므로 연산자 극한을 구성할 수 있다.",
+    "demand": "모든 단계 a와 지수 n에 대해 양의 τ′를 택해 다음 단계와 연결 자료를 구성한다. 차원을 엄격히 늘리고 새 μ를 얻은 뒤 과거 하한의 최솟값도 갱신한다.",
+    "given": "$n\\in\\mathbb N$이고 $T_n$은 유한차원 복소 내적공간의 길이 $q_n\\ge1$인 블록이다. $\\tau_n,\\mu_n,m_n>0$, $m_n\\le\\mu_n$, $\\|T_n\\|+\\tau_n\\le1$이다.",
+    "claim": "양의 $\\tau_{n+1}\\le\\tau_n/2$와 차원이 엄격히 증가하는 다음 단계를 구성할 수 있다. $\\gamma_{n+1}\\le2^{-(n+3)}m_n$이고 $m_{n+1}=\\min(m_n,\\mu_{n+1})$이다.",
+    "derivation": "$\\tau_{n+1}=\\min\\{\\tau_n/2,2^{-(n+3)}m_n/(24L_n)\\}$로 정한다. 두 항은 양수이다. 앞의 구성으로 $d\\ge2q_n$인 새 블록 $T_{n+1}$을 얻으면 $\\|T_{n+1}\\|+\\tau_{n+1}\\le\\|T_n\\|+2\\tau_{n+1}\\le1$이고 $q_{n+1}=q_n(d+1)>q_n$이다. 새 하한은 이 블록을 만든 뒤 정한다.\n\n$V_nx$는 양 끝에 $x/\\sqrt2$를 넣는다. 이는 등거리이고 $P_{n,\\pm}V_n=I$, $(\\|P_{n,-}v\\|^2+\\|P_{n,+}v\\|^2)/2\\le\\|v\\|^2$이다. 복사 작용과의 차이에서 $\\|T_{n+1}V_n-V_nT_n\\|\\le\\tau_{n+1}$ 및 $\\|p(T_{n+1})\\|\\le\\|p(T_n)\\|+\\ell(p)\\tau_{n+1}$을 얻는다. 임의의 시작점 $b$에서 $m_{b+j}\\le\\mu_b$이므로 $\\sum_{j<k}\\gamma_{b+1+j}\\le\\mu_b\\sum_{j<k}2^{-(j+3)}=\\mu_b(1/4-2^{-(k+2)})$이다."
+  },
+  {
+    "before": "두 하위 가족의 근사 오차가 각각 $M$ 이하이다.",
+    "temptation": "두 근사의 오차를 삼각부등식으로 직접 더한다.",
+    "failure": "매 단계마다 공통 상계가 두 배로 늘어날 수 있다.",
+    "repair": "두 끝의 제곱합 부등식과 코시 슈바르츠 부등식을 함께 사용한다.",
+    "after": "이전 오차를 유지한 채 새 단계의 분할 오차만 더한다.",
+    "anchor": "IspMinimal.Tower.splitting",
+    "consumer": "IspMinimal.Tower.limit_step",
+    "quote": "∃ A' ∈ I1 (𝔗.T (b + k)), ‖A' - 𝔗.Cop b k A‖ ≤ 𝔗.rho b k",
+    "refs": [
+      "IspMinimal.Tower.Cop",
+      "IspMinimal.Tower.inner_Cop",
+      "IspMinimal.Tower.split_op",
+      "IspMinimal.Tower.norm_sep_le",
+      "IspMinimal.Tower.rho_succ"
+    ],
+    "risk": "representation",
+    "trials": [],
+    "controls": [],
+    "use": "이제 갈래마다 독립적으로 내적을 크게 만드는 작용을 택할 수 있다. 그 평균을 실제 다항식 축약으로 바꾸는 비용은 깊이와 무관하게 $\\mu_b/4$ 이하이다.",
+    "demand": "모든 b, k와 길이 k의 각 부호열에 지정된 I1(Tᵦ)의 작용에 대해 그 평균 내적을 나타내는 Cop를 b+k단계의 단일 I1 작용으로 오차 ρ(b,k) 이내에서 근사한다.",
+    "given": "앞서 구성한 단계들과 $b,k\\in\\mathbb N$이 주어져 있다. 길이 $k$의 모든 부호열 $s$에 대해 $A_s\\in\\mathcal I(T_b)$이다.",
+    "claim": "어떤 $A'\\in\\mathcal I(T_{b+k})$가 존재하여 $\\|A'-C_{b,k}(A)\\|\\le\\rho(b,k)$이다. $C_{b,k}(A)$의 내적은 각 갈래 내적의 산술평균이다.",
+    "derivation": "한 단계에서 $F(B_+,B_-)=(P_+^*B_+P_++P_-^*B_-P_-)/2$로 둔다. $\\|B_\\pm\\|\\le M$이면 코시 슈바르츠 부등식으로 $$|\\langle w,Fv\\rangle|\\le\\frac M2\\sqrt{\\sum_\\pm\\|P_\\pm w\\|^2}\\sqrt{\\sum_\\pm\\|P_\\pm v\\|^2}\\le M\\|w\\|\\|v\\|.$$ $w=Fv$를 택하면 $\\|F\\|\\le M$이다.\n\n깊이 영에서는 유일한 작용을 그대로 쓴다. 깊이 $k+1$에서는 첫 부호를 고정한 두 가족에 귀납가정을 적용하여 $A_+,A_-$를 얻는다. $F$의 선형성과 방금 얻은 노름 평가로 두 근사를 합친 오차는 $\\rho(b,k)$ 이하이다. 한 단계 분할을 적용하면 $\\gamma_{b+k+1}$만 추가된다. 합은 정확히 $\\rho(b,k+1)$이다. 각 단계의 내적에 붙는 $1/2$를 반복하면 $2^{-k}$의 평균식도 얻는다."
+  },
+  {
+    "before": "두 벡터의 원래 오차는 각각 $1/8$ 이하이다.",
+    "temptation": "모든 갈래에서 오차가 $1/4$ 미만이라고 간주한다.",
+    "failure": "개별 성분 사상의 노름은 $\\sqrt2$까지 커질 수 있다.",
+    "repair": "평균제곱을 제한하고 한 오차라도 $1/4$ 이상인 갈래에는 영작용을 배정한다.",
+    "after": "깊이와 무관하게 평균 내적의 실수부가 원래 하한의 절반 이상이다.",
+    "anchor": "IspMinimal.Tower.fibers",
+    "consumer": "IspMinimal.Tower.limit_step",
+    "quote": "𝔗.μ (b + 1) / 2 ≤ (⟪w, 𝔗.Cop (b + 1) k A v⟫_ℂ).re",
+    "refs": [
+      "IspMinimal.Tower.sum_norm_sq_Vs_le",
+      "IspMinimal.Tower.Vs_up",
+      "IspMinimal.Tower.inner_Cop",
+      "IspMinimal.Tower.norm_Vm_le",
+      "IspMinimal.Tower.norm_Vp_le"
+    ],
+    "risk": "quantifier",
+    "trials": [
+      "fiber_budget"
+    ],
+    "controls": [],
+    "use": "$b$를 고정하면 이 하한은 모든 깊이 $k$에서 같다. 갈래별 작용과 벡터는 깊이에 따라 달라져도 이후 분할과 극한 비교에 필요한 양수는 유지된다.",
+    "demand": "노름이 각각 7/8 이상 1 이하인 두 기준벡터를 올린 뒤 v와 w가 각각 그로부터 1/8 이내이면 모든 깊이 k에서 갈래별 작용을 골라 평균 내적의 실수부를 μ(b+1)/2 이상으로 유지한다.",
+    "given": "$b,k\\in\\mathbb N$, $a_0,c_0\\in K_b$이고 두 노름은 각각 $7/8$ 이상 $1$ 이하이다. $v,w\\in K_{b+1+k}$이며 $\\|v-U_{b+1,k}a\\|,\\|w-U_{b+1,k}c\\|\\le1/8$이다.",
+    "claim": "각 갈래에 $A_s\\in\\mathcal I(T_{b+1})$를 골라 $\\operatorname{Re}\\langle w,C_{b+1,k}(A)v\\rangle\\ge\\mu_{b+1}/2$로 만들 수 있다.",
+    "derivation": "각 갈래에서 $D_sU_{b+1,k}=I$이다. 한 단계 제곱합 부등식을 귀납적으로 적용하면 $2^{-k}\\sum_s\\|D_su\\|^2\\le\\|u\\|^2$이다. 두 차이벡터에 적용하여 $e_s^2,f_s^2$의 평균이 각각 $1/64$ 이하임을 얻는다.\n\n$e_s,f_s<1/4$이면 두 갈래 벡터의 노름은 $1+1/4<2$이다. 필요한 끝 성분의 노름은 $7/8-\\sqrt2/4>1/2$이다. 여기에는 $P_{b,\\pm}V_b=I$와 $\\|P_{b,\\pm}\\|\\le\\sqrt2<3/2$를 썼다. 따라서 이 갈래에서는 $\\mu=\\mu_{b+1}$을 확보한다. 나머지에서는 $A_s=0$으로 두면 어느 경우에나 실수부가 $\\mu(1-16e_s^2-16f_s^2)$ 이상이다. 실제로 탈락한 갈래에서는 한 제곱오차가 $1/16$ 이상이다. 평균을 취하면 $\\mu(1-16/64-16/64)=\\mu/2$가 남는다."
+  },
+  {
+    "before": "매장된 이전 벡터에서는 후속 작용의 차이가 작다.",
+    "temptation": "한 단계에서 얻은 비교식을 전체 공간의 노름 평가로 사용한다.",
+    "failure": "고정된 유한차원 상의 직교여공간에서 작용을 통제하지 못한다.",
+    "repair": "모든 후속 단계의 다항식 노름 증가를 합산하고 조밀한 합집합에서 공통 상계를 얻는다.",
+    "after": "전체 공간의 다항식 노름과 매장 전후의 작용 차이를 동시에 제한한다.",
+    "anchor": "IspMinimal.Tower.exists_limit",
+    "consumer": "IspMinimal.exists_no_invariant_subspace",
+    "quote": "∃ T : H →L[ℂ] H, 𝔗.IsLimit J T",
+    "refs": [
+      "IspMinimal.IsEmbed",
+      "IspMinimal.exists_embed",
+      "IspMinimal.Tower.exists_limit_op",
+      "IspMinimal.Tower.isLimit_of_inter",
+      "IspMinimal.Tower.IsLimit",
+      "IspMinimal.Tower.aeval_chain"
+    ],
+    "risk": "limit",
+    "trials": [],
+    "controls": [],
+    "use": "극한에서 다항식을 단계별로 달리 선택해도 두 부등식을 각각 적용할 수 있다. 특히 $\\ell(p)$의 크기를 해당 단계의 계수 상계와 연결하면 투영 밖의 벡터에 대한 오차까지 제어된다.",
+    "demand": "IsEmbed 조건을 만족하는 J에 대해 ‖T‖≤1인 극한을 구성한다. 모든 단계 n과 다항식 p에서 매장 전후의 작용 오차를 2ell(p)τ(n+1)‖v‖ 이하로, 노름 증가를 2ell(p)τ(n+1) 이하로 제어한다.",
+    "given": "$H$는 완비 복소 내적공간이다. 모든 $n$에서 $J_{n+1}V_n=J_n$이고 임의의 $x\\in H$, $\\delta>0$에 대해 충분히 큰 모든 $n$에서 $\\|x-J_nv\\|\\le\\delta$인 $v\\in K_n$이 존재한다. 단계들은 앞의 연결 및 오차 조건을 만족한다.",
+    "claim": "축약 $T$가 존재하여 모든 $n,p,v\\in K_n$에 대해 다항식 $p$의 작용 차이는 $\\|p(T)J_nv-J_np(T_n)v\\|\\le2\\ell(p)\\tau_{n+1}\\|v\\|$이고 $\\|p(T)\\|\\le\\|p(T_n)\\|+2\\ell(p)\\tau_{n+1}$이다.",
+    "derivation": "$H=\\ell^2$에서는 이전 정규직교기저의 $V_n$에 의한 상을 다음 기저로 확장하고 차례로 표준기저에 대응시킨다. 차원이 엄격히 증가하므로 모든 유한 지지 수열이 결국 매장된 공간에 속한다.\n\n$m\\ge n$이면 연결 오차를 더하여 $\\|(B_m-B_n)J_nv\\|\\le(2\\tau_{n+1}-2\\tau_{m+1})\\|v\\|$를 얻는다. 이는 $2\\tau_{j+2}\\le\\tau_{j+1}$에서 따른다. 임의의 $x$를 $J_nv$로 근사하면 남은 두 항은 축약성으로 각각 $\\|x-J_nv\\|$ 이하이다. 따라서 $B_mx$는 코시 수열이고 그 극한 $Tx$는 선형이며 축약이다.\n\n축약 $A,B$에 대해 $A^jJ-JB^j$를 $AJ-JB$를 포함하는 $j$개 항으로 전개하면 다항식 비교에 $\\ell(p)$가 붙는다. 한편 후속 단계의 노름은 $\\|p(T_m)\\|\\le\\|p(T_n)\\|+2\\ell(p)(\\tau_{n+1}-\\tau_{m+1})$이다. $J_mK_m$에서 극한과 비교할 때의 $2\\ell(p)\\tau_{m+1}$이 마지막 음의 항과 상쇄된다. 모든 $m\\ge n$에 공통인 상계를 얻었으므로 조밀성과 연속성으로 전체 공간에 확장한다."
+  },
+  {
+    "before": "모든 다항식에 대한 직교와 두 투영 오차의 수렴을 알고 있다.",
+    "temptation": "깊이를 늘릴 때마다 그 단계의 전달 하한을 사용한다.",
+    "failure": "서로 다른 단계의 양수들에는 공통 양의 하한이 주어지지 않았다.",
+    "repair": "공통 기준 $b$를 먼저 고정하고 $\\mu_{b+1}$에 대하여 이후 오차를 모두 합산한다.",
+    "after": "고정된 양수가 영으로 수렴하는 수열의 하한이 되는 모순을 얻는다.",
+    "anchor": "IspMinimal.Tower.limit_step",
+    "consumer": "IspMinimal.Tower.no_invariant_subspace",
+    "quote": "𝔗.μ (b + 1) / 4 ≤ 2 * (‖ξ - proj (J (b + 1 + k)) ξ‖ + ‖ζ - proj (J (b + 1 + k)) ζ‖)",
+    "refs": [
+      "IspMinimal.Tower.fibers",
+      "IspMinimal.Tower.splitting",
+      "IspMinimal.Lconst_spec",
+      "IspMinimal.ell_X2_mul_le",
+      "IspMinimal.Tower.proj_tendsto",
+      "IspMinimal.Tower.aeval_mem",
+      "IspMinimal.Tower.no_invariant_subspace"
+    ],
+    "risk": "limit",
+    "trials": [],
+    "controls": [],
+    "use": "비영인 닫힌 진불변부분공간 $M$이 있다면 $M$과 $M^\\perp$에서 각각 단위벡터 $\\xi,\\zeta$를 고를 수 있다. 불변성과 선형성으로 모든 $Q(T)\\xi$가 $M$에 속하므로 방금 배제한 직교쌍을 얻게 된다.",
+    "demand": "극한 연산자에 대해 단위벡터 ξ, ζ가 모든 복소다항식 q에서 ⟨ζ,q(T)ξ⟩=0을 만족한다고 가정한다. 두 투영 오차가 각각 1/8 이하인 공통 b를 택해 모든 k에 같은 양의 하한을 적용하고 닫힌 진불변부분공간에서 얻는 직교쌍을 배제한다.",
+    "given": "앞의 극한 조건을 만족하는 $T,J_n$과 단위벡터 $\\xi,\\zeta\\in H$가 주어져 있다. 모든 $Q\\in\\mathbb C[X]$에 대해 $\\langle\\zeta,Q(T)\\xi\\rangle=0$이고 $d_b(\\xi),d_b(\\zeta)\\le1/8$이다.",
+    "claim": "모든 $k\\in\\mathbb N$에 대해 $\\mu_{b+1}/4\\le2(d_N(\\xi)+d_N(\\zeta))$이다. 따라서 이 직교 조건을 만족하는 단위벡터쌍은 존재하지 않는다.",
+    "derivation": "$J_b^*\\xi,J_b^*\\zeta$의 노름은 $7/8$ 이상 $1$ 이하이다. 호환성으로 $J_N^*P_b\\xi=U_{b+1,k}V_bJ_b^*\\xi$이고 $J_N^*$는 축약이므로 $v$와 이 벡터의 거리는 $1/8$ 이하이다. $w$에도 같다. 따라서 평균 작용 $C$에서 $\\mu_{b+1}/2$를 얻고 $\\|A'-C\\|\\le\\rho(b+1,k)$인 $A'\\in\\mathcal I(T_N)$을 택한다.\n\n$A'=Q(T_N)$, $Q=X^2p$, $l(p)+\\ell(p)\\le L_N$으로 쓰면 $\\ell(Q)=2l(p)+\\ell(p)\\le2L_N$이다. 따라서 $2\\ell(Q)\\tau_{N+1}\\le\\gamma_{N+1}\\le1/8$이고 전체 노름 평가로 $\\|Q(T)\\|\\le2$이다.\n\n영인 내적에서 차례로 $\\zeta,\\xi$를 투영하고 $Q(T)J_Nv$를 $J_NA'v$로, $A'$를 $C$로 바꾼다. 실수부의 손실은 각각 $2d_N(\\zeta),2d_N(\\xi),\\gamma_{N+1},\\rho(b+1,k)$ 이하이다. 마지막 두 항의 합은 $\\rho(b+1,k+1)\\le\\mu_{b+1}/4$이다. 따라서 주장한 부등식이 성립한다. $b$를 고정하고 $k\\to\\infty$로 보내면 우변만 영으로 간다."
+  },
+  {
+    "before": "구성한 축약의 모든 닫힌 불변부분공간은 자명하다.",
+    "temptation": "순환벡터 하나를 얻은 사실만으로 보편 명제를 반박한다.",
+    "failure": "한쪽 이동은 순환벡터와 비자명한 닫힌 불변부분공간을 함께 가진다.",
+    "repair": "공간의 가분성과 무한차원성을 확인하고 모든 직교쌍을 배제한 결론을 적용한다.",
+    "after": "전칭 명제가 제공하는 부분공간의 두 비자명성 조건이 각각 모순에 이른다.",
+    "anchor": "Solution.not_ISP",
+    "consumer": "Solution.not_ISP",
+    "quote": "obtain ⟨M, h1, h2, h3, h4⟩ := h L2 IspMinimal.ℓ2_not_finiteDimensional T",
+    "refs": [
+      "Statement.ISP",
+      "Statement.L2",
+      "IspMinimal.exists_no_invariant_subspace",
+      "IspMinimal.ℓ2_separable",
+      "IspMinimal.ℓ2_not_finiteDimensional"
+    ],
+    "risk": "definition",
+    "trials": [],
+    "controls": [],
+    "use": "곱의 합동식으로 긴 멱영 블록을 연결하고 조건부 전달 하한을 얻었다. 두 끝의 분할과 오차의 합산으로 이 하한을 모든 깊이의 갈래 평균에 보존했다. 호환되는 매장에서 얻은 극한 축약은 다항식 궤도 전체에 직교하는 단위벡터쌍을 허용하지 않는다. 따라서 이 $\\ell^2$와 $T$가 보편 명제를 반박한다.",
+    "demand": "ℓ²가 가분이고 유한차원이 아닌 완비 복소 내적공간임을 갖추고, 그 위의 한 유계 복소선형 연산자에 대해 비자명한 닫힌 불변부분공간의 존재를 부정하여 ¬ ISP를 결론짓는다.",
+    "given": "모든 무한차원 가분 복소 힐베르트 공간과 그 위의 모든 유계 복소선형 연산자에 대해 비영인 닫힌 진불변부분공간이 존재한다고 가정한다. 앞의 구성은 $\\ell^2$ 위의 축약 $T$에 대해 모든 닫힌 불변부분공간이 자명하다는 결론을 준다.",
+    "claim": "무한차원 가분 복소 힐베르트 공간의 모든 유계 복소선형 연산자에 비자명한 닫힌 불변부분공간이 존재한다는 명제는 거짓이다.",
+    "derivation": "표준기저의 유한 선형결합은 조밀하다. 실제로 $x\\in H$에 대해 $\\|x-\\sum_{j<N}x_je_j\\|^2=\\sum_{j\\ge N}|x_j|^2\\to0$이다. 가산집합의 복소선형 생성공간은 가분이고 그 폐포도 가분이다. 또한 $\\langle e_i,e_j\\rangle=\\delta_{ij}$이므로 무한 선형독립집합이 존재하여 $H$는 유한차원일 수 없다.\n\n이제 가정한 전칭 명제에 이 $H$와 구성한 $T$를 대입한다. 그러면 닫힌 복소선형 부분공간 $M$이 존재하여 $M\\ne\\{0\\}$, $M\\ne H$, $T(M)\\subseteq M$이다. 한편 닫힘과 불변성으로 앞의 결론을 적용하면 $M=\\{0\\}$ 또는 $M=H$이다. 첫 경우는 첫 번째 부등식과, 둘째 경우는 두 번째 부등식과 모순이다."
+  }
+]

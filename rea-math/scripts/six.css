@@ -1,0 +1,25 @@
+body{background:#fcfbf7;color:#19343c}
+main{width:min(48em,91%)}
+h1{font-family:"AppleMyungjo","Nanum Myeongjo",serif;line-height:1.36}
+nav{display:block}nav>div{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 2rem;padding:.7em 0}
+nav>div+div{border-top:1px dotted #bbcdc7}
+.controls{position:sticky;top:0;padding:9px 0;background:#fcfbf7;z-index:5;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;border-bottom:1px solid #c7d8d2}
+button,.up{background:#e4eee9;color:#154d47;border:0;border-radius:5px;font-family:inherit;font-size:.82rem;font-weight:600;line-height:1.45;padding:.78em .4em;cursor:pointer}
+.up{position:fixed;bottom:.8rem;right:1rem;font-size:.78em;padding:.56em .9em}
+button[aria-pressed=true],.up,button:hover{background:#124b47;color:white}
+section,.layer{scroll-margin-top:85px}
+.guide,.meta{font-size:.82em;color:#556f71}.meta{color:#146356;font-weight:600}
+.layer{margin-top:1.35em}.layer>b, .invariant small, .layer small{font-size:.78em;color:var(--accent);font-weight:650}
+.layer p,.invariant p{margin:.3em 0 1em}.layer p:last-child,.invariant p:last-child{margin-bottom:0}
+.invariant{background:#f4f0e5;border-left:3px solid #aa853f;padding:1em 1.3em;margin:1.5em 0}
+.invariant small{color:#805b1a}.path,pre{font-size:.8em;line-height:1.6}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent);font-weight:600}
+.code{font-size:.86em}.code pre{font-size:.91em;overflow:auto;max-height:29em;background:#122e36;white-space:pre;padding:.8em .9em;color:#f1f5f3}
+pre i{display:inline-block;width:4em;color:#b7c9c4;user-select:none}
+.pin{background:#2d635b;color:#fff9ce}
+.review{font-size:1.03em;background:#edf1ef;padding:.7em 1em}
+.inspect{margin:.6em 0;padding:.62em 1em}
+.katex{overflow-wrap:normal}.katex:not(.katex-display .katex){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding-block:.1em}
+@media(max-width:600px){nav>div{grid-template-columns:1fr}.controls{gap:3px}.controls button{padding:.8em 0;font-size:11px}h2{font-size:1.35em}header{letter-spacing:0}.invariant{padding:.8em}}
+@media print{.controls,.guide,.up,aside,.layer[data-level="0"]{display:none!important}.layer:not([data-level="0"]){display:block!important}.layer>b,small{break-after:avoid}.invariant{break-inside:avoid;margin:1em 0}.layer{margin-top:1em}.katex:not(.katex-display .katex){display:inline;overflow:visible;padding:0}nav{break-inside:auto}nav>div{break-inside:avoid}}
+.exact{color:#124b47;background:#e8f1ee;padding:.8em 1em;white-space:pre-wrap}

@@ -9,7 +9,7 @@ root=Path(__file__).resolve().parents[2]
 def samples(name):
     return json.loads(subprocess.check_output(['node','-e',"""
 const d=require('./output/v5/'+process.argv[1]+'/directions.json')
-const {spec}=require('./rea-lean4/scripts/strategy'),{probe}=require('./rea-lean4/scripts/trials')
+const {spec}=require('./rea-math/scripts/strategy'),{probe}=require('./rea-math/scripts/trials')
 const out=[]
 for(const alt of [false,true])for(const p of spec(d,alt)){
  const rows=[];probe(p,{nodes:[{name:'Problem'}]},rows,true)

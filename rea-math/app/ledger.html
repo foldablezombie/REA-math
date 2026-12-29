@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; child-src blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>증명 연구실 · REA-math</title>
+<style>
+:root{--paper:#f7f7f2;--ink:#1a342f;--muted:#526861;--brand:#12634f;--line:#d8dfd9;--wash:#ecf1ea}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{color:inherit;font:inherit;line-height:1.5}button{padding:9px 14px;border-radius:8px;border:1px solid #cad4cb;background:white;cursor:pointer;font-weight:600;font-size:14px}button:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:wait}button.primary{background:var(--brand);color:white;border-color:var(--brand)}
+header{background:#153c34;color:#fbfdf6;padding:16px 4vw;display:flex;align-items:center;gap:14px;flex-wrap:wrap}header strong{font-size:18px;letter-spacing:-.3px}header button{color:#f6faf6;border-color:#608179;background:transparent}header button:hover{background:#30584e}header .save{color:#143e32;background:#dbefce}
+.logo{font:italic bold 28px Georgia,serif;color:#ddedaf}.grow{flex:1}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+main{max-width:1400px;margin:auto;padding:32px 4vw 70px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,35px);letter-spacing:-1px;line-height:1.32;margin:10px 0 12px}h2{font-size:20px;line-height:1.45}h3{font-size:16px}.hint,small{color:var(--muted);font-size:13px}.eyebrow,code,.code{font:12px/1.6 ui-monospace,Menlo,monospace}.eyebrow{letter-spacing:1px;font-weight:bold;color:#2d6756}.intro{display:flex;align-items:center;justify-content:space-between;gap:24px}.intro p{max-width:740px;color:var(--muted)}
+#score{display:flex;gap:24px;background:#fff;border:1px solid var(--line);padding:16px 23px;border-radius:14px}
+#score div{display:flex;flex-direction:column;gap:4px;min-width:50px}#score b{font:32px Georgia}#score span{font-size:13px;font-weight:600}
+nav{display:flex;gap:20px;align-items:center;border-bottom:1px solid #ccd6cf;margin:24px 0 22px;flex-wrap:wrap}
+nav button{padding:13px 1px;background:none;border:0;border-radius:0;color:var(--muted);border-bottom:3px solid transparent}
+nav .active{color:#105944;border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:22px;align-items:start}
+.card,details{border:1px solid var(--line);border-radius:13px;background:white;padding:21px;margin-bottom:14px}
+aside{position:sticky;top:12px;max-height:90vh;overflow:auto}aside .card{background:#f0f3eb}
+summary{cursor:pointer;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+summary:before{content:'›';font:24px Georgia;color:#587065}details[open]>summary:before{transform:rotate(90deg)}
+details[open]>summary{margin-bottom:14px}details p,.card p{margin-top:8px;white-space:pre-wrap}
+.badge{font:bold 11px/1.8 ui-monospace,Menlo,monospace;letter-spacing:.4px;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.PASS{color:#086447}.FAIL{color:#ae3634}.UNKNOWN{color:#95580b}
+.badge.PASS{background:#dcf2e6}.badge.UNKNOWN{background:#fff0cd}.badge.FAIL{background:#ffe5e1}
+.reason{padding:10px 14px;background:#f5f7f4;border-left:3px solid currentColor;border-radius:2px;font-size:14px;margin-bottom:14px}
+.row{display:flex;gap:12px;align-items:start;margin-top:11px}.row b{font-size:13px;color:#46635c;flex:0 0 80px;padding-top:2px}.row span{white-space:pre-wrap}.foot{color:var(--muted);border-top:1px dashed var(--line);margin-top:16px;padding-top:10px;font-size:13px}
+.source{margin:12px 0;padding:0;max-height:360px;overflow:auto}.line{display:flex;gap:12px;white-space:pre-wrap;line-height:1.7;padding:4px 0}.line code{min-width:24px;text-align:right;color:#657a70}.line span{flex:1;min-width:0}
+.link{border:0;color:var(--brand);background:none;padding:2px 4px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.mark{background:#ffecac}label{display:block;font-size:13px;font-weight:600;color:#435f56;margin:12px 0 4px}input,select,textarea{display:block;width:100%;min-width:0;padding:9px 11px;border:1px solid #bdccc3;border-radius:6px;font-weight:400;color:#142e27;background:#fff;margin-top:5px;font-size:15px}textarea{resize:vertical;min-height:66px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.delete{font-size:13px;color:#933e34;padding:6px 9px}
+.note{font-size:14px;color:#385b51;background:#e8f1e6;padding:12px 15px;border-radius:9px;margin:0 0 15px}
+.bottom{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;background:#f7f7f2f5;border-top:1px solid var(--line);padding:12px 0}
+.bottom input{margin:0;flex:1}#msg{display:none;position:fixed;z-index:6;bottom:25px;left:50%;transform:translateX(-50%);padding:14px 20px;border-radius:9px;color:white;background:#153c34;box-shadow:0 4px 18px #193a332b;max-height:45vh;overflow:auto}
+#msg.error{background:#9a362d}#msg.on{display:block}#topline{color:#c3dbcf;font-size:12px}pre{white-space:pre-wrap;font:13px/1.7 ui-monospace,monospace}footer{margin-top:22px}button:focus-visible{outline:3px solid #e0ac4c}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.intro{display:block}#score{margin-top:16px;justify-content:space-around}nav{gap:12px}.fields{grid-template-columns:1fr;gap:0}aside{position:static;max-height:none}header .grow{display:none}header{gap:8px}main{padding-top:20px}.card,details{padding:15px}.bottom{flex-wrap:wrap}.bottom input{flex:1 1 100%}}
+</style>
+<header><a class="logo" href="REA-math.html" aria-label="발상 탐색기로 돌아가기">←</a><strong>증명 연구실</strong><span id="topline">REA-math · 8.0　/　2.0 검산 도구</span><div class="grow"></div>
+<div class="actions"><button id="new">새 분석</button><button id="load">불러오기</button><button id="md">해설 저장</button><button class="save" id="save">기록 저장 ↓</button></div></header>
+<main>
+<p class="hint">여기서는 기존 증거 묶음을 검산합니다. Lean 해설을 만들려면 Codex, Claude Code 또는 Gemini CLI에서 <code>rea-math</code> 스킬과 함께 프로젝트와 정리를 지정하거나 <code>node scripts/cli.js decompile</code> 명령을 사용하세요.</p><section class="intro"><div><div class="eyebrow" id="rev"></div><h1 id="title">증명 기록을 준비합니다</h1><p id="goal"></p></div><div id="score"></div></section>
+<nav id="nav"></nav><div id="view"></div>
+<footer class="hint">오프라인 · 자료는 이 창에서만 처리합니다. 닫기 전에 기록을 JSON 파일로 저장하세요. 해설 저장은 Markdown 형식입니다. <button id="reset" class="link">예제 열기</button></footer></main>
+<input hidden style="display:none" type="file" id="file" accept=".json,.txt,.md"><div id="msg" role="status"></div>
+<script>
+/* ENGINE */
+</script>
+<script>
+/* APP */
+</script></html>

@@ -1,0 +1,86 @@
+{
+  "prompt": "25415a814d61b4c82f70b33594f8ec560d86849d915388f42ff1703c70eda0b6",
+  "inputs": "591db41cb3de241440560002fd8f6982b0a9c89dc81c3bdea899ea2a7fc086b2",
+  "cases": [
+    {
+      "before": "J는 선형 등거리 매장이고 A,B는 수축이다. ‖AJ−JB‖≤τ이다.",
+      "after": "그러면 모든 다항식 p에 대해 ‖p(A)‖≤‖p(B)‖+ℓ(p)τ이다.",
+      "correct": false
+    },
+    {
+      "before": "두 승수 u,−u로 (1−uX)(1+uX)=1+zX²을 만들려 한다. z는 임의의 영이 아닌 복소수다.",
+      "after": "u²=−z로 정하면 된다.",
+      "correct": true
+    },
+    {
+      "before": "reach_of_qual의 가정과 노름 및 사영의 제한을 모두 둔다.",
+      "after": "공통 양수 μ를 정한 다음 허용되는 각 쌍에 대해 S를 골라 실수부를 μ 이상으로 만들 수 있다.",
+      "correct": true
+    },
+    {
+      "before": "J는 선형 등거리 매장이고 A,B는 수축이다. ‖AJ−JB‖≤τ이다.",
+      "after": "그러면 모든 다항식 p에 대해 ‖p(A)J−Jp(B)‖≤ℓ(p)τ이다.",
+      "correct": true
+    },
+    {
+      "before": "reach_of_qual의 가정과 노름 및 사영의 제한을 모두 둔다.",
+      "after": "공통 양수 μ와 하나의 고정된 S를 정해 허용되는 모든 쌍에 대해 동시에 실수부를 μ 이상으로 만들 수 있다.",
+      "correct": false
+    },
+    {
+      "before": "두 승수 u,−u로 (1−uX)(1+uX)=1+zX²을 만들려 한다. z는 임의의 영이 아닌 복소수다.",
+      "after": "u²=z로 정하면 된다.",
+      "correct": false
+    }
+  ],
+  "replies": [
+    {
+      "id": "m1",
+      "anchor": "IspMinimal.Link",
+      "quote": "aeval_le : ∀ p : ℂ[X], ‖aeval b.T p‖ ≤ ‖aeval a.T p‖ + ell p * b.τ",
+      "status": "conflict",
+      "check": "Jx=(x,0), A=diag(0,1), B=0이면 AJ=JB이다. τ=0, p=X에서 결론은 1≤0이 된다.",
+      "lesson": "매장만으로는 ‖p(A)J‖만 제어된다. J가 전사이면 전체 노름도 같아진다. Link는 전체 노름 부등식을 별도로 가정한다."
+    },
+    {
+      "id": "m2",
+      "anchor": "IspMinimal.exists_multipliers",
+      "quote": "(∏ t, (1 - C (u t) * X)) - 1",
+      "status": "supported",
+      "check": "곱은 1−u²X²이다. z=1이면 u=i로 1+X²을 얻는다.",
+      "lesson": "복소수 −z의 제곱근을 택하면 된다. 이 두 인수 구성은 발췌문에 명시되지 않았다. 내부 승수의 크기 제한까지 요구하면 |z|≤r²이어야 한다."
+    },
+    {
+      "id": "m3",
+      "anchor": "IspMinimal.reach_of_qual",
+      "quote": "∃ S ∈ I1 T, μ ≤ (⟪η, S ξ⟫_ℂ).re",
+      "status": "supported",
+      "check": "두 사상값의 노름 하한이 1/2이므로 비영 가정을 적용할 수 있다. 하한을 0으로 바꾸면 영벡터 쌍에서 실패한다.",
+      "lesson": "각 쌍에서 크기와 위상을 조정해 양의 실수부를 얻는다. 유한차원에서 허용 집합이 콤팩트이므로 증가하는 열린 덮개에서 공통 μ를 얻고 S는 쌍마다 고른다."
+    },
+    {
+      "id": "m4",
+      "anchor": "IspMinimal.norm_aeval_intertwine",
+      "quote": "‖aeval A p ∘L W - W ∘L aeval B p‖ ≤ ell p * ‖A ∘L W - W ∘L B‖",
+      "status": "supported",
+      "check": "τ=0이면 AJ=JB이고 각 거듭제곱에서도 AʲJ=JBʲ이므로 다항식에 대해서도 오차가 0이다.",
+      "lesson": "두 수축에 대한 부등식에 W=J를 대입한다. ℓ(p)≥0이므로 오차를 τ로 상계할 수 있다. J의 등거리성은 이 단계에 필요하지 않다."
+    },
+    {
+      "id": "m5",
+      "anchor": "IspMinimal.reach_of_qual",
+      "quote": "∃ μ : ℝ, 0 < μ ∧ ∀ ξ η : E, ‖ξ‖ ≤ 2 → ‖η‖ ≤ 2 → 1 / 2 ≤ ‖Pm ξ‖ → 1 / 2 ≤ ‖Pp η‖ →\n      ∃ S ∈ I1 T",
+      "status": "conflict",
+      "check": "허용 쌍 (ξ,η)가 있으면 (ξ,−η)도 허용된다. 고정된 S에서 두 실수부는 서로 반대여서 동시에 양수일 수 없다.",
+      "lesson": "허용 집합이 비면 동시 부등식은 공허하다. 일반적으로 콤팩트성으로 μ만 공통으로 정하고 S는 각 쌍을 정한 뒤 선택한다."
+    },
+    {
+      "id": "m6",
+      "anchor": "IspMinimal.exists_multipliers",
+      "quote": "(∏ t, (1 - C (u t) * X)) - 1",
+      "status": "conflict",
+      "check": "z=1에서 u²=1이면 곱은 1−X²이므로 목표인 1+X²과 다르다.",
+      "lesson": "이차항 계수는 −u²이므로 u²=−z로 정한다. 두 부호가 같은 결과를 주는 경우는 가정에서 제외한 z=0뿐이다."
+    }
+  ]
+}

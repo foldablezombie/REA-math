@@ -1,0 +1,1240 @@
+[
+  {
+    "id": "q03",
+    "why": [
+      {
+        "tag": "quantifier",
+        "score": 5
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      },
+      {
+        "tag": "nonseparating pair",
+        "score": 3
+      }
+    ],
+    "verdict": {
+      "id": "q03",
+      "source": "supported",
+      "note": "네 기저벡터에서 S²=εY이고 ε≠0이면 제시한 궤도의 처음 네 벡터가 기저이다. 되먹임을 더하면 S⁴=ε²I이다. 이 모형은 공동 기저에서의 연결만 검사한다. 일반적으로는 q02의 합동식과 Bᑫ=0으로 Yᴰ=0을 얻고 η≠0으로 공동 생성성을 확보한다. 그 뒤 하나의 R을 고정하여 모든 ε≠0에 적용하므로 순환이 없다.",
+      "gap": null
+    },
+    "previousCorrection": null,
+    "pivot": {
+      "before": "$B^q=0$이고 $Y$는 $B$와 가환한다.",
+      "temptation": "복사본 전체를 작은 순환 이동으로 연결한다.",
+      "failure": "끝에서 처음으로 돌아가면 거듭제곱이 영이 되지 않을 수 있다.",
+      "repair": "$Y^D=0$을 증명하고 공동 기저에서 사슬의 끝에만 $R$을 적용한다.",
+      "after": "$R$을 바꾸지 않고 섭동 크기를 줄이면서 $S^q=\\varepsilon Y$를 유지한다.",
+      "anchor": "IspMinimal.exists_S",
+      "consumer": "IspMinimal.lemma2",
+      "quote": "(lift d T + ε • R) ^ q = ε • yOp T u η",
+      "refs": [
+        "IspMinimal.baseLevel",
+        "IspMinimal.IsBlock",
+        "IspMinimal.lift",
+        "IspMinimal.shift",
+        "IspMinimal.yOp",
+        "IspMinimal.yOp_pow_eq_zero",
+        "IspMinimal.span_lift_yOp",
+        "IspMinimal.exists_chain",
+        "IspMinimal.step_eps"
+      ],
+      "risk": "quantifier",
+      "trials": [
+        "chain3"
+      ],
+      "controls": [],
+      "use": "$R$을 고정한 뒤 허용량 $\\tau>0$에 맞춰 $\\varepsilon=\\tau/(\\|R\\|+1)$로 택하면 $\\|S-B\\|\\le\\tau$이다. $\\eta=\\tau$로 두어도 두 비영 조건은 유지된다.",
+      "demand": "q≥1인 길이 q의 블록, 곱의 합동식을 만족하는 u, η≠0에 대해 하나의 R을 먼저 구해 모든 ε≠0에서 길이 q(d+1)의 블록과 지정된 q제곱을 동시에 얻는다.",
+      "given": "$K$는 유한차원 복소 내적공간이고 $t$는 길이 $q\\ge1$의 블록이다. $u_0,\\ldots,u_d$는 앞의 곱 합동식을 만족하고 $\\eta\\in\\mathbb C\\setminus\\{0\\}$이다.",
+      "claim": "하나의 $R$이 존재하여 모든 $\\varepsilon\\ne0$에 대해 $S=B+\\varepsilon R$은 길이 $qD$의 블록이고 $S^q=\\varepsilon Y$이다.",
+      "derivation": "$BY=YB$이고 $B^q=0$이다. $P(X)=\\prod_j(1-u_jX)$라 하면 $\\prod_j(Y-u_jB)=\\sum_{a=0}^D P_aB^aY^{D-a}=Y^D$이다. $0<a<q$인 계수는 합동식으로 사라지고 $a\\ge q$인 항은 멱영성으로 사라진다. 한편 인자를 첫 칸부터 차례로 적용하면 매번 앞쪽의 영인 칸이 하나씩 늘어나므로 $Y^D=0$이다.\n\n첫 칸에만 $x_0$을 넣은 벡터를 $e$라 하자. $Y^ie$의 $i$번째 칸은 $\\eta^ix_0$이고 그 뒤는 영이다. 앞 칸을 차례로 제거하면 $b_{a,i}=B^aY^ie$ $(a<q,i<D)$가 전 공간을 생성한다. 차원도 $qD$이므로 기저이다. $R b_{q-1,i}=Y^{i+1}e$로 두고 나머지 기저에서는 영으로 둔다. 그러면 $S^qb_{a,i}=\\varepsilon Yb_{a,i}$이고 $S^{a+qi}e=\\varepsilon^ib_{a,i}$이다. 따라서 $S^{qD}=0$이며 처음 $qD$개의 궤도 벡터가 기저이다."
+    },
+    "exercise": {
+      "prompt": "기저 $b_{a,i}$에서 $a,i\\in\\{0,1\\}$이다. $B b_{0,i}=b_{1,i}$, $B b_{1,i}=0$이고 $Yb_{a,0}=b_{a,1}$, $Yb_{a,1}=0$이다. $Rb_{1,0}=b_{0,1}$이고 나머지에서는 영이다. $S=B+\\varepsilon R$에서 $b_{0,0}$의 궤도를 계산하라.",
+      "hint1": "$b_{0,0}$에서 시작하여 매 단계마다 $B$와 $R$ 중 어느 항이 남는지 살펴보라.",
+      "hint2": "두 번 적용한 결과를 각 기저벡터에서 $Y$와 비교하라.",
+      "answer": "궤도는 $b_{0,0},b_{1,0},\\varepsilon b_{0,1},\\varepsilon b_{1,1},0$이다. 따라서 $S^2=\\varepsilon Y$, $S^4=0$이고 $\\varepsilon\\ne0$이면 처음 네 벡터가 기저이다.",
+      "transfer": "같은 기저와 $B$에서 $Rb_{1,1}=b_{0,0}$도 추가하고 $\\varepsilon\\ne0$이라 하자. $S^4$를 구하라.",
+      "solution": "네 번 이동하는 동안 두 번의 연결을 거쳐 각 기저벡터로 돌아온다. 따라서 $S^4=\\varepsilon^2I$이고 멱영성이 사라진다."
+    },
+    "sources": [
+      {
+        "name": "IspMinimal.exists_S",
+        "code": "theorem exists_S (T : K →L[ℂ] K) (q : ℕ) (hT : IsBlock T q) (hq : 1 ≤ q)\n    (u : Fin (d + 1) → ℂ) (hu : (X : ℂ[X]) ^ q ∣ (∏ t, (1 - C (u t) * X)) - 1) (η : ℂ) (hη : η ≠ 0) :\n    ∃ R : Pw d K →L[ℂ] Pw d K, ∀ ε : ℂ, ε ≠ 0 →\n      IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε • yOp T u η := by\n  have hT0 := hT.pow_eq_zero\n  have hfin := hT.finrank_eq\n  obtain ⟨x0, hcyc, -⟩ := hT\n  exact exists_chain (lift d T) (yOp T u η) q (d + 1) hq (by omega)\n    (yOp_commute T u η) (by rw [lift_pow, hT0, lift_zero]) (yOp_pow_eq_zero T q hT0 u η hu)\n    (by rw [finrank_Pw, hfin]) (sing 0 x0)\n    (span_lift_yOp T q x0 (span_pow_of_cyclic hT0 hcyc) u η hη)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.lemma2",
+        "code": "theorem lemma2 {K : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K]\n    (t : K →L[ℂ] K) (q : ℕ) (ht : IsBlock t q) (hq : 1 ≤ q) (τ : ℝ) (hτ : 0 < τ)\n    (hn : ‖t‖ + τ ≤ 1) :\n    ∃ d : ℕ, 2 ≤ d ∧ ∃ (S : Pw d K →L[ℂ] Pw d K) (μ : ℝ), 0 < μ ∧\n      IsBlock S (q * (d + 1)) ∧\n            \n      ‖S - lift d t‖ ≤ τ ∧ ‖S‖ ≤ 1 ∧\n                  \n      (∀ v w : Pw d K, ‖v‖ ≤ 2 → ‖w‖ ≤ 2 → 1 / 2 ≤ ‖Vminus d K v‖ → 1 / 2 ≤ ‖Vplus d K w‖ →\n        ∃ A ∈ I1 S, μ ≤ (⟪w, A v⟫_ℂ).re) ∧\n                  \n      (∀ Ap Am : K →L[ℂ] K, Ap ∈ I1 t → Am ∈ I1 t →\n        ∃ G ∈ I1 S, ‖G - sepOp d Ap Am‖ ≤ 24 * Lconst t * τ) := by\n  have ht1 : ‖t‖ ≤ 1 := by linarith [norm_nonneg t]\n  have hτ1 : τ ≤ 1 := by linarith [norm_nonneg t]\n  obtain ⟨d, hd, hd1, u, hu0, hul, hur, hu⟩ := exists_multipliers q τ hτ\n  have hη0 : ((τ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hτ.ne'\n  have hη : ‖((τ : ℝ) : ℂ)‖ ≤ τ := by rw [Complex.norm_real, Real.norm_of_nonneg hτ.le]\n  obtain ⟨R, hR⟩ := exists_S t q ht hq u hu (τ : ℂ) hη0\n  obtain ⟨ε, hε0, hε⟩ := step_eps R hτ\n  obtain ⟨hblock, hpow⟩ := hR ε hε0\n  set S := lift d t + ε • R with hSdef\n  have hsub : S - lift d t = ε • R := by rw [hSdef, add_sub_cancel_left]\n  have ha : ‖S - lift d t‖ ≤ τ := by rw [hsub]; exact hε\n  have hS1 : ‖S‖ ≤ 1 := by\n    have := norm_le_norm_add_norm_sub' S (lift d t)\n    have := norm_lift_le (d := d) t\n    linarith\n                                                 \n  have hqual : ∀ ξ ζ : Pw d K, Vminus d K ξ ≠ 0 → Vplus d K ζ ≠ 0 →\n      ∃ A ∈ Alg2 S, ⟪ζ, A ξ⟫_ℂ ≠ 0 := by\n    intro ξ ζ hξ hζ\n    refine qual_reach t q ht.pow_eq_zero hq hd u (τ : ℂ) ε S hblock hpow ξ ζ ?_ ?_\n    · intro h; exact hξ (by rw [Vminus_apply, h, smul_zero])\n    · intro h; exact hζ (by rw [Vplus_apply, h, smul_zero])\n  obtain ⟨μ, hμ, hreach⟩ := reach_of_qual S (Vminus d K) (Vplus d K) hqual\n  refine ⟨d, by omega, S, μ, hμ, hblock, ha, hS1, hreach, fun Ap Am hAp hAm => ?_⟩\n  exact split hd1 t ht1 u hu0 hul τ hτ1 hur (τ : ℂ) hη S ha hS1 hq hε0 hpow (Lconst t)\n    (Lconst_spec t) Ap Am hAp hAm",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.baseLevel",
+        "code": "def baseLevel : Level where\n  K := ℂ\n  T := 0\n  q := 1\n  one_le_q := le_rfl\n  block := by\n    refine isBlock_of_cyclic (x0 := (1 : ℂ)) (Module.finrank_self ℂ) (by simp) fun ξ => ⟨C ξ, ?_⟩\n    rw [aeval_C, Algebra.algebraMap_eq_smul_one]\n    simp\n  τ := 1\n  μ := 1\n  μmin := 1\n  τ_pos := one_pos\n  μ_pos := one_pos\n  μmin_pos := one_pos\n  μmin_le := le_rfl\n  norm_T := by simp",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsBlock",
+        "code": "def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=\n  ∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧\n    ∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.lift",
+        "code": "def lift (d : ℕ) (A : K →L[ℂ] K) : Pw d K →L[ℂ] Pw d K := coord (fun _ => A)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.shift",
+        "code": "def shift (d : ℕ) (K : Type) [NormedAddCommGroup K] [InnerProductSpace ℂ K] :\n    Pw d K →L[ℂ] Pw d K :=\n  mkPi (fun t => Fin.cases 0 (fun s : Fin d => prj s.castSucc) t)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.yOp",
+        "code": "def yOp (T : K →L[ℂ] K) (u : Fin (d + 1) → ℂ) (η : ℂ) : Pw d K →L[ℂ] Pw d K :=\n  yDiag T u + η • shift d K",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.yOp_pow_eq_zero",
+        "code": "theorem yOp_pow_eq_zero (T : K →L[ℂ] K) (q : ℕ) (hT : T ^ q = 0) (u : Fin (d + 1) → ℂ) (η : ℂ)\n    (hu : (X : ℂ[X]) ^ q ∣ (∏ t, (1 - C (u t) * X)) - 1) : yOp T u η ^ (d + 1) = 0 := by\n  let w : ℕ → ℂ := fun k => if h : k < d + 1 then u ⟨k, h⟩ else 0\n  have hw : ∀ s : Fin (d + 1), w s.val = u s := fun s => by simp only [w, dite_eq_left s.isLt]\n  have h := homogenise (yOp T u η) (lift d T) (yOp_commute T u η) q\n    (by rw [lift_pow, hT, lift_zero]) w (d + 1) (by\n      rw [Finset.prod_range]\n      simpa only [hw] using hu)\n  rw [← h]\n  refine ContinuousLinearMap.ext fun ξ => PiLp.ext fun t => ?_\n  exact flagProd_apply_eq_zero T u η w hw (d + 1) ξ t t.isLt",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.span_lift_yOp",
+        "code": "theorem span_lift_yOp (T : K →L[ℂ] K) (q : ℕ) (x0 : K)\n    (hx0 : Submodule.span ℂ (Set.range fun a : Fin q => (T ^ (a : ℕ)) x0) = ⊤)\n    (u : Fin (d + 1) → ℂ) (η : ℂ) (hη : η ≠ 0) :\n    Submodule.span ℂ (Set.range fun p : Fin q × Fin (d + 1) =>\n      (lift d T ^ (p.1 : ℕ)) ((yOp T u η ^ (p.2 : ℕ)) (sing 0 x0))) = ⊤ := by\n  set W := Submodule.span ℂ (Set.range fun p : Fin q × Fin (d + 1) =>\n      (lift d T ^ (p.1 : ℕ)) ((yOp T u η ^ (p.2 : ℕ)) (sing 0 x0))) with hW\n  have key : ∀ n : ℕ, ∀ i : Fin (d + 1), i.val = n → ∀ v : K, (sing i v : Pw d K) ∈ W := by\n    intro n\n    induction n using Nat.strong_induction_on with\n    | _ n ih =>\n      intro i hi\n      have hgen : ∀ a : Fin q, (sing i ((T ^ (a : ℕ)) x0) : Pw d K) ∈ W := by\n        intro a\n        set ζ : Pw d K := (lift d T ^ (a : ℕ)) ((yOp T u η ^ (i : ℕ)) (sing 0 x0)) with hζ\n        have hζW : ζ ∈ W := Submodule.subset_span ⟨(a, i), rfl⟩\n        have hζs : ∀ s, ζ s = (T ^ (a : ℕ)) ((yOp T u η ^ (i : ℕ)) (sing 0 x0) s) := by\n          intro s\n          rw [hζ, lift_pow, lift_apply]\n        have hrest : ∑ s ∈ Finset.univ.erase i, (sing s (ζ s) : Pw d K) ∈ W := by\n          refine Submodule.sum_mem _ fun s hs => ?_\n          have hne : s.val ≠ i.val := fun h => (Finset.ne_of_mem_erase hs) (Fin.ext h)\n          rcases lt_or_gt_of_ne hne with h | h\n          · exact ih s.val (hi ▸ h) s rfl _\n          · rw [hζs, (yOp_pow_sing_zero T u η x0 i).1 s h, map_zero, map_zero]\n            exact W.zero_mem\n        have hsum := sum_sing ζ\n        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)] at hsum\n        have h1 : (sing i (ζ i) : Pw d K) ∈ W := by\n          rw [eq_sub_of_add_eq hsum]\n          exact W.sub_mem hζW hrest\n        rw [hζs, (yOp_pow_sing_zero T u η x0 i).2 i rfl, map_smul, map_smul] at h1\n        exact (W.smul_mem_iff (pow_ne_zero _ hη)).mp h1\n      intro v\n      have hv : v ∈ Submodule.span ℂ (Set.range fun a : Fin q => (T ^ (a : ℕ)) x0) := by\n        rw [hx0]; exact Submodule.mem_top\n      induction hv using Submodule.span_induction with\n      | mem x hx =>\n        obtain ⟨a, rfl⟩ := hx\n        exact hgen a\n      | zero => rw [map_zero]; exact W.zero_mem\n      | add x y _ _ hx hy => rw [map_add]; exact W.add_mem hx hy\n      | smul c x _ hx => rw [map_smul]; exact W.smul_mem c hx\n  rw [eq_top_iff]\n  intro ξ _\n  rw [← sum_sing ξ]\n  exact Submodule.sum_mem _ fun s _ => key s.val s rfl _",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.exists_chain",
+        "code": "theorem exists_chain {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]\n    (L Φ : E →L[ℂ] E) (q D : ℕ) (hq : 1 ≤ q) (_hD : 1 ≤ D) (hc : Commute Φ L)\n    (hL : L ^ q = 0) (hΦ : Φ ^ D = 0) (hfin : finrank ℂ E = q * D) (e : E)\n    (hspan : Submodule.span ℂ\n      (Set.range fun p : Fin q × Fin D => (L ^ (p.1 : ℕ)) ((Φ ^ (p.2 : ℕ)) e)) = ⊤) :\n    ∃ R : E →L[ℂ] E, ∀ ε : ℂ, ε ≠ 0 →\n      IsBlock (L + ε • R) (q * D) ∧ (L + ε • R) ^ q = ε • Φ := by\n  obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, by omega⟩\n  have hcard : Fintype.card (Fin (r + 1) × Fin D) = finrank ℂ E := by\n    rw [hfin, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]\n  obtain ⟨b, hb⟩ : ∃ b : Basis (Fin (r + 1) × Fin D) ℂ E,\n      ∀ p, b p = (L ^ (p.1 : ℕ)) ((Φ ^ (p.2 : ℕ)) e) :=\n    ⟨basisOfTopLeSpanOfCardEqFinrank _ hspan.ge hcard, fun p => by\n      rw [coe_basisOfTopLeSpanOfCardEqFinrank]⟩\n  obtain ⟨R, hR⟩ : ∃ R : E →L[ℂ] E, ∀ p : Fin (r + 1) × Fin D,\n      R (b p) = if (p.1 : ℕ) = r then (Φ ^ ((p.2 : ℕ) + 1)) e else 0 :=\n    ⟨LinearMap.toContinuousLinearMap (b.constr ℂ fun p : Fin (r + 1) × Fin D =>\n      if (p.1 : ℕ) = r then (Φ ^ ((p.2 : ℕ) + 1)) e else 0), fun p => by\n      rw [LinearMap.coe_toContinuousLinearMap', Basis.constr_basis]⟩\n        \n  have h1 : ∀ a i : ℕ, a < r + 1 →\n      R ((L ^ a) ((Φ ^ i) e)) = if a = r then (Φ ^ (i + 1)) e else 0 := by\n    intro a i ha\n    by_cases hi : i < D\n    · have := hR (⟨a, ha⟩, ⟨i, hi⟩)\n      rw [hb] at this\n      exact this\n    · have hi0 : Φ ^ i = 0 := pow_eq_zero_of_le (by omega) hΦ\n      have hi1 : Φ ^ (i + 1) = 0 := pow_eq_zero_of_le (by omega) hΦ\n      simp [hi0, hi1]\n  refine ⟨R, fun ε hε => ?_⟩\n  set T : E →L[ℂ] E := L + ε • R with hT\n  have hTapp : ∀ v, T v = L v + ε • R v := fun v => rfl\n  have hpow : ∀ (A : E →L[ℂ] E) (n : ℕ) (v : E), (A ^ (n + 1)) v = A ((A ^ n) v) := by\n    intro A n v\n    rw [pow_succ']\n    rfl\n        \n  have h2 : ∀ a i : ℕ, a < r + 1 → (T ^ a) ((Φ ^ i) e) = (L ^ a) ((Φ ^ i) e) := by\n    intro a i\n    induction a with\n    | zero => intro _; simp\n    | succ a ih =>\n      intro ha\n      rw [hpow, ih (by omega), hTapp, h1 a i (by omega), ite_eq_right (by omega), smul_zero, add_zero,\n        hpow]\n        \n  have h3 : ∀ i : ℕ, (T ^ (r + 1)) ((Φ ^ i) e) = ε • (Φ ^ (i + 1)) e := by\n    intro i\n    rw [hpow, h2 r i (by omega), hTapp, h1 r i (by omega), ite_eq_left rfl, ← hpow, hL]\n    simp\n       ",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.step_eps",
+        "code": "private theorem step_eps {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (R : E →L[ℂ] E)\n    {σ : ℝ} (hσ : 0 < σ) : ∃ ε : ℂ, ε ≠ 0 ∧ ‖ε • R‖ ≤ σ := by\n  have hR : 0 < ‖R‖ + 1 := by positivity\n  have he : 0 < σ / (‖R‖ + 1) := div_pos hσ hR\n  refine ⟨((σ / (‖R‖ + 1) : ℝ) : ℂ), Complex.ofReal_ne_zero.2 he.ne', ?_⟩\n  refine (ContinuousLinearMap.opNorm_smul_le _ R).trans ?_\n  rw [Complex.norm_real, Real.norm_of_nonneg he.le, div_mul_eq_mul_div, div_le_iff₀ hR]\n  nlinarith [norm_nonneg R]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Pw",
+        "code": "abbrev Pw (d : ℕ) (K : Type) : Type := PiLp 2 (fun _ : Fin (d + 1) => K)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsBlock.pow_eq_zero",
+        "code": "theorem IsBlock.pow_eq_zero {T : K →L[ℂ] K} {q : ℕ} (h : IsBlock T q) : T ^ q = 0 := by\n  obtain ⟨x0, hc, ha⟩ := h\n  ext ξ\n  obtain ⟨f, rfl⟩ := hc ξ\n  rw [← block_pow_mul, (ha _).2 (dvd_mul_right _ _)]\n  rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsBlock.finrank_eq",
+        "code": "theorem IsBlock.finrank_eq {T : K →L[ℂ] K} {q : ℕ} (h : IsBlock T q) : finrank ℂ K = q := by\n  have hT := h.pow_eq_zero\n  obtain ⟨x0, hc, ha⟩ := h\n  have hspan := span_pow_of_cyclic hT hc\n  have hli : LinearIndependent ℂ (fun a : Fin q => (T ^ (a : ℕ)) x0) := by\n    rw [Fintype.linearIndependent_iff]\n    intro g hg\n    have hcoef : ∀ a : Fin q,\n        (∑ b : Fin q, monomial (b : ℕ) (g b) : ℂ[X]).coeff a = g a := by\n      intro a\n      rw [finsetSum_coeff, Finset.sum_eq_single a]\n      · simp\n      · intro b _ hb\n        rw [coeff_monomial, ite_eq_right]\n        exact fun h => hb (Fin.ext h)\n      · simp\n    have h0 : aeval T (∑ b : Fin q, monomial (b : ℕ) (g b) : ℂ[X]) x0 = 0 := by\n      rw [block_aeval_eq_sum hT]\n      simp only [hcoef]\n      exact hg\n    have hd := X_pow_dvd_iff.1 ((ha _).1 h0)\n    intro a\n    rw [← hcoef a]\n    exact hd a a.2\n  have := finrank_eq_card_basis (Basis.mk hli hspan.ge)\n  simpa using this",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.yOp_commute",
+        "code": "theorem yOp_commute (T : K →L[ℂ] K) (u : Fin (d + 1) → ℂ) (η : ℂ) :\n    Commute (yOp T u η) (lift d T) := by\n  refine ContinuousLinearMap.ext fun ξ => PiLp.ext fun t => ?_\n  rw [mul_apply_eq_comp, mul_apply_eq_comp, yOp_apply, lift_apply,\n    lift_apply, yOp_apply, map_add, map_smul, map_smul]\n  induction t using Fin.cases with\n  | zero => simp\n  | succ s => simp",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.lift_pow",
+        "code": "theorem lift_pow (A : K →L[ℂ] K) (n : ℕ) : lift d A ^ n = lift d (A ^ n) := by\n  induction n with\n  | zero => simp [lift_one]\n  | succ n ih => rw [pow_succ, pow_succ, ih, lift_mul]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.lift_zero",
+        "code": "theorem lift_zero : lift d (0 : K →L[ℂ] K) = 0 := rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.finrank_Pw",
+        "code": "theorem finrank_Pw [FiniteDimensional ℂ K] : finrank ℂ (Pw d K) = finrank ℂ K * (d + 1) := by\n  rw [(WithLp.linearEquiv 2 ℂ (Fin (d + 1) → K)).finrank_eq, Module.finrank_pi_fintype]\n  simp [mul_comm]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.sing",
+        "code": "def sing (t : Fin (d + 1)) : K →L[ℂ] Pw d K :=\n  mkPi (fun s => if s = t then ContinuousLinearMap.id ℂ K else 0)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.span_pow_of_cyclic",
+        "code": "theorem span_pow_of_cyclic {T : K →L[ℂ] K} {q : ℕ} {x0 : K} (hT : T ^ q = 0)\n    (hcyc : ∀ ξ : K, ∃ f : ℂ[X], aeval T f x0 = ξ) :\n    Submodule.span ℂ (Set.range fun a : Fin q => (T ^ (a : ℕ)) x0) = ⊤ := by\n  rw [eq_top_iff]\n  intro ξ _\n  obtain ⟨f, rfl⟩ := hcyc ξ\n  rw [block_aeval_eq_sum hT]\n  exact Submodule.sum_mem _ fun a _ =>\n    Submodule.smul_mem _ _ (Submodule.subset_span ⟨a, rfl⟩)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Vminus",
+        "code": "def Vminus (d : ℕ) (K : Type) [NormedAddCommGroup K] [InnerProductSpace ℂ K] : Pw d K →L[ℂ] K :=\n  sq2 • prj 0",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Vplus",
+        "code": "def Vplus (d : ℕ) (K : Type) [NormedAddCommGroup K] [InnerProductSpace ℂ K] : Pw d K →L[ℂ] K :=\n  sq2 • prj (Fin.last d)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.I1",
+        "code": "def I1 (t : K →L[ℂ] K) : Set (K →L[ℂ] K) := {A | A ∈ Alg2 t ∧ ‖A‖ ≤ 1}",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.sepOp",
+        "code": "def sepOp (d : ℕ) (Ap Am : K →L[ℂ] K) : Pw d K →L[ℂ] Pw d K :=\n  coord (fun t => if t = Fin.last d then Ap else if t = 0 then Am else 0)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Lconst",
+        "code": "def Lconst [FiniteDimensional ℂ E] (t : E →L[ℂ] E) : ℝ := Classical.choose (exists_coeffBound t)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.exists_multipliers",
+        "code": "theorem exists_multipliers (q : ℕ) (r : ℝ) (hr : 0 < r) :\n    ∃ d : ℕ, 2 * q ≤ d ∧ 1 ≤ d ∧ ∃ u : Fin (d + 1) → ℂ, u 0 = -1 ∧ u (Fin.last d) = 1 ∧\n      (∀ t, t ≠ 0 → t ≠ Fin.last d → ‖u t‖ ≤ r) ∧\n      (X : ℂ[X]) ^ q ∣ (∏ t, (1 - C (u t) * X)) - 1 := by\n                                                                                \n  obtain ⟨τ, hτ0, hτ1, hτr⟩ : ∃ τ : ℝ, 0 < τ ∧ τ ≤ 1 ∧ τ ≤ r :=\n    ⟨min r 1, lt_min hr one_pos, min_le_right _ _, min_le_left _ _⟩\n                                                                                                        \n  obtain ⟨N', hqN⟩ : ∃ N' : ℕ, q ≤ 2 * (N' + 1) := ⟨(q - 1) / 2, by omega⟩\n                                  \n  obtain ⟨ν, hν1, hlarge⟩ : ∃ ν : ℕ, 1 ≤ ν ∧ (N' : ℝ) * (τ⁻¹ ^ 2) ^ N' < ν := by\n    refine ⟨⌊(N' : ℝ) * (τ⁻¹ ^ 2) ^ N'⌋₊ + 1, Nat.le_add_left 1 _, ?_⟩\n    push_cast\n    exact Nat.lt_floor_add_one _\n  have hν0 : ν ≠ 0 := by omega\n                                      ",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.norm_lift_le",
+        "code": "theorem norm_lift_le (A : K →L[ℂ] K) : ‖lift d A‖ ≤ ‖A‖ :=\n  norm_coord_le _ _ fun _ => le_rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Alg2",
+        "code": "def Alg2 (t : K →L[ℂ] K) : Set (K →L[ℂ] K) :=\n  {A | ∃ f : ℂ[X], A = aeval t (X ^ 2 * f)}",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.qual_reach",
+        "code": "theorem qual_reach (T : K →L[ℂ] K) (q : ℕ) (hT0 : T ^ q = 0) (hq : 1 ≤ q) (hd : 2 * q ≤ d)\n    (u : Fin (d + 1) → ℂ) (η ε : ℂ) (S : Pw d K →L[ℂ] Pw d K) (hB : IsBlock S (q * (d + 1)))\n    (hpow : S ^ q = ε • yOp T u η) (ξ ζ : Pw d K) (hξ : ξ 0 ≠ 0) (hζ : ζ (Fin.last d) ≠ 0) :\n    ∃ A ∈ Alg2 S, ⟪ζ, A ξ⟫_ℂ ≠ 0 := by\n  have hk : S ^ (q * q) = ε ^ q • yOp T u η ^ q := by\n    rw [pow_mul, hpow, _root_.smul_pow]\n  have hqd : 2 * (q * q) + 1 ≤ q * (d + 1) := by\n    have := Nat.mul_le_mul_left q hd\n    nlinarith\n  obtain ⟨A, hA, hAξ⟩ := hB.reach (q * q) hqd ξ\n    (sing (Fin.last d) (ζ (Fin.last d)))\n    (fun w hw => hξ (by\n      rw [← hw, hk, _root_.smul_apply, PiLp.smul_apply,\n        yOp_pow_apply_zero T q hT0, smul_zero]))\n    (by rw [hk, _root_.smul_apply, yOp_pow_sing_last T q hT0, smul_zero])\n  refine ⟨A, hA, ?_⟩\n  rw [hAξ, inner_sing]\n  exact fun h => hζ (inner_self_eq_zero.1 h)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Vminus_apply",
+        "code": "@[simp] theorem Vminus_apply (ξ : Pw d K) : Vminus d K ξ = sq2 • ξ 0 := rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Vplus_apply",
+        "code": "@[simp] theorem Vplus_apply (ξ : Pw d K) : Vplus d K ξ = sq2 • ξ (Fin.last d) := rfl",
+        "clipped": false
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "q06",
+    "why": [
+      {
+        "tag": "scope",
+        "score": 5
+      },
+      {
+        "tag": "domain or order",
+        "score": 3
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "verdict": {
+      "id": "q06",
+      "source": "supported",
+      "note": "두 제한만 적용하면 최대 τ₂는 각각 1/3072와 1/6144이고 γ₂는 1/64와 1/128이다. 실제 구성에서는 τ₀=μ₀=1, L₀≥1이므로 τ₁≤1/192이다. 문제의 τ₁=1/8은 명시한 가상 수치다. 과거 최솟값으로 새 허용량을 먼저 정하고 새 μ를 나중에 얻으므로 순환이 없으며 이후 오차합은 기준 하한의 1/4 이하이다.",
+      "gap": null
+    },
+    "previousCorrection": null,
+    "pivot": {
+      "before": "현재 블록과 양의 노름 여유 및 계수 상계가 주어져 있다.",
+      "temptation": "섭동의 크기만 절반씩 줄인다.",
+      "failure": "분할 오차에는 단계마다 달라지는 $24L_n$이 곱해진다.",
+      "repair": "과거 최소 하한을 $24L_n$으로 나눈 기하급수적 상계도 적용한다.",
+      "after": "아무 기준 단계에서 출발해도 이후 오차의 합을 그 기준 하한으로 평가한다.",
+      "anchor": "IspMinimal.Level.exists_next",
+      "consumer": "IspMinimal.levelSeq",
+      "quote": "24 * Lconst a.T * τ' ≤ (1 / 2) ^ (n + 3) * a.μmin",
+      "refs": [
+        "IspMinimal.Level",
+        "IspMinimal.Link",
+        "IspMinimal.lemma2",
+        "IspMinimal.Vmap",
+        "IspMinimal.μmin_le_μ",
+        "IspMinimal.tower",
+        "IspMinimal.Tower.sum_gam_le"
+      ],
+      "risk": "scope",
+      "trials": [],
+      "controls": [],
+      "use": "이 선택을 재귀적으로 반복하면 모든 시작점에서 분할 오차의 합이 해당 하한의 사분의 일 이내이다. 동시에 $\\tau_n\\le2^{-n}$이므로 연산자 극한을 구성할 수 있다.",
+      "demand": "모든 단계 a와 지수 n에 대해 양의 τ′를 택해 다음 단계와 연결 자료를 구성한다. 차원을 엄격히 늘리고 새 μ를 얻은 뒤 과거 하한의 최솟값도 갱신한다.",
+      "given": "$n\\in\\mathbb N$이고 $T_n$은 유한차원 복소 내적공간의 길이 $q_n\\ge1$인 블록이다. $\\tau_n,\\mu_n,m_n>0$, $m_n\\le\\mu_n$, $\\|T_n\\|+\\tau_n\\le1$이다.",
+      "claim": "양의 $\\tau_{n+1}\\le\\tau_n/2$와 차원이 엄격히 증가하는 다음 단계를 구성할 수 있다. $\\gamma_{n+1}\\le2^{-(n+3)}m_n$이고 $m_{n+1}=\\min(m_n,\\mu_{n+1})$이다.",
+      "derivation": "$\\tau_{n+1}=\\min\\{\\tau_n/2,2^{-(n+3)}m_n/(24L_n)\\}$로 정한다. 두 항은 양수이다. 앞의 구성으로 $d\\ge2q_n$인 새 블록 $T_{n+1}$을 얻으면 $\\|T_{n+1}\\|+\\tau_{n+1}\\le\\|T_n\\|+2\\tau_{n+1}\\le1$이고 $q_{n+1}=q_n(d+1)>q_n$이다. 새 하한은 이 블록을 만든 뒤 정한다.\n\n$V_nx$는 양 끝에 $x/\\sqrt2$를 넣는다. 이는 등거리이고 $P_{n,\\pm}V_n=I$, $(\\|P_{n,-}v\\|^2+\\|P_{n,+}v\\|^2)/2\\le\\|v\\|^2$이다. 복사 작용과의 차이에서 $\\|T_{n+1}V_n-V_nT_n\\|\\le\\tau_{n+1}$ 및 $\\|p(T_{n+1})\\|\\le\\|p(T_n)\\|+\\ell(p)\\tau_{n+1}$을 얻는다. 임의의 시작점 $b$에서 $m_{b+j}\\le\\mu_b$이므로 $\\sum_{j<k}\\gamma_{b+1+j}\\le\\mu_b\\sum_{j<k}2^{-(j+3)}=\\mu_b(1/4-2^{-(k+2)})$이다."
+    },
+    "exercise": {
+      "prompt": "실제 단계열에서 분리한 부등식 연습이다. 가상의 수치로 $\\tau_2\\le\\tau_1/2$, $24L_1\\tau_2\\le2^{-(n+3)}m_1$ 두 조건만 쓴다. $n=1$, $\\tau_1=1/8$, $L_1=2$, $m_1=1/4$이다. 두 제한을 모두 만족시키는 최대 $\\tau_2$와 그때의 $\\gamma_2=24L_1\\tau_2$를 구하라.",
+      "hint1": "노름의 여유에서 오는 상계부터 계산하라.",
+      "hint2": "$\\gamma_2\\le2^{-4}m_1$을 $\\tau_2$에 대한 식으로 바꾸어라.",
+      "answer": "두 상계는 $1/16$과 $(1/16)(1/4)/48=1/3072$이다. 따라서 $\\tau_2=1/3072$, $\\gamma_2=1/64$이다.",
+      "transfer": "같은 $n,\\tau_1,L_1$에서 과거 최소 하한만 $1/8$로 줄어든 경우를 계산하라.",
+      "solution": "두 번째 상계가 $(1/16)(1/8)/48=1/6144$로 줄어든다. 이것이 더 작으므로 $\\tau_2=1/6144$이고 $\\gamma_2=1/128$이다."
+    },
+    "sources": [
+      {
+        "name": "IspMinimal.Level.exists_next",
+        "code": "theorem Level.exists_next (a : Level) (n : ℕ) : Nonempty (Σ b : Level, Link n a b) := by\n  have hL := one_le_Lconst a.T\n  have hτ := a.τ_pos\n  have hμ := a.μmin_pos\n                                                                                \n  set τ' : ℝ := min (a.τ / 2) ((1 / 2) ^ (n + 3) * a.μmin / (24 * Lconst a.T)) with hτ'\n  have hτ'0 : 0 < τ' := lt_min (by positivity) (by positivity)\n  have hτ'1 : τ' ≤ a.τ / 2 := min_le_left _ _\n  have hτ'2 : 24 * Lconst a.T * τ' ≤ (1 / 2) ^ (n + 3) * a.μmin := by\n    have := min_le_right (a.τ / 2) ((1 / 2) ^ (n + 3) * a.μmin / (24 * Lconst a.T))\n    rw [le_div_iff₀ (by positivity)] at this\n    linarith\n  have hn : ‖a.T‖ + τ' ≤ 1 := by linarith [a.norm_T]\n              \n  obtain ⟨d, hd2, S, μ', hμ', hblock, ha, hS1, hreach, hsplit⟩ :=\n    lemma2 a.T a.q a.block a.one_le_q τ' hτ'0 hn\n  have hd1 : 1 ≤ d := by omega\n  have ht1 : ‖a.T‖ ≤ 1 := by linarith\n  have hx1 : ‖lift d a.T‖ ≤ 1 := (norm_lift_le _).trans ht1\n  let b : Level :=\n    { K := Pw d a.K, T := S, q := a.q * (d + 1), one_le_q := by nlinarith [a.one_le_q]\n      block := hblock, τ := τ', μ := μ', μmin := min a.μmin μ', τ_pos := hτ'0, μ_pos := hμ'\n      μmin_pos := lt_min hμ hμ', μmin_le := min_le_right _ _\n      norm_T := by\n        have := norm_le_norm_add_norm_sub' S (lift d a.T)\n        have := norm_lift_le (d := d) a.T\n        linarith [a.norm_T] }\n  refine ⟨⟨b, ⟨⟨(Vmap d a.K).toLinearMap, norm_Vmap hd1⟩, Vminus d a.K, Vplus d a.K, hτ'1, hτ'2, rfl,\n    ?_, ?_, ?_, ?_, ?_, hreach, ?_, ?_⟩⟩⟩\n  ·                                                   \n    intro v\n    change ‖S (Vmap d a.K v) - Vmap d a.K (a.T v)‖ ≤ τ' * ‖v‖\n    rw [← lift_Vmap, ← sub_apply]\n    refine ((S - lift d a.T).le_opNorm _).trans ?_\n    rw [norm_Vmap hd1]\n    exact mul_le_mul_of_nonneg_right ha (norm_nonneg _)\n  ·                                                     \n    intro p\n    have h1 := norm_le_norm_add_norm_sub' (aeval S p) (aeval (lift d a.T) p)\n    have h2 := norm_aeval_sub_le S (lift d a.T) hS1 hx1 p\n    have h3 : ‖aeval (lift d a.T) p‖ ≤ ‖aeval a.T p‖ := by\n      rw [aeval_lift]; exact norm_lift_le _\n    have h4 := mul_le_mul_of_nonneg_left ha (ell_nonneg p)\n    change ‖aeval S p‖ ≤ ‖aeval a.T p‖ + ell p * τ'\n    linarith\n  · exact fun v => Vminus_Vmap hd1 v\n  · exact fun v => Vplus_Vmap hd1 v\n  · exact fun v => pyth_V hd1 v\n  ·                           \n    intro Ap Am hAp h",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.levelSeq",
+        "code": "def levelSeq : ℕ → Level\n  | 0 => baseLevel\n  | n + 1 => (Classical.choice ((levelSeq n).exists_next n)).1",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Level",
+        "code": "structure Level where\n  K : Type\n  [nacg : NormedAddCommGroup K]\n  [ips : InnerProductSpace ℂ K]\n  [fd : FiniteDimensional ℂ K]\n  T : K →L[ℂ] K\n  q : ℕ\n  one_le_q : 1 ≤ q\n  block : IsBlock T q\n  τ : ℝ\n  μ : ℝ\n  μmin : ℝ\n  τ_pos : 0 < τ\n  μ_pos : 0 < μ\n  μmin_pos : 0 < μmin\n  μmin_le : μmin ≤ μ\n  norm_T : ‖T‖ + τ ≤ 1",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Link",
+        "code": "structure Link (n : ℕ) (a b : Level) where\n  V : a.K →ₗᵢ[ℂ] b.K\n  Vm : b.K →L[ℂ] a.K\n  Vp : b.K →L[ℂ] a.K\n  τ_half : b.τ ≤ a.τ / 2\n  γ_le : 24 * Lconst a.T * b.τ ≤ (1 / 2) ^ (n + 3) * a.μmin\n  μmin_eq : b.μmin = min a.μmin b.μ\n  inter : ∀ v : a.K, ‖b.T (V v) - V (a.T v)‖ ≤ b.τ * ‖v‖\n  aeval_le : ∀ p : ℂ[X], ‖aeval b.T p‖ ≤ ‖aeval a.T p‖ + ell p * b.τ\n  Vm_V : ∀ v : a.K, Vm (V v) = v\n  Vp_V : ∀ v : a.K, Vp (V v) = v\n  pyth : ∀ v : b.K, (‖Vm v‖ ^ 2 + ‖Vp v‖ ^ 2) / 2 ≤ ‖v‖ ^ 2\n  reach : ∀ v w : b.K, ‖v‖ ≤ 2 → ‖w‖ ≤ 2 → 1 / 2 ≤ ‖Vm v‖ → 1 / 2 ≤ ‖Vp w‖ →\n    ∃ A ∈ I1 b.T, b.μ ≤ (⟪w, A v⟫_ℂ).re\n  split : ∀ Ap Am : a.K →L[ℂ] a.K, Ap ∈ I1 a.T → Am ∈ I1 a.T →\n    ∃ G ∈ I1 b.T, ∀ v w : b.K,\n      ‖⟪w, G v⟫_ℂ - (⟪Vp w, Ap (Vp v)⟫_ℂ + ⟪Vm w, Am (Vm v)⟫_ℂ) / 2‖\n        ≤ 24 * Lconst a.T * b.τ * ‖v‖ * ‖w‖\n  rank_lt : finrank ℂ a.K < finrank ℂ b.K",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.lemma2",
+        "code": "theorem lemma2 {K : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K]\n    (t : K →L[ℂ] K) (q : ℕ) (ht : IsBlock t q) (hq : 1 ≤ q) (τ : ℝ) (hτ : 0 < τ)\n    (hn : ‖t‖ + τ ≤ 1) :\n    ∃ d : ℕ, 2 ≤ d ∧ ∃ (S : Pw d K →L[ℂ] Pw d K) (μ : ℝ), 0 < μ ∧\n      IsBlock S (q * (d + 1)) ∧\n            \n      ‖S - lift d t‖ ≤ τ ∧ ‖S‖ ≤ 1 ∧\n                  \n      (∀ v w : Pw d K, ‖v‖ ≤ 2 → ‖w‖ ≤ 2 → 1 / 2 ≤ ‖Vminus d K v‖ → 1 / 2 ≤ ‖Vplus d K w‖ →\n        ∃ A ∈ I1 S, μ ≤ (⟪w, A v⟫_ℂ).re) ∧\n                  \n      (∀ Ap Am : K →L[ℂ] K, Ap ∈ I1 t → Am ∈ I1 t →\n        ∃ G ∈ I1 S, ‖G - sepOp d Ap Am‖ ≤ 24 * Lconst t * τ) := by\n  have ht1 : ‖t‖ ≤ 1 := by linarith [norm_nonneg t]\n  have hτ1 : τ ≤ 1 := by linarith [norm_nonneg t]\n  obtain ⟨d, hd, hd1, u, hu0, hul, hur, hu⟩ := exists_multipliers q τ hτ\n  have hη0 : ((τ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hτ.ne'\n  have hη : ‖((τ : ℝ) : ℂ)‖ ≤ τ := by rw [Complex.norm_real, Real.norm_of_nonneg hτ.le]\n  obtain ⟨R, hR⟩ := exists_S t q ht hq u hu (τ : ℂ) hη0\n  obtain ⟨ε, hε0, hε⟩ := step_eps R hτ\n  obtain ⟨hblock, hpow⟩ := hR ε hε0\n  set S := lift d t + ε • R with hSdef\n  have hsub : S - lift d t = ε • R := by rw [hSdef, add_sub_cancel_left]\n  have ha : ‖S - lift d t‖ ≤ τ := by rw [hsub]; exact hε\n  have hS1 : ‖S‖ ≤ 1 := by\n    have := norm_le_norm_add_norm_sub' S (lift d t)\n    have := norm_lift_le (d := d) t\n    linarith\n                                                 \n  have hqual : ∀ ξ ζ : Pw d K, Vminus d K ξ ≠ 0 → Vplus d K ζ ≠ 0 →\n      ∃ A ∈ Alg2 S, ⟪ζ, A ξ⟫_ℂ ≠ 0 := by\n    intro ξ ζ hξ hζ\n    refine qual_reach t q ht.pow_eq_zero hq hd u (τ : ℂ) ε S hblock hpow ξ ζ ?_ ?_\n    · intro h; exact hξ (by rw [Vminus_apply, h, smul_zero])\n    · intro h; exact hζ (by rw [Vplus_apply, h, smul_zero])\n  obtain ⟨μ, hμ, hreach⟩ := reach_of_qual S (Vminus d K) (Vplus d K) hqual\n  refine ⟨d, by omega, S, μ, hμ, hblock, ha, hS1, hreach, fun Ap Am hAp hAm => ?_⟩\n  exact split hd1 t ht1 u hu0 hul τ hτ1 hur (τ : ℂ) hη S ha hS1 hq hε0 hpow (Lconst t)\n    (Lconst_spec t) Ap Am hAp hAm",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Vmap",
+        "code": "def Vmap (d : ℕ) (K : Type) [NormedAddCommGroup K] [InnerProductSpace ℂ K] : K →L[ℂ] Pw d K :=\n  isq2 • (sing 0 + sing (Fin.last d))",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.μmin_le_μ",
+        "code": "theorem μmin_le_μ (k n : ℕ) (h : k ≤ n) : (levelSeq n).μmin ≤ (levelSeq k).μ := by\n  induction n with\n  | zero =>\n    obtain rfl : k = 0 := Nat.le_zero.mp h\n    exact (levelSeq 0).μmin_le\n  | succ n ih =>\n    rcases Nat.lt_or_eq_of_le h with h1 | rfl\n    · have : (levelSeq (n + 1)).μmin = min (levelSeq n).μmin (levelSeq (n + 1)).μ :=\n        (linkSeq n).μmin_eq\n      rw [this]\n      exact (min_le_left _ _).trans (ih (Nat.lt_succ_iff.mp h1))\n    · exact (levelSeq (n + 1)).μmin_le",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.tower",
+        "code": "def tower : Tower where\n  K := fun n => (levelSeq n).K\n  T := fun n => (levelSeq n).T\n  V := fun n => (linkSeq n).V\n  Vm := fun n => (linkSeq n).Vm\n  Vp := fun n => (linkSeq n).Vp\n  τ := fun n => (levelSeq n).τ\n  μ := fun n => (levelSeq n).μ\n  τ_pos := fun n => (levelSeq n).τ_pos\n  μ_pos := fun n => (levelSeq n).μ_pos\n  τ_zero := rfl\n  μ_zero := rfl\n  τ_half := fun n => (linkSeq n).τ_half\n  γ_le := fun n k hk => (linkSeq n).γ_le.trans\n    (mul_le_mul_of_nonneg_left (μmin_le_μ k n hk) (by positivity))\n  norm_T := fun n => by\n    have := (levelSeq n).norm_T\n    have := (linkSeq n).τ_half\n    have := (levelSeq (n + 1)).τ_pos\n    linarith\n  inter := fun n => (linkSeq n).inter\n  aeval_le := fun n => (linkSeq n).aeval_le\n  Vm_V := fun n => (linkSeq n).Vm_V\n  Vp_V := fun n => (linkSeq n).Vp_V\n  pyth := fun n => (linkSeq n).pyth\n  reach := fun n => (linkSeq n).reach\n  split := fun n => (linkSeq n).split\n  rank_lt := fun n => (linkSeq n).rank_lt",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.sum_gam_le",
+        "code": "theorem sum_gam_le (n k : ℕ) :\n    ∑ j ∈ Finset.range k, 𝔗.gam (n + 1 + j) ≤ 𝔗.μ n * (1 / 4 - (1 / 2) ^ (k + 2)) := by\n  induction k with\n  | zero => norm_num\n  | succ k ih =>\n    rw [Finset.sum_range_succ]\n    have h := 𝔗.γ_le (n + k) n (by omega)\n    rw [← gam_succ, show n + k + 1 = n + 1 + k by ring] at h\n    have h2 : (1 / 2 : ℝ) ^ (n + k + 3) * 𝔗.μ n ≤ (1 / 2) ^ (k + 1 + 2) * 𝔗.μ n :=\n      mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega))\n        (𝔗.μ_pos n).le\n    have e2 : (1 / 2 : ℝ) ^ (k + 2) = 2 * (1 / 2) ^ (k + 1 + 2) := by ring\n    rw [e2] at ih\n    linarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.one_le_Lconst",
+        "code": "theorem one_le_Lconst [FiniteDimensional ℂ E] (t : E →L[ℂ] E) : 1 ≤ Lconst t := (Lconst_spec t).1",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Lconst",
+        "code": "def Lconst [FiniteDimensional ℂ E] (t : E →L[ℂ] E) : ℝ := Classical.choose (exists_coeffBound t)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.lift",
+        "code": "def lift (d : ℕ) (A : K →L[ℂ] K) : Pw d K →L[ℂ] Pw d K := coord (fun _ => A)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.norm_lift_le",
+        "code": "theorem norm_lift_le (A : K →L[ℂ] K) : ‖lift d A‖ ≤ ‖A‖ :=\n  norm_coord_le _ _ fun _ => le_rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Pw",
+        "code": "abbrev Pw (d : ℕ) (K : Type) : Type := PiLp 2 (fun _ : Fin (d + 1) => K)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.norm_Vmap",
+        "code": "theorem norm_Vmap (hd : 1 ≤ d) (v : K) : ‖Vmap d K v‖ = ‖v‖ := by\n  refine (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp ?_\n  rw [norm_sq_Pw, Finset.sum_eq_add_of_mem 0 (Fin.last d) (Finset.mem_univ _)\n    (Finset.mem_univ _) (zero_ne_last hd)]\n  · rw [Vmap_apply_zero hd, Vmap_apply_last hd, norm_smul, mul_pow, norm_isq2_sq]\n    ring\n  · intro c _ hc\n    rw [Vmap_apply_ne hc.1 hc.2]\n    simp",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Vminus",
+        "code": "def Vminus (d : ℕ) (K : Type) [NormedAddCommGroup K] [InnerProductSpace ℂ K] : Pw d K →L[ℂ] K :=\n  sq2 • prj 0",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Vplus",
+        "code": "def Vplus (d : ℕ) (K : Type) [NormedAddCommGroup K] [InnerProductSpace ℂ K] : Pw d K →L[ℂ] K :=\n  sq2 • prj (Fin.last d)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.lift_Vmap",
+        "code": "theorem lift_Vmap (A : K →L[ℂ] K) (v : K) : lift d A (Vmap d K v) = Vmap d K (A v) := by\n  refine PiLp.ext fun t => ?_\n  rw [lift_apply, Vmap_apply, Vmap_apply]\n  simp only [sing_apply, map_smul, map_add]\n  split_ifs <;> simp",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.norm_aeval_sub_le",
+        "code": "theorem norm_aeval_sub_le (A B : E →L[ℂ] E) (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (p : ℂ[X]) :\n    ‖aeval A p - aeval B p‖ ≤ ell p * ‖A - B‖ := by\n  simpa using norm_aeval_intertwine A B (ContinuousLinearMap.id ℂ E) hA hB p",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.aeval_lift",
+        "code": "theorem aeval_lift (A : K →L[ℂ] K) (p : ℂ[X]) : aeval (lift d A) p = lift d (aeval A p) := by\n  induction p using Polynomial.induction_on' with\n  | add p q hp hq =>\n    rw [map_add, map_add, hp, hq]\n    rfl\n  | monomial n a =>\n    rw [aeval_monomial, aeval_monomial, lift_pow, ← Algebra.smul_def, ← Algebra.smul_def]\n    rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.ell_nonneg",
+        "code": "theorem ell_nonneg (p : ℂ[X]) : 0 ≤ ell p :=\n  Finset.sum_nonneg fun _ _ => mul_nonneg (Nat.cast_nonneg _) (norm_nonneg _)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.ell",
+        "code": "def ell (p : ℂ[X]) : ℝ := ∑ j ∈ p.support, (j : ℝ) * ‖p.coeff j‖",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Vminus_Vmap",
+        "code": "theorem Vminus_Vmap (hd : 1 ≤ d) (v : K) : Vminus d K (Vmap d K v) = v := by\n  rw [Vminus_apply, Vmap_apply_zero hd, smul_smul, sq2_mul_isq2, one_smul]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Vplus_Vmap",
+        "code": "theorem Vplus_Vmap (hd : 1 ≤ d) (v : K) : Vplus d K (Vmap d K v) = v := by\n  rw [Vplus_apply, Vmap_apply_last hd, smul_smul, sq2_mul_isq2, one_smul]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.pyth_V",
+        "code": "theorem pyth_V (hd : 1 ≤ d) (ξ : Pw d K) :\n    (‖Vminus d K ξ‖ ^ 2 + ‖Vplus d K ξ‖ ^ 2) / 2 ≤ ‖ξ‖ ^ 2 := by\n  rw [Vminus_apply, Vplus_apply, norm_smul, norm_smul, mul_pow, mul_pow, norm_sq2_sq]\n  have := pyth_last_zero hd ξ\n  linarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.inner_sepOp_V",
+        "code": "theorem inner_sepOp_V (hd : 1 ≤ d) (Sp Sm : K →L[ℂ] K) (ξ ζ : Pw d K) :\n    ⟪ζ, sepOp d Sp Sm ξ⟫_ℂ =\n      (⟪Vplus d K ζ, Sp (Vplus d K ξ)⟫_ℂ + ⟪Vminus d K ζ, Sm (Vminus d K ξ)⟫_ℂ) / 2 := by\n  rw [inner_sepOp hd]\n  simp only [Vplus_apply, Vminus_apply, map_smul, inner_smul_left, inner_smul_right]\n  have hc : (starRingEnd ℂ) sq2 = sq2 := by unfold sq2; exact Complex.conj_ofReal _\n  have hs : sq2 * sq2 = 2 := by\n    unfold sq2; rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; norm_num\n  rw [hc, ← mul_assoc, ← mul_assoc, hs]\n  ring",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.sepOp",
+        "code": "def sepOp (d : ℕ) (Ap Am : K →L[ℂ] K) : Pw d K →L[ℂ] Pw d K :=\n  coord (fun t => if t = Fin.last d then Ap else if t = 0 then Am else 0)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.finrank_Pw",
+        "code": "theorem finrank_Pw [FiniteDimensional ℂ K] : finrank ℂ (Pw d K) = finrank ℂ K * (d + 1) := by\n  rw [(WithLp.linearEquiv 2 ℂ (Fin (d + 1) → K)).finrank_eq, Module.finrank_pi_fintype]\n  simp [mul_comm]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsBlock.finrank_eq",
+        "code": "theorem IsBlock.finrank_eq {T : K →L[ℂ] K} {q : ℕ} (h : IsBlock T q) : finrank ℂ K = q := by\n  have hT := h.pow_eq_zero\n  obtain ⟨x0, hc, ha⟩ := h\n  have hspan := span_pow_of_cyclic hT hc\n  have hli : LinearIndependent ℂ (fun a : Fin q => (T ^ (a : ℕ)) x0) := by\n    rw [Fintype.linearIndependent_iff]\n    intro g hg\n    have hcoef : ∀ a : Fin q,\n        (∑ b : Fin q, monomial (b : ℕ) (g b) : ℂ[X]).coeff a = g a := by\n      intro a\n      rw [finsetSum_coeff, Finset.sum_eq_single a]\n      · simp\n      · intro b _ hb\n        rw [coeff_monomial, ite_eq_right]\n        exact fun h => hb (Fin.ext h)\n      · simp\n    have h0 : aeval T (∑ b : Fin q, monomial (b : ℕ) (g b) : ℂ[X]) x0 = 0 := by\n      rw [block_aeval_eq_sum hT]\n      simp only [hcoef]\n      exact hg\n    have hd := X_pow_dvd_iff.1 ((ha _).1 h0)\n    intro a\n    rw [← hcoef a]\n    exact hd a a.2\n  have := finrank_eq_card_basis (Basis.mk hli hspan.ge)\n  simpa using this",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.baseLevel",
+        "code": "def baseLevel : Level where\n  K := ℂ\n  T := 0\n  q := 1\n  one_le_q := le_rfl\n  block := by\n    refine isBlock_of_cyclic (x0 := (1 : ℂ)) (Module.finrank_self ℂ) (by simp) fun ξ => ⟨C ξ, ?_⟩\n    rw [aeval_C, Algebra.algebraMap_eq_smul_one]\n    simp\n  τ := 1\n  μ := 1\n  μmin := 1\n  τ_pos := one_pos\n  μ_pos := one_pos\n  μmin_pos := one_pos\n  μmin_le := le_rfl\n  norm_T := by simp",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsBlock",
+        "code": "def IsBlock (t : K →L[ℂ] K) (d : ℕ) : Prop :=\n  ∃ x0 : K, (∀ ξ : K, ∃ f : ℂ[X], aeval t f x0 = ξ) ∧\n    ∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsBlock.reach",
+        "code": "theorem IsBlock.reach {T : K →L[ℂ] K} {Q : ℕ} (h : IsBlock T Q) (k : ℕ) (hk : 2 * k + 1 ≤ Q)\n    (ξ v : K) (hξ : ∀ w : K, (T ^ k) w ≠ ξ) (hv : (T ^ k) v = 0) :\n    ∃ S ∈ Alg2 T, S ξ = v := by\n  obtain ⟨x0, hc, ha⟩ := h\n  obtain ⟨f, rfl⟩ := hc ξ\n  obtain ⟨p, rfl⟩ := hc v\n  have hf : f ≠ 0 := by\n    rintro rfl\n    exact hξ 0 (by simp)\n  obtain ⟨l, g, hg, rfl⟩ := WfDvdMonoid.max_power_factor hf (irreducible_X (R := ℂ))\n  have hl : l < k := by\n    by_contra hlk\n    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le (not_lt.1 hlk)\n    apply hξ (aeval T (X ^ m * g) x0)\n    rw [← block_pow_mul, pow_add, mul_assoc]\n  rw [← block_pow_mul, ha] at hv\n  obtain ⟨m, rfl⟩ : ∃ m, Q = k + (l + 2 + m) := ⟨Q - k - (l + 2), by omega⟩\n  rw [pow_add, mul_dvd_mul_iff_left (pow_ne_zero k X_ne_zero)] at hv\n  obtain ⟨p', rfl⟩ := hv\n  have hcop : IsCoprime ((X : ℂ[X]) ^ (k + (l + 2 + m))) g :=\n    ((irreducible_X (R := ℂ)).coprime_iff_not_dvd.2 hg).pow_left\n  obtain ⟨a, ",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.I1",
+        "code": "def I1 (t : K →L[ℂ] K) : Set (K →L[ℂ] K) := {A | A ∈ Alg2 t ∧ ‖A‖ ≤ 1}",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.split",
+        "code": "theorem split (hd : 1 ≤ d) (t : K →L[ℂ] K) (ht : ‖t‖ ≤ 1) (u : Fin (d + 1) → ℂ)\n    (hu0 : u 0 = -1) (hul : u (Fin.last d) = 1) (τ : ℝ) (hτ1 : τ ≤ 1)\n    (hu : ∀ j, j ≠ 0 → j ≠ Fin.last d → ‖u j‖ ≤ τ) (η : ℂ) (hη : ‖η‖ ≤ τ)\n    (S : Pw d K →L[ℂ] Pw d K) (hS : ‖S - lift d t‖ ≤ τ) (hS1 : ‖S‖ ≤ 1)\n    {q : ℕ} (hq : 1 ≤ q) {ε : ℂ} (hε : ε ≠ 0) (hpow : S ^ q = ε • yOp t u η)\n    (L : ℝ) (hL : CoeffBound t L) (Ap Am : K →L[ℂ] K) (hAp : Ap ∈ I1 t) (hAm : Am ∈ I1 t) :\n    ∃ G ∈ I1 S, ‖G - sepOp d Ap Am‖ ≤ 24 * L * τ := by\n  have hτ : 0 ≤ τ := (norm_nonneg _).trans hη\n  have hL1 : 1 ≤ L := hL.1\n  obtain ⟨pp, hpp, hppL⟩ := hL.2 Ap hAp\n  obtain ⟨pm, hpm, hpmL⟩ := hL.2 Am hAm\n                              \n  set Gp := aeval S pp * Wop (yOp t u η) S 1\n  set Gm := aeval S pm * Wop (yOp t u η) S (-1)\n  set Cp : Pw d K →L[ℂ] Pw d K := coord (fun j => if j = Fin.last d then Ap else 0)\n  set Cm : Pw d K →L[ℂ] Pw d K := coord (fun j => if j = 0 then Am el",
+        "clipped": true
+      }
+    ],
+    "related": [
+      {
+        "name": "IspMinimal.Tower.K",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 62,
+        "text": "K : ℕ → Type"
+      },
+      {
+        "name": "IspMinimal.Tower.T",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 67,
+        "text": "T : ∀ n, K n →L[ℂ] K n"
+      },
+      {
+        "name": "IspMinimal.Tower.V",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 69,
+        "text": "V : ∀ n, K n →ₗᵢ[ℂ] K (n + 1)"
+      },
+      {
+        "name": "IspMinimal.Tower.Vm",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 71,
+        "text": "Vm : ∀ n, K (n + 1) →L[ℂ] K n"
+      },
+      {
+        "name": "IspMinimal.Tower.Vp",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 73,
+        "text": "Vp : ∀ n, K (n + 1) →L[ℂ] K n"
+      },
+      {
+        "name": "IspMinimal.Tower.τ",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 74,
+        "text": "τ : ℕ → ℝ"
+      },
+      {
+        "name": "IspMinimal.Tower.μ",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 75,
+        "text": "μ : ℕ → ℝ"
+      },
+      {
+        "name": "IspMinimal.Tower.τ_pos",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 76,
+        "text": "τ_pos : ∀ n, 0 < τ n"
+      },
+      {
+        "name": "IspMinimal.Tower.μ_pos",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 77,
+        "text": "μ_pos : ∀ n, 0 < μ n"
+      },
+      {
+        "name": "IspMinimal.Tower.τ_half",
+        "parent": "IspMinimal.Tower",
+        "file": "Minimal/Tower.lean",
+        "line": 83,
+        "text": "τ_half : ∀ n, τ (n + 1) ≤ τ n / 2"
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "why": [
+      {
+        "tag": "quantifier",
+        "score": 5
+      },
+      {
+        "tag": "domain or order",
+        "score": 3
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "verdict": {
+      "id": "q08",
+      "source": "supported",
+      "note": "비어 있지 않은 유한집합의 균등평균에서 탈락 지시함수는 각 제곱오차의 16배 이하이다. 합집합 상계로 μ/2와 11μ/16을 얻으며 독립성은 필요 없다. 네 갈래 격자의 통과 수 1, 17, 25도 맞다. 실제 갈래에서는 기준 노름이 7/8 이상 1 이하이고 올린 벡터와의 거리가 1/8 이하일 때 제곱평균 조건과 좋은 갈래의 도달 조건이 성립한다. 격자는 벡터의 실현 가능성을 검증하지 않는다.",
+      "gap": null
+    },
+    "previousCorrection": null,
+    "pivot": {
+      "before": "두 벡터의 원래 오차는 각각 $1/8$ 이하이다.",
+      "temptation": "모든 갈래에서 오차가 $1/4$ 미만이라고 간주한다.",
+      "failure": "개별 성분 사상의 노름은 $\\sqrt2$까지 커질 수 있다.",
+      "repair": "평균제곱을 제한하고 한 오차라도 $1/4$ 이상인 갈래에는 영작용을 배정한다.",
+      "after": "깊이와 무관하게 평균 내적의 실수부가 원래 하한의 절반 이상이다.",
+      "anchor": "IspMinimal.Tower.fibers",
+      "consumer": "IspMinimal.Tower.limit_step",
+      "quote": "𝔗.μ (b + 1) / 2 ≤ (⟪w, 𝔗.Cop (b + 1) k A v⟫_ℂ).re",
+      "refs": [
+        "IspMinimal.Tower.sum_norm_sq_Vs_le",
+        "IspMinimal.Tower.Vs_up",
+        "IspMinimal.Tower.inner_Cop",
+        "IspMinimal.Tower.norm_Vm_le",
+        "IspMinimal.Tower.norm_Vp_le"
+      ],
+      "risk": "quantifier",
+      "trials": [
+        "fiber_budget"
+      ],
+      "controls": [],
+      "use": "$b$를 고정하면 이 하한은 모든 깊이 $k$에서 같다. 갈래별 작용과 벡터는 깊이에 따라 달라져도 이후 분할과 극한 비교에 필요한 양수는 유지된다.",
+      "demand": "노름이 각각 7/8 이상 1 이하인 두 기준벡터를 올린 뒤 v와 w가 각각 그로부터 1/8 이내이면 모든 깊이 k에서 갈래별 작용을 골라 평균 내적의 실수부를 μ(b+1)/2 이상으로 유지한다.",
+      "given": "$b,k\\in\\mathbb N$, $a_0,c_0\\in K_b$이고 두 노름은 각각 $7/8$ 이상 $1$ 이하이다. $v,w\\in K_{b+1+k}$이며 $\\|v-U_{b+1,k}a\\|,\\|w-U_{b+1,k}c\\|\\le1/8$이다.",
+      "claim": "각 갈래에 $A_s\\in\\mathcal I(T_{b+1})$를 골라 $\\operatorname{Re}\\langle w,C_{b+1,k}(A)v\\rangle\\ge\\mu_{b+1}/2$로 만들 수 있다.",
+      "derivation": "각 갈래에서 $D_sU_{b+1,k}=I$이다. 한 단계 제곱합 부등식을 귀납적으로 적용하면 $2^{-k}\\sum_s\\|D_su\\|^2\\le\\|u\\|^2$이다. 두 차이벡터에 적용하여 $e_s^2,f_s^2$의 평균이 각각 $1/64$ 이하임을 얻는다.\n\n$e_s,f_s<1/4$이면 두 갈래 벡터의 노름은 $1+1/4$ 이하이므로 $2$보다 작다. 필요한 끝 성분의 노름은 $7/8-\\sqrt2/4$ 이상이므로 $1/2$보다 크다. 여기에는 $P_{b,\\pm}V_b=I$와 $\\|P_{b,\\pm}\\|\\le\\sqrt2<3/2$를 썼다. 따라서 이 갈래에서는 $\\mu=\\mu_{b+1}$을 확보한다. 나머지에서는 $A_s=0$으로 두면 어느 경우에나 실수부가 $\\mu(1-16e_s^2-16f_s^2)$ 이상이다. 실제로 탈락한 갈래에서는 한 제곱오차가 $1/16$ 이상이다. 평균을 취하면 $\\mu(1-16/64-16/64)=\\mu/2$가 남는다."
+    },
+    "exercise": {
+      "prompt": "유한집합 위의 균등평균을 $\\mathbb E$라 하자. $e,f\\ge0$이고 $\\mathbb E e^2,\\mathbb E f^2\\le1/64$이다. $e,f<1/4$인 점에서는 값 $\\mu>0$을, 나머지에서는 영을 받는다. 평균값의 하한을 구하라.",
+      "hint1": "$e\\ge1/4$인 점의 지시함수를 $e^2$의 배수로 제한하라.",
+      "hint2": "두 탈락 집합의 합집합에 대한 상계를 구하라.",
+      "answer": "각 탈락 비율은 $16/64=1/4$ 이하이다. 합집합의 비율은 $1/2$ 이하이므로 평균값은 $\\mu/2$ 이상이다.",
+      "transfer": "탈락 경계는 그대로 두고 $\\mathbb E e^2\\le1/256$, $\\mathbb E f^2\\le1/64$로 바꾸면 어떤 하한을 얻는가?",
+      "solution": "각 탈락 비율은 $1/16$과 $1/4$ 이하이다. 따라서 남는 비율은 $1-1/16-1/4=11/16$ 이상이고 평균값은 $11\\mu/16$ 이상이다."
+    },
+    "sources": [
+      {
+        "name": "IspMinimal.Tower.fibers",
+        "code": "theorem fibers (b k : ℕ) (a0 b0 : 𝔗.K b) (ha1 : ‖a0‖ ≤ 1) (ha2 : 7 / 8 ≤ ‖a0‖)\n    (hb1 : ‖b0‖ ≤ 1) (hb2 : 7 / 8 ≤ ‖b0‖) (v w : 𝔗.K (b + 1 + k))\n    (hv : ‖v - 𝔗.up (b + 1) k (𝔗.V b a0)‖ ≤ 1 / 8) (hw : ‖w - 𝔗.up (b + 1) k (𝔗.V b b0)‖ ≤ 1 / 8) :\n    ∃ A : (Fin k → Bool) → (𝔗.K (b + 1) →L[ℂ] 𝔗.K (b + 1)),\n      (∀ s, A s ∈ I1 (𝔗.T (b + 1))) ∧ 𝔗.μ (b + 1) / 2 ≤ (⟪w, 𝔗.Cop (b + 1) k A v⟫_ℂ).re := by\n  classical\n  set a := 𝔗.V b a0 with ha_def\n  set bb := 𝔗.V b b0 with hb_def\n  set μ := 𝔗.μ (b + 1) with hμ_def\n  have hμ : 0 < μ := 𝔗.μ_pos _\n  have hna : ‖a‖ = ‖a0‖ := (𝔗.V b).norm_map a0\n  have hnb : ‖bb‖ = ‖b0‖ := (𝔗.V b).norm_map b0\n                          \n  let good : (Fin k → Bool) → Prop := fun s =>\n    ‖𝔗.Vs (b + 1) k s v - a‖ < 1 / 4 ∧ ‖𝔗.Vs (b + 1) k s w - bb‖ < 1 / 4\n                                                              \n  have hgood : ∀ s, good s → ∃ As ∈ I1 (𝔗.T (b + 1)),\n      μ ≤ (⟪𝔗.Vs (b + 1) k s w, As (𝔗.Vs (b + 1) k s v)⟫_ℂ).re := by\n    rintro s ⟨h1, h2⟩\n    refine 𝔗.reach b _ _ ?_ ?_ ?_ ?_\n    ·                     \n      have := norm_le_norm_add_norm_sub' (𝔗.Vs (b + 1) k s v) a\n      linarith\n    · have := norm_le_norm_add_norm_sub' (𝔗.Vs (b + 1) k s w) bb\n      linarith\n    ·                                                               \n      have e1 : 𝔗.Vm b (𝔗.Vs (b + 1) k s v) = a0 + 𝔗.Vm b (𝔗.Vs (b + 1) k s v - a) := by\n        rw [map_sub, ha_def, 𝔗.Vm_V]; abel\n      have e2 := 𝔗.norm_Vm_le b (𝔗.Vs (b + 1) k s v - a)\n      have e3 := norm_sub_norm_le a0 (-(𝔗.Vm b (𝔗.Vs (b + 1) k s v - a)))\n      rw [sub_neg_eq_add, ← e1, norm_neg] at e3\n      nlinarith [sqrt2_lt, Real.sqrt_nonneg 2]\n    · have e1 : 𝔗.Vp b (𝔗.Vs (b + 1) k s w) = b0 + 𝔗.Vp b (𝔗.Vs (b + 1) k s w - bb) := by\n        rw [map_sub, hb_def, 𝔗.Vp_V]; abel\n      have e2 := 𝔗.norm_Vp_le b (𝔗.Vs (b + 1) k s w - bb)\n      have e3 := norm_sub_norm_le b0 (-(𝔗.Vp b (𝔗.Vs (b + 1) k s w - bb)))\n      rw [sub_neg_eq_add, ← e1, norm_neg] at e3\n      nlinarith [sqrt2_lt, Real.sqrt_nonneg 2]\n                             \n  let A : (Fin k → Bool) → (𝔗.K (b + 1) →L[ℂ] 𝔗.K (b + 1)) := fun s =>\n    if h : good s then Classical.choose (hgood s h) else 0\n  have hA : ∀ s, A s ∈ I1 (𝔗.T (b + 1)) := by\n    intro s\n    by_cases h : good s\n    · simp only [A, h, ↓reduceDIte]; exact (Classical.choose_spec (hgood s h)).1\n    · simp only [A, h, ↓redu",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.Tower.limit_step",
+        "code": "theorem limit_step (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J) (T : H →L[ℂ] H)\n    (hT : 𝔗.IsLimit J T) (ξ ζ : H) (hξ : ‖ξ‖ = 1) (hζ : ‖ζ‖ = 1)\n    (horth : ∀ q : ℂ[X], ⟪ζ, aeval T q ξ⟫_ℂ = 0) (b : ℕ)\n    (hb1 : ‖ξ - proj (J b) ξ‖ ≤ 1 / 8) (hb2 : ‖ζ - proj (J b) ζ‖ ≤ 1 / 8) (k : ℕ) :\n    𝔗.μ (b + 1) / 4 ≤\n      2 * (‖ξ - proj (J (b + 1 + k)) ξ‖ + ‖ζ - proj (J (b + 1 + k)) ζ‖) := by\n                                         \n  have ha1 : ‖adj (J b) ξ‖ ≤ 1 := (norm_adj_le (J b) ξ).trans hξ.le\n  have hb1' : ‖adj (J b) ζ‖ ≤ 1 := (norm_adj_le (J b) ζ).trans hζ.le\n  have ha2 : 7 / 8 ≤ ‖adj (J b) ξ‖ := by\n    have := norm_sub_norm_le ξ (ξ - proj (J b) ξ)\n    rw [sub_sub_cancel, norm_proj_eq, hξ] at this\n    linarith\n  have hb2' : 7 / 8 ≤ ‖adj (J b) ζ‖ := by\n    have := norm_sub_norm_le ζ (ζ - proj (J b) ζ)\n    rw [sub_sub_cancel, norm_proj_eq, hζ] at this\n    linarith\n                                        \n  have hv1 : ‖adj (J (b + 1 + k)) ξ‖ ≤ 1 := (norm_adj_le _ ξ).trans hξ.le\n  have hw1 : ‖adj (J (b + 1 + k)) ζ‖ ≤ 1 := (norm_adj_le _ ζ).trans hζ.le\n                                                   \n  have hup : ∀ x : H, adj (J (b + 1 + k)) (proj (J b) x) =\n      𝔗.up (b + 1) k (𝔗.V b (adj (J b) x)) := by\n    intro x\n    rw [proj, ← hJ.comp b, 𝔗.adj_J_up J hJ (b + 1) k]\n  have hva : ‖adj (J (b + 1 + k)) ξ - 𝔗.up (b + 1) k (𝔗.V b (adj (J b) ξ))‖ ≤ 1 / 8 := by\n    rw [← hup, ← map_sub]\n    exact (norm_adj_le _ _).trans hb1\n  have hwb : ‖adj (J (b + 1 + k)) ζ - 𝔗.up (b + 1) k (𝔗.V b (adj (J b) ζ))‖ ≤ 1 / 8 := by\n    rw [← hup, ← map_sub]\n    exact (norm_adj_le _ _).trans hb2\n                                                      \n  obtain ⟨A, hA, hC⟩ := 𝔗.fibers b k _ _ ha1 ha2 hb1' hb2' _ _ hva hwb\n                                                \n  obtain ⟨A', hA', hAC⟩ := 𝔗.splitting (b + 1) k A hA\n                                             \n  obtain ⟨p, hp, hpL⟩ := (Lconst_spec (𝔗.T (b + 1 + k))).2 A' hA'\n  have hellq : ell (X ^ 2 * p) ≤ 2 * Lconst (𝔗.T (b + 1 + k)) := (ell_X2_mul_le p).trans (by linarith)\n                                                                                     \n  have hγ : 2 * (ell (X ^ 2 * p) * 𝔗.τ (b + 1 + k + 1)) ≤ 𝔗.gam (b + 1 + k + 1) := by\n    rw [gam_succ]\n    have h1 := mul_le_mul_of_nonneg_right hellq (𝔗.τ_pos (b + 1 + k + 1)).le\n    have h2 : 0 ≤ Lconst (𝔗.T (b + 1 + k)) * 𝔗.τ (b + 1 + k + 1) :=\n  ",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.Tower.sum_norm_sq_Vs_le",
+        "code": "theorem sum_norm_sq_Vs_le (b k : ℕ) (u : 𝔗.K (b + k)) :\n    ∑ s : Fin k → Bool, ‖𝔗.Vs b k s u‖ ^ 2 ≤ 2 ^ k * ‖u‖ ^ 2 := by\n  induction k with\n  | zero => simp [Vs]\n  | succ k ih =>\n    rw [sum_cons]\n    simp only [Vs_cons_apply, W]\n    have h1 := ih (𝔗.Vp (b + k) u)\n    have h2 := ih (𝔗.Vm (b + k) u)\n    have h3 := 𝔗.pyth (b + k) u\n    have h4 := mul_le_mul_of_nonneg_left h3 (by positivity : (0 : ℝ) ≤ 2 ^ k)\n    rw [pow_succ]\n    linarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.Vs_up",
+        "code": "theorem Vs_up (b k : ℕ) (s : Fin k → Bool) (a : 𝔗.K b) : 𝔗.Vs b k s (𝔗.up b k a) = a := by\n  induction k with\n  | zero => rfl\n  | succ k ih => rw [Vs_succ_apply, up_succ, W_V, ih]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.inner_Cop",
+        "code": "theorem inner_Cop (b k : ℕ) (A : (Fin k → Bool) → (𝔗.K b →L[ℂ] 𝔗.K b)) (v w : 𝔗.K (b + k)) :\n    ⟪w, 𝔗.Cop b k A v⟫_ℂ = (∑ s, ⟪𝔗.Vs b k s w, A s (𝔗.Vs b k s v)⟫_ℂ) / 2 ^ k := by\n  induction k with\n  | zero =>\n    simp only [Cop, Vs, pow_zero, div_one, ContinuousLinearMap.id_apply]\n    rw [Fintype.sum_unique]\n    rfl\n  | succ k ih =>\n    simp only [Cop]\n    refine (𝔗.inner_sep (b + k) _ _ v w).trans ?_\n    rw [ih, ih, sum_cons]\n    simp only [Vs_cons_apply, W]\n    rw [pow_succ]\n    field_simp",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.norm_Vm_le",
+        "code": "theorem norm_Vm_le (n : ℕ) (u : 𝔗.K (n + 1)) : ‖𝔗.Vm n u‖ ≤ Real.sqrt 2 * ‖u‖ := by\n  have h := 𝔗.pyth n u\n  have h2 : ‖𝔗.Vm n u‖ ^ 2 ≤ (Real.sqrt 2 * ‖u‖) ^ 2 := by\n    rw [mul_pow, Real.sq_sqrt (by norm_num)]; nlinarith [sq_nonneg ‖𝔗.Vp n u‖]\n  exact (abs_le_of_sq_le_sq' h2 (by positivity)).2",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.norm_Vp_le",
+        "code": "theorem norm_Vp_le (n : ℕ) (u : 𝔗.K (n + 1)) : ‖𝔗.Vp n u‖ ≤ Real.sqrt 2 * ‖u‖ := by\n  have h := 𝔗.pyth n u\n  have h2 : ‖𝔗.Vp n u‖ ^ 2 ≤ (Real.sqrt 2 * ‖u‖) ^ 2 := by\n    rw [mul_pow, Real.sq_sqrt (by norm_num)]; nlinarith [sq_nonneg ‖𝔗.Vm n u‖]\n  exact (abs_le_of_sq_le_sq' h2 (by positivity)).2",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.up",
+        "code": "def up (b : ℕ) : ∀ k : ℕ, 𝔗.K b → 𝔗.K (b + k)\n  | 0 => id\n  | k + 1 => fun a => 𝔗.V (b + k) (up b k a)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.I1",
+        "code": "def I1 (t : K →L[ℂ] K) : Set (K →L[ℂ] K) := {A | A ∈ Alg2 t ∧ ‖A‖ ≤ 1}",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.Cop",
+        "code": "def Cop (b : ℕ) : ∀ k : ℕ, ((Fin k → Bool) → (𝔗.K b →L[ℂ] 𝔗.K b)) → (𝔗.K (b + k) →L[ℂ] 𝔗.K (b + k))\n  | 0, A => A Fin.elim0\n  | k + 1, A => 𝔗.sep (b + k) (Cop b k fun s => A (Fin.cons true s))\n      (Cop b k fun s => A (Fin.cons false s))",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.Vs",
+        "code": "def Vs (b : ℕ) : ∀ k : ℕ, (Fin k → Bool) → (𝔗.K (b + k) →L[ℂ] 𝔗.K b)\n  | 0, _ => ContinuousLinearMap.id ℂ _\n  | k + 1, s => Vs b k (Fin.tail s) ∘L 𝔗.W (b + k) (s 0)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsBlock.reach",
+        "code": "theorem IsBlock.reach {T : K →L[ℂ] K} {Q : ℕ} (h : IsBlock T Q) (k : ℕ) (hk : 2 * k + 1 ≤ Q)\n    (ξ v : K) (hξ : ∀ w : K, (T ^ k) w ≠ ξ) (hv : (T ^ k) v = 0) :\n    ∃ S ∈ Alg2 T, S ξ = v := by\n  obtain ⟨x0, hc, ha⟩ := h\n  obtain ⟨f, rfl⟩ := hc ξ\n  obtain ⟨p, rfl⟩ := hc v\n  have hf : f ≠ 0 := by\n    rintro rfl\n    exact hξ 0 (by simp)\n  obtain ⟨l, g, hg, rfl⟩ := WfDvdMonoid.max_power_factor hf (irreducible_X (R := ℂ))\n  have hl : l < k := by\n    by_contra hlk\n    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le (not_lt.1 hlk)\n    apply hξ (aeval T (X ^ m * g) x0)\n    rw [← block_pow_mul, pow_add, mul_assoc]\n  rw [← block_pow_mul, ha] at hv\n  obtain ⟨m, rfl⟩ : ∃ m, Q = k + (l + 2 + m) := ⟨Q - k - (l + 2), by omega⟩\n  rw [pow_add, mul_dvd_mul_iff_left (pow_ne_zero k X_ne_zero)] at hv\n  obtain ⟨p', rfl⟩ := hv\n  have hcop : IsCoprime ((X : ℂ[X]) ^ (k + (l + 2 + m))) g :=\n    ((irreducible_X (R := ℂ)).coprime_iff_not_dvd.2 hg).pow_left\n  obtain ⟨a, ",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.Tower.sqrt2_lt",
+        "code": "private theorem sqrt2_lt : Real.sqrt 2 < 3 / 2 := by\n  rw [show (3 / 2 : ℝ) = Real.sqrt ((3 / 2) ^ 2) by rw [Real.sqrt_sq (by norm_num)]]\n  exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.zero_mem_I1",
+        "code": "theorem zero_mem_I1 (T : E →L[ℂ] E) : (0 : E →L[ℂ] E) ∈ I1 T :=\n  ⟨zero_mem_Alg2 T, by simp⟩",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsEmbed",
+        "code": "structure IsEmbed {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    {K : ℕ → Type} [∀ n, NormedAddCommGroup (K n)] [∀ n, InnerProductSpace ℂ (K n)]\n    (V : ∀ n, K n →ₗᵢ[ℂ] K (n + 1)) (J : ∀ n, K n →ₗᵢ[ℂ] H) : Prop where\n  comp : ∀ n (v : K n), J (n + 1) (V n v) = J n v\n  dense : ∀ (x : H) (δ : ℝ), 0 < δ → ∃ N, ∀ n, N ≤ n → ∃ v : K n, ‖x - J n v‖ ≤ δ",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.IsLimit",
+        "code": "structure IsLimit (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (T : H →L[ℂ] H) : Prop where\n  norm_le : ‖T‖ ≤ 1\n  aeval_inter : ∀ n (p : ℂ[X]) (v : 𝔗.K n),\n    ‖aeval T p (J n v) - J n (aeval (𝔗.T n) p v)‖ ≤ 2 * (ell p * 𝔗.τ (n + 1)) * ‖v‖\n  aeval_norm : ∀ n (p : ℂ[X]), ‖aeval T p‖ ≤ ‖aeval (𝔗.T n) p‖ + 2 * (ell p * 𝔗.τ (n + 1))",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.proj",
+        "code": "def proj (J : E →ₗᵢ[ℂ] H) (x : H) : H := J (adj J x)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.adj",
+        "code": "def adj (J : E →ₗᵢ[ℂ] H) : H →L[ℂ] E := ContinuousLinearMap.adjoint J.toContinuousLinearMap",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.norm_adj_le",
+        "code": "theorem norm_adj_le (J : E →ₗᵢ[ℂ] H) (x : H) : ‖adj J x‖ ≤ ‖x‖ := by\n  have h1 : ‖adj J‖ ≤ 1 := by\n    rw [adj, LinearIsometryEquiv.norm_map]\n    exact J.norm_toContinuousLinearMap_le\n  simpa using (adj J).le_of_opNorm_le h1 x",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.norm_proj_eq",
+        "code": "theorem norm_proj_eq (J : E →ₗᵢ[ℂ] H) (x : H) : ‖proj J x‖ = ‖adj J x‖ := J.norm_map _",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.adj_J_up",
+        "code": "theorem adj_J_up (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J) (n k : ℕ) (v : 𝔗.K n) :\n    adj (J (n + k)) (J n v) = 𝔗.up n k v := by\n  rw [← 𝔗.J_up J hJ n k v, adj_J]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.splitting",
+        "code": "theorem splitting (b k : ℕ) (A : (Fin k → Bool) → (𝔗.K b →L[ℂ] 𝔗.K b))\n    (hA : ∀ s, A s ∈ I1 (𝔗.T b)) :\n    ∃ A' ∈ I1 (𝔗.T (b + k)), ‖A' - 𝔗.Cop b k A‖ ≤ 𝔗.rho b k := by\n  induction k with\n  | zero =>\n                              \n    exact ⟨A Fin.elim0, hA _, by simp [Cop, rho_zero]⟩\n  | succ k ih =>\n                                                                                       \n    obtain ⟨Ap, hAp, hp⟩ := ih (fun s => A (Fin.cons true s)) (fun s => hA _)\n    obtain ⟨Am, hAm, hm⟩ := ih (fun s => A (Fin.cons false s)) (fun s => hA _)\n                        \n    obtain ⟨G, hG, hG'⟩ := 𝔗.split_op (b + k) Ap Am hAp hAm\n    refine ⟨G, hG, ?_⟩\n                                                         \n    have h1 : ‖𝔗.sep (b + k) Ap Am - 𝔗.Cop b (k + 1) A‖ ≤ 𝔗.rho b k := by\n      simp only [Cop]\n      rw [sep_sub]\n      exact 𝔗.norm_sep_le _ _ _ hp hm\n    rw [rho_succ]\n    calc ‖G - 𝔗.Cop b (k + 1) A‖\n        = ‖(G - \ud835",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.Lconst_spec",
+        "code": "theorem Lconst_spec [FiniteDimensional ℂ E] (t : E →L[ℂ] E) : CoeffBound t (Lconst t) :=\n  Classical.choose_spec (exists_coeffBound t)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.ell",
+        "code": "def ell (p : ℂ[X]) : ℝ := ∑ j ∈ p.support, (j : ℝ) * ‖p.coeff j‖",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Lconst",
+        "code": "def Lconst [FiniteDimensional ℂ E] (t : E →L[ℂ] E) : ℝ := Classical.choose (exists_coeffBound t)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.ell_X2_mul_le",
+        "code": "theorem ell_X2_mul_le (p : ℂ[X]) : ell (X ^ 2 * p) ≤ 2 * (l1 p + ell p) := by\n  have hsupp : (X ^ 2 * p).support ⊆ p.support.map (addLeftEmbedding 2) := by\n    intro j hj\n    rw [Polynomial.mem_support_iff, Polynomial.coeff_X_pow_mul'] at hj\n    split_ifs at hj with h\n    · rw [Finset.mem_map]\n      exact ⟨j - 2, Polynomial.mem_support_iff.2 hj, by simp [addLeftEmbedding]; omega⟩\n    · exact absurd rfl hj\n  rw [ell_eq_wt, wt_eq_of_subset _ _ hsupp, Finset.sum_map, l1, ell, ← Finset.sum_add_distrib,\n    Finset.mul_sum]\n  refine Finset.sum_le_sum fun j _ => ?_\n  simp only [addLeftEmbedding_apply, Polynomial.coeff_X_pow_mul', le_add_iff_nonneg_right, zero_le,\n    ite_true, add_tsub_cancel_left]\n  have := norm_nonneg (p.coeff j)\n  push_cast\n  nlinarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.gam",
+        "code": "def gam : ℕ → ℝ\n  | 0 => 0\n  | n + 1 => 24 * Lconst (𝔗.T n) * 𝔗.τ (n + 1)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.gam_succ",
+        "code": "theorem gam_succ (n : ℕ) : 𝔗.gam (n + 1) = 24 * Lconst (𝔗.T n) * 𝔗.τ (n + 1) := rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.one_le_Lconst",
+        "code": "theorem one_le_Lconst [FiniteDimensional ℂ E] (t : E →L[ℂ] E) : 1 ≤ Lconst t := (Lconst_spec t).1",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.gam_le",
+        "code": "theorem gam_le (n : ℕ) : 𝔗.gam (n + 1) ≤ 1 / 8 := by\n  have h := 𝔗.γ_le n 0 (Nat.zero_le n)\n  rw [𝔗.μ_zero, mul_one, ← gam_succ] at h\n  exact h.trans ((pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega : 3 ≤ n + 3)).trans\n    (by norm_num))",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.gam_nonneg",
+        "code": "theorem gam_nonneg (m : ℕ) : 0 ≤ 𝔗.gam m := by\n  cases m with\n  | zero => exact le_rfl\n  | succ n =>\n    rw [gam_succ]\n    have := one_le_Lconst (𝔗.T n)\n    have := 𝔗.τ_pos (n + 1)\n    positivity",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.rho",
+        "code": "def rho (b k : ℕ) : ℝ := ∑ j ∈ Finset.range k, 𝔗.gam (b + 1 + j)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.sum_gam_le",
+        "code": "theorem sum_gam_le (n k : ℕ) :\n    ∑ j ∈ Finset.range k, 𝔗.gam (n + 1 + j) ≤ 𝔗.μ n * (1 / 4 - (1 / 2) ^ (k + 2)) := by\n  induction k with\n  | zero => norm_num\n  | succ k ih =>\n    rw [Finset.sum_range_succ]\n    have h := 𝔗.γ_le (n + k) n (by omega)\n    rw [← gam_succ, show n + k + 1 = n + 1 + k by ring] at h\n    have h2 : (1 / 2 : ℝ) ^ (n + k + 3) * 𝔗.μ n ≤ (1 / 2) ^ (k + 1 + 2) * 𝔗.μ n :=\n      mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega))\n        (𝔗.μ_pos n).le\n    have e2 : (1 / 2 : ℝ) ^ (k + 2) = 2 * (1 / 2) ^ (k + 1 + 2) := by ring\n    rw [e2] at ih\n    linarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.sum_cons",
+        "code": "theorem sum_cons {M : Type} [AddCommMonoid M] (k : ℕ) (f : (Fin (k + 1) → Bool) → M) :\n    ∑ s, f s = ∑ s : Fin k → Bool, f (Fin.cons true s) + ∑ s : Fin k → Bool, f (Fin.cons false s) := by\n  rw [← Fintype.sum_equiv (Fin.consEquiv fun _ => Bool) (fun p => f (Fin.cons p.1 p.2)) f\n    (fun p => rfl), Fintype.sum_prod_type, Fintype.sum_bool]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.Vs_cons_apply",
+        "code": "theorem Vs_cons_apply (b k : ℕ) (c : Bool) (s : Fin k → Bool) (v : 𝔗.K (b + k + 1)) :\n    𝔗.Vs b (k + 1) (Fin.cons c s) v = 𝔗.Vs b k s (𝔗.W (b + k) c v) := by\n  rw [Vs_succ_apply, Fin.tail_cons, Fin.cons_zero]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.W",
+        "code": "def W (n : ℕ) : Bool → (𝔗.K (n + 1) →L[ℂ] 𝔗.K n)\n  | true => 𝔗.Vp n\n  | false => 𝔗.Vm n",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.Vs_succ_apply",
+        "code": "theorem Vs_succ_apply (b k : ℕ) (s : Fin (k + 1) → Bool) (v : 𝔗.K (b + k + 1)) :\n    𝔗.Vs b (k + 1) s v = 𝔗.Vs b k (Fin.tail s) (𝔗.W (b + k) (s 0) v) := rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.up_succ",
+        "code": "theorem up_succ (b k : ℕ) (a : 𝔗.K b) : 𝔗.up b (k + 1) a = 𝔗.V (b + k) (𝔗.up b k a) := rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.W_V",
+        "code": "theorem W_V (n : ℕ) (c : Bool) (b : 𝔗.K n) : 𝔗.W n c (𝔗.V n b) = b := by\n  cases c\n  · exact 𝔗.Vm_V n b\n  · exact 𝔗.Vp_V n b",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.inner_sep",
+        "code": "theorem inner_sep (n : ℕ) (Bp Bm : 𝔗.K n →L[ℂ] 𝔗.K n) (v w : 𝔗.K (n + 1)) :\n    ⟪w, 𝔗.sep n Bp Bm v⟫_ℂ = (⟪𝔗.Vp n w, Bp (𝔗.Vp n v)⟫_ℂ + ⟪𝔗.Vm n w, Bm (𝔗.Vm n v)⟫_ℂ) / 2 := by\n  simp only [sep, smul_apply, add_apply,\n    ContinuousLinearMap.comp_apply, inner_smul_right, inner_add_right,\n    ContinuousLinearMap.adjoint_inner_right]\n  ring",
+        "clipped": false
+      }
+    ],
+    "related": [
+      {
+        "name": "IspMinimal.IsEmbed.comp",
+        "parent": "IspMinimal.IsEmbed",
+        "file": "Minimal/Limit.lean",
+        "line": 59,
+        "text": "comp : ∀ n (v : K n), J (n + 1) (V n v) = J n v"
+      },
+      {
+        "name": "IspMinimal.Tower.IsLimit.aeval_inter",
+        "parent": "IspMinimal.Tower.IsLimit",
+        "file": "Minimal/Limit.lean",
+        "line": 343,
+        "text": "aeval_inter : ∀ n (p : ℂ[X]) (v : 𝔗.K n),"
+      },
+      {
+        "name": "IspMinimal.Tower.IsLimit.aeval_norm",
+        "parent": "IspMinimal.Tower.IsLimit",
+        "file": "Minimal/Limit.lean",
+        "line": 345,
+        "text": "aeval_norm : ∀ n (p : ℂ[X]), ‖aeval T p‖ ≤ ‖aeval (𝔗.T n) p‖ + 2 * (ell p * 𝔗.τ (n + 1))"
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "why": [
+      {
+        "tag": "limit",
+        "score": 5
+      },
+      {
+        "tag": "domain or order",
+        "score": 3
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "verdict": {
+      "id": "q09",
+      "source": "supported",
+      "note": "축약 A,B와 유계 선형 J에 대해 j제곱 차이는 AJ−JB를 포함하는 j개 항의 합이다. 가중 계수합은 각각 6과 8이므로 6δ와 1/2가 맞다. 전체 노름 상계에는 호환되는 선형 등거리 매장, 완비성, 후속 단계의 다항식 노름 증가량 합산과 조밀성이 추가로 쓰인다. 첫 좌표축에서 영인 둘째 좌표 투영은 한 단계 비교만으로 전체 노름을 정할 수 없음을 보인다.",
+      "gap": null
+    },
+    "previousCorrection": null,
+    "pivot": {
+      "before": "매장된 이전 벡터에서는 후속 작용의 차이가 작다.",
+      "temptation": "한 단계에서 얻은 비교식을 전체 공간의 노름 평가로 사용한다.",
+      "failure": "고정된 유한차원 상의 직교여공간에서 작용을 통제하지 못한다.",
+      "repair": "모든 후속 단계의 다항식 노름 증가를 합산하고 조밀한 합집합에서 공통 상계를 얻는다.",
+      "after": "전체 공간의 다항식 노름과 매장 전후의 작용 차이를 동시에 제한한다.",
+      "anchor": "IspMinimal.Tower.exists_limit",
+      "consumer": "IspMinimal.exists_no_invariant_subspace",
+      "quote": "∃ T : H →L[ℂ] H, 𝔗.IsLimit J T",
+      "refs": [
+        "IspMinimal.IsEmbed",
+        "IspMinimal.exists_embed",
+        "IspMinimal.Tower.exists_limit_op",
+        "IspMinimal.Tower.isLimit_of_inter",
+        "IspMinimal.Tower.IsLimit",
+        "IspMinimal.Tower.aeval_chain"
+      ],
+      "risk": "limit",
+      "trials": [],
+      "controls": [],
+      "use": "극한에서 다항식을 단계별로 달리 선택해도 두 부등식을 각각 적용할 수 있다. 특히 $\\ell(p)$의 크기를 해당 단계의 계수 상계와 연결하면 투영 밖의 벡터에 대한 오차까지 제어된다.",
+      "demand": "IsEmbed 조건을 만족하는 J에 대해 ‖T‖≤1인 극한을 구성한다. 모든 단계 n과 다항식 p에서 매장 전후의 작용 오차를 2ell(p)τ(n+1)‖v‖ 이하로, 노름 증가를 2ell(p)τ(n+1) 이하로 제어한다.",
+      "given": "$H$는 완비 복소 내적공간이다. 모든 $n$에서 $J_{n+1}V_n=J_n$이고 임의의 $x\\in H$, $\\delta>0$에 대해 충분히 큰 모든 $n$에서 $\\|x-J_nv\\|\\le\\delta$인 $v\\in K_n$이 존재한다. 단계들은 앞의 연결 및 오차 조건을 만족한다.",
+      "claim": "축약 $T$가 존재하여 모든 $n\\in\\mathbb N$, $p\\in\\mathbb C[X]$, $v\\in K_n$에 대해 다항식의 작용 차이는 $\\|p(T)J_nv-J_np(T_n)v\\|\\le2\\ell(p)\\tau_{n+1}\\|v\\|$이고 $\\|p(T)\\|\\le\\|p(T_n)\\|+2\\ell(p)\\tau_{n+1}$이다.",
+      "derivation": "$H=\\ell^2$에서는 이전 정규직교기저의 $V_n$에 의한 상을 다음 기저로 확장하고 차례로 표준기저에 대응시킨다. 차원이 엄격히 증가하므로 모든 유한 지지 수열이 결국 매장된 공간에 속한다.\n\n$m\\ge n$이면 연결 오차를 더하여 $\\|(B_m-B_n)J_nv\\|\\le(2\\tau_{n+1}-2\\tau_{m+1})\\|v\\|$를 얻는다. 이는 $2\\tau_{j+2}\\le\\tau_{j+1}$에서 따른다. 임의의 $x$를 $J_nv$로 근사하면 남은 두 항은 축약성으로 각각 $\\|x-J_nv\\|$ 이하이다. 따라서 $B_mx$는 코시 수열이고 그 극한 $Tx$는 선형이며 축약이다.\n\n축약 $A,B$에 대해 $A^jJ-JB^j$를 $AJ-JB$를 포함하는 $j$개 항으로 전개하면 다항식 비교에 $\\ell(p)$가 붙는다. 이 계산만으로 매장의 상 밖을 제어할 수는 없다. $D_j$가 $T_j$의 직교 직합 복사일 때 $\\|T_{j+1}-D_j\\|\\le\\tau_{j+1}$이고 $\\|p(D_j)\\|=\\|p(T_j)\\|$이다. 따라서 전체 공간에서 다항식 비교를 적용하면 노름 증가량은 $\\ell(p)\\tau_{j+1}$ 이하이다. 이를 더하면 후속 단계의 노름은 $\\|p(T_m)\\|\\le\\|p(T_n)\\|+2\\ell(p)(\\tau_{n+1}-\\tau_{m+1})$이다. $J_mK_m$에서 극한과 비교할 때의 $2\\ell(p)\\tau_{m+1}$이 마지막 음의 항과 상쇄된다. 모든 $m\\ge n$에 공통인 상계를 얻었으므로 조밀성과 연속성으로 전체 공간에 확장한다."
+    },
+    "exercise": {
+      "prompt": "$A,B$는 각각 복소 노름공간 $E,F$의 축약이고 $J:F\\to E$는 유계 선형사상이다. $\\|AJ-JB\\|\\le\\delta$일 때 $p(X)=2-3X+X^3$에 대해 $\\|p(A)J-Jp(B)\\|$를 평가하라.",
+      "hint1": "상수항을 먼저 소거하라.",
+      "hint2": "$A^3J-JB^3$ 사이에 $A^2JB$와 $AJB^2$를 넣어라.",
+      "answer": "$D=AJ-JB$라 하면 세제곱 차이는 $A^2D+ADB+DB^2$이다. 각 항의 노름은 $\\delta$ 이하이므로 전체 다항식 차이는 $3\\delta+3\\delta=6\\delta$ 이하이다.",
+      "transfer": "같은 조건에서 $p(X)=1+2X^2-X^4$이고 $\\delta=1/16$일 때 상계를 구하라.",
+      "solution": "이차항에서 $2\\cdot2\\delta$, 사차항에서 $4\\delta$가 발생한다. 따라서 $\\ell(p)=8$이고 차이는 $8/16=1/2$ 이하이다."
+    },
+    "sources": [
+      {
+        "name": "IspMinimal.Tower.exists_limit",
+        "code": "theorem exists_limit (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J) :\n    ∃ T : H →L[ℂ] H, 𝔗.IsLimit J T := by\n  obtain ⟨T, hT, hi⟩ := 𝔗.exists_limit_op J hJ\n  exact ⟨T, 𝔗.isLimit_of_inter J hJ T hT hi⟩",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.exists_no_invariant_subspace",
+        "code": "theorem exists_no_invariant_subspace :\n    ∃ T : ℓ2 →L[ℂ] ℓ2, ∀ M : Submodule ℂ ℓ2,\n      IsClosed (M : Set ℓ2) → (∀ x ∈ M, T x ∈ M) → M = ⊥ ∨ M = ⊤ := by\n  obtain ⟨J, hJ⟩ := exists_embed tower.K tower.V tower.rank_lt\n  obtain ⟨T, hT⟩ := tower.exists_limit J hJ\n  exact ⟨T, fun M hM hinv => tower.no_invariant_subspace J hJ T hT M hM hinv⟩",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsEmbed",
+        "code": "structure IsEmbed {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    {K : ℕ → Type} [∀ n, NormedAddCommGroup (K n)] [∀ n, InnerProductSpace ℂ (K n)]\n    (V : ∀ n, K n →ₗᵢ[ℂ] K (n + 1)) (J : ∀ n, K n →ₗᵢ[ℂ] H) : Prop where\n  comp : ∀ n (v : K n), J (n + 1) (V n v) = J n v\n  dense : ∀ (x : H) (δ : ℝ), 0 < δ → ∃ N, ∀ n, N ≤ n → ∃ v : K n, ‖x - J n v‖ ≤ δ",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.exists_embed",
+        "code": "theorem exists_embed (K : ℕ → Type) [∀ n, NormedAddCommGroup (K n)]\n    [∀ n, InnerProductSpace ℂ (K n)] [∀ n, FiniteDimensional ℂ (K n)]\n    (V : ∀ n, K n →ₗᵢ[ℂ] K (n + 1)) (hV : ∀ n, finrank ℂ (K n) < finrank ℂ (K (n + 1))) :\n    ∃ J : ∀ n, K n →ₗᵢ[ℂ] lp (fun _ : ℕ => ℂ) 2, IsEmbed V J := by\n  have hle : ∀ n, n ≤ finrank ℂ (K n) := fun n =>\n    (strictMono_nat_of_lt_succ (f := fun n => finrank ℂ (K n)) hV).le_apply\n  choose nxt hnxt using fun n => embed_extend (V n) (hV n).le\n  let b : ∀ n, OrthonormalBasis (Fin (finrank ℂ (K n))) ℂ (K n) := fun n =>\n    Nat.rec (motive := fun n => OrthonormalBasis (Fin (finrank ℂ (K n))) ℂ (K n))\n      (stdOrthonormalBasis ℂ (K 0)) nxt n\n  have hb : ∀ n i, b (n + 1) (Fin.castLE (hV n).le i) = V n (b n i) := fun n i =>\n    hnxt n (b n) i\n  choose J hJ using fun n => embed_iso (b n)\n  refine ⟨J, ?_, ?_⟩\n  · intro n v\n    have : (J (n + 1)).toLinearMap ∘ₗ (V n).toLinearMap = (J n).toLinearMap := by\n      refine (b n).toBasis.ext fun i => ?_\n      change J (n + 1) (V n (b n i)) = J n (b n i)\n      rw [← hb, hJ, hJ]\n      rfl\n    exact LinearMap.congr_fun this v\n  · intro x δ hδ\n    have hs := (lp.hasSum_single (p := 2) (by simp) x).tendsto_sum_nat\n    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hs δ hδ\n    refine ⟨N, fun n hn => ?_⟩\n    have hmem : (∑ i ∈ Finset.range N, (lp.single 2 i (x i) : lp (fun _ : ℕ => ℂ) 2)) ∈\n        LinearMap.range (J n).toLinearMap := by\n      refine Submodule.sum_mem _ fun i hi => ?_\n      have hi' : i < finrank ℂ (K n) := (Finset.mem_range.mp hi).trans_le (hn.trans (hle n))\n      rw [embed_single]\n      exact Submodule.smul_mem _ _ ⟨b n ⟨i, hi'⟩, hJ n ⟨i, hi'⟩⟩\n    obtain ⟨v, hv⟩ := hmem\n    refine ⟨v, ?_⟩\n    have hv' : J n v = _ := hv\n    rw [hv', ← dist_eq_norm, dist_comm]\n    exact (hN N le_rfl).le",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.exists_limit_op",
+        "code": "theorem exists_limit_op (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J) :\n    ∃ T : H →L[ℂ] H, ‖T‖ ≤ 1 ∧\n      ∀ n (v : 𝔗.K n), ‖T (J n v) - J n (𝔗.T n v)‖ ≤ 2 * 𝔗.τ (n + 1) * ‖v‖ := by\n  choose A hA hAJ using 𝔗.exists_compress J\n  have key : ∀ n (v : 𝔗.K n) m, n ≤ m →\n      ‖A m (J n v) - J n (𝔗.T n v)‖ ≤ 2 * 𝔗.τ (n + 1) * ‖v‖ := by\n    intro n v m hm\n    obtain ⟨w, hw, hb⟩ := 𝔗.exists_up' J hJ n v m hm\n    rw [← hw, hAJ]\n    have : 0 ≤ 𝔗.τ (m + 1) * ‖v‖ := mul_nonneg (𝔗.τ_pos _).le (norm_nonneg v)\n    linarith\n  have hC : ∀ x, CauchySeq (fun m => A m x) := by\n    intro x\n    rw [Metric.cauchySeq_iff']\n    intro ε hε\n    obtain ⟨N, hN⟩ := hJ.dense x (ε / 3) (by linarith)\n    have hs : Tendsto (fun n => 2 * 𝔗.τ (n + 1) * (‖x‖ + ε / 3)) atTop (𝓝 0) := by\n      simpa using (𝔗.τ_tendsto.const_mul 2).mul_const (‖x‖ + ε / 3)\n    obtain ⟨n, hn1, hn2⟩ :=\n      ((hs.eventually (gt_mem_nhds (show (0 : ℝ) < ε / 3 by linarith))).and\n        (eventually_ge_atTop N)).exists\n    obtain ⟨v, hv⟩ := hN n hn2\n    refine ⟨n, fun m hm => ?_⟩\n    have hvn : ‖v‖ ≤ ‖x‖ + ε / 3 := by\n      rw [← (J n).norm_map v]\n      have := norm_sub_norm_le (J n v) x\n      rw [norm_sub_rev] at this\n      linarith\n    have h1 := key n v m hm\n    have h2 := hA m (x - J n v)\n    have h3 := hA n (x - J n v)\n    have h4 : 2 * 𝔗.τ (n + 1) * ‖v‖ ≤ 2 * 𝔗.τ (n + 1) * (‖x‖ + ε / 3) :=\n      mul_le_mul_of_nonneg_left hvn (by linarith [𝔗.τ_pos (n + 1)])\n    have h5 : A m x - A n x =\n        A m (x - J n v) + (A m (J n v) - J n (𝔗.T n v)) - A n (x - J n v) := by\n      rw [map_sub, map_sub, hAJ]; abel\n    rw [dist_eq_norm, h5]\n    have h6 := norm_sub_le (A m (x - J n v) + (A m (J n v) - J n (𝔗.T n v))) (A n (x - J n v))\n    have h7 := norm_add_le (A m (x - J n v)) (A m (J n v) - J n (𝔗.T n v))\n    linarith\n  choose f hf using fun x => cauchySeq_tendsto_of_complete (hC x)\n  let L : H →ₗ[ℂ] H :=\n    { toFun := f\n      map_add' := fun x y => by\n        refine tendsto_nhds_unique (hf (x + y)) ?_\n        simpa only [map_add] using (hf x).add (hf y)\n      map_smul' := fun a x => by\n        refine tendsto_nhds_unique (hf (a • x)) ?_\n        simpa only [map_smul, RingHom.id_apply] using (hf x).const_smul a }\n  have hL : ∀ x, ‖L x‖ ≤ 1 * ‖x‖ := by\n    intro x\n    rw [one_mul]\n    exact le_of_tendsto' (hf x).norm (fun m => hA m x)\n  refine ⟨L.mkContinuous 1 hL, L.mkContinuous_norm_le zero_le_one hL,",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.Tower.isLimit_of_inter",
+        "code": "theorem isLimit_of_inter (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J)\n    (T : H →L[ℂ] H) (hT : ‖T‖ ≤ 1)\n    (hi : ∀ n (v : 𝔗.K n), ‖T (J n v) - J n (𝔗.T n v)‖ ≤ 2 * 𝔗.τ (n + 1) * ‖v‖) :\n    𝔗.IsLimit J T := by\n  have hinter : ∀ n (p : ℂ[X]) (v : 𝔗.K n),\n      ‖aeval T p (J n v) - J n (aeval (𝔗.T n) p v)‖ ≤ 2 * (ell p * 𝔗.τ (n + 1)) * ‖v‖ := by\n    intro n p v\n    have h1 : ‖T ∘L (J n).toContinuousLinearMap - (J n).toContinuousLinearMap ∘L 𝔗.T n‖ ≤\n        2 * 𝔗.τ (n + 1) :=\n      ContinuousLinearMap.opNorm_le_bound _ (by linarith [𝔗.τ_pos (n + 1)]) (fun w => hi n w)\n    have h2 := norm_aeval_intertwine T (𝔗.T n) (J n).toContinuousLinearMap hT\n      (𝔗.norm_T_le_one n) p\n    have h3 := h2.trans (mul_le_mul_of_nonneg_left h1 (ell_nonneg p))\n    have h4 := ContinuousLinearMap.le_of_opNorm_le _ h3 v\n    calc _ ≤ ell p * (2 * 𝔗.τ (n + 1)) * ‖v‖ := h4\n      _ = _ := by ring\n  refine ⟨hT, hinter, fun n p => ?_⟩\n  set C := ‖aeval (𝔗.T n) p‖ + 2 * (ell p * 𝔗.τ (n + 1)) with hCdef\n  have hC : 0 ≤ C := by\n    have := mul_nonneg (ell_nonneg p) (𝔗.τ_pos (n + 1)).le\n    have := norm_nonneg (aeval (𝔗.T n) p)\n    linarith\n  have hlev : ∀ m, n ≤ m → ∀ v : 𝔗.K m, ‖aeval T p (J m v)‖ ≤ C * ‖J m v‖ := by\n    intro m hm v\n    have h1 := hinter m p v\n    have h2 := ContinuousLinearMap.le_of_opNorm_le _ (𝔗.aeval_chain p n m hm) v\n    have h3 := norm_sub_norm_le (aeval T p (J m v)) (J m (aeval (𝔗.T m) p v))\n    rw [LinearIsometry.norm_map] at h3 ⊢\n    rw [← hCdef] at h2\n    linarith\n  refine ContinuousLinearMap.opNorm_le_bound _ hC (fun x => ?_)\n  have hclosed : IsClosed {x : H | ‖aeval T p x‖ ≤ C * ‖x‖} :=\n    isClosed_le (aeval T p).continuous.norm (continuous_const.mul continuous_norm)\n  have hx : x ∈ closure {x : H | ‖aeval T p x‖ ≤ C * ‖x‖} := by\n    rw [Metric.mem_closure_iff]\n    intro ε hε\n    obtain ⟨N, hN⟩ := hJ.dense x (ε / 2) (by linarith)\n    obtain ⟨v, hv⟩ := hN (max N n) (le_max_left _ _)\n    refine ⟨J _ v, hlev _ (le_max_right _ _) v, ?_⟩\n    rw [dist_eq_norm]\n    linarith\n  rwa [hclosed.closure_eq] at hx",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.IsLimit",
+        "code": "structure IsLimit (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (T : H →L[ℂ] H) : Prop where\n  norm_le : ‖T‖ ≤ 1\n  aeval_inter : ∀ n (p : ℂ[X]) (v : 𝔗.K n),\n    ‖aeval T p (J n v) - J n (aeval (𝔗.T n) p v)‖ ≤ 2 * (ell p * 𝔗.τ (n + 1)) * ‖v‖\n  aeval_norm : ∀ n (p : ℂ[X]), ‖aeval T p‖ ≤ ‖aeval (𝔗.T n) p‖ + 2 * (ell p * 𝔗.τ (n + 1))",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.aeval_chain",
+        "code": "private theorem aeval_chain (p : ℂ[X]) (n m : ℕ) (hm : n ≤ m) :\n    ‖aeval (𝔗.T m) p‖ ≤\n      ‖aeval (𝔗.T n) p‖ + 2 * (ell p * 𝔗.τ (n + 1)) - 2 * (ell p * 𝔗.τ (m + 1)) := by\n  induction m, hm using Nat.le_induction with\n  | base => linarith\n  | succ m hm ih =>\n    have h1 := 𝔗.aeval_le m p\n    have h2 : ell p * 𝔗.τ (m + 1 + 1) ≤ ell p * (𝔗.τ (m + 1) / 2) :=\n      mul_le_mul_of_nonneg_left (𝔗.τ_half (m + 1)) (ell_nonneg p)\n    linarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.ℓ2",
+        "code": "abbrev ℓ2 : Type := lp (fun _ : ℕ => ℂ) 2",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.no_invariant_subspace",
+        "code": "theorem no_invariant_subspace (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J) (T : H →L[ℂ] H)\n    (hT : 𝔗.IsLimit J T) (M : Submodule ℂ H) (hM : IsClosed (M : Set H))\n    (hinv : ∀ x ∈ M, T x ∈ M) : M = ⊥ ∨ M = ⊤ := by\n                                                                                                       \n  by_contra hcon\n  rw [not_or] at hcon\n  obtain ⟨hbot, htop⟩ := hcon\n  have : CompleteSpace M := hM.completeSpace_coe\n  have horth : Mᗮ ≠ ⊥ := fun h => htop (Submodule.orthogonal_eq_bot_iff.mp h)\n  obtain ⟨ξ, hξM, hξ⟩ := exists_unit M hbot\n  obtain ⟨ζ, hζM, hζ⟩ := exists_unit Mᗮ horth\n                                                \n  have hq : ∀ q : ℂ[X], ⟪ζ, aeval T q ξ⟫_ℂ = 0 := fun q =>\n    Submodule.inner_left_of_mem_orthogonal (aeval_mem T M hinv q ξ hξM) hζM\n                                                                   \n  have h1 := 𝔗.proj_tendsto J hJ ξ\n  have h2 := 𝔗.proj_tendsto J hJ ζ\n  obtain ⟨b, hb",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.tower",
+        "code": "def tower : Tower where\n  K := fun n => (levelSeq n).K\n  T := fun n => (levelSeq n).T\n  V := fun n => (linkSeq n).V\n  Vm := fun n => (linkSeq n).Vm\n  Vp := fun n => (linkSeq n).Vp\n  τ := fun n => (levelSeq n).τ\n  μ := fun n => (levelSeq n).μ\n  τ_pos := fun n => (levelSeq n).τ_pos\n  μ_pos := fun n => (levelSeq n).μ_pos\n  τ_zero := rfl\n  μ_zero := rfl\n  τ_half := fun n => (linkSeq n).τ_half\n  γ_le := fun n k hk => (linkSeq n).γ_le.trans\n    (mul_le_mul_of_nonneg_left (μmin_le_μ k n hk) (by positivity))\n  norm_T := fun n => by\n    have := (levelSeq n).norm_T\n    have := (linkSeq n).τ_half\n    have := (levelSeq (n + 1)).τ_pos\n    linarith\n  inter := fun n => (linkSeq n).inter\n  aeval_le := fun n => (linkSeq n).aeval_le\n  Vm_V := fun n => (linkSeq n).Vm_V\n  Vp_V := fun n => (linkSeq n).Vp_V\n  pyth := fun n => (linkSeq n).pyth\n  reach := fun n => (linkSeq n).reach\n  split := fun n => (linkSeq n).split\n  rank_lt := fun n => (linkSeq n).rank_lt",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.embed_extend",
+        "code": "private theorem embed_extend {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]\n    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]\n    (V : E →ₗᵢ[ℂ] F) (h : finrank ℂ E ≤ finrank ℂ F)\n    (b : OrthonormalBasis (Fin (finrank ℂ E)) ℂ E) :\n    ∃ b' : OrthonormalBasis (Fin (finrank ℂ F)) ℂ F, ∀ i, b' (Fin.castLE h i) = V (b i) := by\n  classical\n  let v : Fin (finrank ℂ F) → F := fun j =>\n    if hj : j.val < finrank ℂ E then V (b ⟨j.val, hj⟩) else 0\n  let s : Set (Fin (finrank ℂ F)) := {j | j.val < finrank ℂ E}\n  have hv : Orthonormal ℂ (s.domRestrict v) := by\n    rw [orthonormal_iff_ite]\n    rintro ⟨i, hi⟩ ⟨j, hj⟩\n    have hi' : i.val < finrank ℂ E := hi\n    have hj' : j.val < finrank ℂ E := hj\n    have h1 : s.domRestrict v ⟨i, hi⟩ = V (b ⟨i.val, hi'⟩) := dite_eq_left hi'\n    have h2 : s.domRestrict v ⟨j, hj⟩ = V (b ⟨j.val, hj'⟩) := dite_eq_left hj'\n    rw [h1, h2, LinearIsometry.inner_map_map, orthonormal_i",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.embed_iso",
+        "code": "private theorem embed_iso {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {m : ℕ}\n    (b : OrthonormalBasis (Fin m) ℂ E) :\n    ∃ J : E →ₗᵢ[ℂ] lp (fun _ : ℕ => ℂ) 2, ∀ i, J (b i) = embed_e i.val := by\n  let f : E →ₗ[ℂ] lp (fun _ : ℕ => ℂ) 2 := b.toBasis.constr ℂ fun i => embed_e i.val\n  have hf : ∀ i, f (b.toBasis i) = embed_e i.val := fun i => b.toBasis.constr_basis ℂ _ i\n  have h1 : Orthonormal ℂ b.toBasis := by\n    rw [OrthonormalBasis.coe_toBasis]; exact b.orthonormal\n  have h2 : Orthonormal ℂ (f ∘ b.toBasis) := by\n    have : f ∘ b.toBasis = embed_e ∘ Fin.val := funext hf\n    rw [this]\n    exact embed_e_orthonormal.comp _ Fin.val_injective\n  exact ⟨f.isometryOfOrthonormal h1 h2, fun i => hf i⟩",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.embed_single",
+        "code": "private theorem embed_single (i : ℕ) (a : ℂ) :\n    (lp.single 2 i a : lp (fun _ : ℕ => ℂ) 2) = a • embed_e i := by\n  unfold embed_e\n  rw [← lp.single_smul, smul_eq_mul, mul_one]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.exists_compress",
+        "code": "private theorem exists_compress (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (n : ℕ) :\n    ∃ A : H →L[ℂ] H, (∀ x, ‖A x‖ ≤ ‖x‖) ∧ ∀ v, A (J n v) = J n (𝔗.T n v) := by\n  refine ⟨(J n).toContinuousLinearMap ∘L 𝔗.T n ∘L adj (J n), ?_, ?_⟩\n  · intro x\n    have h3 := (𝔗.T n).le_of_opNorm_le (𝔗.norm_T_le_one n) (adj (J n) x)\n    have h2 := norm_adj_le (J n) x\n    simp only [ContinuousLinearMap.comp_apply, LinearIsometry.coe_toContinuousLinearMap,\n      LinearIsometry.norm_map]\n    linarith\n  · intro v\n    simp only [ContinuousLinearMap.comp_apply, LinearIsometry.coe_toContinuousLinearMap, adj_J]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.exists_up'",
+        "code": "private theorem exists_up' (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J)\n    (n : ℕ) (v : 𝔗.K n) (m : ℕ) (hm : n ≤ m) :\n    ∃ w : 𝔗.K m, J m w = J n v ∧\n      ‖J m (𝔗.T m w) - J n (𝔗.T n v)‖ ≤ (2 * 𝔗.τ (n + 1) - 2 * 𝔗.τ (m + 1)) * ‖v‖ := by\n  induction m, hm using Nat.le_induction with\n  | base => exact ⟨v, rfl, by simp⟩\n  | succ m hm ih =>\n    obtain ⟨w, hw, hb⟩ := ih\n    refine ⟨𝔗.V m w, by rw [hJ.comp, hw], ?_⟩\n    have hnorm : ‖w‖ = ‖v‖ := by\n      rw [← (J m).norm_map w, hw, (J n).norm_map]\n    have h1 : ‖J (m + 1) (𝔗.T (m + 1) (𝔗.V m w)) - J m (𝔗.T m w)‖ ≤ 𝔗.τ (m + 1) * ‖v‖ := by\n      rw [← hJ.comp m (𝔗.T m w), ← map_sub, LinearIsometry.norm_map, ← hnorm]\n      exact 𝔗.inter m w\n    have h2 := norm_sub_le_norm_sub_add_norm_sub (J (m + 1) (𝔗.T (m + 1) (𝔗.V m w)))\n      (J m (𝔗.T m w)) (J n (𝔗.T n v))\n    have h3 : 2 * 𝔗.τ (m + 1 + 1) * ‖v‖ ≤ 𝔗.τ (m + 1) * ‖v‖ :=\n      mul_le_mul_of_nonneg_right (by linarith [",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.Tower.τ_tendsto",
+        "code": "private theorem τ_tendsto : Tendsto (fun n => 𝔗.τ (n + 1)) atTop (𝓝 0) := by\n  have hle : ∀ n, 𝔗.τ (n + 1) ≤ (1 / 2) ^ (n + 1) := fun n => 𝔗.τ_le_pow (n + 1)\n  have hlim : Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ (n + 1)) atTop (𝓝 0) := by\n    have := (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ)) (by norm_num)\n      (by norm_num)).comp (tendsto_add_atTop_nat 1)\n    exact this\n  exact squeeze_zero (fun n => (𝔗.τ_pos _).le) hle hlim",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.ell",
+        "code": "def ell (p : ℂ[X]) : ℝ := ∑ j ∈ p.support, (j : ℝ) * ‖p.coeff j‖",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.norm_aeval_intertwine",
+        "code": "theorem norm_aeval_intertwine (A : E →L[ℂ] E) (B : F →L[ℂ] F) (W : F →L[ℂ] E)\n    (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (p : ℂ[X]) :\n    ‖aeval A p ∘L W - W ∘L aeval B p‖ ≤ ell p * ‖A ∘L W - W ∘L B‖ := by\n  have e : aeval A p ∘L W - W ∘L aeval B p =\n      ∑ j ∈ p.support, p.coeff j • ((A ^ j) ∘L W - W ∘L (B ^ j)) := by\n    rw [aeval_eq_sum_supp, aeval_eq_sum_supp]\n    ext v\n    simp [smul_sub, Finset.sum_sub_distrib]\n  rw [e, ell, Finset.sum_mul]\n  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)\n  rw [norm_smul]\n  have := mul_le_mul_of_nonneg_left (norm_pow_intertwine A B W hA hB j) (norm_nonneg (p.coeff j))\n  linarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.norm_T_le_one",
+        "code": "theorem norm_T_le_one (n : ℕ) : ‖𝔗.T n‖ ≤ 1 := by\n  linarith [𝔗.norm_T n, 𝔗.τ_pos (n + 1)]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.ell_nonneg",
+        "code": "theorem ell_nonneg (p : ℂ[X]) : 0 ≤ ell p :=\n  Finset.sum_nonneg fun _ _ => mul_nonneg (Nat.cast_nonneg _) (norm_nonneg _)",
+        "clipped": false
+      }
+    ],
+    "related": [
+      {
+        "name": "IspMinimal.IsEmbed.dense",
+        "parent": "IspMinimal.IsEmbed",
+        "file": "Minimal/Limit.lean",
+        "line": 60,
+        "text": "dense : ∀ (x : H) (δ : ℝ), 0 < δ → ∃ N, ∀ n, N ≤ n → ∃ v : K n, ‖x - J n v‖ ≤ δ"
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "why": [
+      {
+        "tag": "limit",
+        "score": 5
+      },
+      {
+        "tag": "domain or order",
+        "score": 3
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "verdict": {
+      "id": "q10",
+      "source": "supported",
+      "note": "실수부를 취하면 μ/2≤2(a+b)+μ/4이므로 a+b≥μ/8이다. 제시한 μₖ=2⁻ᵏ의 예는 네 오차 조건과 합이 영인 등식을 모두 만족한다. 실제로는 두 단위벡터의 투영 오차가 각각 1/8 이하인 b를 고정하고 N=b+1+k로 둔다. 분할 오차와 극한 비교 오차의 합이 ρ(b+1,k+1)≤μ(b+1)/4이므로 k에 무관한 하한이 남는다. 모든 다항식에 대한 직교는 모순을 위한 가정이다.",
+      "gap": null
+    },
+    "previousCorrection": null,
+    "pivot": {
+      "before": "모든 다항식에 대한 직교와 두 투영 오차의 수렴을 알고 있다.",
+      "temptation": "깊이를 늘릴 때마다 그 단계의 전달 하한을 사용한다.",
+      "failure": "서로 다른 단계의 양수들에는 공통 양의 하한이 주어지지 않았다.",
+      "repair": "공통 기준 $b$를 먼저 고정하고 $\\mu_{b+1}$에 대하여 이후 오차를 모두 합산한다.",
+      "after": "고정된 양수가 영으로 수렴하는 수열의 하한이 되는 모순을 얻는다.",
+      "anchor": "IspMinimal.Tower.limit_step",
+      "consumer": "IspMinimal.Tower.no_invariant_subspace",
+      "quote": "𝔗.μ (b + 1) / 4 ≤ 2 * (‖ξ - proj (J (b + 1 + k)) ξ‖ + ‖ζ - proj (J (b + 1 + k)) ζ‖)",
+      "refs": [
+        "IspMinimal.Tower.fibers",
+        "IspMinimal.Tower.splitting",
+        "IspMinimal.Lconst_spec",
+        "IspMinimal.ell_X2_mul_le",
+        "IspMinimal.Tower.proj_tendsto",
+        "IspMinimal.Tower.aeval_mem",
+        "IspMinimal.Tower.no_invariant_subspace"
+      ],
+      "risk": "limit",
+      "trials": [],
+      "controls": [],
+      "use": "비영인 닫힌 진불변부분공간 $M$이 있다면 $M$과 $M^\\perp$에서 각각 단위벡터 $\\xi,\\zeta$를 고를 수 있다. 불변성과 선형성으로 모든 $Q(T)\\xi$가 $M$에 속하므로 방금 배제한 직교쌍을 얻게 된다.",
+      "demand": "극한 연산자에 대해 단위벡터 ξ, ζ가 모든 복소다항식 q에서 ⟨ζ,q(T)ξ⟩=0을 만족한다고 가정한다. 두 투영 오차가 각각 1/8 이하인 공통 b를 택해 모든 k에 같은 양의 하한을 적용하고 닫힌 진불변부분공간에서 얻는 직교쌍을 배제한다.",
+      "given": "앞의 극한 조건을 만족하는 $T,J_n$과 단위벡터 $\\xi,\\zeta\\in H$가 주어져 있다. 모든 $Q\\in\\mathbb C[X]$에 대해 $\\langle\\zeta,Q(T)\\xi\\rangle=0$이고 $d_b(\\xi),d_b(\\zeta)\\le1/8$이다.",
+      "claim": "모든 $k\\in\\mathbb N$에 대해 $\\mu_{b+1}/4\\le2(d_N(\\xi)+d_N(\\zeta))$이다. 따라서 이 직교 조건을 만족하는 단위벡터쌍은 존재하지 않는다.",
+      "derivation": "$J_b^*\\xi,J_b^*\\zeta$의 노름은 $7/8$ 이상 $1$ 이하이다. 호환성으로 $J_N^*P_b\\xi=U_{b+1,k}V_bJ_b^*\\xi$이고 $J_N^*$는 축약이므로 $v$와 이 벡터의 거리는 $1/8$ 이하이다. $w$에도 같다. 따라서 평균 작용 $C$에서 $\\mu_{b+1}/2$를 얻고 $\\|A'-C\\|\\le\\rho(b+1,k)$인 $A'\\in\\mathcal I(T_N)$을 택한다.\n\n$A'=Q(T_N)$, $Q=X^2p$, $l(p)+\\ell(p)\\le L_N$으로 쓰면 $\\ell(Q)=2l(p)+\\ell(p)\\le2L_N$이다. 따라서 $2\\ell(Q)\\tau_{N+1}\\le\\gamma_{N+1}\\le1/8$이고 전체 노름 평가로 $\\|Q(T)\\|\\le2$이다.\n\n영인 내적에서 차례로 $\\zeta,\\xi$를 투영하고 $Q(T)J_Nv$를 $J_NA'v$로, $A'$를 $C$로 바꾼다. 실수부의 손실은 각각 $2d_N(\\zeta),2d_N(\\xi),\\gamma_{N+1},\\rho(b+1,k)$ 이하이다. 마지막 두 항의 합은 $\\rho(b+1,k+1)\\le\\mu_{b+1}/4$이다. 따라서 주장한 부등식이 성립한다. $b$를 고정하고 $k\\to\\infty$로 보내면 우변만 영으로 간다."
+    },
+    "exercise": {
+      "prompt": "$\\mu>0$가 고정되어 있다. 복소수 $c,e_1,e_2,e_3,e_4$가 $0=c+\\sum_{j=1}^4e_j$, $\\operatorname{Re}c\\ge\\mu/2$, $|e_1|\\le2a$, $|e_2|\\le2b$, $|e_3|+|e_4|\\le\\mu/4$를 만족한다. $a+b$의 하한을 구하라.",
+      "hint1": "등식의 실수부를 취하라.",
+      "hint2": "각 오차의 음의 실수부를 절댓값으로 제한하라.",
+      "answer": "$\\mu/2\\le2a+2b+\\mu/4$이므로 $a+b\\ge\\mu/8$이다. 따라서 같은 $\\mu$에서 두 오차가 동시에 영으로 갈 수 없다.",
+      "transfer": "고정된 $\\mu$ 대신 양의 수열 $\\mu_k=2^{-k}$를 쓰고 나머지 조건을 각 $k$에 적용한다. $a_k,b_k\\to0$인 예를 구성하라.",
+      "solution": "$c_k=\\mu_k/2$, $e_{1,k}=e_{3,k}=-\\mu_k/4$, $e_{2,k}=e_{4,k}=0$으로 둔다. $a_k=\\mu_k/8$, $b_k=0$이면 모든 조건을 만족하면서 둘 다 영으로 간다."
+    },
+    "sources": [
+      {
+        "name": "IspMinimal.Tower.limit_step",
+        "code": "theorem limit_step (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J) (T : H →L[ℂ] H)\n    (hT : 𝔗.IsLimit J T) (ξ ζ : H) (hξ : ‖ξ‖ = 1) (hζ : ‖ζ‖ = 1)\n    (horth : ∀ q : ℂ[X], ⟪ζ, aeval T q ξ⟫_ℂ = 0) (b : ℕ)\n    (hb1 : ‖ξ - proj (J b) ξ‖ ≤ 1 / 8) (hb2 : ‖ζ - proj (J b) ζ‖ ≤ 1 / 8) (k : ℕ) :\n    𝔗.μ (b + 1) / 4 ≤\n      2 * (‖ξ - proj (J (b + 1 + k)) ξ‖ + ‖ζ - proj (J (b + 1 + k)) ζ‖) := by\n                                         \n  have ha1 : ‖adj (J b) ξ‖ ≤ 1 := (norm_adj_le (J b) ξ).trans hξ.le\n  have hb1' : ‖adj (J b) ζ‖ ≤ 1 := (norm_adj_le (J b) ζ).trans hζ.le\n  have ha2 : 7 / 8 ≤ ‖adj (J b) ξ‖ := by\n    have := norm_sub_norm_le ξ (ξ - proj (J b) ξ)\n    rw [sub_sub_cancel, norm_proj_eq, hξ] at this\n    linarith\n  have hb2' : 7 / 8 ≤ ‖adj (J b) ζ‖ := by\n    have := norm_sub_norm_le ζ (ζ - proj (J b) ζ)\n    rw [sub_sub_cancel, norm_proj_eq, hζ] at this\n    linarith\n                                        \n  have hv1 : ‖adj (J (b + 1 + k)) ξ‖ ≤ 1 := (norm_adj_le _ ξ).trans hξ.le\n  have hw1 : ‖adj (J (b + 1 + k)) ζ‖ ≤ 1 := (norm_adj_le _ ζ).trans hζ.le\n                                                   \n  have hup : ∀ x : H, adj (J (b + 1 + k)) (proj (J b) x) =\n      𝔗.up (b + 1) k (𝔗.V b (adj (J b) x)) := by\n    intro x\n    rw [proj, ← hJ.comp b, 𝔗.adj_J_up J hJ (b + 1) k]\n  have hva : ‖adj (J (b + 1 + k)) ξ - 𝔗.up (b + 1) k (𝔗.V b (adj (J b) ξ))‖ ≤ 1 / 8 := by\n    rw [← hup, ← map_sub]\n    exact (norm_adj_le _ _).trans hb1\n  have hwb : ‖adj (J (b + 1 + k)) ζ - 𝔗.up (b + 1) k (𝔗.V b (adj (J b) ζ))‖ ≤ 1 / 8 := by\n    rw [← hup, ← map_sub]\n    exact (norm_adj_le _ _).trans hb2\n                                                      \n  obtain ⟨A, hA, hC⟩ := 𝔗.fibers b k _ _ ha1 ha2 hb1' hb2' _ _ hva hwb\n                                                \n  obtain ⟨A', hA', hAC⟩ := 𝔗.splitting (b + 1) k A hA\n                                             \n  obtain ⟨p, hp, hpL⟩ := (Lconst_spec (𝔗.T (b + 1 + k))).2 A' hA'\n  have hellq : ell (X ^ 2 * p) ≤ 2 * Lconst (𝔗.T (b + 1 + k)) := (ell_X2_mul_le p).trans (by linarith)\n                                                                                     \n  have hγ : 2 * (ell (X ^ 2 * p) * 𝔗.τ (b + 1 + k + 1)) ≤ 𝔗.gam (b + 1 + k + 1) := by\n    rw [gam_succ]\n    have h1 := mul_le_mul_of_nonneg_right hellq (𝔗.τ_pos (b + 1 + k + 1)).le\n    have h2 : 0 ≤ Lconst (𝔗.T (b + 1 + k)) * 𝔗.τ (b + 1 + k + 1) :=\n  ",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.Tower.no_invariant_subspace",
+        "code": "theorem no_invariant_subspace (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J) (T : H →L[ℂ] H)\n    (hT : 𝔗.IsLimit J T) (M : Submodule ℂ H) (hM : IsClosed (M : Set H))\n    (hinv : ∀ x ∈ M, T x ∈ M) : M = ⊥ ∨ M = ⊤ := by\n                                                                                                       \n  by_contra hcon\n  rw [not_or] at hcon\n  obtain ⟨hbot, htop⟩ := hcon\n  have : CompleteSpace M := hM.completeSpace_coe\n  have horth : Mᗮ ≠ ⊥ := fun h => htop (Submodule.orthogonal_eq_bot_iff.mp h)\n  obtain ⟨ξ, hξM, hξ⟩ := exists_unit M hbot\n  obtain ⟨ζ, hζM, hζ⟩ := exists_unit Mᗮ horth\n                                                \n  have hq : ∀ q : ℂ[X], ⟪ζ, aeval T q ξ⟫_ℂ = 0 := fun q =>\n    Submodule.inner_left_of_mem_orthogonal (aeval_mem T M hinv q ξ hξM) hζM\n                                                                   \n  have h1 := 𝔗.proj_tendsto J hJ ξ\n  have h2 := 𝔗.proj_tendsto J hJ ζ\n  obtain ⟨b, hb⟩ := ((h1.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1 / 8))).and\n    (h2.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1 / 8)))).exists\n                                                   \n  have hμ := 𝔗.μ_pos (b + 1)\n  have hshift : Tendsto (fun k : ℕ => b + 1 + k) atTop atTop :=\n    Filter.tendsto_atTop_atTop.mpr fun n => ⟨n, fun k hk => by omega⟩\n  have h3 : Tendsto (fun k => 2 * (‖ξ - proj (J (b + 1 + k)) ξ‖ + ‖ζ - proj (J (b + 1 + k)) ζ‖))\n      atTop (𝓝 0) := by\n    have := ((h1.comp hshift).add (h2.comp hshift)).const_mul 2\n    simpa [Function.comp_def] using this\n  have h4 := ge_of_tendsto' h3 fun k => 𝔗.limit_step J hJ T hT ξ ζ hξ hζ hq b hb.1.le hb.2.le k\n  linarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.fibers",
+        "code": "theorem fibers (b k : ℕ) (a0 b0 : 𝔗.K b) (ha1 : ‖a0‖ ≤ 1) (ha2 : 7 / 8 ≤ ‖a0‖)\n    (hb1 : ‖b0‖ ≤ 1) (hb2 : 7 / 8 ≤ ‖b0‖) (v w : 𝔗.K (b + 1 + k))\n    (hv : ‖v - 𝔗.up (b + 1) k (𝔗.V b a0)‖ ≤ 1 / 8) (hw : ‖w - 𝔗.up (b + 1) k (𝔗.V b b0)‖ ≤ 1 / 8) :\n    ∃ A : (Fin k → Bool) → (𝔗.K (b + 1) →L[ℂ] 𝔗.K (b + 1)),\n      (∀ s, A s ∈ I1 (𝔗.T (b + 1))) ∧ 𝔗.μ (b + 1) / 2 ≤ (⟪w, 𝔗.Cop (b + 1) k A v⟫_ℂ).re := by\n  classical\n  set a := 𝔗.V b a0 with ha_def\n  set bb := 𝔗.V b b0 with hb_def\n  set μ := 𝔗.μ (b + 1) with hμ_def\n  have hμ : 0 < μ := 𝔗.μ_pos _\n  have hna : ‖a‖ = ‖a0‖ := (𝔗.V b).norm_map a0\n  have hnb : ‖bb‖ = ‖b0‖ := (𝔗.V b).norm_map b0\n                          \n  let good : (Fin k → Bool) → Prop := fun s =>\n    ‖𝔗.Vs (b + 1) k s v - a‖ < 1 / 4 ∧ ‖𝔗.Vs (b + 1) k s w - bb‖ < 1 / 4\n                                                              \n  have hgood : ∀ s, good s → ∃ As ∈ I1 (𝔗.T (b + 1)),\n      μ ≤ (⟪𝔗.Vs (b + 1) k s w, As (𝔗.Vs (b + 1) k s v)⟫_ℂ).re := by\n    rintro s ⟨h1, h2⟩\n    refine 𝔗.reach b _ _ ?_ ?_ ?_ ?_\n    ·                     \n      have := norm_le_norm_add_norm_sub' (𝔗.Vs (b + 1) k s v) a\n      linarith\n    · have := norm_le_norm_add_norm_sub' (𝔗.Vs (b + 1) k s w) bb\n      linarith\n    ·                                                               \n      have e1 : 𝔗.Vm b (𝔗.Vs (b + 1) k s v) = a0 + 𝔗.Vm b (𝔗.Vs (b + 1) k s v - a) := by\n        rw [map_sub, ha_def, 𝔗.Vm_V]; abel\n      have e2 := 𝔗.norm_Vm_le b (𝔗.Vs (b + 1) k s v - a)\n      have e3 := norm_sub_norm_le a0 (-(𝔗.Vm b (𝔗.Vs (b + 1) k s v - a)))\n      rw [sub_neg_eq_add, ← e1, norm_neg] at e3\n      nlinarith [sqrt2_lt, Real.sqrt_nonneg 2]\n    · have e1 : 𝔗.Vp b (𝔗.Vs (b + 1) k s w) = b0 + 𝔗.Vp b (𝔗.Vs (b + 1) k s w - bb) := by\n        rw [map_sub, hb_def, 𝔗.Vp_V]; abel\n      have e2 := 𝔗.norm_Vp_le b (𝔗.Vs (b + 1) k s w - bb)\n      have e3 := norm_sub_norm_le b0 (-(𝔗.Vp b (𝔗.Vs (b + 1) k s w - bb)))\n      rw [sub_neg_eq_add, ← e1, norm_neg] at e3\n      nlinarith [sqrt2_lt, Real.sqrt_nonneg 2]\n                             \n  let A : (Fin k → Bool) → (𝔗.K (b + 1) →L[ℂ] 𝔗.K (b + 1)) := fun s =>\n    if h : good s then Classical.choose (hgood s h) else 0\n  have hA : ∀ s, A s ∈ I1 (𝔗.T (b + 1)) := by\n    intro s\n    by_cases h : good s\n    · simp only [A, h, ↓reduceDIte]; exact (Classical.choose_spec (hgood s h)).1\n    · simp only [A, h, ↓redu",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.Tower.splitting",
+        "code": "theorem splitting (b k : ℕ) (A : (Fin k → Bool) → (𝔗.K b →L[ℂ] 𝔗.K b))\n    (hA : ∀ s, A s ∈ I1 (𝔗.T b)) :\n    ∃ A' ∈ I1 (𝔗.T (b + k)), ‖A' - 𝔗.Cop b k A‖ ≤ 𝔗.rho b k := by\n  induction k with\n  | zero =>\n                              \n    exact ⟨A Fin.elim0, hA _, by simp [Cop, rho_zero]⟩\n  | succ k ih =>\n                                                                                       \n    obtain ⟨Ap, hAp, hp⟩ := ih (fun s => A (Fin.cons true s)) (fun s => hA _)\n    obtain ⟨Am, hAm, hm⟩ := ih (fun s => A (Fin.cons false s)) (fun s => hA _)\n                        \n    obtain ⟨G, hG, hG'⟩ := 𝔗.split_op (b + k) Ap Am hAp hAm\n    refine ⟨G, hG, ?_⟩\n                                                         \n    have h1 : ‖𝔗.sep (b + k) Ap Am - 𝔗.Cop b (k + 1) A‖ ≤ 𝔗.rho b k := by\n      simp only [Cop]\n      rw [sep_sub]\n      exact 𝔗.norm_sep_le _ _ _ hp hm\n    rw [rho_succ]\n    calc ‖G - 𝔗.Cop b (k + 1) A‖\n        = ‖(G - 𝔗.sep (b + k) Ap Am) + (𝔗.sep (b + k) Ap Am - 𝔗.Cop b (k + 1) A)‖ := by\n          congr 1; abel\n      _ ≤ ‖G - 𝔗.sep (b + k) Ap Am‖ + ‖𝔗.sep (b + k) Ap Am - 𝔗.Cop b (k + 1) A‖ := norm_add_le _ _\n      _ ≤ 𝔗.gam (b + k + 1) + 𝔗.rho b k := add_le_add hG' h1\n      _ = 𝔗.rho b k + 𝔗.gam (b + k + 1) := add_comm _ _",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Lconst_spec",
+        "code": "theorem Lconst_spec [FiniteDimensional ℂ E] (t : E →L[ℂ] E) : CoeffBound t (Lconst t) :=\n  Classical.choose_spec (exists_coeffBound t)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.ell_X2_mul_le",
+        "code": "theorem ell_X2_mul_le (p : ℂ[X]) : ell (X ^ 2 * p) ≤ 2 * (l1 p + ell p) := by\n  have hsupp : (X ^ 2 * p).support ⊆ p.support.map (addLeftEmbedding 2) := by\n    intro j hj\n    rw [Polynomial.mem_support_iff, Polynomial.coeff_X_pow_mul'] at hj\n    split_ifs at hj with h\n    · rw [Finset.mem_map]\n      exact ⟨j - 2, Polynomial.mem_support_iff.2 hj, by simp [addLeftEmbedding]; omega⟩\n    · exact absurd rfl hj\n  rw [ell_eq_wt, wt_eq_of_subset _ _ hsupp, Finset.sum_map, l1, ell, ← Finset.sum_add_distrib,\n    Finset.mul_sum]\n  refine Finset.sum_le_sum fun j _ => ?_\n  simp only [addLeftEmbedding_apply, Polynomial.coeff_X_pow_mul', le_add_iff_nonneg_right, zero_le,\n    ite_true, add_tsub_cancel_left]\n  have := norm_nonneg (p.coeff j)\n  push_cast\n  nlinarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.proj_tendsto",
+        "code": "theorem proj_tendsto (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J) (x : H) :\n    Tendsto (fun N => ‖x - proj (J N) x‖) atTop (𝓝 0) := by\n  rw [Metric.tendsto_atTop]\n  intro ε hε\n  obtain ⟨N, hN⟩ := hJ.dense x (ε / 2) (by linarith)\n  refine ⟨N, fun n hn => ?_⟩\n  obtain ⟨v, hv⟩ := hN n hn\n  rw [dist_zero_right, Real.norm_of_nonneg (norm_nonneg _)]\n  exact lt_of_le_of_lt ((norm_sub_proj_le (J n) x v).trans hv) (by linarith)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.aeval_mem",
+        "code": "private theorem aeval_mem (T : H →L[ℂ] H) (M : Submodule ℂ H) (hinv : ∀ x ∈ M, T x ∈ M)\n    (p : ℂ[X]) (x : H) (hx : x ∈ M) : aeval T p x ∈ M := by\n  have hpow : ∀ j : ℕ, (T ^ j) x ∈ M := by\n    intro j\n    induction j with\n    | zero => exact hx\n    | succ j ih =>\n      rw [pow_succ']\n      exact hinv _ ih\n  induction p using Polynomial.induction_on' with\n  | add p q hp hq =>\n    rw [map_add]\n    exact M.add_mem hp hq\n  | monomial j a =>\n    rw [aeval_monomial, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]\n    exact M.smul_mem a (hpow j)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsEmbed",
+        "code": "structure IsEmbed {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    {K : ℕ → Type} [∀ n, NormedAddCommGroup (K n)] [∀ n, InnerProductSpace ℂ (K n)]\n    (V : ∀ n, K n →ₗᵢ[ℂ] K (n + 1)) (J : ∀ n, K n →ₗᵢ[ℂ] H) : Prop where\n  comp : ∀ n (v : K n), J (n + 1) (V n v) = J n v\n  dense : ∀ (x : H) (δ : ℝ), 0 < δ → ∃ N, ∀ n, N ≤ n → ∃ v : K n, ‖x - J n v‖ ≤ δ",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.IsLimit",
+        "code": "structure IsLimit (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (T : H →L[ℂ] H) : Prop where\n  norm_le : ‖T‖ ≤ 1\n  aeval_inter : ∀ n (p : ℂ[X]) (v : 𝔗.K n),\n    ‖aeval T p (J n v) - J n (aeval (𝔗.T n) p v)‖ ≤ 2 * (ell p * 𝔗.τ (n + 1)) * ‖v‖\n  aeval_norm : ∀ n (p : ℂ[X]), ‖aeval T p‖ ≤ ‖aeval (𝔗.T n) p‖ + 2 * (ell p * 𝔗.τ (n + 1))",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.proj",
+        "code": "def proj (J : E →ₗᵢ[ℂ] H) (x : H) : H := J (adj J x)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.adj",
+        "code": "def adj (J : E →ₗᵢ[ℂ] H) : H →L[ℂ] E := ContinuousLinearMap.adjoint J.toContinuousLinearMap",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.norm_adj_le",
+        "code": "theorem norm_adj_le (J : E →ₗᵢ[ℂ] H) (x : H) : ‖adj J x‖ ≤ ‖x‖ := by\n  have h1 : ‖adj J‖ ≤ 1 := by\n    rw [adj, LinearIsometryEquiv.norm_map]\n    exact J.norm_toContinuousLinearMap_le\n  simpa using (adj J).le_of_opNorm_le h1 x",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.norm_proj_eq",
+        "code": "theorem norm_proj_eq (J : E →ₗᵢ[ℂ] H) (x : H) : ‖proj J x‖ = ‖adj J x‖ := J.norm_map _",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.up",
+        "code": "def up (b : ℕ) : ∀ k : ℕ, 𝔗.K b → 𝔗.K (b + k)\n  | 0 => id\n  | k + 1 => fun a => 𝔗.V (b + k) (up b k a)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.adj_J_up",
+        "code": "theorem adj_J_up (J : ∀ n, 𝔗.K n →ₗᵢ[ℂ] H) (hJ : IsEmbed 𝔗.V J) (n k : ℕ) (v : 𝔗.K n) :\n    adj (J (n + k)) (J n v) = 𝔗.up n k v := by\n  rw [← 𝔗.J_up J hJ n k v, adj_J]",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.ell",
+        "code": "def ell (p : ℂ[X]) : ℝ := ∑ j ∈ p.support, (j : ℝ) * ‖p.coeff j‖",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Lconst",
+        "code": "def Lconst [FiniteDimensional ℂ E] (t : E →L[ℂ] E) : ℝ := Classical.choose (exists_coeffBound t)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.gam",
+        "code": "def gam : ℕ → ℝ\n  | 0 => 0\n  | n + 1 => 24 * Lconst (𝔗.T n) * 𝔗.τ (n + 1)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.gam_succ",
+        "code": "theorem gam_succ (n : ℕ) : 𝔗.gam (n + 1) = 24 * Lconst (𝔗.T n) * 𝔗.τ (n + 1) := rfl",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.one_le_Lconst",
+        "code": "theorem one_le_Lconst [FiniteDimensional ℂ E] (t : E →L[ℂ] E) : 1 ≤ Lconst t := (Lconst_spec t).1",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.gam_le",
+        "code": "theorem gam_le (n : ℕ) : 𝔗.gam (n + 1) ≤ 1 / 8 := by\n  have h := 𝔗.γ_le n 0 (Nat.zero_le n)\n  rw [𝔗.μ_zero, mul_one, ← gam_succ] at h\n  exact h.trans ((pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega : 3 ≤ n + 3)).trans\n    (by norm_num))",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.Cop",
+        "code": "def Cop (b : ℕ) : ∀ k : ℕ, ((Fin k → Bool) → (𝔗.K b →L[ℂ] 𝔗.K b)) → (𝔗.K (b + k) →L[ℂ] 𝔗.K (b + k))\n  | 0, A => A Fin.elim0\n  | k + 1, A => 𝔗.sep (b + k) (Cop b k fun s => A (Fin.cons true s))\n      (Cop b k fun s => A (Fin.cons false s))",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.gam_nonneg",
+        "code": "theorem gam_nonneg (m : ℕ) : 0 ≤ 𝔗.gam m := by\n  cases m with\n  | zero => exact le_rfl\n  | succ n =>\n    rw [gam_succ]\n    have := one_le_Lconst (𝔗.T n)\n    have := 𝔗.τ_pos (n + 1)\n    positivity",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.rho",
+        "code": "def rho (b k : ℕ) : ℝ := ∑ j ∈ Finset.range k, 𝔗.gam (b + 1 + j)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.sum_gam_le",
+        "code": "theorem sum_gam_le (n k : ℕ) :\n    ∑ j ∈ Finset.range k, 𝔗.gam (n + 1 + j) ≤ 𝔗.μ n * (1 / 4 - (1 / 2) ^ (k + 2)) := by\n  induction k with\n  | zero => norm_num\n  | succ k ih =>\n    rw [Finset.sum_range_succ]\n    have h := 𝔗.γ_le (n + k) n (by omega)\n    rw [← gam_succ, show n + k + 1 = n + 1 + k by ring] at h\n    have h2 : (1 / 2 : ℝ) ^ (n + k + 3) * 𝔗.μ n ≤ (1 / 2) ^ (k + 1 + 2) * 𝔗.μ n :=\n      mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega))\n        (𝔗.μ_pos n).le\n    have e2 : (1 / 2 : ℝ) ^ (k + 2) = 2 * (1 / 2) ^ (k + 1 + 2) := by ring\n    rw [e2] at ih\n    linarith",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.exists_unit",
+        "code": "private theorem exists_unit (M : Submodule ℂ H) (h : M ≠ ⊥) : ∃ x ∈ M, ‖x‖ = 1 := by\n  obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h\n  have hpos : 0 < ‖x‖ := norm_pos_iff.mpr hx0\n  refine ⟨((‖x‖⁻¹ : ℝ) : ℂ) • x, M.smul_mem _ hx, ?_⟩\n  rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (inv_pos.mpr hpos).le,\n    inv_mul_cancel₀ hpos.ne']",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.I1",
+        "code": "def I1 (t : K →L[ℂ] K) : Set (K →L[ℂ] K) := {A | A ∈ Alg2 t ∧ ‖A‖ ≤ 1}",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.Vs",
+        "code": "def Vs (b : ℕ) : ∀ k : ℕ, (Fin k → Bool) → (𝔗.K (b + k) →L[ℂ] 𝔗.K b)\n  | 0, _ => ContinuousLinearMap.id ℂ _\n  | k + 1, s => Vs b k (Fin.tail s) ∘L 𝔗.W (b + k) (s 0)",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.IsBlock.reach",
+        "code": "theorem IsBlock.reach {T : K →L[ℂ] K} {Q : ℕ} (h : IsBlock T Q) (k : ℕ) (hk : 2 * k + 1 ≤ Q)\n    (ξ v : K) (hξ : ∀ w : K, (T ^ k) w ≠ ξ) (hv : (T ^ k) v = 0) :\n    ∃ S ∈ Alg2 T, S ξ = v := by\n  obtain ⟨x0, hc, ha⟩ := h\n  obtain ⟨f, rfl⟩ := hc ξ\n  obtain ⟨p, rfl⟩ := hc v\n  have hf : f ≠ 0 := by\n    rintro rfl\n    exact hξ 0 (by simp)\n  obtain ⟨l, g, hg, rfl⟩ := WfDvdMonoid.max_power_factor hf (irreducible_X (R := ℂ))\n  have hl : l < k := by\n    by_contra hlk\n    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le (not_lt.1 hlk)\n    apply hξ (aeval T (X ^ m * g) x0)\n    rw [← block_pow_mul, pow_add, mul_assoc]\n  rw [← block_pow_mul, ha] at hv\n  obtain ⟨m, rfl⟩ : ∃ m, Q = k + (l + 2 + m) := ⟨Q - k - (l + 2), by omega⟩\n  rw [pow_add, mul_dvd_mul_iff_left (pow_ne_zero k X_ne_zero)] at hv\n  obtain ⟨p', rfl⟩ := hv\n  have hcop : IsCoprime ((X : ℂ[X]) ^ (k + (l + 2 + m))) g :=\n    ((irreducible_X (R := ℂ)).coprime_iff_not_dvd.2 hg).pow_left\n  obtain ⟨a, ",
+        "clipped": true
+      },
+      {
+        "name": "IspMinimal.Tower.norm_Vm_le",
+        "code": "theorem norm_Vm_le (n : ℕ) (u : 𝔗.K (n + 1)) : ‖𝔗.Vm n u‖ ≤ Real.sqrt 2 * ‖u‖ := by\n  have h := 𝔗.pyth n u\n  have h2 : ‖𝔗.Vm n u‖ ^ 2 ≤ (Real.sqrt 2 * ‖u‖) ^ 2 := by\n    rw [mul_pow, Real.sq_sqrt (by norm_num)]; nlinarith [sq_nonneg ‖𝔗.Vp n u‖]\n  exact (abs_le_of_sq_le_sq' h2 (by positivity)).2",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.zero_mem_I1",
+        "code": "theorem zero_mem_I1 (T : E →L[ℂ] E) : (0 : E →L[ℂ] E) ∈ I1 T :=\n  ⟨zero_mem_Alg2 T, by simp⟩",
+        "clipped": false
+      },
+      {
+        "name": "IspMinimal.Tower.rho_zero",
+        "code": "theorem rho_zero (b : ℕ) : 𝔗.rho b 0 = 0 := by simp [rho]",
+        "clipped": false
+      }
+    ],
+    "related": [
+      {
+        "name": "IspMinimal.IsEmbed.comp",
+        "parent": "IspMinimal.IsEmbed",
+        "file": "Minimal/Limit.lean",
+        "line": 59,
+        "text": "comp : ∀ n (v : K n), J (n + 1) (V n v) = J n v"
+      },
+      {
+        "name": "IspMinimal.IsEmbed.dense",
+        "parent": "IspMinimal.IsEmbed",
+        "file": "Minimal/Limit.lean",
+        "line": 60,
+        "text": "dense : ∀ (x : H) (δ : ℝ), 0 < δ → ∃ N, ∀ n, N ≤ n → ∃ v : K n, ‖x - J n v‖ ≤ δ"
+      },
+      {
+        "name": "IspMinimal.Tower.IsLimit.aeval_inter",
+        "parent": "IspMinimal.Tower.IsLimit",
+        "file": "Minimal/Limit.lean",
+        "line": 343,
+        "text": "aeval_inter : ∀ n (p : ℂ[X]) (v : 𝔗.K n),"
+      },
+      {
+        "name": "IspMinimal.Tower.IsLimit.aeval_norm",
+        "parent": "IspMinimal.Tower.IsLimit",
+        "file": "Minimal/Limit.lean",
+        "line": 345,
+        "text": "aeval_norm : ∀ n (p : ℂ[X]), ‖aeval T p‖ ≤ ‖aeval (𝔗.T n) p‖ + 2 * (ell p * 𝔗.τ (n + 1))"
+      }
+    ]
+  }
+]

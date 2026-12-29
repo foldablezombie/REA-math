@@ -1,0 +1,46 @@
+{
+  "target": "Solution.not_ISP",
+  "base": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces",
+  "steps": [
+    {
+      "id": "budget",
+      "anchor": "IspMinimal.Level.exists_next",
+      "consumer": "IspMinimal.levelSeq",
+      "quote": "set τ' : ℝ := min (a.τ / 2) ((1 / 2) ^ (n + 3) * a.μmin / (24 * Lconst a.T)) with hτ'",
+      "file": "Minimal/Construction.lean",
+      "line": 104
+    },
+    {
+      "id": "entry",
+      "anchor": "IspMinimal.lemma2",
+      "quote": "IsBlock S (q * (d + 1)) ∧",
+      "consumer": "IspMinimal.Level.exists_next",
+      "line": 49,
+      "file": "Minimal/Lemma2.lean"
+    },
+    {
+      "id": "mult",
+      "anchor": "IspMinimal.exists_multipliers",
+      "quote": "(X : ℂ[X]) ^ q ∣ (∏ t, (1 - C (u t) * X)) - 1",
+      "consumer": "IspMinimal.lemma2",
+      "line": 300,
+      "file": "Minimal/Lemma1.lean"
+    },
+    {
+      "id": "branches",
+      "anchor": "IspMinimal.Tower.splitting",
+      "quote": "∃ A' ∈ I1 (𝔗.T (b + k)), ‖A' - 𝔗.Cop b k A‖ ≤ 𝔗.rho b k",
+      "consumer": "IspMinimal.Tower.limit_step",
+      "line": 376,
+      "file": "Minimal/Tower.lean"
+    },
+    {
+      "id": "orth",
+      "anchor": "IspMinimal.Tower.limit_step",
+      "quote": "𝔗.μ (b + 1) / 4 ≤ 2 * (‖ξ - proj (J (b + 1 + k)) ξ‖ + ‖ζ - proj (J (b + 1 + k)) ζ‖)",
+      "consumer": "IspMinimal.Tower.no_invariant_subspace",
+      "line": 455,
+      "file": "Minimal/Limit.lean"
+    }
+  ]
+}

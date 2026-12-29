@@ -1,0 +1,482 @@
+{
+  "hypotheses": "4d01f9050568e035b79f8bad2d29d18a69b2b400969589d9aad58f196f2ce060",
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "endpoint_reach",
+      "points": 45,
+      "results": [
+        {
+          "label": "끝에서 멈추는 앞쪽 이동",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 45,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "허용한 두 다항식 중 하나가 직교성을 깨뜨린다",
+              "failures": 0
+            },
+            {
+              "label": "정규화한 행렬계수가 끝 좌표 곱의 절반 이상이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "끝에서 멈추는 뒤쪽 이동",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 18,
+          "failed": 27,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "허용한 두 다항식 중 하나가 직교성을 깨뜨린다",
+              "failures": 9,
+              "witness": {
+                "point": {
+                  "a": "-1/2",
+                  "b": "0",
+                  "d": "-1/2"
+                },
+                "lhs": "0",
+                "op": ">",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "정규화한 행렬계수가 끝 좌표 곱의 절반 이상이다",
+              "failures": 27,
+              "witness": {
+                "point": {
+                  "a": "-1/2",
+                  "b": "-1/2",
+                  "d": "-1/2"
+                },
+                "lhs": "1/8",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            }
+          ]
+        },
+        {
+          "label": "앞쪽 이동과 그 수반의 합",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 15,
+          "failed": 30,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "허용한 두 다항식 중 하나가 직교성을 깨뜨린다",
+              "failures": 6,
+              "witness": {
+                "point": {
+                  "a": "-1/2",
+                  "b": "1",
+                  "d": "0"
+                },
+                "lhs": "0",
+                "op": ">",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "정규화한 행렬계수가 끝 좌표 곱의 절반 이상이다",
+              "failures": 30,
+              "witness": {
+                "point": {
+                  "a": "-1/2",
+                  "b": "-1",
+                  "d": "-1/2"
+                },
+                "lhs": "7/16",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            }
+          ]
+        },
+        {
+          "label": "끝을 처음에 잇는 순환 이동",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 42,
+          "failed": 3,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "허용한 두 다항식 중 하나가 직교성을 깨뜨린다",
+              "failures": 0
+            },
+            {
+              "label": "정규화한 행렬계수가 끝 좌표 곱의 절반 이상이다",
+              "failures": 3,
+              "witness": {
+                "point": {
+                  "a": "-1/2",
+                  "b": "-1",
+                  "d": "1/2"
+                },
+                "lhs": "1/8",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "99716101f3e6faa2d934b1229d02794ebe43f5b029b54f0a7b6d703059ce1f19"
+    },
+    {
+      "id": "multiplier_product",
+      "points": 24,
+      "results": [
+        {
+          "label": "내부 승수를 모두 영으로 두기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 24,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 소거된다",
+              "failures": 24,
+              "witness": {
+                "point": {
+                  "n": "1",
+                  "r": "1/4"
+                },
+                "lhs": "-1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "전체 곱의 사차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "모든 내부 승수가 허용 반경 안에 있다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "대칭인 한 쌍씩 이차항만 보정하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 24,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항이 소거된다",
+              "failures": 24,
+              "witness": {
+                "point": {
+                  "n": "1",
+                  "r": "1/4"
+                },
+                "lhs": "-1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "모든 내부 승수가 허용 반경 안에 있다",
+              "failures": 7,
+              "witness": {
+                "point": {
+                  "n": "1",
+                  "r": "1/4"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/256"
+              }
+            }
+          ]
+        },
+        {
+          "label": "역수의 절단식을 그대로 균등 분배하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 1,
+          "failed": 23,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항이 소거된다",
+              "failures": 20,
+              "witness": {
+                "point": {
+                  "n": "2",
+                  "r": "1/4"
+                },
+                "lhs": "1/4",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "모든 내부 승수가 허용 반경 안에 있다",
+              "failures": 12,
+              "witness": {
+                "point": {
+                  "n": "1",
+                  "r": "1/4"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/256"
+              }
+            }
+          ]
+        },
+        {
+          "label": "분수 지수 이항급수를 사차항까지 절단하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 12,
+          "failed": 12,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "전체 곱의 이차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "전체 곱의 사차항이 소거된다",
+              "failures": 0
+            },
+            {
+              "label": "모든 내부 승수가 허용 반경 안에 있다",
+              "failures": 12,
+              "witness": {
+                "point": {
+                  "n": "1",
+                  "r": "1/4"
+                },
+                "lhs": "1",
+                "op": "<=",
+                "rhs": "1/256"
+              }
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [
+        "모든 조건을 매번 만족한 후보가 없습니다."
+      ],
+      "trace": "62266bf5355d844b782efc84b8b916159a49aff0b4d6339336c69d856cd8dc75"
+    },
+    {
+      "id": "limit_margin",
+      "points": 16,
+      "results": [
+        {
+          "label": "섭동 한도만 매번 절반으로 줄이기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 16,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 이전 뒤 양의 행렬계수 하한이 남는다",
+              "failures": 10,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "1/16",
+                "op": "<",
+                "rhs": "1/32"
+              }
+            },
+            {
+              "label": "여덟 번의 이전 뒤에도 양의 하한이 남는다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "1/2",
+                "op": "<",
+                "rhs": "1/32"
+              }
+            },
+            {
+              "label": "가중 오차의 기하급수가 수렴한다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "1",
+                "op": "<",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "모든 후속 오차를 합쳐도 도달 하한의 사분의 일 이내이다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "1/16",
+                "op": "<=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "계수 상수의 증가만 보상하기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 8,
+          "failed": 8,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 이전 뒤 양의 행렬계수 하한이 남는다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "1/16",
+                "op": "<",
+                "rhs": "1/32"
+              }
+            },
+            {
+              "label": "여덟 번의 이전 뒤에도 양의 하한이 남는다",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "255/2048",
+                "op": "<",
+                "rhs": "1/32"
+              }
+            },
+            {
+              "label": "가중 오차의 기하급수가 수렴한다",
+              "failures": 0
+            },
+            {
+              "label": "모든 후속 오차를 합쳐도 도달 하한의 사분의 일 이내이다",
+              "failures": 8,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "1/16",
+                "op": "<=",
+                "rhs": "1/128"
+              }
+            }
+          ]
+        },
+        {
+          "label": "첫 단계에서 도달 하한을 반영한 뒤 절반씩 줄이기",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 16,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 이전 뒤 양의 행렬계수 하한이 남는다",
+              "failures": 0
+            },
+            {
+              "label": "여덟 번의 이전 뒤에도 양의 하한이 남는다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "1/32",
+                "op": "<",
+                "rhs": "1/32"
+              }
+            },
+            {
+              "label": "가중 오차의 기하급수가 수렴한다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "1",
+                "op": "<",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "모든 후속 오차를 합쳐도 도달 하한의 사분의 일 이내이다",
+              "failures": 16,
+              "witness": {
+                "point": {
+                  "m": "1/16",
+                  "L": "1"
+                },
+                "lhs": "1/256",
+                "op": "<=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "매 단계에서 누적 최소 하한과 계수 상수를 함께 반영하기",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 16,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 이전 뒤 양의 행렬계수 하한이 남는다",
+              "failures": 0
+            },
+            {
+              "label": "여덟 번의 이전 뒤에도 양의 하한이 남는다",
+              "failures": 0
+            },
+            {
+              "label": "가중 오차의 기하급수가 수렴한다",
+              "failures": 0
+            },
+            {
+              "label": "모든 후속 오차를 합쳐도 도달 하한의 사분의 일 이내이다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "9146b09e8e90c795b198386282b38f7621f88443393a65cea0894364eedbc1e1"
+    }
+  ]
+}

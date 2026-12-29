@@ -1,0 +1,5 @@
+# REA-math provides every stage input on stdin.
+[[rule]]
+toolName = "*"
+decision = "deny"
+priority = 999

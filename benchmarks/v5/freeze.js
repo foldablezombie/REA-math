@@ -2,7 +2,7 @@
 // Run once with --create before opening the comparison text. With no flag this is read-only.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto');
-const cli='../../rea-lean4/scripts/';
+const cli='../../rea-math/scripts/';
 const {audit}=require(cli+'publish'),contest=require(cli+'contest'),sides=require(cli+'sides');
 const home=path.resolve(__dirname,'../..');
 process.chdir(home);

@@ -1,0 +1,332 @@
+{
+  "hypotheses": "7e497cfa845b266cfa398378be51efc21b405ba489fe1c7b40d9b7581c737789",
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "chain3",
+      "points": 27,
+      "results": [
+        {
+          "label": "독립 복사",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 27,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 노름이 허용 범위에 든다",
+              "failures": 0
+            },
+            {
+              "label": "첫 표준기저벡터의 궤도가 세 차원을 생성한다",
+              "failures": 27,
+              "witness": {
+                "point": {
+                  "t": "1/8",
+                  "a": "-1",
+                  "b": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "세제곱 연산자가 영이다",
+              "failures": 0
+            },
+            {
+              "label": "표본 벡터 사이의 이차 전달이 사라지지 않는다",
+              "failures": 27,
+              "witness": {
+                "point": {
+                  "t": "1/8",
+                  "a": "-1",
+                  "b": "-1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "순환 되먹임",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 27,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 노름이 허용 범위에 든다",
+              "failures": 0
+            },
+            {
+              "label": "첫 표준기저벡터의 궤도가 세 차원을 생성한다",
+              "failures": 0
+            },
+            {
+              "label": "세제곱 연산자가 영이다",
+              "failures": 27,
+              "witness": {
+                "point": {
+                  "t": "1/8",
+                  "a": "-1",
+                  "b": "-1"
+                },
+                "lhs": "1/512",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "표본 벡터 사이의 이차 전달이 사라지지 않는다",
+              "failures": 6,
+              "witness": {
+                "point": {
+                  "t": "1/8",
+                  "a": "-1",
+                  "b": "1"
+                },
+                "lhs": "0",
+                "op": "!=",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "끝에서 멈추는 이동",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 27,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "섭동 노름이 허용 범위에 든다",
+              "failures": 0
+            },
+            {
+              "label": "첫 표준기저벡터의 궤도가 세 차원을 생성한다",
+              "failures": 0
+            },
+            {
+              "label": "세제곱 연산자가 영이다",
+              "failures": 0
+            },
+            {
+              "label": "표본 벡터 사이의 이차 전달이 사라지지 않는다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "a11203677e8c91ac265d21fe8dd8178e550ed4df2e02b668ad94db59380d4b64"
+    },
+    {
+      "id": "sign_split",
+      "points": 25,
+      "results": [
+        {
+          "label": "제곱항으로 양 끝에 평균 배치",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 5,
+          "failed": 20,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 칸에서 요구한 작용을 구현한다",
+              "failures": 20,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "-1/2"
+                },
+                "lhs": "-3/4",
+                "op": "==",
+                "rhs": "-1"
+              }
+            },
+            {
+              "label": "마지막 칸에서 요구한 작용을 구현한다",
+              "failures": 20,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "-1/2"
+                },
+                "lhs": "-3/4",
+                "op": "==",
+                "rhs": "-1/2"
+              }
+            },
+            {
+              "label": "내부 슬롯에 작용이 남지 않는다",
+              "failures": 0
+            },
+            {
+              "label": "연산자 노름이 1 이하이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "전체 복사에 부호별 차이 추가",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 5,
+          "failed": 20,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 칸에서 요구한 작용을 구현한다",
+              "failures": 0
+            },
+            {
+              "label": "마지막 칸에서 요구한 작용을 구현한다",
+              "failures": 0
+            },
+            {
+              "label": "내부 슬롯에 작용이 남지 않는다",
+              "failures": 20,
+              "witness": {
+                "point": {
+                  "a": "-1",
+                  "b": "-1"
+                },
+                "lhs": "-1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "연산자 노름이 1 이하이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "제곱항과 혼합항으로 양 끝 분리",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 25,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 칸에서 요구한 작용을 구현한다",
+              "failures": 0
+            },
+            {
+              "label": "마지막 칸에서 요구한 작용을 구현한다",
+              "failures": 0
+            },
+            {
+              "label": "내부 슬롯에 작용이 남지 않는다",
+              "failures": 0
+            },
+            {
+              "label": "연산자 노름이 1 이하이다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "67dd53b932d632a553f706ca61546a917af9bc8e8ff3ddd44980e7e67d9b0ab0"
+    },
+    {
+      "id": "fiber_budget",
+      "points": 25,
+      "results": [
+        {
+          "label": "두 오차의 선형 손실 합산",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 1,
+          "failed": 24,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 가지의 하한이 실제 보장값을 넘지 않는다",
+              "failures": 0
+            },
+            {
+              "label": "나머지 가지의 하한이 실제 보장값을 넘지 않는다",
+              "failures": 0
+            },
+            {
+              "label": "평균 하한이 원래 도달 하한의 절반 이상이다",
+              "failures": 24,
+              "witness": {
+                "point": {
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "1/4",
+                "op": ">=",
+                "rhs": "1/2"
+              }
+            }
+          ]
+        },
+        {
+          "label": "두 제곱오차의 평균으로 손실 계산",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 17,
+          "failed": 8,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 가지의 하한이 실제 보장값을 넘지 않는다",
+              "failures": 8,
+              "witness": {
+                "point": {
+                  "a": "0",
+                  "b": "4"
+                },
+                "lhs": "1/2",
+                "op": "<=",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "나머지 가지의 하한이 실제 보장값을 넘지 않는다",
+              "failures": 0
+            },
+            {
+              "label": "평균 하한이 원래 도달 하한의 절반 이상이다",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "각 오차의 제곱 손실 합산",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 25,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "첫 가지의 하한이 실제 보장값을 넘지 않는다",
+              "failures": 0
+            },
+            {
+              "label": "나머지 가지의 하한이 실제 보장값을 넘지 않는다",
+              "failures": 0
+            },
+            {
+              "label": "평균 하한이 원래 도달 하한의 절반 이상이다",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "9bb3d63fc3d87f8a2481f06bf47b391af23d0f8842eae086d871cd738d5f0b80"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "rea-math",
+  "owner": {
+    "name": "foldablezombie"
+  },
+  "plugins": [
+    {
+      "name": "rea-math",
+      "source": "./",
+      "description": "Explain Lean 4 proofs by reconstructing strategies, testing alternatives and tracing the evidence for each step."
+    }
+  ],
+  "metadata": {
+    "description": "Explain Lean 4 proofs by reconstructing strategies, testing alternatives and tracing the evidence for each step."
+  }
+}

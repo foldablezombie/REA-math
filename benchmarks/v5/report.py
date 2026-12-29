@@ -10,10 +10,10 @@ runs=r['runs']
 review=data(here/'review.json')
 def reading(url):
     return url.replace('paper.html','reading.html') if url.startswith(('isp/','targeted/')) else url
-css=(here.parents[1]/'rea-lean4/scripts/equations.css').read_text()
+css=(here.parents[1]/'rea-math/scripts/equations.css').read_text()
 for work in ('isp','targeted'):
     original=(out/work/'paper.html').read_text()
-    (out/work/'reading.html').write_text(original.replace('</style>',css+'</style>',1).replace('REA · TAO PROOF','REA-lean4',1))
+    (out/work/'reading.html').write_text(original.replace('</style>',css+'</style>',1).replace('REA · TAO PROOF','REA-math',1))
 def link(url,label):return f'<a href="{e(reading(url))}">{e(label)}</a>'
 def nav(*items):
     return '<nav>'+''.join('<a class="'+('alternative' if i else '')+'" href="'+e(reading(url))+'">'+e(label)+'</a>' for i,(url,label) in enumerate(items))+'</nav>'
@@ -22,7 +22,7 @@ def table(head,rows,cls=''):
 sheets=[]
 def page(topic,title,body,compact=False):
     n=len(sheets)+1
-    sheets.append(f'<section id="page{n}" class="{"compact" if compact else ""}"><header><span>REA-lean4　 5.0</span><span>{topic}　/　{n:02}</span></header><h2>{title}</h2>'+body+'</section>')
+    sheets.append(f'<section id="page{n}" class="{"compact" if compact else ""}"><header><span>REA-math　 5.0</span><span>{topic}　/　{n:02}</span></header><h2>{title}</h2>'+body+'</section>')
 def rank(title,d):
     routes={x['id']:x['label'] for x in data(out/d/'directions.json')['routes']}
     a=runs[d]['strategy']
@@ -102,5 +102,5 @@ page('재현과 한계','확인한 내용과 남아 있는 간극',f"""
 {nav(('verification.json','검산 기록'),('freeze.json','고정한 파일'),('isp/experiments.html','자유 국소 계산'),('targeted/experiments.html','목표 국소 계산'),('../../benchmarks/v5/protocol.md','재현 절차'))}
 <footer><span>{link('https://arxiv.org/abs/2612.21477v2','Terence Tao · arXiv 2612.21477v2')}</span><span>{link('https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces','Anthropic · 6bb031d')}</span></footer>""",True)
 sheets[0]=sheets[0].replace('<h2>','<h1>').replace('</h2>','</h1>')
-html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>증명 방향은 어떻게 선택됐는가 · REA-lean4 5.0</title><style>'+(here/'report.css').read_text()+'</style><body><main>'+''.join(sheets)+'</main></body></html>'
+html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>증명 방향은 어떻게 선택됐는가 · REA-math 5.0</title><style>'+(here/'report.css').read_text()+'</style><body><main>'+''.join(sheets)+'</main></body></html>'
 (out/'index.html').write_text(html)

@@ -1,0 +1,167 @@
+{
+  "count": {
+    "files": 13,
+    "lines": 3713,
+    "line": 96,
+    "block": 200
+  },
+  "graph": "7af48729506367480398c21f33fe24e9a1dba5040e142ebb5eff251fe0f7df3e",
+  "trace": {
+    "script": "89557b635afdec65fadebd9ceb0b667f38cc3274b6564762532b2ed11f5eee3b",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reachable": 258,
+    "constants": 459
+  },
+  "verify": {
+    "version": 7,
+    "target": "Solution.not_ISP",
+    "units": 12,
+    "levels": 6,
+    "exercises": 13,
+    "lab": "basis",
+    "basis": "lean-constants",
+    "paths": 13,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "trials": 3,
+    "issues": 2,
+    "status": "REVIEW_REQUIRED",
+    "semanticCheck": "NOT_FORMALLY_VERIFIED",
+    "record": "78b7b1069d841dc01b1bf8163b9e24f01b8a4b7524ecb0f1a7395560ed954947"
+  },
+  "legacy": {
+    "version": 6,
+    "target": "Solution.not_ISP",
+    "units": 14,
+    "levels": 6,
+    "groups": 4,
+    "sources": 131,
+    "paths": 14,
+    "basis": "lean-constants",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "trials": 7,
+    "issues": 16,
+    "status": "REVIEW_REQUIRED",
+    "semanticCheck": "NOT_FORMALLY_VERIFIED",
+    "record": "5a70182493fb58755bd421e32c741ce90fe427320bebee99fcade0d5c2a9f6ae"
+  },
+  "lab": {
+    "dimensions": 7,
+    "models": 21
+  },
+  "independent": {
+    "endpoint_reach": 360,
+    "multiplier_product": 288,
+    "limit_margin": 256
+  },
+  "v6": {
+    "experiments": 7,
+    "candidates": 29,
+    "points": 10988,
+    "conditions": 42332,
+    "failedCandidates": 21,
+    "witnesses": 46,
+    "unresolved": [
+      "chain",
+      "separator"
+    ]
+  },
+  "v7": {
+    "experiments": 3,
+    "candidates": 12,
+    "points": 340,
+    "conditions": 904,
+    "failedCandidates": 10,
+    "witnesses": 21,
+    "unresolved": [
+      "multiplier_product"
+    ]
+  },
+  "initial": {
+    "source": {
+      "conflict": 1,
+      "supported": 11,
+      "uncertain": 1
+    },
+    "recovered": {
+      "partial": 3,
+      "yes": 10
+    },
+    "gaps": [
+      "q03",
+      "q04",
+      "q05",
+      "q11"
+    ]
+  },
+  "edition": {
+    "source": {
+      "supported": 13
+    },
+    "recovered": {
+      "yes": 13
+    },
+    "gaps": [
+      "q13"
+    ]
+  },
+  "previous": {
+    "source": {
+      "supported": 14
+    },
+    "recovered": {
+      "partial": 11,
+      "yes": 3
+    },
+    "gaps": []
+  },
+  "commonTest": {
+    "v6": {
+      "status": {
+        "partial": 2,
+        "supported": 6
+      },
+      "excludingQ6": {
+        "partial": 1,
+        "supported": 6
+      },
+      "sha256": "86b65265931f02aba35100746a5fa7dac1aed7e83493efbd4ac620a384ec3a80"
+    },
+    "v7": {
+      "status": {
+        "partial": 1,
+        "supported": 7
+      },
+      "excludingQ6": {
+        "supported": 7
+      },
+      "sha256": "fbe5bbd5d6c4659ec0d0689e1bed343e4ef134807a61aac020b2a852af1ba83f"
+    },
+    "tao": {
+      "status": {
+        "partial": 1,
+        "supported": 7
+      },
+      "excludingQ6": {
+        "supported": 7
+      },
+      "sha256": "e25b97799fbc4331ff6de69c019100f5b5217d552b2f4d1624fe45ab9017d1b2"
+    }
+  },
+  "checks": {
+    "witnesses": "1ed8524a9d75b1371806a5616155eefd9bf2ef78cdfba7d3a85994056b43034c",
+    "pdf": "122ed1646937e48ba2ccec959dd6115a0238fd9b2be8a520d76d79badef635e0",
+    "opening": "b544252b397edafe3c0f8e1f97b944155262a60e98650cf5fa34734f567ca54b"
+  }
+}

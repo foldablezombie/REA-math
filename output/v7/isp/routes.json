@@ -1,0 +1,1241 @@
+{
+  "Solution.not_ISP": [],
+  "Statement.ISP": [
+    "Solution.not_ISP"
+  ],
+  "IspMinimal.exists_no_invariant_subspace": [
+    "Solution.not_ISP"
+  ],
+  "IspMinimal.ℓ2_separable": [
+    "Solution.not_ISP"
+  ],
+  "Statement.L2": [
+    "Solution.not_ISP"
+  ],
+  "IspMinimal.ℓ2_not_finiteDimensional": [
+    "Solution.not_ISP"
+  ],
+  "IspMinimal.ℓ2": [
+    "IspMinimal.exists_no_invariant_subspace",
+    "IspMinimal.ℓ2_separable",
+    "IspMinimal.ℓ2_not_finiteDimensional"
+  ],
+  "IspMinimal.exists_embed": [
+    "IspMinimal.exists_no_invariant_subspace"
+  ],
+  "IspMinimal.Tower.exists_limit": [
+    "IspMinimal.exists_no_invariant_subspace"
+  ],
+  "IspMinimal.Tower.no_invariant_subspace": [
+    "IspMinimal.exists_no_invariant_subspace"
+  ],
+  "IspMinimal.tower": [
+    "IspMinimal.exists_no_invariant_subspace"
+  ],
+  "IspMinimal.IsEmbed": [
+    "IspMinimal.exists_embed",
+    "IspMinimal.Tower.exists_up'",
+    "IspMinimal.Tower.exists_limit_op",
+    "IspMinimal.Tower.isLimit_of_inter",
+    "IspMinimal.Tower.exists_limit",
+    "IspMinimal.Tower.J_up",
+    "IspMinimal.Tower.adj_J_up",
+    "IspMinimal.Tower.proj_tendsto",
+    "IspMinimal.Tower.limit_step",
+    "IspMinimal.Tower.no_invariant_subspace"
+  ],
+  "IspMinimal.embed_extend": [
+    "IspMinimal.exists_embed"
+  ],
+  "IspMinimal.embed_iso": [
+    "IspMinimal.exists_embed"
+  ],
+  "IspMinimal.embed_single": [
+    "IspMinimal.exists_embed"
+  ],
+  "IspMinimal.Tower.IsLimit": [
+    "IspMinimal.Tower.isLimit_of_inter",
+    "IspMinimal.Tower.exists_limit",
+    "IspMinimal.Tower.limit_step",
+    "IspMinimal.Tower.no_invariant_subspace"
+  ],
+  "IspMinimal.Tower.exists_limit_op": [
+    "IspMinimal.Tower.exists_limit"
+  ],
+  "IspMinimal.Tower.isLimit_of_inter": [
+    "IspMinimal.Tower.exists_limit"
+  ],
+  "IspMinimal.Tower.exists_unit": [
+    "IspMinimal.Tower.no_invariant_subspace"
+  ],
+  "IspMinimal.Tower.aeval_mem": [
+    "IspMinimal.Tower.no_invariant_subspace"
+  ],
+  "IspMinimal.Tower.proj_tendsto": [
+    "IspMinimal.Tower.no_invariant_subspace"
+  ],
+  "IspMinimal.proj": [
+    "IspMinimal.inner_sub_proj",
+    "IspMinimal.norm_sub_proj_le",
+    "IspMinimal.norm_proj_eq",
+    "IspMinimal.Tower.proj_tendsto",
+    "IspMinimal.Tower.limit_step",
+    "IspMinimal.Tower.no_invariant_subspace"
+  ],
+  "IspMinimal.Tower.limit_step": [
+    "IspMinimal.Tower.no_invariant_subspace"
+  ],
+  "IspMinimal.Tower": [
+    "IspMinimal.tower"
+  ],
+  "IspMinimal.levelSeq": [
+    "IspMinimal.linkSeq",
+    "IspMinimal.μmin_le_μ",
+    "IspMinimal.tower"
+  ],
+  "IspMinimal.linkSeq": [
+    "IspMinimal.μmin_le_μ",
+    "IspMinimal.tower"
+  ],
+  "IspMinimal.μmin_le_μ": [
+    "IspMinimal.tower"
+  ],
+  "IspMinimal.embed_e": [
+    "IspMinimal.embed_e_orthonormal",
+    "IspMinimal.embed_single",
+    "IspMinimal.embed_iso"
+  ],
+  "IspMinimal.embed_e_orthonormal": [
+    "IspMinimal.embed_iso"
+  ],
+  "IspMinimal.ell": [
+    "IspMinimal.CoeffBound",
+    "IspMinimal.ell_nonneg",
+    "IspMinimal.ell_eq_wt",
+    "IspMinimal.ell_sum_le",
+    "IspMinimal.ell_X2_mul_le",
+    "IspMinimal.norm_aeval_intertwine",
+    "IspMinimal.norm_aeval_sub_le",
+    "IspMinimal.norm_aeval_le_of_coeff",
+    "IspMinimal.norm_aeval_sub_le_of_coeff",
+    "IspMinimal.exists_coeffBound'",
+    "IspMinimal.split_one_sign",
+    "IspMinimal.Tower",
+    "IspMinimal.Link",
+    "IspMinimal.Level.exists_next",
+    "IspMinimal.Tower.aeval_chain",
+    "IspMinimal.Tower.IsLimit",
+    "IspMinimal.Tower.isLimit_of_inter",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.exists_compress": [
+    "IspMinimal.Tower.exists_limit_op"
+  ],
+  "IspMinimal.Tower.exists_up'": [
+    "IspMinimal.Tower.exists_limit_op"
+  ],
+  "IspMinimal.Tower.τ_tendsto": [
+    "IspMinimal.Tower.exists_limit_op"
+  ],
+  "IspMinimal.norm_aeval_intertwine": [
+    "IspMinimal.norm_aeval_sub_le",
+    "IspMinimal.Tower.isLimit_of_inter"
+  ],
+  "IspMinimal.Tower.norm_T_le_one": [
+    "IspMinimal.Tower.exists_compress",
+    "IspMinimal.Tower.isLimit_of_inter"
+  ],
+  "IspMinimal.ell_nonneg": [
+    "IspMinimal.norm_aeval_le_of_coeff",
+    "IspMinimal.exists_coeffBound'",
+    "IspMinimal.split_one_sign",
+    "IspMinimal.Level.exists_next",
+    "IspMinimal.Tower.aeval_chain",
+    "IspMinimal.Tower.isLimit_of_inter"
+  ],
+  "IspMinimal.Tower.aeval_chain": [
+    "IspMinimal.Tower.isLimit_of_inter"
+  ],
+  "IspMinimal.norm_sub_proj_le": [
+    "IspMinimal.Tower.proj_tendsto"
+  ],
+  "IspMinimal.adj": [
+    "IspMinimal.adj_J",
+    "IspMinimal.inner_adj",
+    "IspMinimal.norm_adj_le",
+    "IspMinimal.proj",
+    "IspMinimal.norm_sub_proj_le",
+    "IspMinimal.norm_proj_eq",
+    "IspMinimal.Tower.exists_compress",
+    "IspMinimal.Tower.adj_J_up",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.norm_adj_le": [
+    "IspMinimal.Tower.exists_compress",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.norm_proj_eq": [
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.up": [
+    "IspMinimal.Tower.up_succ",
+    "IspMinimal.Tower.Vs_up",
+    "IspMinimal.Tower.fibers",
+    "IspMinimal.Tower.J_up",
+    "IspMinimal.Tower.adj_J_up",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.adj_J_up": [
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.fibers": [
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.splitting": [
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Lconst_spec": [
+    "IspMinimal.one_le_Lconst",
+    "IspMinimal.lemma2",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Lconst": [
+    "IspMinimal.Lconst_spec",
+    "IspMinimal.one_le_Lconst",
+    "IspMinimal.lemma2",
+    "IspMinimal.Tower",
+    "IspMinimal.Tower.gam",
+    "IspMinimal.Tower.gam_succ",
+    "IspMinimal.Link",
+    "IspMinimal.Level.exists_next",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.ell_X2_mul_le": [
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.gam": [
+    "IspMinimal.Tower.gam_succ",
+    "IspMinimal.Tower.gam_nonneg",
+    "IspMinimal.Tower.gam_le",
+    "IspMinimal.Tower.sum_gam_le",
+    "IspMinimal.Tower.split_op",
+    "IspMinimal.Tower.rho",
+    "IspMinimal.Tower.rho_succ",
+    "IspMinimal.Tower.splitting",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.gam_succ": [
+    "IspMinimal.Tower.gam_nonneg",
+    "IspMinimal.Tower.gam_le",
+    "IspMinimal.Tower.sum_gam_le",
+    "IspMinimal.Tower.split_op",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.one_le_Lconst": [
+    "IspMinimal.Tower.gam_nonneg",
+    "IspMinimal.Level.exists_next",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.gam_le": [
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.Cop": [
+    "IspMinimal.Tower.inner_Cop",
+    "IspMinimal.Tower.splitting",
+    "IspMinimal.Tower.fibers",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.gam_nonneg": [
+    "IspMinimal.Tower.split_op",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.rho": [
+    "IspMinimal.Tower.rho_zero",
+    "IspMinimal.Tower.rho_succ",
+    "IspMinimal.Tower.splitting",
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.Tower.sum_gam_le": [
+    "IspMinimal.Tower.limit_step"
+  ],
+  "IspMinimal.IsBlock.reach": [
+    "IspMinimal.qual_reach",
+    "IspMinimal.Tower",
+    "IspMinimal.Tower.fibers",
+    "IspMinimal.Link"
+  ],
+  "IspMinimal.I1": [
+    "IspMinimal.CoeffBound",
+    "IspMinimal.zero_mem_I1",
+    "IspMinimal.rescale_phase",
+    "IspMinimal.reach_of_qual",
+    "IspMinimal.split",
+    "IspMinimal.lemma2",
+    "IspMinimal.Tower",
+    "IspMinimal.Tower.split_op",
+    "IspMinimal.Tower.splitting",
+    "IspMinimal.Tower.fibers",
+    "IspMinimal.Link"
+  ],
+  "IspMinimal.Level": [
+    "IspMinimal.baseLevel",
+    "IspMinimal.Link",
+    "IspMinimal.Level.exists_next",
+    "IspMinimal.levelSeq"
+  ],
+  "IspMinimal.baseLevel": [
+    "IspMinimal.levelSeq"
+  ],
+  "IspMinimal.Level.exists_next": [
+    "IspMinimal.levelSeq",
+    "IspMinimal.linkSeq"
+  ],
+  "IspMinimal.Link": [
+    "IspMinimal.Level.exists_next",
+    "IspMinimal.linkSeq"
+  ],
+  "IspMinimal.adj_J": [
+    "IspMinimal.Tower.exists_compress",
+    "IspMinimal.Tower.adj_J_up"
+  ],
+  "IspMinimal.Tower.τ_le_pow": [
+    "IspMinimal.Tower.τ_tendsto"
+  ],
+  "IspMinimal.aeval_eq_sum_supp": [
+    "IspMinimal.norm_aeval_le",
+    "IspMinimal.norm_aeval_intertwine"
+  ],
+  "IspMinimal.norm_pow_intertwine": [
+    "IspMinimal.norm_aeval_intertwine"
+  ],
+  "IspMinimal.inner_sub_proj": [
+    "IspMinimal.norm_sub_proj_le"
+  ],
+  "IspMinimal.Tower.J_up": [
+    "IspMinimal.Tower.adj_J_up"
+  ],
+  "IspMinimal.Tower.Vs": [
+    "IspMinimal.Tower.Vs_succ_apply",
+    "IspMinimal.Tower.Vs_cons_apply",
+    "IspMinimal.Tower.Vs_up",
+    "IspMinimal.Tower.sum_norm_sq_Vs_le",
+    "IspMinimal.Tower.inner_Cop",
+    "IspMinimal.Tower.fibers"
+  ],
+  "IspMinimal.Tower.norm_Vm_le": [
+    "IspMinimal.Tower.fibers"
+  ],
+  "IspMinimal.Tower.sqrt2_lt": [
+    "IspMinimal.Tower.fibers"
+  ],
+  "IspMinimal.Tower.norm_Vp_le": [
+    "IspMinimal.Tower.fibers"
+  ],
+  "IspMinimal.zero_mem_I1": [
+    "IspMinimal.Tower.fibers"
+  ],
+  "IspMinimal.Tower.Vs_up": [
+    "IspMinimal.Tower.fibers"
+  ],
+  "IspMinimal.Tower.sum_norm_sq_Vs_le": [
+    "IspMinimal.Tower.fibers"
+  ],
+  "IspMinimal.Tower.inner_Cop": [
+    "IspMinimal.Tower.fibers"
+  ],
+  "IspMinimal.Tower.rho_zero": [
+    "IspMinimal.Tower.splitting"
+  ],
+  "IspMinimal.Tower.split_op": [
+    "IspMinimal.Tower.splitting"
+  ],
+  "IspMinimal.Tower.sep": [
+    "IspMinimal.Tower.inner_sep",
+    "IspMinimal.Tower.sep_sub",
+    "IspMinimal.Tower.inner_sep_le",
+    "IspMinimal.Tower.norm_sep_le",
+    "IspMinimal.Tower.split_op",
+    "IspMinimal.Tower.Cop",
+    "IspMinimal.Tower.splitting"
+  ],
+  "IspMinimal.Tower.sep_sub": [
+    "IspMinimal.Tower.splitting"
+  ],
+  "IspMinimal.Tower.norm_sep_le": [
+    "IspMinimal.Tower.splitting"
+  ],
+  "IspMinimal.Tower.rho_succ": [
+    "IspMinimal.Tower.splitting"
+  ],
+  "IspMinimal.CoeffBound": [
+    "IspMinimal.exists_coeffBound",
+    "IspMinimal.Lconst_spec",
+    "IspMinimal.split"
+  ],
+  "IspMinimal.exists_coeffBound": [
+    "IspMinimal.Lconst",
+    "IspMinimal.Lconst_spec"
+  ],
+  "IspMinimal.l1": [
+    "IspMinimal.CoeffBound",
+    "IspMinimal.l1_nonneg",
+    "IspMinimal.l1_eq_wt",
+    "IspMinimal.l1_sum_le",
+    "IspMinimal.ell_X2_mul_le",
+    "IspMinimal.norm_aeval_le",
+    "IspMinimal.norm_aeval_le_of_coeff",
+    "IspMinimal.norm_aeval_sub_le_of_coeff",
+    "IspMinimal.exists_coeffBound'",
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.ell_eq_wt": [
+    "IspMinimal.ell_sum_le",
+    "IspMinimal.ell_X2_mul_le"
+  ],
+  "IspMinimal.wt_eq_of_subset": [
+    "IspMinimal.wt_add_le",
+    "IspMinimal.wt_smul",
+    "IspMinimal.ell_X2_mul_le"
+  ],
+  "IspMinimal.IsBlock": [
+    "IspMinimal.IsBlock.pow_eq_zero",
+    "IspMinimal.IsBlock.finrank_eq",
+    "IspMinimal.isBlock_of_cyclic",
+    "IspMinimal.IsBlock.reach",
+    "IspMinimal.exists_chain",
+    "IspMinimal.exists_S",
+    "IspMinimal.qual_reach",
+    "IspMinimal.lemma2",
+    "IspMinimal.Level"
+  ],
+  "IspMinimal.Alg2": [
+    "IspMinimal.I1",
+    "IspMinimal.zero_mem_Alg2",
+    "IspMinimal.add_mem_Alg2",
+    "IspMinimal.smul_mem_Alg2",
+    "IspMinimal.aeval_mul_mem_Alg2",
+    "IspMinimal.pow_mem_Alg2",
+    "IspMinimal.exists_coeffBound'",
+    "IspMinimal.IsBlock.reach",
+    "IspMinimal.qual_reach",
+    "IspMinimal.rescale_phase",
+    "IspMinimal.reach_of_qual",
+    "IspMinimal.Wop_mem",
+    "IspMinimal.split_one_sign",
+    "IspMinimal.lemma2"
+  ],
+  "IspMinimal.block_pow_mul": [
+    "IspMinimal.IsBlock.pow_eq_zero",
+    "IspMinimal.isBlock_of_cyclic",
+    "IspMinimal.IsBlock.reach"
+  ],
+  "IspMinimal.block_aeval_mul": [
+    "IspMinimal.block_pow_mul",
+    "IspMinimal.IsBlock.reach"
+  ],
+  "IspMinimal.isBlock_of_cyclic": [
+    "IspMinimal.exists_chain",
+    "IspMinimal.baseLevel"
+  ],
+  "IspMinimal.lemma2": [
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.lift": [
+    "IspMinimal.lift_apply",
+    "IspMinimal.lift_mul",
+    "IspMinimal.lift_one",
+    "IspMinimal.lift_zero",
+    "IspMinimal.lift_pow",
+    "IspMinimal.aeval_lift",
+    "IspMinimal.norm_lift_le",
+    "IspMinimal.lift_Vmap",
+    "IspMinimal.yOp_commute",
+    "IspMinimal.flagProd_apply_eq_zero",
+    "IspMinimal.yOp_pow_eq_zero",
+    "IspMinimal.span_lift_yOp",
+    "IspMinimal.exists_S",
+    "IspMinimal.Z_sq_add_smul_xZ",
+    "IspMinimal.x2E_eq",
+    "IspMinimal.norm_W_sub_le",
+    "IspMinimal.split_one_sign",
+    "IspMinimal.split",
+    "IspMinimal.lemma2",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.norm_lift_le": [
+    "IspMinimal.split_one_sign",
+    "IspMinimal.lemma2",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.Pw": [
+    "IspMinimal.prj",
+    "IspMinimal.mkPi",
+    "IspMinimal.sing",
+    "IspMinimal.coord",
+    "IspMinimal.lift",
+    "IspMinimal.shift",
+    "IspMinimal.Vminus",
+    "IspMinimal.Vplus",
+    "IspMinimal.Vmap",
+    "IspMinimal.sepOp",
+    "IspMinimal.coord_apply",
+    "IspMinimal.lift_apply",
+    "IspMinimal.shift_apply_zero",
+    "IspMinimal.shift_apply_succ",
+    "IspMinimal.Vminus_apply",
+    "IspMinimal.Vplus_apply",
+    "IspMinimal.norm_sq_Pw",
+    "IspMinimal.finrank_Pw",
+    "IspMinimal.inner_sing",
+    "IspMinimal.pyth_last_zero",
+    "IspMinimal.pyth_V",
+    "IspMinimal.inner_sepOp",
+    "IspMinimal.inner_sepOp_V",
+    "IspMinimal.yDiag",
+    "IspMinimal.yOp",
+    "IspMinimal.yOp_apply",
+    "IspMinimal.shift_eq_zero",
+    "IspMinimal.flagProd_apply_eq_zero",
+    "IspMinimal.yOp_pow_apply_zero'",
+    "IspMinimal.yOp_pow_apply_zero",
+    "IspMinimal.sum_sing",
+    "IspMinimal.span_lift_yOp",
+    "IspMinimal.exists_S",
+    "IspMinimal.qual_reach",
+    "IspMinimal.Zop",
+    "IspMinimal.x2E",
+    "IspMinimal.Wop",
+    "IspMinimal.Wop_mem",
+    "IspMinimal.norm_W_sub_le",
+    "IspMinimal.split_one_sign",
+    "IspMinimal.split",
+    "IspMinimal.lemma2",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.Vmap": [
+    "IspMinimal.Vmap_apply",
+    "IspMinimal.Vmap_apply_zero",
+    "IspMinimal.Vmap_apply_last",
+    "IspMinimal.Vmap_apply_ne",
+    "IspMinimal.norm_Vmap",
+    "IspMinimal.Vminus_Vmap",
+    "IspMinimal.Vplus_Vmap",
+    "IspMinimal.lift_Vmap",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.norm_Vmap": [
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.Vminus": [
+    "IspMinimal.Vminus_apply",
+    "IspMinimal.Vminus_Vmap",
+    "IspMinimal.pyth_V",
+    "IspMinimal.inner_sepOp_V",
+    "IspMinimal.lemma2",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.Vplus": [
+    "IspMinimal.Vplus_apply",
+    "IspMinimal.Vplus_Vmap",
+    "IspMinimal.pyth_V",
+    "IspMinimal.inner_sepOp_V",
+    "IspMinimal.lemma2",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.lift_Vmap": [
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.norm_aeval_sub_le": [
+    "IspMinimal.norm_aeval_sub_le_of_coeff",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.aeval_lift": [
+    "IspMinimal.split_one_sign",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.Vminus_Vmap": [
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.Vplus_Vmap": [
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.pyth_V": [
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.inner_sepOp_V": [
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.sepOp": [
+    "IspMinimal.norm_sepOp_le",
+    "IspMinimal.inner_sepOp",
+    "IspMinimal.inner_sepOp_V",
+    "IspMinimal.split",
+    "IspMinimal.lemma2",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.finrank_Pw": [
+    "IspMinimal.exists_S",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.IsBlock.finrank_eq": [
+    "IspMinimal.finrank_Pw",
+    "IspMinimal.exists_S",
+    "IspMinimal.Level.exists_next"
+  ],
+  "IspMinimal.split": [
+    "IspMinimal.lemma2",
+    "IspMinimal.Link"
+  ],
+  "IspMinimal.norm_pow_le_one": [
+    "IspMinimal.norm_aeval_le",
+    "IspMinimal.norm_pow_intertwine"
+  ],
+  "IspMinimal.inner_adj": [
+    "IspMinimal.inner_sub_proj"
+  ],
+  "IspMinimal.Tower.up_succ": [
+    "IspMinimal.Tower.Vs_up",
+    "IspMinimal.Tower.J_up"
+  ],
+  "IspMinimal.Tower.W": [
+    "IspMinimal.Tower.W_V",
+    "IspMinimal.Tower.Vs",
+    "IspMinimal.Tower.Vs_succ_apply",
+    "IspMinimal.Tower.Vs_cons_apply",
+    "IspMinimal.Tower.sum_norm_sq_Vs_le",
+    "IspMinimal.Tower.inner_Cop"
+  ],
+  "IspMinimal.zero_mem_Alg2": [
+    "IspMinimal.zero_mem_I1"
+  ],
+  "IspMinimal.Tower.Vs_succ_apply": [
+    "IspMinimal.Tower.Vs_cons_apply",
+    "IspMinimal.Tower.Vs_up"
+  ],
+  "IspMinimal.Tower.W_V": [
+    "IspMinimal.Tower.Vs_up"
+  ],
+  "IspMinimal.Tower.sum_cons": [
+    "IspMinimal.Tower.sum_norm_sq_Vs_le",
+    "IspMinimal.Tower.inner_Cop"
+  ],
+  "IspMinimal.Tower.Vs_cons_apply": [
+    "IspMinimal.Tower.sum_norm_sq_Vs_le",
+    "IspMinimal.Tower.inner_Cop"
+  ],
+  "IspMinimal.Tower.inner_sep": [
+    "IspMinimal.Tower.inner_sep_le",
+    "IspMinimal.Tower.split_op",
+    "IspMinimal.Tower.inner_Cop"
+  ],
+  "IspMinimal.Tower.opNorm_le_of_inner_le": [
+    "IspMinimal.Tower.norm_sep_le",
+    "IspMinimal.Tower.split_op"
+  ],
+  "IspMinimal.Tower.inner_sep_le": [
+    "IspMinimal.Tower.norm_sep_le"
+  ],
+  "IspMinimal.exists_coeffBound'": [
+    "IspMinimal.exists_coeffBound"
+  ],
+  "IspMinimal.wt": [
+    "IspMinimal.wt_eq_of_subset",
+    "IspMinimal.wt_add_le",
+    "IspMinimal.wt_smul",
+    "IspMinimal.wt_sum_le",
+    "IspMinimal.l1_eq_wt",
+    "IspMinimal.ell_eq_wt"
+  ],
+  "IspMinimal.span_pow_of_cyclic": [
+    "IspMinimal.IsBlock.finrank_eq",
+    "IspMinimal.isBlock_of_cyclic",
+    "IspMinimal.exists_S"
+  ],
+  "IspMinimal.block_aeval_eq_sum": [
+    "IspMinimal.span_pow_of_cyclic",
+    "IspMinimal.IsBlock.finrank_eq",
+    "IspMinimal.isBlock_of_cyclic"
+  ],
+  "IspMinimal.exists_multipliers": [
+    "IspMinimal.lemma2"
+  ],
+  "IspMinimal.exists_S": [
+    "IspMinimal.lemma2"
+  ],
+  "IspMinimal.step_eps": [
+    "IspMinimal.lemma2"
+  ],
+  "IspMinimal.qual_reach": [
+    "IspMinimal.lemma2"
+  ],
+  "IspMinimal.IsBlock.pow_eq_zero": [
+    "IspMinimal.IsBlock.finrank_eq",
+    "IspMinimal.exists_S",
+    "IspMinimal.lemma2"
+  ],
+  "IspMinimal.Vminus_apply": [
+    "IspMinimal.Vminus_Vmap",
+    "IspMinimal.pyth_V",
+    "IspMinimal.inner_sepOp_V",
+    "IspMinimal.lemma2"
+  ],
+  "IspMinimal.Vplus_apply": [
+    "IspMinimal.Vplus_Vmap",
+    "IspMinimal.pyth_V",
+    "IspMinimal.inner_sepOp_V",
+    "IspMinimal.lemma2"
+  ],
+  "IspMinimal.reach_of_qual": [
+    "IspMinimal.lemma2"
+  ],
+  "IspMinimal.coord": [
+    "IspMinimal.lift",
+    "IspMinimal.sepOp",
+    "IspMinimal.coord_apply",
+    "IspMinimal.coord_mul",
+    "IspMinimal.coord_add",
+    "IspMinimal.coord_sub",
+    "IspMinimal.coord_smul",
+    "IspMinimal.coord_congr",
+    "IspMinimal.norm_coord_le",
+    "IspMinimal.yDiag",
+    "IspMinimal.Zop",
+    "IspMinimal.x2E",
+    "IspMinimal.norm_y_sub_Z_le",
+    "IspMinimal.split_one_sign",
+    "IspMinimal.split"
+  ],
+  "IspMinimal.norm_coord_le": [
+    "IspMinimal.norm_lift_le",
+    "IspMinimal.norm_sepOp_le",
+    "IspMinimal.norm_Zop_le",
+    "IspMinimal.norm_x2E_le",
+    "IspMinimal.norm_yDiag_le",
+    "IspMinimal.norm_y_sub_Z_le"
+  ],
+  "IspMinimal.isq2": [
+    "IspMinimal.Vmap",
+    "IspMinimal.Vmap_apply",
+    "IspMinimal.norm_isq2_sq",
+    "IspMinimal.sq2_mul_isq2",
+    "IspMinimal.Vmap_apply_zero",
+    "IspMinimal.Vmap_apply_last"
+  ],
+  "IspMinimal.sing": [
+    "IspMinimal.Vmap",
+    "IspMinimal.sing_apply",
+    "IspMinimal.sing_apply_self",
+    "IspMinimal.sing_apply_ne",
+    "IspMinimal.Vmap_apply",
+    "IspMinimal.inner_sing",
+    "IspMinimal.yOp_sing_last",
+    "IspMinimal.yOp_pow_sing_last'",
+    "IspMinimal.yOp_pow_sing_last",
+    "IspMinimal.yOp_pow_sing_zero",
+    "IspMinimal.sum_sing",
+    "IspMinimal.span_lift_yOp",
+    "IspMinimal.exists_S",
+    "IspMinimal.qual_reach"
+  ],
+  "IspMinimal.norm_sq_Pw": [
+    "IspMinimal.norm_coord_le",
+    "IspMinimal.norm_shift_le",
+    "IspMinimal.norm_Vmap",
+    "IspMinimal.pyth_last_zero"
+  ],
+  "IspMinimal.zero_ne_last": [
+    "IspMinimal.Vmap_apply_zero",
+    "IspMinimal.Vmap_apply_last",
+    "IspMinimal.norm_Vmap",
+    "IspMinimal.pyth_last_zero",
+    "IspMinimal.inner_sepOp",
+    "IspMinimal.sigma_zero",
+    "IspMinimal.sigma_rel_minus",
+    "IspMinimal.split"
+  ],
+  "IspMinimal.Vmap_apply_zero": [
+    "IspMinimal.norm_Vmap",
+    "IspMinimal.Vminus_Vmap"
+  ],
+  "IspMinimal.Vmap_apply_last": [
+    "IspMinimal.norm_Vmap",
+    "IspMinimal.Vplus_Vmap"
+  ],
+  "IspMinimal.norm_isq2_sq": [
+    "IspMinimal.norm_Vmap"
+  ],
+  "IspMinimal.Vmap_apply_ne": [
+    "IspMinimal.norm_Vmap"
+  ],
+  "IspMinimal.sq2": [
+    "IspMinimal.Vminus",
+    "IspMinimal.Vplus",
+    "IspMinimal.Vminus_apply",
+    "IspMinimal.Vplus_apply",
+    "IspMinimal.norm_sq2",
+    "IspMinimal.norm_sq2_sq",
+    "IspMinimal.sq2_mul_isq2",
+    "IspMinimal.inner_sepOp_V"
+  ],
+  "IspMinimal.prj": [
+    "IspMinimal.coord",
+    "IspMinimal.shift",
+    "IspMinimal.Vminus",
+    "IspMinimal.Vplus",
+    "IspMinimal.sum_sing"
+  ],
+  "IspMinimal.lift_apply": [
+    "IspMinimal.lift_Vmap",
+    "IspMinimal.yOp_commute",
+    "IspMinimal.span_lift_yOp"
+  ],
+  "IspMinimal.Vmap_apply": [
+    "IspMinimal.Vmap_apply_zero",
+    "IspMinimal.Vmap_apply_last",
+    "IspMinimal.Vmap_apply_ne",
+    "IspMinimal.lift_Vmap"
+  ],
+  "IspMinimal.sing_apply": [
+    "IspMinimal.sing_apply_self",
+    "IspMinimal.sing_apply_ne",
+    "IspMinimal.lift_Vmap"
+  ],
+  "IspMinimal.lift_pow": [
+    "IspMinimal.aeval_lift",
+    "IspMinimal.yOp_pow_eq_zero",
+    "IspMinimal.span_lift_yOp",
+    "IspMinimal.exists_S"
+  ],
+  "IspMinimal.sq2_mul_isq2": [
+    "IspMinimal.Vminus_Vmap",
+    "IspMinimal.Vplus_Vmap"
+  ],
+  "IspMinimal.norm_sq2_sq": [
+    "IspMinimal.pyth_V"
+  ],
+  "IspMinimal.pyth_last_zero": [
+    "IspMinimal.pyth_V"
+  ],
+  "IspMinimal.inner_sepOp": [
+    "IspMinimal.inner_sepOp_V"
+  ],
+  "IspMinimal.yOp": [
+    "IspMinimal.yOp_apply",
+    "IspMinimal.yOp_commute",
+    "IspMinimal.flagProd_apply_eq_zero",
+    "IspMinimal.yOp_pow_eq_zero",
+    "IspMinimal.yOp_pow_apply_zero'",
+    "IspMinimal.yOp_pow_apply_zero",
+    "IspMinimal.yOp_sing_last",
+    "IspMinimal.yOp_pow_sing_last'",
+    "IspMinimal.yOp_pow_sing_last",
+    "IspMinimal.yOp_pow_sing_zero",
+    "IspMinimal.span_lift_yOp",
+    "IspMinimal.exists_S",
+    "IspMinimal.qual_reach",
+    "IspMinimal.norm_yOp_le_two",
+    "IspMinimal.norm_y_sub_Z_le",
+    "IspMinimal.norm_W_sub_le",
+    "IspMinimal.split_one_sign",
+    "IspMinimal.split"
+  ],
+  "IspMinimal.Wop": [
+    "IspMinimal.Wop_mem",
+    "IspMinimal.norm_W_sub_le",
+    "IspMinimal.split_one_sign",
+    "IspMinimal.split"
+  ],
+  "IspMinimal.split_one_sign": [
+    "IspMinimal.split"
+  ],
+  "IspMinimal.sigma_rel_plus": [
+    "IspMinimal.split"
+  ],
+  "IspMinimal.sigma_rel_minus": [
+    "IspMinimal.split"
+  ],
+  "IspMinimal.coord_add": [
+    "IspMinimal.Z_sq_add_smul_xZ",
+    "IspMinimal.split"
+  ],
+  "IspMinimal.coord_congr": [
+    "IspMinimal.Z_sq_add_smul_xZ",
+    "IspMinimal.norm_y_sub_Z_le",
+    "IspMinimal.split_one_sign",
+    "IspMinimal.split"
+  ],
+  "IspMinimal.norm_sepOp_le": [
+    "IspMinimal.split"
+  ],
+  "IspMinimal.smul_mem_Alg2": [
+    "IspMinimal.rescale_phase",
+    "IspMinimal.Wop_mem",
+    "IspMinimal.split"
+  ],
+  "IspMinimal.add_mem_Alg2": [
+    "IspMinimal.Wop_mem",
+    "IspMinimal.split"
+  ],
+  "IspMinimal.Tower.cs2": [
+    "IspMinimal.Tower.inner_sep_le"
+  ],
+  "IspMinimal.exists_bound_submodule": [
+    "IspMinimal.exists_coeffBound'"
+  ],
+  "IspMinimal.l1_nonneg": [
+    "IspMinimal.norm_aeval_sub_le_of_coeff",
+    "IspMinimal.exists_coeffBound'",
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.l1_sum_le": [
+    "IspMinimal.exists_coeffBound'"
+  ],
+  "IspMinimal.ell_sum_le": [
+    "IspMinimal.exists_coeffBound'"
+  ],
+  "IspMinimal.eq_prod_one_sub_inv_roots": [
+    "IspMinimal.exists_multipliers"
+  ],
+  "IspMinimal.gPoly": [
+    "IspMinimal.gPoly_dvd",
+    "IspMinimal.gPoly_eval",
+    "IspMinimal.gPoly_coeff_zero",
+    "IspMinimal.gPoly_inv_root_le",
+    "IspMinimal.exists_multipliers"
+  ],
+  "IspMinimal.gPoly_coeff_zero": [
+    "IspMinimal.gPoly_inv_root_le",
+    "IspMinimal.exists_multipliers"
+  ],
+  "IspMinimal.RootsGood": [
+    "IspMinimal.rootsGood_one",
+    "IspMinimal.rootsGood_mul",
+    "IspMinimal.rootsGood_pow",
+    "IspMinimal.rootsGood_multiset",
+    "IspMinimal.exists_multipliers"
+  ],
+  "IspMinimal.rootsGood_multiset": [
+    "IspMinimal.exists_multipliers"
+  ],
+  "IspMinimal.gPoly_inv_root_le": [
+    "IspMinimal.exists_multipliers"
+  ],
+  "IspMinimal.rootsGood_pow": [
+    "IspMinimal.exists_multipliers"
+  ],
+  "IspMinimal.gPoly_dvd": [
+    "IspMinimal.exists_multipliers"
+  ],
+  "IspMinimal.exists_chain": [
+    "IspMinimal.exists_S"
+  ],
+  "IspMinimal.yOp_commute": [
+    "IspMinimal.yOp_pow_eq_zero",
+    "IspMinimal.exists_S"
+  ],
+  "IspMinimal.lift_zero": [
+    "IspMinimal.yOp_pow_eq_zero",
+    "IspMinimal.exists_S"
+  ],
+  "IspMinimal.yOp_pow_eq_zero": [
+    "IspMinimal.exists_S"
+  ],
+  "IspMinimal.span_lift_yOp": [
+    "IspMinimal.exists_S"
+  ],
+  "IspMinimal.yOp_pow_apply_zero": [
+    "IspMinimal.qual_reach"
+  ],
+  "IspMinimal.yOp_pow_sing_last": [
+    "IspMinimal.qual_reach"
+  ],
+  "IspMinimal.inner_sing": [
+    "IspMinimal.qual_reach"
+  ],
+  "IspMinimal.rescale_phase": [
+    "IspMinimal.reach_of_qual"
+  ],
+  "IspMinimal.mkPi": [
+    "IspMinimal.sing",
+    "IspMinimal.coord",
+    "IspMinimal.shift",
+    "IspMinimal.mkPi_apply"
+  ],
+  "IspMinimal.le_of_sq_le": [
+    "IspMinimal.norm_coord_le",
+    "IspMinimal.norm_shift_le"
+  ],
+  "IspMinimal.coord_apply": [
+    "IspMinimal.norm_coord_le",
+    "IspMinimal.inner_sepOp"
+  ],
+  "IspMinimal.sing_apply_self": [
+    "IspMinimal.inner_sing",
+    "IspMinimal.Vmap_apply_zero",
+    "IspMinimal.Vmap_apply_last",
+    "IspMinimal.yOp_sing_last",
+    "IspMinimal.sum_sing"
+  ],
+  "IspMinimal.sing_apply_ne": [
+    "IspMinimal.inner_sing",
+    "IspMinimal.Vmap_apply_zero",
+    "IspMinimal.Vmap_apply_last",
+    "IspMinimal.Vmap_apply_ne",
+    "IspMinimal.yOp_sing_last",
+    "IspMinimal.yOp_pow_sing_zero",
+    "IspMinimal.sum_sing"
+  ],
+  "IspMinimal.mkPi_apply": [
+    "IspMinimal.sing_apply"
+  ],
+  "IspMinimal.lift_one": [
+    "IspMinimal.lift_pow"
+  ],
+  "IspMinimal.lift_mul": [
+    "IspMinimal.lift_pow"
+  ],
+  "IspMinimal.norm_sq2": [
+    "IspMinimal.norm_sq2_sq"
+  ],
+  "IspMinimal.yDiag": [
+    "IspMinimal.yOp",
+    "IspMinimal.norm_yDiag_le",
+    "IspMinimal.norm_y_sub_Z_le"
+  ],
+  "IspMinimal.shift": [
+    "IspMinimal.shift_apply_zero",
+    "IspMinimal.shift_apply_succ",
+    "IspMinimal.norm_shift_le",
+    "IspMinimal.yOp",
+    "IspMinimal.yOp_apply",
+    "IspMinimal.shift_eq_zero",
+    "IspMinimal.flagProd_apply_eq_zero",
+    "IspMinimal.yOp_sing_last",
+    "IspMinimal.norm_yOp_le_two",
+    "IspMinimal.norm_y_sub_Z_le"
+  ],
+  "IspMinimal.sigma": [
+    "IspMinimal.Zop",
+    "IspMinimal.sigma_last",
+    "IspMinimal.sigma_zero",
+    "IspMinimal.sigma_other",
+    "IspMinimal.norm_sigma_le_one",
+    "IspMinimal.sigma_rel_plus",
+    "IspMinimal.sigma_rel_minus",
+    "IspMinimal.Z_sq_add_smul_xZ",
+    "IspMinimal.norm_y_sub_Z_le",
+    "IspMinimal.x2E_eq",
+    "IspMinimal.norm_W_sub_le",
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.aeval_mul_mem_Alg2": [
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.Wop_mem": [
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.x2E": [
+    "IspMinimal.Z_sq_add_smul_xZ",
+    "IspMinimal.norm_x2E_le",
+    "IspMinimal.x2E_eq",
+    "IspMinimal.norm_W_sub_le",
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.coord_mul": [
+    "IspMinimal.Z_sq_add_smul_xZ",
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.norm_mul_sub_mul_le": [
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.norm_aeval_le_of_coeff": [
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.norm_aeval_sub_le_of_coeff": [
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.norm_W_sub_le": [
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.norm_x2E_le": [
+    "IspMinimal.split_one_sign"
+  ],
+  "IspMinimal.sigma_last": [
+    "IspMinimal.sigma_rel_plus",
+    "IspMinimal.sigma_rel_minus",
+    "IspMinimal.norm_y_sub_Z_le"
+  ],
+  "IspMinimal.sigma_zero": [
+    "IspMinimal.sigma_rel_plus",
+    "IspMinimal.sigma_rel_minus",
+    "IspMinimal.norm_y_sub_Z_le"
+  ],
+  "IspMinimal.sigma_other": [
+    "IspMinimal.sigma_rel_plus",
+    "IspMinimal.sigma_rel_minus",
+    "IspMinimal.norm_y_sub_Z_le"
+  ],
+  "IspMinimal.l1_eq_wt": [
+    "IspMinimal.l1_sum_le"
+  ],
+  "IspMinimal.wt_sum_le": [
+    "IspMinimal.l1_sum_le",
+    "IspMinimal.ell_sum_le"
+  ],
+  "IspMinimal.gPoly_eval": [
+    "IspMinimal.gPoly_coeff_zero",
+    "IspMinimal.gPoly_inv_root_le"
+  ],
+  "IspMinimal.one_le_of_root": [
+    "IspMinimal.gPoly_inv_root_le"
+  ],
+  "IspMinimal.norm_choose_le": [
+    "IspMinimal.gPoly_inv_root_le"
+  ],
+  "IspMinimal.rootsGood_one": [
+    "IspMinimal.rootsGood_pow"
+  ],
+  "IspMinimal.rootsGood_mul": [
+    "IspMinimal.rootsGood_pow"
+  ],
+  "IspMinimal.comp_neg_sq": [
+    "IspMinimal.gPoly_dvd"
+  ],
+  "IspMinimal.trunc_pow_mul": [
+    "IspMinimal.gPoly_dvd"
+  ],
+  "IspMinimal.yOp_apply": [
+    "IspMinimal.yOp_commute",
+    "IspMinimal.yOp_pow_apply_zero'",
+    "IspMinimal.yOp_sing_last",
+    "IspMinimal.yOp_pow_sing_zero"
+  ],
+  "IspMinimal.homogenise": [
+    "IspMinimal.yOp_pow_eq_zero"
+  ],
+  "IspMinimal.flagProd_apply_eq_zero": [
+    "IspMinimal.yOp_pow_eq_zero"
+  ],
+  "IspMinimal.yOp_pow_sing_zero": [
+    "IspMinimal.span_lift_yOp"
+  ],
+  "IspMinimal.sum_sing": [
+    "IspMinimal.span_lift_yOp"
+  ],
+  "IspMinimal.yOp_pow_apply_zero'": [
+    "IspMinimal.yOp_pow_apply_zero"
+  ],
+  "IspMinimal.yOp_pow_sing_last'": [
+    "IspMinimal.yOp_pow_sing_last"
+  ],
+  "IspMinimal.pow_mem_Alg2": [
+    "IspMinimal.Wop_mem"
+  ],
+  "IspMinimal.norm_mul_le_of_le": [
+    "IspMinimal.norm_W_sub_aux",
+    "IspMinimal.norm_mul_sub_mul_le",
+    "IspMinimal.norm_x2E_le"
+  ],
+  "IspMinimal.norm_aeval_le": [
+    "IspMinimal.norm_aeval_le_of_coeff"
+  ],
+  "IspMinimal.x2E_eq": [
+    "IspMinimal.norm_W_sub_le"
+  ],
+  "IspMinimal.norm_W_sub_aux": [
+    "IspMinimal.norm_W_sub_le"
+  ],
+  "IspMinimal.norm_yOp_le_two": [
+    "IspMinimal.norm_W_sub_le"
+  ],
+  "IspMinimal.norm_Zop_le": [
+    "IspMinimal.norm_W_sub_le"
+  ],
+  "IspMinimal.norm_y_sub_Z_le": [
+    "IspMinimal.norm_W_sub_le"
+  ],
+  "IspMinimal.wt_add_le": [
+    "IspMinimal.wt_sum_le"
+  ],
+  "IspMinimal.wt_smul": [
+    "IspMinimal.wt_sum_le"
+  ],
+  "IspMinimal.descPochhammer_smeval_eq_prod": [
+    "IspMinimal.norm_choose_le"
+  ],
+  "IspMinimal.prod_add_le_factorial": [
+    "IspMinimal.norm_choose_le"
+  ],
+  "IspMinimal.X_pow_dvd_sub_of_trunc_eq": [
+    "IspMinimal.trunc_pow_mul"
+  ],
+  "IspMinimal.binomialSeries_inv_pow": [
+    "IspMinimal.trunc_pow_mul"
+  ],
+  "IspMinimal.flagProd": [
+    "IspMinimal.flagProd_eq_homog",
+    "IspMinimal.homogenise",
+    "IspMinimal.flagProd_apply_eq_zero"
+  ],
+  "IspMinimal.flagProd_eq_homog": [
+    "IspMinimal.homogenise"
+  ],
+  "IspMinimal.homog": [
+    "IspMinimal.homog_step",
+    "IspMinimal.flagProd_eq_homog",
+    "IspMinimal.homogenise"
+  ],
+  "IspMinimal.shift_eq_zero": [
+    "IspMinimal.flagProd_apply_eq_zero"
+  ],
+  "IspMinimal.shift_apply_succ": [
+    "IspMinimal.norm_shift_le",
+    "IspMinimal.shift_eq_zero",
+    "IspMinimal.yOp_sing_last",
+    "IspMinimal.yOp_pow_sing_zero"
+  ],
+  "IspMinimal.shift_apply_zero": [
+    "IspMinimal.norm_shift_le",
+    "IspMinimal.yOp_pow_apply_zero'"
+  ],
+  "IspMinimal.yOp_sing_last": [
+    "IspMinimal.yOp_pow_sing_last'"
+  ],
+  "IspMinimal.Zop": [
+    "IspMinimal.Z_sq_add_smul_xZ",
+    "IspMinimal.norm_Zop_le",
+    "IspMinimal.norm_y_sub_Z_le",
+    "IspMinimal.x2E_eq"
+  ],
+  "IspMinimal.Z_sq_add_smul_xZ": [
+    "IspMinimal.x2E_eq"
+  ],
+  "IspMinimal.norm_smul_half": [
+    "IspMinimal.norm_W_sub_aux"
+  ],
+  "IspMinimal.norm_yDiag_le": [
+    "IspMinimal.norm_yOp_le_two"
+  ],
+  "IspMinimal.norm_shift_le": [
+    "IspMinimal.norm_yOp_le_two",
+    "IspMinimal.norm_y_sub_Z_le"
+  ],
+  "IspMinimal.norm_sigma_le_one": [
+    "IspMinimal.norm_Zop_le"
+  ],
+  "IspMinimal.coord_sub": [
+    "IspMinimal.norm_y_sub_Z_le"
+  ],
+  "IspMinimal.binomialSeries_pow": [
+    "IspMinimal.binomialSeries_inv_pow"
+  ],
+  "IspMinimal.homog_step": [
+    "IspMinimal.flagProd_eq_homog"
+  ],
+  "IspMinimal.roots_natDegree_le": [
+    "IspMinimal.flagProd_eq_homog"
+  ],
+  "IspMinimal.coord_smul": [
+    "IspMinimal.Z_sq_add_smul_xZ"
+  ]
+}

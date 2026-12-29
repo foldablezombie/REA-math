@@ -1,0 +1,204 @@
+{
+  "faults": {
+    "v5": {
+      "movedCitations": "accepted",
+      "paragraphOmitted": "accepted",
+      "reversedProse": "accepted",
+      "falseCount": "accepted"
+    },
+    "v6": {
+      "movedAnchor": "orth 계획과 anchor 불일치. 요구값 IspMinimal.Tower.aeval_mem",
+      "missingWhy": "필드 확인 orth.why",
+      "reversedQuote": "orbit 계획과 quote 불일치. 요구값 (hk : 2 * k + 1 ≤ Q) (ξ v : K) (hξ : ∀ w : K, (T ^ k) w ≠ ξ) (hv : (T ^ k) ",
+      "reversedProse": "핵심 관계식 방향 또는 등호 불일치 d<2q",
+      "falseCount": "orbit 표본 통계는 검산 기록에서만 삽입합니다.",
+      "falseUse": "orth 도입과 사용처가 연결되지 않습니다. IspMinimal.Tower.aeval_mem → IspMinimal.Tower.aeval_mem 선택지 [\n  \"IspMinimal",
+      "complexBeforeReview": "accepted",
+      "afterReview": "검토 대상 본문 변경"
+    }
+  },
+  "independent": {
+    "orbit_reach": 15552,
+    "multipliers": 80,
+    "chain": 3888,
+    "separator": 800,
+    "fibers": 972,
+    "polynomial_error": 19440,
+    "tail_budget": 1600
+  },
+  "inputs": {
+    "files": 13,
+    "lines": 3713,
+    "line": 96,
+    "block": 200
+  },
+  "sourceGraph": "7af48729506367480398c21f33fe24e9a1dba5040e142ebb5eff251fe0f7df3e",
+  "trace": {
+    "version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "modules": 13,
+    "reachable": 258,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "770b78f3073283d40cf19cbd0810a7743423e7a130e3046aa82a9447dd869ef0",
+    "previousEdgesMatch": true
+  },
+  "v5": {
+    "isp": {
+      "paper": "58a50008483f69abc050036de2478235e5ca681b0c80f942e8f7bf1410031ab9",
+      "sections": 16,
+      "anchors": 141,
+      "local": {
+        "experiments": 7,
+        "candidates": 28,
+        "points": 10800,
+        "conditions": 41508,
+        "failedCandidates": 20,
+        "witnesses": 33,
+        "unresolved": [
+          "FiberAverage"
+        ]
+      }
+    },
+    "targeted": {
+      "paper": "0dab062116939800aef064b2e3f17f340ef8b1fa23c86b26ce16041496408b4a",
+      "sections": 16,
+      "anchors": 155,
+      "local": {
+        "experiments": 7,
+        "candidates": 27,
+        "points": 9363,
+        "conditions": 36761,
+        "failedCandidates": 21,
+        "witnesses": 39,
+        "unresolved": [
+          "small_multipliers",
+          "fiber_threshold",
+          "limit_estimate"
+        ]
+      }
+    }
+  },
+  "v6": {
+    "version": 6,
+    "target": "Solution.not_ISP",
+    "units": 14,
+    "levels": 6,
+    "groups": 4,
+    "sources": 131,
+    "paths": 14,
+    "basis": "lean-constants",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "trials": 7,
+    "issues": 16,
+    "status": "REVIEW_REQUIRED",
+    "semanticCheck": "NOT_FORMALLY_VERIFIED",
+    "record": "5a70182493fb58755bd421e32c741ce90fe427320bebee99fcade0d5c2a9f6ae",
+    "local": {
+      "experiments": 7,
+      "candidates": 29,
+      "points": 10988,
+      "conditions": 42332,
+      "failedCandidates": 21,
+      "witnesses": 46,
+      "unresolved": [
+        "chain",
+        "separator"
+      ]
+    },
+    "anchorsOnPath": 131,
+    "controls": 4,
+    "reviews": [
+      [
+        "orth",
+        "supported",
+        "partial",
+        false
+      ],
+      [
+        "orbit",
+        "supported",
+        "partial",
+        true
+      ],
+      [
+        "roots",
+        "supported",
+        "partial",
+        true
+      ],
+      [
+        "chain",
+        "supported",
+        "partial",
+        false
+      ],
+      [
+        "uniform",
+        "supported",
+        "partial",
+        true
+      ],
+      [
+        "weights",
+        "supported",
+        "partial",
+        false
+      ],
+      [
+        "split",
+        "supported",
+        "partial",
+        false
+      ],
+      [
+        "budget",
+        "supported",
+        "partial",
+        false
+      ],
+      [
+        "limit",
+        "supported",
+        "partial",
+        false
+      ],
+      [
+        "global",
+        "supported",
+        "yes",
+        false
+      ],
+      [
+        "merge",
+        "supported",
+        "yes",
+        false
+      ],
+      [
+        "average",
+        "supported",
+        "partial",
+        false
+      ],
+      [
+        "residual",
+        "supported",
+        "partial",
+        false
+      ],
+      [
+        "conclusion",
+        "supported",
+        "yes",
+        false
+      ]
+    ]
+  }
+}

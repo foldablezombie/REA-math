@@ -1,0 +1,66 @@
+[
+  {
+    "id": "orth",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "orbit",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "orbit",
+    "reason": "유한 비교표의 972개 표본을 이루는 계수들의 범위와 각 보정 후보의 일반식이 모두 명시되지는 않는다. 따라서 표의 통과 횟수는 본문만으로 재현하기 어렵다."
+  },
+  {
+    "id": "roots",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "roots",
+    "reason": "유한 모형에서 이차방정식의 두 근이 허용 반지름 안에 있을 필요충분조건으로 제시한 두 부등식의 유도는 생략되어 있다. 일반 승수 정리는 별도의 근 추정으로 전개된다."
+  },
+  {
+    "id": "chain",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "uniform",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "uniform",
+    "reason": "일반 가정에서는 허용된 쌍의 집합 $C$가 공집합일 수도 있다. 유한 부분덮개의 최대 지수 $n_0$를 고르는 대목에서 빈 부분덮개인 경우를 따로 설명하지 않는다."
+  },
+  {
+    "id": "weights",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "split",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "budget",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "limit",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "average",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "id": "residual",
+    "reason": "동기 복원 partial"
+  },
+  {
+    "trial": "chain",
+    "reason": "같은 조건에서 통과와 실패 양상이 같은 후보들이 있습니다."
+  },
+  {
+    "trial": "separator",
+    "reason": "같은 조건에서 통과와 실패 양상이 같은 후보들이 있습니다."
+  }
+]

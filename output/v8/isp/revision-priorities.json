@@ -1,0 +1,181 @@
+[
+  {
+    "index": 2,
+    "id": "q03",
+    "unit": "chain",
+    "why": [
+      {
+        "tag": "quantifier",
+        "score": 5
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      },
+      {
+        "tag": "nonseparating pair",
+        "score": 3
+      }
+    ],
+    "priority": 9
+  },
+  {
+    "index": 5,
+    "id": "q06",
+    "unit": "budget",
+    "why": [
+      {
+        "tag": "scope",
+        "score": 5
+      },
+      {
+        "tag": "domain or order",
+        "score": 3
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "priority": 9
+  },
+  {
+    "index": 7,
+    "id": "q08",
+    "unit": "fibers",
+    "why": [
+      {
+        "tag": "quantifier",
+        "score": 5
+      },
+      {
+        "tag": "domain or order",
+        "score": 3
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "priority": 9
+  },
+  {
+    "index": 8,
+    "id": "q09",
+    "unit": "limit",
+    "why": [
+      {
+        "tag": "limit",
+        "score": 5
+      },
+      {
+        "tag": "domain or order",
+        "score": 3
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "priority": 9
+  },
+  {
+    "index": 9,
+    "id": "q10",
+    "unit": "orth",
+    "why": [
+      {
+        "tag": "limit",
+        "score": 5
+      },
+      {
+        "tag": "domain or order",
+        "score": 3
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "priority": 9
+  },
+  {
+    "index": 3,
+    "id": "q04",
+    "unit": "reach",
+    "why": [
+      {
+        "tag": "quantifier",
+        "score": 5
+      },
+      {
+        "tag": "domain or order",
+        "score": 3
+      }
+    ],
+    "priority": 8
+  },
+  {
+    "index": 4,
+    "id": "q05",
+    "unit": "split",
+    "why": [
+      {
+        "tag": "sign",
+        "score": 5
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "priority": 6
+  },
+  {
+    "index": 10,
+    "id": "q11",
+    "unit": "target",
+    "why": [
+      {
+        "tag": "domain or order",
+        "score": 3
+      },
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "priority": 4
+  },
+  {
+    "index": 0,
+    "id": "q01",
+    "unit": "entry",
+    "why": [
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "priority": 1
+  },
+  {
+    "index": 6,
+    "id": "q07",
+    "unit": "branches",
+    "why": [
+      {
+        "tag": "no scalar match",
+        "score": 1
+      }
+    ],
+    "priority": 1
+  },
+  {
+    "index": 1,
+    "id": "q02",
+    "unit": "mult",
+    "why": [],
+    "priority": 0
+  }
+]

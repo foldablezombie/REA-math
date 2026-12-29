@@ -1,0 +1,11 @@
+{
+  "provider": "codex-exec",
+  "attempt": 1,
+  "inputs": {
+    "prompt": "dc1d05148a20e6d2a0069d779adfbdb9f113abc39af047b406ccb01fe7dcbf3c",
+    "files": {
+      "problem.txt": "5ab753a87ede1bcc2de96830764a72619a4aca60438f0a40473d73997dfcf709"
+    }
+  },
+  "output": "45fe492e533f186d1156a3908de96f39da076d3b827ff79ea89d125b86007347"
+}

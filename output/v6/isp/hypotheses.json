@@ -1,0 +1,731 @@
+[
+  {
+    "id": "orbit_reach",
+    "question": "한 멱영 블록에서 입력 벡터의 첫 비영 계수를 맞추는 것만으로 목표 벡터에 도달할 수 있는가?",
+    "bridge": "목표 정리의 증명에서는 비자명한 닫힌 불변부분공간과 그 직교여공간에서 단위벡터를 하나씩 택하면 모든 다항식에 대한 내적이 0이 된다. 이를 배제하는 유한차원 단계에서는 블록의 도달성을 쓴다. 여기서는 X의 10제곱을 0으로 놓은 다항식 공간에서 T를 X의 곱셈으로 두고 단항식들을 정규직교기저로 삼는다. k는 4이고 입력은 X³에 a+bX+cX²을 곱한 벡터이며 목표는 X⁶에 1+uX+vX²+wX³을 곱한 벡터이다. a가 0이 아니므로 입력은 T의 네제곱의 상에 속하지 않고 목표는 그 핵에 속한다. 후보는 X³에 r+sX+tX²+zX³을 곱한 연산자이다. 역다항식의 계수를 차례로 구하는 방식은 원문의 서로소 다항식 항등식을 필요한 차수까지만 전개한 것이다. 이 계산은 단위공 안에서의 균일한 하한이나 무한차원 결론을 다루지 않는다.",
+    "refs": [
+      "Solution.not_ISP",
+      "IspMinimal.Tower.no_invariant_subspace",
+      "IspMinimal.Tower.aeval_mem",
+      "IspMinimal.IsBlock.reach",
+      "IspMinimal.qual_reach",
+      "IspMinimal.Alg2"
+    ],
+    "domain": {
+      "a": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "b": [
+        -1,
+        0,
+        1
+      ],
+      "c": [
+        -1,
+        0,
+        1
+      ],
+      "u": [
+        -1,
+        0,
+        1
+      ],
+      "v": [
+        -1,
+        0,
+        1
+      ],
+      "w": [
+        -1,
+        0,
+        1
+      ]
+    },
+    "candidates": [
+      {
+        "label": "세 칸 이동",
+        "values": {
+          "r": "1",
+          "s": "0",
+          "t": "0",
+          "z": "0"
+        }
+      },
+      {
+        "label": "첫 계수로 목표 전체를 정규화",
+        "values": {
+          "r": "1/a",
+          "s": "u/a",
+          "t": "v/a",
+          "z": "w/a"
+        }
+      },
+      {
+        "label": "상수항 이외의 부분을 한 번만 보정",
+        "values": {
+          "r": "1/a",
+          "s": "u/a-b/a**2",
+          "t": "v/a-(b*u+c)/a**2",
+          "z": "w/a-(b*v+c*u)/a**2"
+        }
+      },
+      {
+        "label": "차수별로 역다항식의 효과를 반영",
+        "values": {
+          "r": "1/a",
+          "s": "(u-b*r)/a",
+          "t": "(v-b*s-c*r)/a",
+          "z": "(w-b*t-c*s)/a"
+        }
+      }
+    ],
+    "metrics": {
+      "h6": "a*r",
+      "h7": "a*s+b*r",
+      "h8": "a*t+b*s+c*r",
+      "h9": "a*z+b*t+c*s",
+      "pairing": "h6+u*h7+v*h8+w*h9"
+    },
+    "tests": [
+      {
+        "label": "목표와의 내적이 0이 아니어야 한다",
+        "lhs": "pairing",
+        "op": "!=",
+        "rhs": "0"
+      },
+      {
+        "label": "목표의 첫 계수를 재현해야 한다",
+        "lhs": "h6",
+        "op": "==",
+        "rhs": "1"
+      },
+      {
+        "label": "그다음 두 계수의 오차가 없어야 한다",
+        "lhs": "(h7-u)**2+(h8-v)**2",
+        "op": "==",
+        "rhs": "0"
+      },
+      {
+        "label": "블록의 마지막 계수까지 재현해야 한다",
+        "lhs": "h9",
+        "op": "==",
+        "rhs": "w"
+      }
+    ]
+  },
+  {
+    "id": "multipliers",
+    "question": "양 끝의 인자가 만드는 저차항을 없애면서 내부 인자의 계수도 작게 유지하려면 보정 다항식을 어떻게 나누어야 하는가?",
+    "bridge": "원문의 승수 정리에서 q를 6으로 놓고 내부 승수의 크기 제한을 1/h로 둔다. 양 끝 승수는 각각 −1과 1이므로 두 인자의 곱은 1−X²이다. 내부 인자의 곱을 1+aaX²+bbX⁴의 m제곱으로 구성한다. 원문의 절단 이항급수에서는 절단 지표가 2이고 반복 횟수를 정하는 부등식은 2h⁴보다 큰 자연수를 요구한다. 여기서는 작은 근을 배제하는 원문의 충분조건과 별도로 이차방정식을 이용한 정확한 검사를 덧붙인다. 근의 역수의 제곱은 Y²+aaY+bb의 근이고, 음이 아닌 두 계수에 대해 두 근의 절댓값이 rad 이하일 조건은 bb가 rad² 이하이고 aa와 rad의 곱이 rad²+bb 이하인 것이다. bb가 0일 때 추가되는 영근은 제한에 영향을 주지 않는다. 길이 조건은 승수 0을 덧붙여 충족할 수 있어 계산에서 생략한다.",
+    "refs": [
+      "IspMinimal.exists_multipliers",
+      "IspMinimal.gPoly",
+      "IspMinimal.gPoly_dvd",
+      "IspMinimal.gPoly_inv_root_le",
+      "IspMinimal.eq_prod_one_sub_inv_roots",
+      "IspMinimal.homogenise",
+      "IspMinimal.yOp_pow_eq_zero"
+    ],
+    "domain": {
+      "h": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "candidates": [
+      {
+        "label": "이차항만 한 번 보정",
+        "values": {
+          "m": "1",
+          "aa": "1",
+          "bb": "0"
+        }
+      },
+      {
+        "label": "절단한 역다항식의 변수를 축소",
+        "values": {
+          "m": "1",
+          "aa": "1/h**2",
+          "bb": "1/h**4"
+        }
+      },
+      {
+        "label": "이차항의 크기에 맞춰 반복한 이항급수",
+        "values": {
+          "m": "h**2",
+          "aa": "1/m",
+          "bb": "(m+1)/(2*m**2)"
+        }
+      },
+      {
+        "label": "근의 크기 추정에 맞춰 반복한 이항급수",
+        "values": {
+          "m": "2*h**4+1",
+          "aa": "1/m",
+          "bb": "(m+1)/(2*m**2)"
+        }
+      }
+    ],
+    "metrics": {
+      "rad": "1/h**2",
+      "coef2": "m*aa-1",
+      "coef4": "m*bb+m*(m-1)*aa**2/2-m*aa"
+    },
+    "tests": [
+      {
+        "label": "전체 곱의 이차항이 사라져야 한다",
+        "lhs": "coef2",
+        "op": "==",
+        "rhs": "0"
+      },
+      {
+        "label": "전체 곱의 사차항도 사라져야 한다",
+        "lhs": "coef4",
+        "op": "==",
+        "rhs": "0"
+      },
+      {
+        "label": "두 근의 곱이 허용 반지름의 제곱 이하여야 한다",
+        "lhs": "bb",
+        "op": "<=",
+        "rhs": "rad**2"
+      },
+      {
+        "label": "음의 실근이 허용 구간을 벗어나지 않아야 한다",
+        "lhs": "aa*rad",
+        "op": "<=",
+        "rhs": "rad**2+bb"
+      }
+    ]
+  },
+  {
+    "id": "chain",
+    "question": "두 개의 짧은 멱영 사슬을 어떤 섭동으로 연결하면 한 개의 순환 블록과 지정된 제곱 연산자를 동시에 얻을 수 있는가?",
+    "bridge": "사슬 구성 보조정리에서 q와 D를 각각 2로 둔다. 순서대로 e, Le, Φe, LΦe인 기저에서 L은 첫째 벡터를 둘째로, 셋째를 넷째로 보내고 나머지를 0으로 보낸다. Φ는 첫째와 둘째를 각각 셋째와 넷째로 보낸다. 두 연산자는 가환하고 각각 제곱이 0이다. 후보 S는 좌표가 x, y, j, k인 벡터를 순서대로 eps·loop·k, x, eps·(head·x+join·y), j+eps·side·y인 벡터로 보낸다. eps는 0이 아니다. detK는 e부터 S의 세제곱을 적용한 벡터까지 세운 행렬의 행렬식이다. 이 모형은 사슬 구성 자체를 검사하며 이후의 도달성 정리에 필요한 더 큰 슬롯 수나 기저의 노름은 다루지 않는다.",
+    "refs": [
+      "IspMinimal.exists_chain",
+      "IspMinimal.exists_S",
+      "IspMinimal.span_lift_yOp",
+      "IspMinimal.isBlock_of_cyclic"
+    ],
+    "domain": {
+      "eps": [
+        -1,
+        "-1/3",
+        "1/4",
+        1
+      ],
+      "x": [
+        -1,
+        0,
+        1
+      ],
+      "y": [
+        -1,
+        0,
+        1
+      ],
+      "j": [
+        -1,
+        0,
+        1
+      ],
+      "k": [
+        -1,
+        0,
+        1
+      ]
+    },
+    "candidates": [
+      {
+        "label": "두 사슬에 같은 방향의 이동을 더하기",
+        "values": {
+          "head": "1",
+          "join": "0",
+          "side": "1",
+          "loop": "0"
+        }
+      },
+      {
+        "label": "사슬의 끝을 다음 사슬의 처음에 연결",
+        "values": {
+          "head": "0",
+          "join": "1",
+          "side": "0",
+          "loop": "0"
+        }
+      },
+      {
+        "label": "마지막 끝도 처음으로 되돌리는 순환 연결",
+        "values": {
+          "head": "0",
+          "join": "1",
+          "side": "0",
+          "loop": "1"
+        }
+      },
+      {
+        "label": "끝을 연결하고 두 이동을 반대 부호로 보정",
+        "values": {
+          "head": "1",
+          "join": "1",
+          "side": "-1",
+          "loop": "0"
+        }
+      }
+    ],
+    "metrics": {
+      "detK": "eps**2*join**2",
+      "q0": "eps*loop*(j+eps*side*y)",
+      "q1": "eps*loop*k",
+      "q2": "eps*(head*eps*loop*k+join*x)",
+      "q3": "eps*((head+side)*x+join*y)",
+      "f0": "eps*loop*(q2+eps*side*q1)",
+      "f1": "eps*loop*q3",
+      "f2": "eps*(head*eps*loop*q3+join*q0)",
+      "f3": "eps*((head+side)*q0+join*q1)"
+    },
+    "tests": [
+      {
+        "label": "한 벡터의 궤도가 네 차원을 생성해야 한다",
+        "lhs": "detK",
+        "op": "!=",
+        "rhs": "0"
+      },
+      {
+        "label": "네제곱을 적용하면 영벡터가 되어야 한다",
+        "lhs": "f0**2+f1**2+f2**2+f3**2",
+        "op": "==",
+        "rhs": "0"
+      },
+      {
+        "label": "제곱의 작용이 지정된 Φ의 eps배와 일치해야 한다",
+        "lhs": "q0**2+q1**2+(q2-eps*x)**2+(q3-eps*y)**2",
+        "op": "==",
+        "rhs": "0"
+      }
+    ]
+  },
+  {
+    "id": "separator",
+    "question": "양 끝 슬롯 중 하나만 선택하면서 내부 슬롯의 영향을 억제하는 이차식은 무엇인가?",
+    "bridge": "원문의 분할 추정에서 이전 연산자 T를 길이 3인 정규직교기저의 한 칸 이동으로 두고 세 슬롯에 복제한 연산자를 L로 둔다. Y의 대각 블록은 차례로 −T, mid·T, T이며 다음 슬롯으로의 이동 계수는 eta이다. mid는 eta·frac으로 정한다. S를 L로 놓으면 한 부호의 근사 오차를 추정하는 보조정리의 노름 가정들이 성립한다. 후보는 ca·L²+cb·LY+cc·Y²이고 sg가 1이면 마지막 슬롯, −1이면 첫 슬롯에서만 T²을 남겨야 한다. 각 슬롯에 T의 첫 기저벡터를 놓아 얻은 세 오차 벡터는 서로 직교하므로 그 제곱노름의 최댓값은 이 세 입력이 생성하는 부분공간에서의 노름 제곱이다. S의 거듭제곱과 Y의 관계를 요구하는 다항식 소속 증명은 이 모형에서 제외한다.",
+    "refs": [
+      "IspMinimal.sigma_rel_plus",
+      "IspMinimal.sigma_rel_minus",
+      "IspMinimal.Wop",
+      "IspMinimal.x2E_eq",
+      "IspMinimal.norm_W_sub_le",
+      "IspMinimal.split_one_sign"
+    ],
+    "domain": {
+      "sg": [
+        -1,
+        1
+      ],
+      "eta": [
+        0,
+        "1/64",
+        "1/16",
+        "1/4",
+        1
+      ],
+      "frac": [
+        -1,
+        "-1/2",
+        0,
+        "1/2",
+        1
+      ]
+    },
+    "candidates": [
+      {
+        "label": "부호를 붙인 혼합항",
+        "values": {
+          "ca": "0",
+          "cb": "sg",
+          "cc": "0"
+        }
+      },
+      {
+        "label": "대각 부호를 제곱하는 방식",
+        "values": {
+          "ca": "0",
+          "cb": "0",
+          "cc": "1"
+        }
+      },
+      {
+        "label": "양 끝에서 선형 보간",
+        "values": {
+          "ca": "1/2",
+          "cb": "sg/2",
+          "cc": "0"
+        }
+      },
+      {
+        "label": "제곱항과 부호를 붙인 혼합항의 평균",
+        "values": {
+          "ca": "0",
+          "cb": "sg/2",
+          "cc": "1/2"
+        }
+      }
+    ],
+    "metrics": {
+      "mid": "eta*frac",
+      "leftErr": "ca-cb+cc-(1-sg)/2",
+      "rightErr": "ca+cb+cc-(1+sg)/2",
+      "midErr": "ca+cb*mid+cc*mid**2",
+      "firstSq": "leftErr**2+eta**2*(cb+cc*(mid-1))**2+eta**4*cc**2",
+      "middleSq": "midErr**2+eta**2*(cb+cc*(mid+1))**2",
+      "lastSq": "rightErr**2"
+    },
+    "tests": [
+      {
+        "label": "첫 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+        "lhs": "leftErr",
+        "op": "==",
+        "rhs": "0"
+      },
+      {
+        "label": "마지막 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+        "lhs": "rightErr",
+        "op": "==",
+        "rhs": "0"
+      },
+      {
+        "label": "내부 대각과 이동이 모두 사라지면 가운데 슬롯을 소거해야 한다",
+        "lhs": "ca",
+        "op": "==",
+        "rhs": "0"
+      },
+      {
+        "label": "세 입력이 생성하는 부분공간에서 한 부호의 섭동 오차 한계를 지켜야 한다",
+        "lhs": "max(firstSq,max(middleSq,lastSq))",
+        "op": "<=",
+        "rhs": "(9*eta/2)**2"
+      }
+    ]
+  },
+  {
+    "id": "fibers",
+    "question": "두 벡터의 편차가 부호열마다 다를 때 어떤 손실 추정으로 도달성 하한의 절반을 평균에 남길 수 있는가?",
+    "bridge": "원문의 부호열별 추정에서는 기준 벡터들의 노름이 7/8 이상 1 이하이고 위층에서의 두 근사 오차가 각각 1/8 이하이다. 길이 4인 부호열 16개를 택해 한 곳의 두 편차를 dx와 dy로 두고 나머지 15곳에는 각각 ux와 uy를 둔다. 이 분포에서는 각 편차의 제곱합이 16배의 1/64 이하이다. 각 후보는 두 편차가 모두 cut보다 작을 때 도달성 하한을 쓰고 그 밖에서는 영연산자를 택하는 방식에 대한 손실식을 제안한다. 손실은 양의 도달성 하한을 단위로 측정한다. bad는 입력 격자의 간격이 1/16인 점을 이용해 예외적인 한 곳이 문턱에 걸리거나 넘는 경우를 표시한다. 나머지 15곳의 편차는 모든 후보의 문턱보다 작다. 이 모형은 제곱합 정보에서 평균 하한을 얻는 계산을 재구성하며 실제 연산자의 선택이나 콤팩트성은 다루지 않는다.",
+    "refs": [
+      "IspMinimal.Tower.fibers",
+      "IspMinimal.Tower.sum_norm_sq_Vs_le",
+      "IspMinimal.Tower.norm_Vm_le",
+      "IspMinimal.Tower.norm_Vp_le",
+      "IspMinimal.Tower.inner_Cop",
+      "IspMinimal.reach_of_qual"
+    ],
+    "domain": {
+      "dx": [
+        0,
+        "1/16",
+        "1/8",
+        "3/16",
+        "1/4",
+        "5/16",
+        "3/8",
+        "7/16",
+        "1/2"
+      ],
+      "dy": [
+        0,
+        "1/16",
+        "1/8",
+        "3/16",
+        "1/4",
+        "5/16",
+        "3/8",
+        "7/16",
+        "1/2"
+      ]
+    },
+    "candidates": [
+      {
+        "label": "두 편차의 합에 비례하는 손실",
+        "values": {
+          "cut": "1/4",
+          "linear": "4",
+          "square": "0",
+          "cross": "0"
+        }
+      },
+      {
+        "label": "두 편차의 곱에 비례하는 손실",
+        "values": {
+          "cut": "1/4",
+          "linear": "0",
+          "square": "0",
+          "cross": "16"
+        }
+      },
+      {
+        "label": "넓은 문턱에서 편차의 합을 제곱한 손실",
+        "values": {
+          "cut": "3/8",
+          "linear": "0",
+          "square": "64/9",
+          "cross": "128/9"
+        }
+      },
+      {
+        "label": "두 편차의 제곱합에 비례하는 손실",
+        "values": {
+          "cut": "1/4",
+          "linear": "0",
+          "square": "16",
+          "cross": "0"
+        }
+      }
+    ],
+    "metrics": {
+      "ux": "min(1/8,(1/2-dx)/3)",
+      "uy": "min(1/8,(1/2-dy)/3)",
+      "bad": "min(1,max(0,1+16*(max(dx,dy)-cut)))",
+      "loss": "linear*(dx+dy)+square*(dx**2+dy**2)+cross*dx*dy",
+      "otherLoss": "linear*(ux+uy)+square*(ux**2+uy**2)+cross*ux*uy",
+      "meanGain": "1-(loss+15*otherLoss)/16"
+    },
+    "tests": [
+      {
+        "label": "끝 좌표를 복원할 때 노름 하한 1/2을 보장할 여유가 있어야 한다",
+        "lhs": "2*cut**2",
+        "op": "<=",
+        "rhs": "(7/8-1/2)**2"
+      },
+      {
+        "label": "영연산자를 쓰는 곳에서는 양의 기여를 요구하지 않아야 한다",
+        "lhs": "loss",
+        "op": ">=",
+        "rhs": "bad"
+      },
+      {
+        "label": "모든 부호열을 평균한 기여가 하한의 절반 이상이어야 한다",
+        "lhs": "meanGain",
+        "op": ">=",
+        "rhs": "1/2"
+      }
+    ]
+  },
+  {
+    "id": "polynomial_error",
+    "question": "다항식 앞에 X²을 붙인 뒤에도 연산자의 교환 오차와 계수 예산을 함께 제어하려면 어떤 가중치를 써야 하는가?",
+    "bridge": "원문에서는 노름이 1 이하인 두 연산자 A와 B 및 연속선형사상 W에 대해 다항식의 각 계수 절댓값에 차수를 곱해 더한 양으로 교환 오차를 추정한다. 여기서는 5차원 정규직교기저의 한 칸 이동을 U로 두고 A를 U, B를 scale·U, W를 대각 성분이 순서대로 first, 1, 1, 1, last인 행렬로 정한다. 다항식은 X²에 pa+pbX+pcX²을 곱한 것이다. defect는 AW−WB의 정확한 노름이다. g00, g11, g01은 다항식의 교환 오차를 첫 두 기저벡터에 적용해 만든 그람 행렬의 성분이다. 두 대각 부등식과 행렬식 부등식은 이 두 벡터가 생성하는 부분공간 전체에서의 노름 검사를 준다. 마지막 검사는 원문에서 사용하는 계수 상한과의 양립성을 묻는다. 임의의 연산자에 대한 노름 추정은 이 유한 계산의 범위를 벗어난다.",
+    "refs": [
+      "IspMinimal.ell",
+      "IspMinimal.l1",
+      "IspMinimal.norm_pow_intertwine",
+      "IspMinimal.norm_aeval_intertwine",
+      "IspMinimal.ell_X2_mul_le",
+      "IspMinimal.Tower.isLimit_of_inter",
+      "IspMinimal.Tower.limit_step"
+    ],
+    "domain": {
+      "scale": [
+        0,
+        "1/2",
+        "7/8",
+        1
+      ],
+      "first": [
+        -1,
+        "1/2",
+        1
+      ],
+      "last": [
+        -1,
+        "1/2",
+        1
+      ],
+      "pa": [
+        -1,
+        0,
+        1
+      ],
+      "pb": [
+        -1,
+        0,
+        1
+      ],
+      "pc": [
+        -1,
+        0,
+        1
+      ]
+    },
+    "candidates": [
+      {
+        "label": "계수 절댓값의 합",
+        "values": {
+          "cost": "abs(pa)+abs(pb)+abs(pc)"
+        }
+      },
+      {
+        "label": "X²을 붙이기 전의 차수로 가중",
+        "values": {
+          "cost": "abs(pb)+2*abs(pc)"
+        }
+      },
+      {
+        "label": "차수별 기여의 최댓값",
+        "values": {
+          "cost": "max(2*abs(pa),max(3*abs(pb),4*abs(pc)))"
+        }
+      },
+      {
+        "label": "이동한 차수별 기여의 합",
+        "values": {
+          "cost": "2*abs(pa)+3*abs(pb)+4*abs(pc)"
+        }
+      },
+      {
+        "label": "모든 계수에 최고차수를 적용",
+        "values": {
+          "cost": "4*(abs(pa)+abs(pb)+abs(pc))"
+        }
+      }
+    ],
+    "metrics": {
+      "defect": "max(abs(first-scale),max(abs(1-scale),abs(1-scale*last)))",
+      "d2": "pa*(first-scale**2)",
+      "d3": "pb*(first-scale**3)",
+      "d4": "pc*(first-scale**4*last)",
+      "e3": "pa*(1-scale**2)",
+      "e4": "pb*(1-scale**3*last)",
+      "g00": "d2**2+d3**2+d4**2",
+      "g11": "e3**2+e4**2",
+      "g01": "d3*e3+d4*e4",
+      "boundSq": "(cost*defect)**2",
+      "budget": "abs(pa)+2*abs(pb)+3*abs(pc)"
+    },
+    "tests": [
+      {
+        "label": "첫 기저벡터의 교환 오차를 덮어야 한다",
+        "lhs": "g00",
+        "op": "<=",
+        "rhs": "boundSq"
+      },
+      {
+        "label": "둘째 기저벡터의 교환 오차를 덮어야 한다",
+        "lhs": "g11",
+        "op": "<=",
+        "rhs": "boundSq"
+      },
+      {
+        "label": "두 입력의 선형결합에서도 오차 한계를 지켜야 한다",
+        "lhs": "(boundSq-g00)*(boundSq-g11)",
+        "op": ">=",
+        "rhs": "g01**2"
+      },
+      {
+        "label": "원래 다항식의 계수 예산 두 배를 넘지 않아야 한다",
+        "lhs": "cost",
+        "op": "<=",
+        "rhs": "2*budget"
+      }
+    ]
+  },
+  {
+    "id": "tail_budget",
+    "question": "위층의 섭동 크기를 정할 때 어느 단계의 도달성 하한을 기억해야 마지막 극한 논증에 필요한 양의 여유가 남는가?",
+    "bridge": "원문의 단계 구성은 지금까지의 양의 도달성 하한 중 최솟값과 이전 섭동 크기를 함께 사용한다. 마지막 추정에서 기준 단계를 1로 고정하고 그다음 단계의 하한 μ₂를 단위로 삼아 단계 3에서 4로 넘어가는 계산을 재구성한다. μ₂가 단계 2까지의 최솟값이라고 가정한다. old는 이미 발생한 분할 오차 상한 γ₃을 μ₂로 나눈 값이고 ratio는 단계 4의 섭동을 곱할 계수 상수 L₃과 이전 상수 L₂의 비이다. recent는 μ₃을 μ₂로 나눈 값이다. 후보의 step은 24L₂τ₄를 μ₂로 나눈 값이고 nextErr는 γ₄를 μ₂로 나눈 값이다. 원문에서 부호열 평균의 하한은 μ₂의 절반이며 분할 오차와 다항식의 극한 이행 오차를 뺀 뒤 μ₂의 4분의 1을 확보한다. 이 계산은 허용되는 수치 부등식만을 검사한다. 각 입력이 실제 연산자열에서 실현된다는 가정이나 정사영 오차의 수렴 증명은 포함하지 않는다.",
+    "refs": [
+      "IspMinimal.Level.exists_next",
+      "IspMinimal.μmin_le_μ",
+      "IspMinimal.tower",
+      "IspMinimal.Tower.gam_succ",
+      "IspMinimal.Tower.sum_gam_le",
+      "IspMinimal.Tower.splitting",
+      "IspMinimal.Tower.limit_step",
+      "IspMinimal.Tower.no_invariant_subspace"
+    ],
+    "domain": {
+      "old": [
+        "1/1024",
+        "1/128",
+        "1/64",
+        "1/32"
+      ],
+      "ratio": [
+        "1/4",
+        1,
+        4,
+        16,
+        64
+      ],
+      "recent": [
+        "1/16",
+        "1/2",
+        1,
+        4,
+        32
+      ]
+    },
+    "candidates": [
+      {
+        "label": "이전 섭동 크기를 절반으로 축소",
+        "values": {
+          "step": "old/2"
+        }
+      },
+      {
+        "label": "과거 하한의 최솟값만으로 결정",
+        "values": {
+          "step": "min(1,recent)/(64*ratio)"
+        }
+      },
+      {
+        "label": "이전 섭동과 가장 최근의 하한을 함께 사용",
+        "values": {
+          "step": "min(old/2,recent/(64*ratio))"
+        }
+      },
+      {
+        "label": "이전 섭동과 누적된 하한의 최솟값을 함께 사용",
+        "values": {
+          "step": "min(old/2,min(1,recent)/(64*ratio))"
+        }
+      }
+    ],
+    "metrics": {
+      "nextErr": "ratio*step",
+      "remaining": "1/2-old-nextErr"
+    },
+    "tests": [
+      {
+        "label": "섭동 크기가 이전 단계의 절반 이하여야 한다",
+        "lhs": "step",
+        "op": "<=",
+        "rhs": "old/2"
+      },
+      {
+        "label": "새 오차가 가장 최근의 도달성 하한에 배정된 몫을 넘지 않아야 한다",
+        "lhs": "nextErr",
+        "op": "<=",
+        "rhs": "recent/64"
+      },
+      {
+        "label": "새 오차가 고정된 이전 하한에 배정된 몫도 넘지 않아야 한다",
+        "lhs": "nextErr",
+        "op": "<=",
+        "rhs": "1/64"
+      },
+      {
+        "label": "분할과 극한 이행의 오차를 빼고도 기준 하한의 4분의 1이 남아야 한다",
+        "lhs": "remaining",
+        "op": ">=",
+        "rhs": "1/4"
+      }
+    ]
+  }
+]

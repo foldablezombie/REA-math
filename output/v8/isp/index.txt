@@ -1,0 +1,335 @@
+Target Solution.not_ISP
+theorem not_ISP : ¬ ISP
+Candidate dependencies from source, not a Lean kernel trace. Read the actual .lean files. Shortest backward routes:
+Solution.not_ISP  [Solution.lean:22]
+Solution.not_ISP → Statement.ISP  [Statement.lean:27]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace  [Minimal/Main.lean:30]
+Solution.not_ISP → IspMinimal.ℓ2_separable  [Minimal/Main.lean:45]
+Solution.not_ISP → Statement.L2  [Statement.lean:17]
+Solution.not_ISP → IspMinimal.ℓ2_not_finiteDimensional  [Minimal/Main.lean:59]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.ℓ2  [Minimal/Limit.lean:47]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.exists_embed  [Minimal/Limit.lean:128]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.Tower.exists_limit  [Minimal/Limit.lean:391]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.Tower.no_invariant_subspace  [Minimal/Limit.lean:568]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.tower  [Minimal/Construction.lean:187]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.tower → IspMinimal.Tower  [Minimal/Tower.lean:60]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.Tower.exists_limit → IspMinimal.Tower.IsLimit → IspMinimal.ell  [Minimal/Blocks.lean:57]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.tower → IspMinimal.levelSeq → IspMinimal.Level.exists_next → IspMinimal.lemma2  [Minimal/Lemma2.lean:45]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.tower → IspMinimal.levelSeq → IspMinimal.Level.exists_next → IspMinimal.lift  [Minimal/Slots.lean:55]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.tower → IspMinimal.linkSeq → IspMinimal.Link → IspMinimal.split  [Minimal/Lemma2Split.lean:310]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.tower → IspMinimal.levelSeq → IspMinimal.Level.exists_next → IspMinimal.lemma2 → IspMinimal.exists_multipliers  [Minimal/Lemma1.lean:297]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.tower → IspMinimal.levelSeq → IspMinimal.Level.exists_next → IspMinimal.lemma2 → IspMinimal.exists_S  [Minimal/Lemma2Setup.lean:427]
+Solution.not_ISP → IspMinimal.exists_no_invariant_subspace → IspMinimal.tower → IspMinimal.levelSeq → IspMinimal.Level.exists_next → IspMinimal.lemma2 → IspMinimal.qual_reach  [Minimal/Lemma2Reach.lean:42]
+Index with file positions. * indicates reachability inferred from names. ? means not resolved.
+
+Solution.lean
+?18-19 Solution.onL2  theorem
+*22-29 Solution.not_ISP  theorem
+?32-33 Solution.hilbert_space_form  theorem
+
+Statement.lean
+*17-17 Statement.L2  abbrev
+?21-22 Statement.OnL2  def
+*27-29 Statement.ISP  def
+?32-36 Statement.HilbertSpaceForm  def
+
+Minimal/Main.lean
+*30-35 IspMinimal.exists_no_invariant_subspace  theorem
+*45-57 IspMinimal.ℓ2_separable  theorem
+*59-66 IspMinimal.ℓ2_not_finiteDimensional  theorem
+?70-76 IspMinimal.theorem  theorem
+
+Minimal/Construction.lean
+*36-52 IspMinimal.Level  structure
+*57-73 IspMinimal.baseLevel  def
+*77-95 IspMinimal.Link  structure
+*99-162 IspMinimal.Level.exists_next  theorem
+*165-167 IspMinimal.levelSeq  def
+*170-171 IspMinimal.linkSeq  def
+*173-184 IspMinimal.μmin_le_μ  theorem
+*187-214 IspMinimal.tower  def
+?216-216 IspMinimal.exists_tower  theorem
+
+Minimal/Lemma2.lean
+*32-39 IspMinimal.step_eps  theorem
+?41-42 IspMinimal.sq2_ne_zero  theorem
+*45-83 IspMinimal.lemma2  theorem
+
+Minimal/Lemma2Reach.lean
+*42-59 IspMinimal.qual_reach  theorem
+*65-81 IspMinimal.rescale_phase  theorem
+*86-129 IspMinimal.reach_of_qual  theorem
+
+Minimal/Lemma2Setup.lean
+*47-49 IspMinimal.flagProd  def
+*56-57 IspMinimal.yDiag  def
+*61-62 IspMinimal.yOp  def
+?64-65 IspMinimal.yDiag_apply  theorem
+*67-68 IspMinimal.yOp_apply  theorem
+*73-74 IspMinimal.homog  def
+*76-97 IspMinimal.homog_step  theorem
+*99-106 IspMinimal.roots_natDegree_le  theorem
+*108-115 IspMinimal.flagProd_eq_homog  theorem
+*117-136 IspMinimal.homogenise  theorem
+*143-150 IspMinimal.yOp_commute  theorem
+*153-162 IspMinimal.shift_eq_zero  theorem
+*164-178 IspMinimal.flagProd_apply_eq_zero  theorem
+*180-190 IspMinimal.yOp_pow_eq_zero  theorem
+*192-198 IspMinimal.yOp_pow_apply_zero'  theorem
+*200-203 IspMinimal.yOp_pow_apply_zero  theorem
+*205-215 IspMinimal.yOp_sing_last  theorem
+*217-224 IspMinimal.yOp_pow_sing_last'  theorem
+*226-229 IspMinimal.yOp_pow_sing_last  theorem
+*232-264 IspMinimal.yOp_pow_sing_zero  theorem
+*266-274 IspMinimal.sum_sing  theorem
+*276-322 IspMinimal.span_lift_yOp  theorem
+*330-417 IspMinimal.exists_chain  theorem
+*427-437 IspMinimal.exists_S  theorem
+
+Minimal/Lemma1.lean
+*67-74 IspMinimal.descPochhammer_smeval_eq_prod  theorem
+*76-87 IspMinimal.prod_add_le_factorial  theorem
+*91-102 IspMinimal.norm_choose_le  theorem
+*106-111 IspMinimal.binomialSeries_pow  theorem
+*114-121 IspMinimal.binomialSeries_inv_pow  theorem
+*124-131 IspMinimal.X_pow_dvd_sub_of_trunc_eq  theorem
+*134-141 IspMinimal.trunc_pow_mul  theorem
+*144-152 IspMinimal.comp_neg_sq  theorem
+*158-159 IspMinimal.gPoly  def
+*162-164 IspMinimal.gPoly_dvd  theorem
+*166-171 IspMinimal.gPoly_eval  theorem
+*173-175 IspMinimal.gPoly_coeff_zero  theorem
+*179-196 IspMinimal.one_le_of_root  theorem
+*200-225 IspMinimal.gPoly_inv_root_le  theorem
+*231-263 IspMinimal.eq_prod_one_sub_inv_roots  theorem
+*268-269 IspMinimal.RootsGood  def
+*271-271 IspMinimal.rootsGood_one  theorem
+*273-281 IspMinimal.rootsGood_mul  theorem
+*283-287 IspMinimal.rootsGood_pow  theorem
+*289-292 IspMinimal.rootsGood_multiset  theorem
+*297-353 IspMinimal.exists_multipliers  theorem
+
+Minimal/Blocks.lean
+*42-44 IspMinimal.IsBlock  def
+*47-48 IspMinimal.Alg2  def
+*51-51 IspMinimal.I1  def
+*54-54 IspMinimal.l1  def
+*57-57 IspMinimal.ell  def
+*61-62 IspMinimal.CoeffBound  def
+?64-64 IspMinimal.mem_I1  theorem
+*66-67 IspMinimal.l1_nonneg  theorem
+*69-70 IspMinimal.ell_nonneg  theorem
+*77-77 IspMinimal.wt  def
+*79-82 IspMinimal.wt_eq_of_subset  theorem
+*84-92 IspMinimal.wt_add_le  theorem
+*94-98 IspMinimal.wt_smul  theorem
+*100-110 IspMinimal.wt_sum_le  theorem
+*112-113 IspMinimal.l1_eq_wt  theorem
+*115-115 IspMinimal.ell_eq_wt  theorem
+*117-120 IspMinimal.l1_sum_le  theorem
+*122-125 IspMinimal.ell_sum_le  theorem
+*129-144 IspMinimal.ell_X2_mul_le  theorem
+*151-152 IspMinimal.zero_mem_Alg2  theorem
+*154-155 IspMinimal.zero_mem_I1  theorem
+*157-161 IspMinimal.add_mem_Alg2  theorem
+*163-165 IspMinimal.smul_mem_Alg2  theorem
+*167-170 IspMinimal.aeval_mul_mem_Alg2  theorem
+?172-175 IspMinimal.mul_mem_Alg2  theorem
+?177-185 IspMinimal.sum_mem_Alg2  theorem
+*188-189 IspMinimal.pow_mem_Alg2  theorem
+*191-194 IspMinimal.aeval_eq_sum_supp  theorem
+*196-201 IspMinimal.norm_pow_le_one  theorem
+*204-208 IspMinimal.norm_aeval_le  theorem
+*212-234 IspMinimal.norm_pow_intertwine  theorem
+*237-249 IspMinimal.norm_aeval_intertwine  theorem
+*252-254 IspMinimal.norm_aeval_sub_le  theorem
+*259-261 IspMinimal.norm_aeval_le_of_coeff  theorem
+*264-267 IspMinimal.norm_aeval_sub_le_of_coeff  theorem
+?270-274 IspMinimal.norm_aeval_X2_sub_le_of_coeff  theorem
+*278-281 IspMinimal.exists_bound_submodule  theorem
+*285-330 IspMinimal.exists_coeffBound'  theorem
+*333-339 IspMinimal.exists_coeffBound  theorem
+*342-342 IspMinimal.Lconst  def
+*344-345 IspMinimal.Lconst_spec  theorem
+*347-347 IspMinimal.one_le_Lconst  theorem
+*357-359 IspMinimal.block_aeval_mul  theorem
+*361-363 IspMinimal.block_pow_mul  theorem
+*365-379 IspMinimal.block_aeval_eq_sum  theorem
+*382-387 IspMinimal.IsBlock.pow_eq_zero  theorem
+*389-397 IspMinimal.span_pow_of_cyclic  theorem
+*400-425 IspMinimal.IsBlock.finrank_eq  theorem
+*427-439 IspMinimal.isBlock_of_cyclic  theorem
+*445-470 IspMinimal.IsBlock.reach  theorem
+
+Minimal/Slots.lean
+*31-31 IspMinimal.Pw  abbrev
+*38-38 IspMinimal.prj  def
+*41-44 IspMinimal.mkPi  def
+*47-48 IspMinimal.sing  def
+*51-52 IspMinimal.coord  def
+*55-55 IspMinimal.lift  def
+*59-61 IspMinimal.shift  def
+*64-64 IspMinimal.isq2  def
+*67-67 IspMinimal.sq2  def
+*70-71 IspMinimal.Vminus  def
+*74-75 IspMinimal.Vplus  def
+?78-80 IspMinimal.Eminus  def
+?83-85 IspMinimal.Eplus  def
+*88-89 IspMinimal.Vmap  def
+*92-93 IspMinimal.sepOp  def
+?95-95 IspMinimal.prj_apply  theorem
+*97-98 IspMinimal.mkPi_apply  theorem
+*100-103 IspMinimal.sing_apply  theorem
+*105-106 IspMinimal.sing_apply_self  theorem
+*108-109 IspMinimal.sing_apply_ne  theorem
+*111-112 IspMinimal.coord_apply  theorem
+*114-115 IspMinimal.lift_apply  theorem
+*117-117 IspMinimal.shift_apply_zero  theorem
+*119-120 IspMinimal.shift_apply_succ  theorem
+*122-123 IspMinimal.Vmap_apply  theorem
+*125-125 IspMinimal.Vminus_apply  theorem
+*127-127 IspMinimal.Vplus_apply  theorem
+*129-130 IspMinimal.coord_mul  theorem
+*132-133 IspMinimal.coord_add  theorem
+*135-136 IspMinimal.coord_sub  theorem
+*138-139 IspMinimal.coord_smul  theorem
+*141-142 IspMinimal.coord_congr  theorem
+*144-144 IspMinimal.lift_mul  theorem
+*146-146 IspMinimal.lift_one  theorem
+*148-148 IspMinimal.lift_zero  theorem
+?150-150 IspMinimal.lift_sub  theorem
+*152-155 IspMinimal.lift_pow  theorem
+*157-164 IspMinimal.aeval_lift  theorem
+*168-172 IspMinimal.zero_ne_last  theorem
+*175-176 IspMinimal.norm_sq_Pw  theorem
+*183-184 IspMinimal.le_of_sq_le  theorem
+*186-189 IspMinimal.norm_isq2_sq  theorem
+*191-193 IspMinimal.norm_sq2  theorem
+*195-196 IspMinimal.norm_sq2_sq  theorem
+*198-201 IspMinimal.sq2_mul_isq2  theorem
+*203-205 IspMinimal.finrank_Pw  theorem
+?208-209 IspMinimal.norm_apply_le  theorem
+*211-220 IspMinimal.norm_coord_le  theorem
+*222-223 IspMinimal.norm_lift_le  theorem
+*225-231 IspMinimal.norm_shift_le  theorem
+?233-235 IspMinimal.norm_prj_le  theorem
+*237-244 IspMinimal.inner_sing  theorem
+?246-254 IspMinimal.norm_sing  theorem
+*256-257 IspMinimal.Vmap_apply_zero  theorem
+*259-260 IspMinimal.Vmap_apply_last  theorem
+*262-265 IspMinimal.Vmap_apply_ne  theorem
+*268-276 IspMinimal.norm_Vmap  theorem
+*279-280 IspMinimal.Vminus_Vmap  theorem
+*283-284 IspMinimal.Vplus_Vmap  theorem
+*286-290 IspMinimal.lift_Vmap  theorem
+*293-296 IspMinimal.pyth_last_zero  theorem
+*299-303 IspMinimal.pyth_V  theorem
+*305-312 IspMinimal.norm_sepOp_le  theorem
+*314-325 IspMinimal.inner_sepOp  theorem
+*329-338 IspMinimal.inner_sepOp_V  theorem
+?340-345 IspMinimal.sepOp_add  theorem
+?347-352 IspMinimal.sepOp_sub  theorem
+?354-359 IspMinimal.sepOp_smul  theorem
+
+Minimal/Lemma2Split.lean
+*43-45 IspMinimal.norm_mul_le_of_le  theorem
+*47-50 IspMinimal.norm_smul_half  theorem
+*54-83 IspMinimal.norm_W_sub_aux  theorem
+*86-94 IspMinimal.norm_mul_sub_mul_le  theorem
+*103-103 IspMinimal.sigma  def
+*106-106 IspMinimal.Zop  def
+*109-110 IspMinimal.x2E  def
+*113-114 IspMinimal.Wop  def
+*116-117 IspMinimal.sigma_last  theorem
+*119-120 IspMinimal.sigma_zero  theorem
+*122-123 IspMinimal.sigma_other  theorem
+?126-136 IspMinimal.Zop_eq  theorem
+*138-139 IspMinimal.norm_sigma_le_one  theorem
+*142-148 IspMinimal.sigma_rel_plus  theorem
+*151-157 IspMinimal.sigma_rel_minus  theorem
+*161-169 IspMinimal.Z_sq_add_smul_xZ  theorem
+*172-175 IspMinimal.norm_Zop_le  theorem
+*178-182 IspMinimal.norm_x2E_le  theorem
+*185-189 IspMinimal.norm_yDiag_le  theorem
+*192-200 IspMinimal.norm_yOp_le_two  theorem
+*203-227 IspMinimal.norm_y_sub_Z_le  theorem
+*230-240 IspMinimal.Wop_mem  theorem
+*244-248 IspMinimal.x2E_eq  theorem
+*251-268 IspMinimal.norm_W_sub_le  theorem
+*273-304 IspMinimal.split_one_sign  theorem
+*310-378 IspMinimal.split  theorem
+
+Minimal/Tower.lean
+*60-109 IspMinimal.Tower  structure
+*120-122 IspMinimal.Tower.gam  def
+*124-124 IspMinimal.Tower.gam_succ  theorem
+*126-133 IspMinimal.Tower.gam_nonneg  theorem
+*135-136 IspMinimal.Tower.norm_T_le_one  theorem
+*138-141 IspMinimal.Tower.τ_le_pow  theorem
+*144-148 IspMinimal.Tower.gam_le  theorem
+*152-165 IspMinimal.Tower.sum_gam_le  theorem
+*170-172 IspMinimal.Tower.up  def
+*174-174 IspMinimal.Tower.up_succ  theorem
+?176-179 IspMinimal.Tower.norm_up  theorem
+?181-184 IspMinimal.Tower.up_sub  theorem
+*187-189 IspMinimal.Tower.W  def
+*191-194 IspMinimal.Tower.W_V  theorem
+*198-200 IspMinimal.Tower.Vs  def
+*202-203 IspMinimal.Tower.Vs_succ_apply  theorem
+*205-207 IspMinimal.Tower.Vs_cons_apply  theorem
+*210-213 IspMinimal.Tower.Vs_up  theorem
+*216-219 IspMinimal.Tower.sum_cons  theorem
+?221-222 IspMinimal.Tower.card_signs  theorem
+*225-237 IspMinimal.Tower.sum_norm_sq_Vs_le  theorem
+*240-244 IspMinimal.Tower.norm_Vm_le  theorem
+*247-251 IspMinimal.Tower.norm_Vp_le  theorem
+*257-259 IspMinimal.Tower.sep  def
+*261-266 IspMinimal.Tower.inner_sep  theorem
+*268-272 IspMinimal.Tower.sep_sub  theorem
+*275-286 IspMinimal.Tower.opNorm_le_of_inner_le  theorem
+*288-296 IspMinimal.Tower.cs2  theorem
+*299-323 IspMinimal.Tower.inner_sep_le  theorem
+*326-328 IspMinimal.Tower.norm_sep_le  theorem
+*332-338 IspMinimal.Tower.split_op  theorem
+*343-346 IspMinimal.Tower.Cop  def
+*349-362 IspMinimal.Tower.inner_Cop  theorem
+*365-365 IspMinimal.Tower.rho  def
+*367-367 IspMinimal.Tower.rho_zero  theorem
+*369-370 IspMinimal.Tower.rho_succ  theorem
+*374-399 IspMinimal.Tower.splitting  theorem
+*403-405 IspMinimal.Tower.sqrt2_lt  theorem
+*412-504 IspMinimal.Tower.fibers  theorem
+
+Minimal/Limit.lean
+*47-47 IspMinimal.ℓ2  abbrev
+*56-60 IspMinimal.IsEmbed  structure
+*64-86 IspMinimal.embed_extend  theorem
+*89-89 IspMinimal.embed_e  def
+*98-103 IspMinimal.embed_e_orthonormal  theorem
+*105-108 IspMinimal.embed_single  theorem
+*111-122 IspMinimal.embed_iso  theorem
+*128-163 IspMinimal.exists_embed  theorem
+*176-176 IspMinimal.adj  def
+*178-182 IspMinimal.adj_J  theorem
+*184-185 IspMinimal.inner_adj  theorem
+*187-191 IspMinimal.norm_adj_le  theorem
+*194-194 IspMinimal.proj  def
+*197-198 IspMinimal.inner_sub_proj  theorem
+*201-208 IspMinimal.norm_sub_proj_le  theorem
+*210-210 IspMinimal.norm_proj_eq  theorem
+?212-213 IspMinimal.norm_proj_le  theorem
+*223-229 IspMinimal.Tower.τ_tendsto  theorem
+*234-252 IspMinimal.Tower.exists_up'  theorem
+*256-266 IspMinimal.Tower.exists_compress  theorem
+*270-325 IspMinimal.Tower.exists_limit_op  theorem
+*327-336 IspMinimal.Tower.aeval_chain  theorem
+*341-345 IspMinimal.Tower.IsLimit  structure
+*348-389 IspMinimal.Tower.isLimit_of_inter  theorem
+*391-394 IspMinimal.Tower.exists_limit  theorem
+*399-403 IspMinimal.Tower.J_up  theorem
+*406-408 IspMinimal.Tower.adj_J_up  theorem
+*411-419 IspMinimal.Tower.proj_tendsto  theorem
+*422-437 IspMinimal.Tower.aeval_mem  theorem
+*440-445 IspMinimal.Tower.exists_unit  theorem
+*451-564 IspMinimal.Tower.limit_step  theorem
+*568-596 IspMinimal.Tower.no_invariant_subspace  theorem

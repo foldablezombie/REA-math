@@ -1,0 +1,2075 @@
+{
+  "version": "7.0",
+  "target": "Solution.not_ISP",
+  "graph": "7af48729506367480398c21f33fe24e9a1dba5040e142ebb5eff251fe0f7df3e",
+  "origin": "lean-constants",
+  "semantics": "NOT_FORMALLY_VERIFIED",
+  "state": "REVIEW_REQUIRED",
+  "warnings": [],
+  "unresolved": [
+    "multipliers",
+    "chain",
+    "endpoints",
+    "limit"
+  ],
+  "groups": [
+    [
+      "reach",
+      "multipliers",
+      "chain",
+      "endpoints"
+    ],
+    [
+      "compact",
+      "split",
+      "budget"
+    ],
+    [
+      "branches",
+      "fibers",
+      "limit",
+      "margin",
+      "target"
+    ]
+  ],
+  "units": [
+    {
+      "id": "reach",
+      "anchor": "IspMinimal.IsBlock.reach",
+      "consumer": "IspMinimal.qual_reach",
+      "sources": [
+        "IspMinimal.IsBlock.reach",
+        "IspMinimal.qual_reach",
+        "IspMinimal.IsBlock",
+        "IspMinimal.Alg2",
+        "IspMinimal.block_aeval_mul",
+        "IspMinimal.block_pow_mul"
+      ],
+      "span": [
+        447,
+        447
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "f0b715efc808c514cf9cf7405b6d8d1323ffde2c8745375cdef6b8f12385616f"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "b024311d4648646f90080803e52ce76c2407509e0ee933dbfcf738b84e42e1fe"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "3bdc0b0b80bb6858592907336c5bbad09049e871f5741f25f5b407818efad4a8"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "77740835ed907f96a60b9d97cc1313ac9577f73190351ea67ff5b2fd9be28b9f"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "32bed533ebc2e41c9444efcce232f4a63a6efff4e5a16627654dc36412b76228"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "df043009f1422d16a0a0d4abb14643b2dece3bcd448bfeb84d808b4ed5d8f1c8"
+        }
+      ],
+      "controls": [],
+      "usePath": [
+        "IspMinimal.qual_reach",
+        "IspMinimal.IsBlock.reach"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.tower",
+        "IspMinimal.linkSeq",
+        "IspMinimal.levelSeq._proof_1",
+        "IspMinimal.Level.exists_next",
+        "IspMinimal.lemma2",
+        "IspMinimal.qual_reach"
+      ],
+      "sourceLogic": [
+        "∃",
+        "∈",
+        "="
+      ],
+      "parents": [],
+      "trials": [],
+      "alternative": "counterexample",
+      "review": {
+        "reader": {
+          "id": "q02",
+          "answer": "p=X²(1−X+X²)로 잡으면 pξ=X⁴(1+X³)≡X⁴ mod X⁷이다."
+        },
+        "referee": {
+          "id": "q02",
+          "source": "supported",
+          "recovered": "yes",
+          "note": "IsBlock.reach의 최저차수 논증과 일치한다. 독자의 승수는 곱을 X⁴+X⁷로 만들며, 전이 문제의 X³은 허용된 곱의 최저차수가 4 이상이어서 도달할 수 없다.",
+          "gap": null
+        },
+        "issues": []
+      },
+      "fingerprint": "10ecbb2a90a17b5948f9d394c2e1bca258f1f4990b666e22373c82ec9ba61cda",
+      "children": [
+        "endpoints"
+      ]
+    },
+    {
+      "id": "multipliers",
+      "anchor": "IspMinimal.exists_multipliers",
+      "consumer": "IspMinimal.lemma2",
+      "sources": [
+        "IspMinimal.exists_multipliers",
+        "IspMinimal.lemma2",
+        "IspMinimal.gPoly",
+        "IspMinimal.gPoly_dvd",
+        "IspMinimal.gPoly_inv_root_le",
+        "IspMinimal.eq_prod_one_sub_inv_roots"
+      ],
+      "span": [
+        300,
+        300
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "c47af32ca63028134bd2f82cf54438da6e2993fff7ff6b05d407dc077457be4b"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "3c14ba5c8de29b7ba7e4bc1e66eea13b3b3706a21793fc3bc649a5b9929fd844"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "cacc78feb9995a683094e3306be21315bb9ac70c97077199e9f7963c09863870"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "0c69e74e1c6b96e5e186898e728fce44af52f5027646710ce599d18818eab34d"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "4a9b2b28dd595bc3e8c123b998dab9e0cd2e106719c2fd1d0314f54b845edaf9"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "f42c6bfb63a774ad5cf872ebcf767138b9e8a3858def7c4d462ffa7de282b05d"
+        }
+      ],
+      "controls": [
+        [
+          "2*q",
+          "d",
+          "≤"
+        ],
+        [
+          "1",
+          "d",
+          "≤"
+        ]
+      ],
+      "usePath": [
+        "IspMinimal.lemma2",
+        "IspMinimal.exists_multipliers"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.tower",
+        "IspMinimal.linkSeq",
+        "IspMinimal.levelSeq._proof_1",
+        "IspMinimal.Level.exists_next",
+        "IspMinimal.lemma2"
+      ],
+      "sourceLogic": [
+        "∣"
+      ],
+      "parents": [],
+      "trials": [
+        "multiplier_product"
+      ],
+      "alternative": "sample",
+      "review": {
+        "reader": {
+          "id": "q03",
+          "answer": "계수를 비교하면 2A−1=0, A²+2B−2A=0이므로 A=1/2, B=3/8이다. 내부 승수 1+X²/2+3X⁴/8의 계수 절댓값의 합은 15/8이며, 승수 자체의 절댓값은 X의 값이 주어져야 결정된다."
+        },
+        "referee": {
+          "id": "q03",
+          "source": "conflict",
+          "recovered": "partial",
+          "note": "절단 이항급수에 의한 구성과 전이 문제의 최소 n=16은 타당하다. 독자는 A=1/2, B=3/8을 구했으나 선형인자 1−uX의 승수 절댓값 (3/8)^(1/4)을 구하지 못했다.",
+          "gap": "본문의 유한 실험 해설은 z²−Az+B의 근을 승수의 제곱이라고 서술한다. 이 근은 1+zX²의 계수이므로 실제로는 u²=−z이다. 절댓값 계산은 유지된다. 독립 문항에도 내부 승수가 선형인자의 u라는 정의가 빠져 있다."
+        },
+        "issues": [
+          "원문 대조 conflict",
+          "본문의 유한 실험 해설은 z²−Az+B의 근을 승수의 제곱이라고 서술한다. 이 근은 1+zX²의 계수이므로 실제로는 u²=−z이다. 절댓값 계산은 유지된다. 독립 문항에도 내부 승수가 선형인자의 u라는 정의가 빠져 있다.",
+          "해설 전 응답 partial"
+        ]
+      },
+      "fingerprint": "6664cef91c7034ac1628e27756b1be0b574f19eef02c2546bef2a67e465f03ef",
+      "children": [
+        "target"
+      ]
+    },
+    {
+      "id": "chain",
+      "anchor": "IspMinimal.exists_S",
+      "consumer": "IspMinimal.lemma2",
+      "sources": [
+        "IspMinimal.exists_S",
+        "IspMinimal.lemma2",
+        "IspMinimal.homogenise",
+        "IspMinimal.yOp_pow_eq_zero",
+        "IspMinimal.span_lift_yOp",
+        "IspMinimal.exists_chain",
+        "IspMinimal.yOp",
+        "IspMinimal.shift"
+      ],
+      "span": [
+        430,
+        430
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "3eb9ac74ab07b23f4128fe601cf7c77aa0ca03158abf89f729cca90917860762"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "4885502dd590a9f812519bbd8c6675f525d5ef9e960fa07e50a87b46a4d29082"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "fcd246fd16e7d1211ff2d38c7c8a1bec69b306d1c7134fb2d1adcf7e76ada3c7"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "1e3dca40e9e764376caaf7af7616c124c612da3bcae3c1d2aab3e13c8852b25c"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "49bacfa94f203eceb500394c070b0bc6be3bc4d19264782e11cfe6d48f293458"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "4d11bdcd48109a62d667788c3c8553166e08e0c94bcff6dbc15e96454c7dd64f"
+        }
+      ],
+      "controls": [],
+      "usePath": [
+        "IspMinimal.lemma2",
+        "IspMinimal.exists_S"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.tower",
+        "IspMinimal.linkSeq",
+        "IspMinimal.levelSeq._proof_1",
+        "IspMinimal.Level.exists_next",
+        "IspMinimal.lemma2"
+      ],
+      "sourceLogic": [
+        "∧",
+        "="
+      ],
+      "parents": [],
+      "trials": [],
+      "alternative": "loss",
+      "review": {
+        "reader": {
+          "id": "q04",
+          "answer": "R(De)=Ye로 두고 나머지 세 기저벡터에서는 R을 영으로 둔다. 그러면 S는 e→De→εYe→εDYe→0의 사슬을 이루고 R²=0, DR+RD=Y이므로 S²=εY이다."
+        },
+        "referee": {
+          "id": "q04",
+          "source": "supported",
+          "recovered": "yes",
+          "note": "독자의 R은 R²=0과 DR+RD=Y를 만족하며 ε≠0에서 네 기저벡터를 한 사슬로 연결한다. 전이 문제도 ε=0에서 제곱 관계와 순환성이 분리됨을 정확히 설명한다.",
+          "gap": "독립 문항에 단일 사슬을 얻기 위한 ε≠0 조건이 명시되지 않았다. 본문과 전이 문제에서는 이 조건을 구별한다."
+        },
+        "issues": [
+          "독립 문항에 단일 사슬을 얻기 위한 ε≠0 조건이 명시되지 않았다. 본문과 전이 문제에서는 이 조건을 구별한다."
+        ]
+      },
+      "fingerprint": "6273f1b85d2712baed130c0162ad8240a5d59dcd7495d555fa422386bd725546",
+      "children": [
+        "target"
+      ]
+    },
+    {
+      "id": "endpoints",
+      "anchor": "IspMinimal.qual_reach",
+      "consumer": "IspMinimal.lemma2",
+      "sources": [
+        "IspMinimal.qual_reach",
+        "IspMinimal.lemma2",
+        "IspMinimal.IsBlock.reach",
+        "IspMinimal.yOp_pow_apply_zero",
+        "IspMinimal.yOp_pow_sing_last",
+        "IspMinimal.inner_sing",
+        "IspMinimal.baseLevel",
+        "IspMinimal.shift"
+      ],
+      "span": [
+        45,
+        45
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "f89926247d6d8b3e66690c5686789ec77e89cbece68753b190bbdc4d110a8db2"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "f720067cb6eb56df73695631f83a54327ab0582b9c207157df48526c86fe28fe"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "9042963d92deee35fa82ba144567ad54be60bc42523f718cd95312cfe037180f"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "f8fdc8808cc0852efd02f2516b24c0622053cdfed0dad7fc4750befcd601bde2"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "afd09d0b0bd1cf8e88f91ecf4ff490a0fb4a165f404061dfc5b4f7a6ac313906"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "fd0bb4aedfaea5d51ff34567a058099755dce6902e2ca3a348f5e1231c201696"
+        }
+      ],
+      "controls": [],
+      "usePath": [
+        "IspMinimal.lemma2",
+        "IspMinimal.qual_reach"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.tower",
+        "IspMinimal.linkSeq",
+        "IspMinimal.levelSeq._proof_1",
+        "IspMinimal.Level.exists_next",
+        "IspMinimal.lemma2"
+      ],
+      "sourceLogic": [
+        "∃",
+        "∈",
+        "≠"
+      ],
+      "parents": [
+        "reach"
+      ],
+      "trials": [
+        "endpoint_reach"
+      ],
+      "alternative": "sample",
+      "review": {
+        "reader": {
+          "id": "q05",
+          "answer": "표준 길이 10의 사슬에서 마지막 좌표가 끝의 두 기저벡터에 해당하고 ξ의 사슬 첫 성분이 비영이면 S⁸ξ와 S⁹ξ가 그 좌표를 생성하므로 aS⁸+bS⁹를 쓰면 된다. 다만 U의 작용과 사슬의 좌표 배치가 명시되지 않아 주어진 첫 좌표의 비영성만으로 이 조건을 확인할 수 없다."
+        },
+        "referee": {
+          "id": "q05",
+          "source": "supported",
+          "recovered": "partial",
+          "note": "본문의 전진 이동 U에 대해 S⁴=ε²Y²의 치역은 첫 좌표가 영이고 핵은 마지막 좌표를 포함한다. 9≤10이므로 IsBlock.reach가 적용된다. 길이 8에 관한 전이 풀이도 이 충분조건의 한계를 정확히 구별한다. 독자의 S⁸과 S⁹는 추가적인 사슬 좌표 가정 아래에서만 유효하다.",
+          "gap": "독립 문항에는 U의 이동 방향과 구하려는 거듭제곱이 치역과 핵을 판정하는 보조 거듭제곱이라는 설명이 빠져 있다. 실제 도달 작용은 S²p(S)이다."
+        },
+        "issues": [
+          "독립 문항에는 U의 이동 방향과 구하려는 거듭제곱이 치역과 핵을 판정하는 보조 거듭제곱이라는 설명이 빠져 있다. 실제 도달 작용은 S²p(S)이다.",
+          "해설 전 응답 partial"
+        ]
+      },
+      "fingerprint": "8d45b8b59e3274943dbfb09602faef5b0308e4f01d11d8ddb5eb977008aa7616",
+      "children": [
+        "target"
+      ]
+    },
+    {
+      "id": "compact",
+      "anchor": "IspMinimal.reach_of_qual",
+      "consumer": "IspMinimal.lemma2",
+      "sources": [
+        "IspMinimal.reach_of_qual",
+        "IspMinimal.lemma2",
+        "IspMinimal.rescale_phase",
+        "IspMinimal.I1",
+        "IspMinimal.Vminus",
+        "IspMinimal.Vplus"
+      ],
+      "span": [
+        91,
+        91
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "106b8de7a9c78814b3dac6e4ae5885ce7e43bfc7417bd7296ec92b982a73b3ca"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "e30d442377607b9917e7dfd34f20bb2a00ce4e708f6515396b2969fc9b2ea9d0"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "2e36367433a104aaa7741b0af2a10fbdf8ea8ea4916f522225a0f68ed9413d71"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "d85166f5de905020de19857f68b95431f5c58028e30061ecfa1dd8645b9625e4"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "2d583508f99bff1f68b28c6f2b9a7964daa63dc68dfc5de9f3c491689929c8b1"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "21c49a5be100fe50469260bfd1cc0f09f0915638d672c2f97d0f9f007025e25f"
+        }
+      ],
+      "controls": [
+        [
+          "0",
+          "μ",
+          "<"
+        ]
+      ],
+      "usePath": [
+        "IspMinimal.lemma2",
+        "IspMinimal.reach_of_qual"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.tower",
+        "IspMinimal.linkSeq",
+        "IspMinimal.levelSeq._proof_1",
+        "IspMinimal.Level.exists_next",
+        "IspMinimal.lemma2"
+      ],
+      "sourceLogic": [
+        "∃",
+        "∈",
+        "≤"
+      ],
+      "parents": [],
+      "trials": [],
+      "alternative": "loss",
+      "review": {
+        "reader": {
+          "id": "q06",
+          "answer": "C=(3+4i)B/50으로 잡으면 ‖C‖=5·10/50=1이고 둘째 변수의 선형성에 의해 ⟨w,Cv⟩=(3+4i)(3−4i)/50=1/2이다."
+        },
+        "referee": {
+          "id": "q06",
+          "source": "supported",
+          "recovered": "yes",
+          "note": "독자의 배수 (3+4i)/50은 노름을 1로 만들고 행렬계수를 1/2로 만든다. 본문의 증가 열린 덮개 논증과 전이 문제의 최적 공통 하한 1/9도 타당하다.",
+          "gap": null
+        },
+        "issues": []
+      },
+      "fingerprint": "1f3740ef3fbb08da6fceea29a101c120556acc404eb15f92bd295ec33b47b2cd",
+      "children": [
+        "target"
+      ]
+    },
+    {
+      "id": "split",
+      "anchor": "IspMinimal.split",
+      "consumer": "IspMinimal.lemma2",
+      "sources": [
+        "IspMinimal.split",
+        "IspMinimal.lemma2",
+        "IspMinimal.Wop",
+        "IspMinimal.Wop_mem",
+        "IspMinimal.norm_W_sub_le",
+        "IspMinimal.split_one_sign",
+        "IspMinimal.CoeffBound",
+        "IspMinimal.sepOp"
+      ],
+      "span": [
+        316,
+        316
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "87469467619e9783816d4052e1843fcfa3189c1a9fb6fc69052f4cb286d0655e"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "363bfe70a7c72639dab1f2c5873e210d258afb49af507a1d4a1a1c8f1930701b"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "f634fcf97cdfc0c3ebc2787e87a7726e140ff1be0b2bbc45f05b35f29404253d"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "7c682e1eaf6d53a99eae2a4441ca0ee2cc40ec1218ed14ea44781f2bca28b5be"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "cab7d029252f1f7c76c226ac26e477718646aff165cdfb40c043080ab564c80f"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "88166d75a3b40cc84469162317ebd6b1196842b2bbdca9e6dfde99f3894ce51c"
+        }
+      ],
+      "controls": [],
+      "usePath": [
+        "IspMinimal.lemma2",
+        "IspMinimal.split"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.tower",
+        "IspMinimal.linkSeq",
+        "IspMinimal.levelSeq._proof_1",
+        "IspMinimal.Level.exists_next",
+        "IspMinimal.lemma2"
+      ],
+      "sourceLogic": [
+        "∃",
+        "∈",
+        "≤"
+      ],
+      "parents": [],
+      "trials": [],
+      "alternative": "loss",
+      "review": {
+        "reader": {
+          "id": "q07",
+          "answer": "(Z²+DZ)/2=diag(0,0,t²)이다. Y²−Z²=Y(Y−Z)+(Y−Z)Z이므로 ‖Y²−Z²‖≤(2+1)2τ=6τ이고, 선형결합에서 제곱항의 오차는 3τ 이하이다."
+        },
+        "referee": {
+          "id": "q07",
+          "source": "supported",
+          "recovered": "yes",
+          "note": "독자는 (Z²+DZ)/2로 마지막 좌표를 선택하고 비가환 전개로 제곱 차이의 상계 6τ를 구했다. 본문의 분할 추정 24Lτ와 강화된 가정에서의 전이 상계 9τ/4도 성립한다.",
+          "gap": null
+        },
+        "issues": []
+      },
+      "fingerprint": "e1d9d7487dae94897592fc6f99880bfa370435a3d7e77ad56725c5397b874d9e",
+      "children": [
+        "target"
+      ]
+    },
+    {
+      "id": "budget",
+      "anchor": "IspMinimal.Tower.sum_gam_le",
+      "consumer": "IspMinimal.Tower.limit_step",
+      "sources": [
+        "IspMinimal.Tower.sum_gam_le",
+        "IspMinimal.Tower.limit_step",
+        "IspMinimal.Level.exists_next",
+        "IspMinimal.μmin_le_μ",
+        "IspMinimal.Link",
+        "IspMinimal.tower",
+        "IspMinimal.Tower.gam"
+      ],
+      "span": [
+        153,
+        153
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "239318035e33823ba91c613c3959f4fea3cba9728bf4912f2087d1505d1ed550"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "b000951003a7c2b980e8aa3a5678bbd1a5578fcbf0be1521fe703d3ecddeb4fd"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "714571765110ef67164d2f8cf561f88a06a0dbecce9a5e424c7fa6d2d5f4f1f5"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "c0ffdf37b2c4ab6a6248a5a05d6135ded154c843f716bffe892a7bf26ea5e9b9"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "2c1b721be21b67fd27734a4915b5b877a863c7cf6e3b1451c9a6bc7c0b71a078"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "c400675ba17c64c75f5632f904f0818f43d96fa2bbae14d2b7c839cceaaa463e"
+        }
+      ],
+      "controls": [],
+      "usePath": [
+        "IspMinimal.Tower.limit_step",
+        "IspMinimal.Tower.sum_gam_le"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.Tower.no_invariant_subspace",
+        "IspMinimal.Tower.limit_step"
+      ],
+      "sourceLogic": [
+        "∈",
+        "≤"
+      ],
+      "parents": [],
+      "trials": [
+        "limit_margin"
+      ],
+      "alternative": "sample",
+      "review": {
+        "reader": {
+          "id": "q08",
+          "answer": "두 조건은 각각 τ₃≤1/128과 τ₃≤(1/32)(1/8)/96=1/24576을 주므로 최댓값은 1/24576이다."
+        },
+        "referee": {
+          "id": "q08",
+          "source": "supported",
+          "recovered": "yes",
+          "note": "독자가 구한 두 상한의 최솟값 1/24576이 정확하다. 본문의 누적 최소 하한을 이용한 기하급수 추정과 전이 문제에서 기준 단계에 따라 상계가 달라진다는 설명도 타당하다.",
+          "gap": null
+        },
+        "issues": []
+      },
+      "fingerprint": "8ebdfbb41c75dff125d3767bf1149c92d7570572c259a5758b1980032b8ee4ac",
+      "children": [
+        "margin"
+      ]
+    },
+    {
+      "id": "branches",
+      "anchor": "IspMinimal.Tower.splitting",
+      "consumer": "IspMinimal.Tower.limit_step",
+      "sources": [
+        "IspMinimal.Tower.splitting",
+        "IspMinimal.Tower.limit_step",
+        "IspMinimal.Tower.Cop",
+        "IspMinimal.Tower.split_op",
+        "IspMinimal.Tower.norm_sep_le",
+        "IspMinimal.Tower.sep_sub",
+        "IspMinimal.Tower.rho_succ"
+      ],
+      "span": [
+        376,
+        376
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "cce7f60f55db32ee386cb914e41641c7cbe617bb76b85e6ada6311fc9af64fd4"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "5c6683f54fe92b966c615166b7a10e002091fd6925362c1960e1607440264042"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "0b3abe999e4bf4d6080de6a850ff31adcda22775568328767b52ddcf3c7b1dd2"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "48a975eba6a9ad283589feaf87df8af6096ecd85d03250d19715ebfeb4966c1f"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "2f98b03cda9e02b27a2a79da37d7bf0843c61700f5b7094bac9f12d069164db9"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "17c17bcf3784da0eac97610814b678c7457a532ec5bc74c80a4bad879204bf83"
+        }
+      ],
+      "controls": [],
+      "usePath": [
+        "IspMinimal.Tower.limit_step",
+        "IspMinimal.Tower.splitting"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.Tower.no_invariant_subspace",
+        "IspMinimal.Tower.limit_step"
+      ],
+      "sourceLogic": [
+        "∃",
+        "∈",
+        "≤"
+      ],
+      "parents": [],
+      "trials": [],
+      "alternative": "loss",
+      "review": {
+        "reader": {
+          "id": "q09",
+          "answer": "각 항의 √2 인자가 두 번 곱해져 바깥의 1/2과 상쇄되므로 C=diag(a₋,0,a₊)이다. 따라서 ‖C‖=max(|a₋|,|a₊|)이다."
+        },
+        "referee": {
+          "id": "q09",
+          "source": "supported",
+          "recovered": "yes",
+          "note": "독자가 구한 diag(a₋,0,a₊)의 노름은 두 절댓값의 최댓값이다. 본문의 제곱평균 논증은 이 상계를 일반화하며, 같은 좌표를 중복해서 읽는 전이 사례에서는 노름이 2가 된다.",
+          "gap": null
+        },
+        "issues": []
+      },
+      "fingerprint": "bd964eec6c6cc4c02198dd025ca5d08d8cc2895167832bc2afe61271b596a052",
+      "children": [
+        "margin"
+      ]
+    },
+    {
+      "id": "fibers",
+      "anchor": "IspMinimal.Tower.fibers",
+      "consumer": "IspMinimal.Tower.limit_step",
+      "sources": [
+        "IspMinimal.Tower.fibers",
+        "IspMinimal.Tower.limit_step",
+        "IspMinimal.Vmap",
+        "IspMinimal.pyth_V",
+        "IspMinimal.Tower.Vs_up",
+        "IspMinimal.Tower.sum_norm_sq_Vs_le",
+        "IspMinimal.Tower.inner_Cop",
+        "IspMinimal.Tower.norm_Vm_le",
+        "IspMinimal.Tower.norm_Vp_le"
+      ],
+      "span": [
+        416,
+        416
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "56eba9593e7f8e23cba7e529527e041d2299c68ff785aff2aff18b3031cf17a1"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "ec6bc0f89cfeb892a7a56434b2ea43fe8295301eb0df5bce81664e326de4aedb"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "ef74add6d5bd5cadbac7b7a1d3caab0a00fa548266117f5a1aebcb8c5907353f"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "25ee6a4beeb6132a4b14ef3e20453fbd2c895752f6bf98266478978a3cb128ac"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "1c5656e845625fc30edee2526cc998dbea5ea7b04d4d636d62602cd3066196bd"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "f52da06d74afa570dd04d4246ccbccfbfbea742b33a056df90913f9c6d9ced57"
+        }
+      ],
+      "controls": [],
+      "usePath": [
+        "IspMinimal.Tower.limit_step",
+        "IspMinimal.Tower.fibers"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.Tower.no_invariant_subspace",
+        "IspMinimal.Tower.limit_step"
+      ],
+      "sourceLogic": [
+        "≤"
+      ],
+      "parents": [],
+      "trials": [],
+      "alternative": "loss",
+      "review": {
+        "reader": {
+          "id": "q10",
+          "answer": "eₛ≥1/4인 원소의 비율은 (1/64)/(1/16)=1/4 이하이고 fₛ에도 같은 추정이 성립한다. 두 예외집합의 합집합 비율이 1/2 이하이므로 두 부등식을 동시에 만족하는 비율은 적어도 1/2이다."
+        },
+        "referee": {
+          "id": "q10",
+          "source": "supported",
+          "recovered": "yes",
+          "note": "독자의 두 예외집합에 대한 합집합 추정으로 성공 비율 1/2 이상을 얻는다. 이는 fibers의 가중 하한과 양립하며 전이 문제에서도 실패 비율 상계 1/2이 유지된다.",
+          "gap": null
+        },
+        "issues": []
+      },
+      "fingerprint": "b927846e808e986dfcc9670234a92863e9a6c9fd3d609440e5c6d2bc662b17b8",
+      "children": [
+        "margin"
+      ]
+    },
+    {
+      "id": "limit",
+      "anchor": "IspMinimal.Tower.exists_limit_op",
+      "consumer": "IspMinimal.Tower.exists_limit",
+      "sources": [
+        "IspMinimal.Tower.exists_limit_op",
+        "IspMinimal.Tower.exists_limit",
+        "IspMinimal.exists_embed",
+        "IspMinimal.IsEmbed",
+        "IspMinimal.Tower.exists_compress",
+        "IspMinimal.Tower.exists_up'",
+        "IspMinimal.Tower.τ_tendsto",
+        "IspMinimal.Tower.isLimit_of_inter",
+        "IspMinimal.norm_aeval_intertwine"
+      ],
+      "span": [
+        272,
+        272
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "f42fd7424ace2a48d1d88a900dd04024187437d18180f676b8f6fcc8b88ac03a"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "cd95c0723103cdd94aac11271e85c8e21f35b366c2e88c0b26d1072e8d9e76f1"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "d2a081dfa8cc0c53212c7f5de0b8a2d5c33ae31846aced738147fc8fb27dce02"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "d846e3d577b428778f8ff61cee9312dd0c9abc630e311029d9cc91e7372b20f1"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "2effa009604964d2ad79dc867e9b725dd5f8f5ae663d4a97cd5e808aecc0be5c"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "29506802fbfb0f59b747ddae01eca427f4bf5764313c0d39f06b53bacca3bc96"
+        }
+      ],
+      "controls": [
+        [
+          "1",
+          "‖T‖",
+          "≥"
+        ]
+      ],
+      "usePath": [
+        "IspMinimal.Tower.exists_limit",
+        "IspMinimal.Tower.exists_limit_op"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.Tower.exists_limit"
+      ],
+      "sourceLogic": [
+        "≤"
+      ],
+      "parents": [],
+      "trials": [],
+      "alternative": "counterexample",
+      "review": {
+        "reader": {
+          "id": "q11",
+          "answer": "E=AJ−JB라 두면 A³J−JB³=A²E+AEB+EB²이므로 그 노름은 3δ 이하이다. 상수항은 상쇄되므로 ‖p(A)J−Jp(B)‖≤3δ+3δ=6δ이다."
+        },
+        "referee": {
+          "id": "q11",
+          "source": "uncertain",
+          "recovered": "yes",
+          "note": "독자의 세제곱 차이 전개로 6δ를 얻으며 전이 문제의 15δ도 정확하다. 본문의 강한 작용소 수렴 논증은 타당하나 마지막 다항식 노름 추정에 필요한 가정의 범위가 불분명하다.",
+          "gap": "본문에 열거한 매장 위의 교환 오차만으로는 ‖p(Tⱼ₊₁)‖≤‖p(Tⱼ)‖+ℓ(p)τⱼ₊₁이 따르지 않는다. Lean의 Link.aeval_le처럼 새 공간 전체에서 대각 복제와의 노름 차이를 사용한다는 근거를 명시해야 한다."
+        },
+        "issues": [
+          "원문 대조 uncertain",
+          "본문에 열거한 매장 위의 교환 오차만으로는 ‖p(Tⱼ₊₁)‖≤‖p(Tⱼ)‖+ℓ(p)τⱼ₊₁이 따르지 않는다. Lean의 Link.aeval_le처럼 새 공간 전체에서 대각 복제와의 노름 차이를 사용한다는 근거를 명시해야 한다."
+        ]
+      },
+      "fingerprint": "ce283bec27db8c929e3a573373c664ea4d0355d53fbf7aa7a7cc8ca2a61c891f",
+      "children": [
+        "target"
+      ]
+    },
+    {
+      "id": "margin",
+      "anchor": "IspMinimal.Tower.limit_step",
+      "consumer": "IspMinimal.Tower.no_invariant_subspace",
+      "sources": [
+        "IspMinimal.Tower.limit_step",
+        "IspMinimal.Tower.no_invariant_subspace",
+        "IspMinimal.Tower.IsLimit",
+        "IspMinimal.Lconst_spec",
+        "IspMinimal.ell_X2_mul_le",
+        "IspMinimal.Tower.fibers",
+        "IspMinimal.Tower.splitting",
+        "IspMinimal.Tower.sum_gam_le",
+        "IspMinimal.Tower.proj_tendsto"
+      ],
+      "span": [
+        455,
+        456
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "a991507d8057f27d2fb83114757f45096782e04d36342ef811a4f399168e713a"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "8769e6454d13bf310a06753e4ad4815c6f24188eb6cb406ba0026f0f816c53f5"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "b64ca93c6c32cb410f4872919011bba40d6e1cada7d467c0d7e84f768265642b"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "6d373a7d69fbbec902a092acea06eebb8b8ff3cc35ab0a0e76998c5bc6574926"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "8939d1938ceea895381bd931698b34dabc0258b43edbcbe15523141d14e590bb"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "176df3e4e916e9987030dd9e044ae114c21396bdbff56f3cc85e64c07eb973ef"
+        }
+      ],
+      "controls": [],
+      "usePath": [
+        "IspMinimal.Tower.no_invariant_subspace",
+        "IspMinimal.Tower.limit_step"
+      ],
+      "targetPath": [
+        "Solution.not_ISP",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.Tower.no_invariant_subspace"
+      ],
+      "sourceLogic": [
+        "≤"
+      ],
+      "parents": [
+        "branches",
+        "budget",
+        "fibers"
+      ],
+      "trials": [],
+      "alternative": "loss",
+      "review": {
+        "reader": {
+          "id": "q12",
+          "answer": "정사영 잔차의 노름 합을 r이라 하면 남은 행렬계수 차이는 적어도 1/16−1/32=1/32이고 코시–슈바르츠 부등식에 의해 2r 이하이다. 따라서 r≥1/64이다."
+        },
+        "referee": {
+          "id": "q12",
+          "source": "supported",
+          "recovered": "yes",
+          "note": "독자는 평균 하한에서 분할과 이전 오차를 빼고 남은 1/32를 두 잔차 합의 두 배로 제어하여 1/64를 얻었다. 고정된 기준 단계의 필요성과 전이 하한 m/24도 정확하다.",
+          "gap": null
+        },
+        "issues": []
+      },
+      "fingerprint": "ab22af52c827cf8829e74217e17d7977c1f35d48ff03ce023a49408be57a3447",
+      "children": [
+        "target"
+      ]
+    },
+    {
+      "id": "target",
+      "anchor": "Solution.not_ISP",
+      "consumer": "Solution.not_ISP",
+      "sources": [
+        "Solution.not_ISP",
+        "Statement.ISP",
+        "Statement.L2",
+        "IspMinimal.ℓ2_separable",
+        "IspMinimal.ℓ2_not_finiteDimensional",
+        "IspMinimal.exists_no_invariant_subspace",
+        "IspMinimal.Tower.no_invariant_subspace",
+        "IspMinimal.Tower.aeval_mem",
+        "IspMinimal.Tower.exists_unit"
+      ],
+      "span": [
+        26,
+        26
+      ],
+      "layers": [
+        {
+          "level": 0,
+          "role": "source",
+          "sha256": "425b55da48c18265076b4806892d8a0746e84dd49bdd2cc2260cb9ae65ee4cb9"
+        },
+        {
+          "level": 1,
+          "role": "derivation",
+          "sha256": "45898cc030b1eabe39705c5f45829ec89f8f5a6958d8fb94d3c75d2553b79710"
+        },
+        {
+          "level": 2,
+          "role": "statement",
+          "sha256": "75e2cd3a4bc0c3bd0fab2647b81903b80a3f606a429e26b0f32c15075038038a"
+        },
+        {
+          "level": 3,
+          "role": "reconstruction",
+          "sha256": "e99a0b029fc9164f06d7fdd0bcdfc4002c21bba1ede6910b4e88bb4cd1b10cf5"
+        },
+        {
+          "level": 4,
+          "role": "strategy",
+          "sha256": "99678c09b22f53391b060311ec81553a6b564f79beb19f11d4d542e726a4a5f7"
+        },
+        {
+          "level": 5,
+          "role": "motivation",
+          "sha256": "3683691fe3d7398cc45b190b71e4ae5ca53764fcf2a2693c9be68ee9f016a386"
+        }
+      ],
+      "controls": [],
+      "usePath": [
+        "Solution.not_ISP"
+      ],
+      "targetPath": [
+        "Solution.not_ISP"
+      ],
+      "sourceLogic": [
+        "="
+      ],
+      "parents": [
+        "margin",
+        "limit",
+        "compact",
+        "multipliers",
+        "split",
+        "endpoints",
+        "chain"
+      ],
+      "trials": [],
+      "alternative": "counterexample",
+      "review": {
+        "reader": {
+          "id": "q13",
+          "answer": "상수다항식 1에 의해 x∈Cₓ이고 Tp(T)x=(Xp)(T)x이므로 T의 연속성에 의해 Cₓ는 닫힌 T 불변부분공간이다. x를 포함하는 임의의 닫힌 T 불변부분공간은 모든 Tᵏx와 그 선형결합 및 극한을 포함하므로 Cₓ를 포함한다."
+        },
+        "referee": {
+          "id": "q13",
+          "source": "supported",
+          "recovered": "yes",
+          "note": "독자는 상수다항식, 다항식 궤도의 불변성, 연속성과 임의의 닫힌 불변부분공간에 대한 포함관계로 최소성을 증명했다. 전진 이동의 전이 사례와 ℓ²에서 직교여공간을 이용해 ISP를 부정하는 본문의 논증도 Lean과 일치한다.",
+          "gap": null
+        },
+        "issues": []
+      },
+      "fingerprint": "d4d6eb50546ca2cc9115ce9c8e855c8a63de6079b0fd9fb0275bd99500ddd64c",
+      "children": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "IspMinimal.IsBlock.reach",
+      "file": "Minimal/Blocks.lean",
+      "start": 445,
+      "end": 470,
+      "sha256": "2114f19f58130dacb119911328e50fd501c126754e106de0ff75d6be4f3045a3",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.qual_reach",
+      "file": "Minimal/Lemma2Reach.lean",
+      "start": 42,
+      "end": 59,
+      "sha256": "d812e2b1c70632dfc63004050e9aeb1a81525e7dac9e4cc433fcaeb02f15c178",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.IsBlock",
+      "file": "Minimal/Blocks.lean",
+      "start": 42,
+      "end": 44,
+      "sha256": "1c98c16ce12af950c3ab35f4b92b1c7477152fc9356e0105325a4d7e9e56f389",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Alg2",
+      "file": "Minimal/Blocks.lean",
+      "start": 47,
+      "end": 48,
+      "sha256": "cee1b938010e567bdb8a20147d87742d1da87a2ca4963a3add74c2b8b91e823f",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.block_aeval_mul",
+      "file": "Minimal/Blocks.lean",
+      "start": 357,
+      "end": 359,
+      "sha256": "36ada4f7ce8287ea810f497710a7874f72d62366f6ca69abb0ad84bde12c1d90",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.block_pow_mul",
+      "file": "Minimal/Blocks.lean",
+      "start": 361,
+      "end": 363,
+      "sha256": "99d3373202d595766ecb905bb51498d3affe64c0ab8c519745b91efbb43725c4",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.exists_multipliers",
+      "file": "Minimal/Lemma1.lean",
+      "start": 297,
+      "end": 353,
+      "sha256": "6190ecb527dd0c75eff09ef935a57c250cc54614ee5469f723ef9954bf92348e",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.lemma2",
+      "file": "Minimal/Lemma2.lean",
+      "start": 45,
+      "end": 83,
+      "sha256": "39c3468ccbd40ccbed51d355e622dbefcbe39034ee3884de5026ec1a6752a205",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.gPoly",
+      "file": "Minimal/Lemma1.lean",
+      "start": 158,
+      "end": 159,
+      "sha256": "dd25b4def68bba05062aa27ef54ceebc2ef6457a53c89b91a90ec131d6890814",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.gPoly_dvd",
+      "file": "Minimal/Lemma1.lean",
+      "start": 162,
+      "end": 164,
+      "sha256": "f737434bd333a0acd3868f411bc0c1f089c28f9a3a33969984f03596a7b0eef0",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.gPoly_inv_root_le",
+      "file": "Minimal/Lemma1.lean",
+      "start": 200,
+      "end": 225,
+      "sha256": "4a0bb59da9b54a88c81485eb90cadf0326fb0b7e6c123e1885e8a3ab5846fa00",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.eq_prod_one_sub_inv_roots",
+      "file": "Minimal/Lemma1.lean",
+      "start": 231,
+      "end": 263,
+      "sha256": "72e76154f0d6551400722ac40967704f16406b054d7c72e1fb6ce28de68d811f",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.exists_S",
+      "file": "Minimal/Lemma2Setup.lean",
+      "start": 427,
+      "end": 437,
+      "sha256": "a31e0a65eb15b9791e5e2a5be656691f4effdbbdfd8b027d973d988f9b038a13",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.homogenise",
+      "file": "Minimal/Lemma2Setup.lean",
+      "start": 117,
+      "end": 136,
+      "sha256": "98cc5de99f0679776f527a0141315b991bee85b65562533eba1f2dd45852bf59",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.yOp_pow_eq_zero",
+      "file": "Minimal/Lemma2Setup.lean",
+      "start": 180,
+      "end": 190,
+      "sha256": "dc393912b21023fc22da78ed7d02519ad77d9de83f16823fb5a611ff98e0d2cb",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.span_lift_yOp",
+      "file": "Minimal/Lemma2Setup.lean",
+      "start": 276,
+      "end": 322,
+      "sha256": "8be94dfeacacb0fb3cae9b7304d8f74e108d3fc8745d2a8636c33838d62fadda",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.exists_chain",
+      "file": "Minimal/Lemma2Setup.lean",
+      "start": 330,
+      "end": 417,
+      "sha256": "fddb04aa35a245514a0e40050bc763bb188d78b0a86476432612fd45c03db053",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.yOp",
+      "file": "Minimal/Lemma2Setup.lean",
+      "start": 61,
+      "end": 62,
+      "sha256": "6b9df5f4f31f3eb4b3907fa2a211a8e33c1c1fac824f3a4ef68bd68e4fdd78c1",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.shift",
+      "file": "Minimal/Slots.lean",
+      "start": 59,
+      "end": 61,
+      "sha256": "40443a2307279933ad920046d6ecec63b28420dc16a3f7c7a4101ec0925d1c3a",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.yOp_pow_apply_zero",
+      "file": "Minimal/Lemma2Setup.lean",
+      "start": 200,
+      "end": 203,
+      "sha256": "1b777a8f058df3708f1789c389c92e97dbb33e3db6c4fa588de1f30f1c82a4d8",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.yOp_pow_sing_last",
+      "file": "Minimal/Lemma2Setup.lean",
+      "start": 226,
+      "end": 229,
+      "sha256": "9cb938a8a99e5d2658538bf74b9be4437175f6d269c109521217af3fa6102cd7",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.inner_sing",
+      "file": "Minimal/Slots.lean",
+      "start": 237,
+      "end": 244,
+      "sha256": "124d8ff667b96e1acdc5b5369779cd6dfef0cae4d185f62a9298be4e85b933a2",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.baseLevel",
+      "file": "Minimal/Construction.lean",
+      "start": 57,
+      "end": 73,
+      "sha256": "26e09406587c21069023256a83681bbf1e616fb99d71d64f24914d16fa287d58",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.reach_of_qual",
+      "file": "Minimal/Lemma2Reach.lean",
+      "start": 86,
+      "end": 129,
+      "sha256": "8b8415a7c5288fd3f0ffe65afd4f8415bff51e539b187a9b5a52c01245df2cc7",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.rescale_phase",
+      "file": "Minimal/Lemma2Reach.lean",
+      "start": 65,
+      "end": 81,
+      "sha256": "2251d784b6897cec01c1afdcc2c91fa180c1033e6dc362c8dbea51301550160a",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.I1",
+      "file": "Minimal/Blocks.lean",
+      "start": 51,
+      "end": 51,
+      "sha256": "2dcd77758474f9eea78cacaa35dbde65abaa177d691e1b94ad1c6d43c7fac5e6",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Vminus",
+      "file": "Minimal/Slots.lean",
+      "start": 70,
+      "end": 71,
+      "sha256": "d3c55fc569fa5d6788e9dad076fb8ffdf96e18861d1ac21328dfc7fdb041019f",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Vplus",
+      "file": "Minimal/Slots.lean",
+      "start": 74,
+      "end": 75,
+      "sha256": "b61959bbea951311c4bc69ffb48bf7c7df47838ec7eec79d40a274218f4443a9",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.split",
+      "file": "Minimal/Lemma2Split.lean",
+      "start": 310,
+      "end": 378,
+      "sha256": "584709dfe7b9477618394b75e2eeb7c1dedd024df8615ce6751b736dc9419c6e",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Wop",
+      "file": "Minimal/Lemma2Split.lean",
+      "start": 113,
+      "end": 114,
+      "sha256": "9b9eeffb60ff354272c8a6f8129ab20f4554a0b1c0ea07691837e240ff2aa398",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Wop_mem",
+      "file": "Minimal/Lemma2Split.lean",
+      "start": 230,
+      "end": 240,
+      "sha256": "6492e351f58f63117a0c471072451ad3fea0f69a02d2eee8e667871c2accfb9f",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.norm_W_sub_le",
+      "file": "Minimal/Lemma2Split.lean",
+      "start": 251,
+      "end": 268,
+      "sha256": "11abe10706d2486de35bbd2067c6b9bb884c426c8ea159562fb8a1ba0a8978fe",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.split_one_sign",
+      "file": "Minimal/Lemma2Split.lean",
+      "start": 273,
+      "end": 304,
+      "sha256": "610d8f9102514a246b8dfc282395565c73093fc568af479f0f131ad3cb22d9f3",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.CoeffBound",
+      "file": "Minimal/Blocks.lean",
+      "start": 61,
+      "end": 62,
+      "sha256": "6d70e2d3187cb05c3dd00fabbc152cc5105602c55572bed7ebf0b19f78385c91",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.sepOp",
+      "file": "Minimal/Slots.lean",
+      "start": 92,
+      "end": 93,
+      "sha256": "48b355729ab398013181f90f1d779b6c17a2dbe013a632b732f248aba6c47648",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.sum_gam_le",
+      "file": "Minimal/Tower.lean",
+      "start": 152,
+      "end": 165,
+      "sha256": "dfc2fa09a0ca4c0892fede9fcb4beff6cdf2f43bb13c2c94b4df80225c83a057",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.limit_step",
+      "file": "Minimal/Limit.lean",
+      "start": 451,
+      "end": 564,
+      "sha256": "934fab958d74c30bfa9d1af426244d981e99ed13bab414968c0716a5a5d59af9",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Level.exists_next",
+      "file": "Minimal/Construction.lean",
+      "start": 99,
+      "end": 162,
+      "sha256": "dad01956985197bde4090e6e6e190c530500f98056a45a2703976be32e53adfb",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.μmin_le_μ",
+      "file": "Minimal/Construction.lean",
+      "start": 173,
+      "end": 184,
+      "sha256": "551001b0a05485aaaaf399c4a816ee45da114e5de2ec7c1083092f63fddab081",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Link",
+      "file": "Minimal/Construction.lean",
+      "start": 77,
+      "end": 95,
+      "sha256": "b7aa8e02f2ca3f6212071385bb18985d91ae9717d20f2de5de61c5c1224d1b4f",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.tower",
+      "file": "Minimal/Construction.lean",
+      "start": 187,
+      "end": 214,
+      "sha256": "2397dffc0ed063db8e6dc230cc095271d03cfaa8882fabfe8362bf2eb3836077",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.gam",
+      "file": "Minimal/Tower.lean",
+      "start": 120,
+      "end": 122,
+      "sha256": "9c0c4e5029a2da55ce1e655ad296e35bdfc4ef04bb8173f7bd3f1510145baca2",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.splitting",
+      "file": "Minimal/Tower.lean",
+      "start": 374,
+      "end": 399,
+      "sha256": "b9cbe2f27d08e967b3ef7032576d3a261054c7006692090ad8804d554916ee33",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.Cop",
+      "file": "Minimal/Tower.lean",
+      "start": 343,
+      "end": 346,
+      "sha256": "d5749c87ef6390f136a9d1e54ba1f0ede9f858b903f5f9bac285dde1e69e7403",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.split_op",
+      "file": "Minimal/Tower.lean",
+      "start": 332,
+      "end": 338,
+      "sha256": "0204bf7c961be91598bd5ca26c1f1a3c6f92d645a0d369fa32b98cc947af6528",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.norm_sep_le",
+      "file": "Minimal/Tower.lean",
+      "start": 326,
+      "end": 328,
+      "sha256": "dc6d8e04d3762fefbc3062066770ed4207f1d80fe6c720d41b79d6c20d117e09",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.sep_sub",
+      "file": "Minimal/Tower.lean",
+      "start": 268,
+      "end": 272,
+      "sha256": "e60894cec807a61706781683051293242504bbfaf8a19078599e7537efac1964",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.rho_succ",
+      "file": "Minimal/Tower.lean",
+      "start": 369,
+      "end": 370,
+      "sha256": "3a0df6edc401484f98e3e69a1c7faec2b81a53f9c86e5581f25fe305ff4cefd4",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.fibers",
+      "file": "Minimal/Tower.lean",
+      "start": 412,
+      "end": 504,
+      "sha256": "1ee6e6147552c5f0c2540d0fcda1f58e8f4d9e0bf0f5b5f43e243e791cc3ca94",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Vmap",
+      "file": "Minimal/Slots.lean",
+      "start": 88,
+      "end": 89,
+      "sha256": "48fc32dd9abf8e70a67a1dac30c919e753091fc15e758a4854ee7522015f9f10",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.pyth_V",
+      "file": "Minimal/Slots.lean",
+      "start": 299,
+      "end": 303,
+      "sha256": "0d5f994ed52717452b5d374465258a774a70d6505db40be5cfb085a2ec0f0958",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.Vs_up",
+      "file": "Minimal/Tower.lean",
+      "start": 210,
+      "end": 213,
+      "sha256": "df5c368215c762ccb4ed8d2592a02809caa31cfd4b05c98488d4aa7bbaf2f7ce",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.sum_norm_sq_Vs_le",
+      "file": "Minimal/Tower.lean",
+      "start": 225,
+      "end": 237,
+      "sha256": "43bf5d95c4307396c642a78d1b96e5984ff2f346a1f3aa8216b34ddfaf447eb1",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.inner_Cop",
+      "file": "Minimal/Tower.lean",
+      "start": 349,
+      "end": 362,
+      "sha256": "ba23765303b0f902422faceb5966c71ffeafd06fd7d0ca535ce59a43056f4013",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.norm_Vm_le",
+      "file": "Minimal/Tower.lean",
+      "start": 240,
+      "end": 244,
+      "sha256": "a52a748a0c51434ced08f535ec3a8576fb449f0ba3554750e84ccc6fec273c2c",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.norm_Vp_le",
+      "file": "Minimal/Tower.lean",
+      "start": 247,
+      "end": 251,
+      "sha256": "1d3bb6950022769b355c30ef9b471663cea604f53079b5d2a00b37b3951ad856",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.exists_limit_op",
+      "file": "Minimal/Limit.lean",
+      "start": 270,
+      "end": 325,
+      "sha256": "ed64fb0caccbafb4d1f2e5b27967372d8d0362b88dfdbb599a909dd5ab7d73ae",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.exists_limit",
+      "file": "Minimal/Limit.lean",
+      "start": 391,
+      "end": 394,
+      "sha256": "0cccb8dfd11980e0b9c08e8291a6e4761287812f9a7fcda9a3b05441a6af66ea",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.exists_embed",
+      "file": "Minimal/Limit.lean",
+      "start": 128,
+      "end": 163,
+      "sha256": "defc77bfc2ae48b1e9730b1eabd482f46b3e826510f19e059507398083f8a542",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.IsEmbed",
+      "file": "Minimal/Limit.lean",
+      "start": 56,
+      "end": 60,
+      "sha256": "bd3b45623fb8adf3797e41b25ce9adb85de8e905184656649f19bf9b0125fc9a",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.exists_compress",
+      "file": "Minimal/Limit.lean",
+      "start": 256,
+      "end": 266,
+      "sha256": "ddae5bdd1da923c49a841c913f841a1b70ac741d74f450604d6cc0e6e41d63c3",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.exists_up'",
+      "file": "Minimal/Limit.lean",
+      "start": 234,
+      "end": 252,
+      "sha256": "79603481455674fe1720feb51ce0fdd3530113e24c85547a443df9cc1ae13ae2",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.τ_tendsto",
+      "file": "Minimal/Limit.lean",
+      "start": 223,
+      "end": 229,
+      "sha256": "9b5902a57976568c146d029a11360eddd7ba20c21db5726a28b6814167f87e29",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.isLimit_of_inter",
+      "file": "Minimal/Limit.lean",
+      "start": 348,
+      "end": 389,
+      "sha256": "c3aed170cfb6ab412a6af4ae9d1b83c9f7ec9c1f239b04a17d0ecdba6d2aa6e3",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.norm_aeval_intertwine",
+      "file": "Minimal/Blocks.lean",
+      "start": 237,
+      "end": 249,
+      "sha256": "a2a13fe335c72e1e047629c3d413b3c3eacf0cc23bcd6824393477a47aebf0a1",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.no_invariant_subspace",
+      "file": "Minimal/Limit.lean",
+      "start": 568,
+      "end": 596,
+      "sha256": "e2f6fd4369dd47e05f17a35551e0cfbb8d9a476546691b1132a81d3e80761a55",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.IsLimit",
+      "file": "Minimal/Limit.lean",
+      "start": 341,
+      "end": 345,
+      "sha256": "0ad8891c8a246deb08764815a951736baaa6fb96b4ba02fa76ca170db4998ff2",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Lconst_spec",
+      "file": "Minimal/Blocks.lean",
+      "start": 344,
+      "end": 345,
+      "sha256": "47f07621626ecbe5105a5e36319836047b9439151a6bd126ec2edaeb5d2760ef",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.ell_X2_mul_le",
+      "file": "Minimal/Blocks.lean",
+      "start": 129,
+      "end": 144,
+      "sha256": "9c4d42159deec05d2ae0e3d864039c512289cb4c2ec4d1d21e26c3e4ab560c90",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.proj_tendsto",
+      "file": "Minimal/Limit.lean",
+      "start": 411,
+      "end": 419,
+      "sha256": "8740a3e1ec4428e3cb914d5e00f8a081345d6dc1175b14da2af6cb09dddc58b0",
+      "onPath": true
+    },
+    {
+      "name": "Solution.not_ISP",
+      "file": "Solution.lean",
+      "start": 22,
+      "end": 29,
+      "sha256": "09b11c4bfe09c4720a217fc358c788a0d5ca5288906f8c43244b8bd0825539bc",
+      "onPath": true
+    },
+    {
+      "name": "Statement.ISP",
+      "file": "Statement.lean",
+      "start": 27,
+      "end": 29,
+      "sha256": "c68d41790ad093cb919a554a3467f7c3d767ece1fe5b9a9dc41046b25d6c70e3",
+      "onPath": true
+    },
+    {
+      "name": "Statement.L2",
+      "file": "Statement.lean",
+      "start": 17,
+      "end": 17,
+      "sha256": "e10098dedbd4b602662f6c2a637fb438f3c5934c412c6fe281f3fc2f92a372cb",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.ℓ2_separable",
+      "file": "Minimal/Main.lean",
+      "start": 45,
+      "end": 57,
+      "sha256": "8a3695a344aaa2b2de8cc5b8240a780d6137a28451b5e515eecd9833608ecf65",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.ℓ2_not_finiteDimensional",
+      "file": "Minimal/Main.lean",
+      "start": 59,
+      "end": 66,
+      "sha256": "9c66e8c553b755a9dd37ad40deab8a1c93a3a805c39eed4ac5e487d0a837d854",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.exists_no_invariant_subspace",
+      "file": "Minimal/Main.lean",
+      "start": 30,
+      "end": 35,
+      "sha256": "0334301f2a642c5371a780010b004dc526c133cf62b88a94186e9f38233893fe",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.aeval_mem",
+      "file": "Minimal/Limit.lean",
+      "start": 422,
+      "end": 437,
+      "sha256": "08fbbb1fd0da1259f36f4d8e007b34a75e797165927f2ca881d23b7572a8e714",
+      "onPath": true
+    },
+    {
+      "name": "IspMinimal.Tower.exists_unit",
+      "file": "Minimal/Limit.lean",
+      "start": 440,
+      "end": 445,
+      "sha256": "de8b49d4bec53df55e5a65032917c9a1ebc3fd337510a0f367754e8319209516",
+      "onPath": true
+    }
+  ],
+  "entry": {
+    "id": "entry",
+    "review": {
+      "reader": {
+        "id": "q01",
+        "answer": "유한차원에서 허용된 비영벡터 ξ를 목표벡터 v로 보내는 다항식 작용 p(S)ξ=v를 먼저 구성한다. 복소 유한차원에서는 고유벡터가 존재하므로 모든 비영벡터에 대한 순환성을 한 단계에서 요구할 수 없으며, 이를 극한에서 확보하는 논증은 별도로 필요하다."
+      },
+      "referee": {
+        "id": "q01",
+        "source": "supported",
+        "recovered": "partial",
+        "note": "대각모형과 단일 멱영 블록의 비자명한 불변부분공간 수는 각각 2ᵈ−2와 d−1이다. 두 사슬의 전이 문제도 좌표부분공간과 일반 불변부분공간을 구별한다. 독자는 다항식 도달의 필요성을 파악했으나 이를 구현할 유한 작용과 허용되는 출발점의 조건을 제시하지 않았다.",
+        "gap": null
+      },
+      "issues": [
+        "해설 전 응답 partial"
+      ]
+    },
+    "fingerprint": "9de1a14f96f0f712a17b6babef27e65f51d9c4f38a7f887c55b88dc216febf6a",
+    "anchor": {
+      "name": "IspMinimal.IsBlock",
+      "file": "Minimal/Blocks.lean",
+      "start": 42,
+      "end": 44,
+      "sha256": "1c98c16ce12af950c3ab35f4b92b1c7477152fc9356e0105325a4d7e9e56f389"
+    },
+    "consumer": "IspMinimal.IsBlock.reach",
+    "usePath": [
+      "IspMinimal.IsBlock.reach",
+      "IspMinimal.IsBlock"
+    ],
+    "targetPath": [
+      "Solution.not_ISP",
+      "IspMinimal.exists_no_invariant_subspace",
+      "IspMinimal.tower",
+      "IspMinimal.linkSeq",
+      "IspMinimal.levelSeq._proof_1",
+      "IspMinimal.Level.exists_next",
+      "IspMinimal.lemma2",
+      "IspMinimal.qual_reach",
+      "IspMinimal.IsBlock.reach"
+    ],
+    "selected": "block",
+    "prior": null
+  },
+  "trialIssues": [
+    {
+      "trial": "multiplier_product",
+      "reason": "모든 조건을 매번 만족한 후보가 없습니다."
+    }
+  ],
+  "trialScope": "FINITE_GRID_ONLY",
+  "runs": {
+    "scout": "codex-exec",
+    "hypotheses": "codex-exec",
+    "design": "codex-exec",
+    "exposition": "codex-exec",
+    "reader": "codex-exec",
+    "referee": "codex-exec",
+    "edition-reader": "codex-exec",
+    "edition-referee": "codex-exec"
+  },
+  "annotated": [
+    "q01",
+    "q03",
+    "q04",
+    "q05",
+    "q08",
+    "q11"
+  ],
+  "edition": [
+    {
+      "id": "q01",
+      "unit": "entry",
+      "reader": {
+        "id": "q01",
+        "answer": "대각작용소에서는 각 기저벡터가 자기 좌표에만 닿아 좌표 불변부분공간이 8개이지만, 이동 e₀→e₁→e₂→0에서는 eⱼ가 j 이상의 모든 좌표에 닿아 꼬리 부분공간 4개만 남는다. 따라서 먼저 하나의 긴 사슬을 만들되, 유한차원 복소 작용소에는 항상 고유벡터가 있으므로 모든 비영벡터의 순환성을 확보하는 무한차원 구성은 별도로 증명해야 한다."
+      },
+      "referee": {
+        "id": "q01",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "대각작용소의 좌표사영은 다항식 보간으로 얻고 단일 이동의 불변부분공간은 삼각형 기저로 분류한다. 독자가 센 8개와 4개는 자명한 공간을 포함한 값이다. 유한 모형의 한계도 정확히 짚었다. 전이 문제의 두 사슬과 한 사슬에 대한 계수도 옳다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q02",
+      "unit": "reach",
+      "reader": {
+        "id": "q02",
+        "answer": "승수를 X²(1−X+X²)로 잡으면 곱이 X⁴(1+X³)≡X⁴ mod X⁷이 된다."
+      },
+      "referee": {
+        "id": "q02",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자의 승수를 곱하면 X⁴+X⁷이 되어 원하는 합동식이 성립한다. 본문의 가역인 인자 제거와 최저차수 조건은 IsBlock.reach에 부합한다. 전이 문제에서 X³에 도달할 수 없는 이유도 정확하다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q03",
+      "unit": "multipliers",
+      "reader": {
+        "id": "q03",
+        "answer": "계수를 비교하면 2A−1=0, A²+2B−2A=0이므로 A=1/2, B=3/8이다. 내부 승수는 u⁴+u²/2+3/8=0을 만족하고 u²=(−1±i√5)/4이므로 모두 |u|=(3/8)^(1/4)이다."
+      },
+      "referee": {
+        "id": "q03",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자는 교차항을 포함해 A=1/2, B=3/8을 얻고 승수의 방정식에서 절댓값 (3/8)^(1/4)을 정확히 계산했다. 본문은 유한 실험의 실패와 충분히 큰 n에서의 존재 증명을 구별한다. 전이 문제의 최소 n=16도 옳다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q04",
+      "unit": "chain",
+      "reader": {
+        "id": "q04",
+        "answer": "R(De)=Ye로 두고 나머지 세 기저벡터에서는 R을 영으로 둔다. 그러면 e→De→εYe→εDYe→0의 사슬이 생기고 R²=0, DR+RD=Y이므로 S²=εY이다."
+      },
+      "referee": {
+        "id": "q04",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자가 정한 R은 ε에 무관하고 R²=0, DR+RD=Y를 만족한다. ε≠0에서 네 벡터가 하나의 사슬을 이루며 ε=0에서는 제곱 관계만 유지된다. 본문의 일반 구성도 exists_S의 가정과 결론에 부합한다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q05",
+      "unit": "endpoints",
+      "reader": {
+        "id": "q05",
+        "answer": "k=4로 잡으면 S⁴=ε²Y²이고 t²=0이므로 Y²의 출력은 첫 좌표가 영이며 마지막 좌표에 지지된 벡터는 모두 Y²의 핵에 속한다. 따라서 ξ∉ran S⁴이고 목표 벡터는 ker S⁴에 속하며 2·4+1=9≤10이므로 보조정리에 따라 S²p(S)로 도달한다."
+      },
+      "referee": {
+        "id": "q05",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자는 S⁴=ε²Y²에서 첫 좌표의 소거와 마지막 좌표공간의 핵 포함을 각각 확인했다. 9≤10이므로 허용된 도달 보조정리를 적용할 수 있다. 전이 문제도 길이 8에서 일반적인 충분조건의 실패와 특수 구성의 불가능성을 구별한다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q06",
+      "unit": "compact",
+      "reader": {
+        "id": "q06",
+        "answer": "C=(3+4i)B/50으로 잡으면 ‖C‖=5·10/50=1이고 둘째 변수의 선형성에 의해 ⟨w,Cv⟩=(3+4i)(3−4i)/50=1/2이다."
+      },
+      "referee": {
+        "id": "q06",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "둘째 변수의 선형성에 맞추어 독자가 택한 배수 (3+4i)/50은 노름을 1로 만들고 행렬계수를 1/2로 만든다. 본문의 증가 열린 덮개는 작용소의 선택을 쌍마다 허용하면서 공통 하한을 준다. 전이 문제의 최적 하한 1/9도 정확하다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q07",
+      "unit": "split",
+      "reader": {
+        "id": "q07",
+        "answer": "(Z²+DZ)/2=diag(0,0,t²)이다. Y²−Z²=Y(Y−Z)+(Y−Z)Z이므로 ‖Y²−Z²‖≤(2+1)·2τ=6τ이고 선형결합에서 제곱항이 기여하는 오차는 3τ 이하이다."
+      },
+      "referee": {
+        "id": "q07",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자는 (Z²+DZ)/2로 마지막 좌표를 분리하고 비가환 전개로 제곱의 차이를 6τ 이하로 제한했다. 절반을 곱한 기여량 3τ도 옳다. 본문의 분할 추정과 강화된 가정에서의 전이 문제 상계 9τ/4는 모두 성립한다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q08",
+      "unit": "budget",
+      "reader": {
+        "id": "q08",
+        "answer": "두 조건에서 τ₃≤1/128과 τ₃≤(1/32)(1/8)/96=1/24576을 얻으므로 최댓값은 1/24576이다."
+      },
+      "referee": {
+        "id": "q08",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자는 두 제한의 최솟값 1/24576을 정확히 구했다. 본문의 누적 최솟값과 기하급수 계산은 Level.exists_next 및 sum_gam_le에 부합한다. 전이 문제에서도 완화된 조건의 합이 2^(−n−1)μₙ 이하임을 올바르게 구했다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q09",
+      "unit": "branches",
+      "reader": {
+        "id": "q09",
+        "answer": "V₊*V₊와 V₋*V₋는 각각 마지막 좌표와 첫 좌표의 정사영의 두 배이므로 C=diag(a₋,0,a₊)이고 ‖C‖=max(|a₋|,|a₊|)이다."
+      },
+      "referee": {
+        "id": "q09",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자는 수반의 √2 인자까지 반영하여 C=diag(a₋,0,a₊)와 최댓값 노름을 얻었다. 본문의 제곱평균 추정은 갈래별 오차의 최댓값을 보존한다. 전이 문제에서 같은 좌표를 중복해 읽으면 노름이 2가 되는 반례도 타당하다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q10",
+      "unit": "fibers",
+      "reader": {
+        "id": "q10",
+        "answer": "eₛ≥1/4인 원소의 비율은 (1/64)/(1/4)²=1/4 이하이고 fₛ에도 같은 추정이 성립한다. 두 예외 집합의 합집합 비율이 1/2 이하이므로 두 부등식을 동시에 만족하는 비율은 적어도 1/2이다."
+      },
+      "referee": {
+        "id": "q10",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자는 각 예외 집합의 비율을 1/4 이하로 제한하고 합집합 추정으로 동시 성공 비율 1/2 이상을 얻었다. 본문의 좋은 갈래에 대한 끝 성분 추정과 영작용소의 사용은 fibers에 부합한다. 전이 문제의 변경된 문턱에서도 같은 성공 비율이 보장된다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q11",
+      "unit": "limit",
+      "reader": {
+        "id": "q11",
+        "answer": "E=AJ−JB로 두면 A³J−JB³=A²E+AEB+EB²이므로 수축성에 의해 그 노름은 3δ 이하이다. 상수항은 소거되므로 ‖p(A)J−Jp(B)‖≤3δ+3δ=6δ이다."
+      },
+      "referee": {
+        "id": "q11",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자의 망원합 전개는 세제곱항에 3δ, 일차항에 3δ를 주며 상수항은 소거된다. 본문은 편집 보충에서 전체 공간의 다항식 노름 추정에 필요한 대각 복제와의 근접성을 명시했다. 전이 문제의 15δ도 옳다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q12",
+      "unit": "margin",
+      "reader": {
+        "id": "q12",
+        "answer": "두 정사영 잔차의 노름을 r₁,r₂라 하면 행렬계수의 차이는 2(r₁+r₂) 이하이다. 따라서 2(r₁+r₂)≥1/16−1/32=1/32이므로 r₁+r₂≥1/64이다."
+      },
+      "referee": {
+        "id": "q12",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자는 정사영에 따른 행렬계수 변화량을 잔차 합의 두 배로 제한하여 하한 1/64을 얻었다. 본문은 기준 단계를 고정하고 분할과 이전 비용을 합쳐 μ/4 이하로 제한하므로 limit_step과 일치한다. 전이 문제의 m/24도 정확하다.",
+        "gap": null
+      }
+    },
+    {
+      "id": "q13",
+      "unit": "target",
+      "reader": {
+        "id": "q13",
+        "answer": "다항식 궤도는 상수다항식 1에 의해 x를 포함하는 선형부분공간이고 Tp(T)x=(Xp)(T)x이므로 T의 연속성에 의해 그 폐포 Cₓ도 T 불변이다. x를 포함하는 모든 닫힌 T 불변부분공간은 각 Tᵏx와 그 선형결합 및 극한을 포함하므로 Cₓ를 포함한다."
+      },
+      "referee": {
+        "id": "q13",
+        "source": "supported",
+        "recovered": "yes",
+        "note": "독자는 다항식 궤도의 선형성, 연속성에 따른 폐포의 불변성, 모든 닫힌 불변부분공간에 대한 최소성을 모두 증명했다. 본문의 직교여공간 논증과 ℓ²에서의 전칭 명제 반박은 Lean의 결론에 부합한다. 이동에 대한 전이 풀이도 정확하다.",
+        "gap": "도입부와 q01의 첫 힌트가 이 문항에서 증명할 순환부분공간의 최소성을 이미 진술한다. 이를 근거로 그대로 인용하면 순환적인 단서가 된다. 독자의 실제 풀이는 해당 성질을 독립적으로 증명했다."
+      }
+    }
+  ],
+  "hashes": {
+    "scout.json": "caee1131adc6b844ddf9e5045e03a2a8ffc20fda4feefe89c12e54d48188eff5",
+    "scout-run.json": "f19de6a7ff9c6268e59b77c70ccad30cd06b4204f211b1f739644c07378926be",
+    "prior-lock.json": "5e76ae156e58e113f26071b8a41b63bf775ac7e54f4591974d8d8bd83dcca1db",
+    "hypotheses.json": "4d01f9050568e035b79f8bad2d29d18a69b2b400969589d9aad58f196f2ce060",
+    "hypotheses-run.json": "c1c968fca514cb3070ce934a5ed884a192d29bea8bb5c038768987d36522dd5e",
+    "results.json": "55578ea907ad63ebd9905684363d9cb949dd94bfb2a3ab54a28bf15c4fa66179",
+    "routes.json": "8b3b06f3aaffa14dfcbe64279a289bb6292629bd7622fe16a7d09fcfaaf0d73f",
+    "tools.json": "6912954513545c7ecffb7c306139ff9b91e7ffc8031b79dea5ff4b2c3dd53e11",
+    "design.json": "a889fa4294407450a1a685ac3fe5cf1290f28ddbf7f1802e7cad80d3a02c7779",
+    "design-run.json": "e66ebfe0c4435faad934ee0979ee62461e72b7f7bf923a2a1700c51bd5253835",
+    "mapping.json": "094e566fbf6f7628a74b6883b31f2ee8cbee86a40687a86ffcbb0ea0b05418bd",
+    "opening.json": "b544252b397edafe3c0f8e1f97b944155262a60e98650cf5fa34734f567ca54b",
+    "lab.json": "f046e72b08baf35e40df2da8aab8c6fde2afa74bd91d4f3db686bb45051a6715",
+    "exposition.json": "496d705f07b987d0b4130184ae10a559eca1941575697193657dba0a88674f83",
+    "exposition-run.json": "71681d14ef29d727d393ec9c798b80eef72c8e1209ff37f82155398f32d21f68",
+    "teaching.json": "c39944dcad3b59c05a88f9d7a020af444ecffb50279bd99f2fc3607de390b0fa",
+    "questions.json": "20c5f6071718eb1fbed032f1fe943b3f6b00f0d560e69f3224bd7a76280c87c7",
+    "reading.md": "08c47c3e065b89bf0847804688f1c6a8d328289f7047e20283b048ca53886de1",
+    "reader.json": "cc359d1d6becd006aca394b7398addb12ae6096342d4c8f36fddd9f6ef087b65",
+    "reader-run.json": "8bd056da31bfd9d0e85610c64867cf9683a592cc61ea4246e12f4699dcab3f68",
+    "referee.json": "71b84ebdb7d23eb6a194195d7a1b5a179193f64e51a5c4e0b9a6f2216d75380f",
+    "referee-run.json": "1a6a1e263de1e8d197ae2bbdc724ce136b4ffab6c832569bba6b8d1f029f0e3e",
+    "input.json": "60d45d254d4f44a49a3b053ed353f0a4ed8c09c5e44316dfc369d29faf7ac46f",
+    "lean-check.json": "712dfd59dff9389c0ec3308aad5188ba3d7e40c2b7bd785b3b8b8880355061a6",
+    "annotations.json": "f4aa939da1a007d9eacfa618efb1f4c10318819ccfaf9dd410956c93e4512b0d",
+    "edition-reading.md": "fd14533ec2cf9186379de3c71d609701d01604db51528741dafcc6cb597c464c",
+    "edition-questions.json": "7e971017d33945c55291c80ca4d1b94dc87cc81343718e635b9a793306d8581e",
+    "edition-teaching.json": "0015ec987e7c5a99fa86463500fe6d6b4ee957146a93aec52974e7ca43444d4d",
+    "edition-reader.json": "49b0000ad20d91d9d658e8357bc154f6f46217d4c0fb3cb29533f1fd2ceb2e1d",
+    "edition-reader-run.json": "6d2814f477d4ae851d1b36a6a3fc1096e6ea459de8bc77c543367315ec44a19f",
+    "edition-referee.json": "dfbf89b3eafe1543e89b97dbb5e53227d7fd15295d8b128d097523dae6521721",
+    "edition-referee-run.json": "3978e2e3a3dbaa1200a8464ae898a6429b987e78754191f379b366d9a8858a1a",
+    "initial-review.json": "d8773e38b80695b71da939262866552197f98033acc88d4c1bcab612bcfdb6ba",
+    "paper.md": "092f38128577e1e48aa625b6530efd3937759b618c5facea408ed2b8070899fa",
+    "paper.html": "e2340053bad66313a37f8246d5ffea635070f1a245a88f0581578e8ce36de391",
+    "workshop.html": "c2243fd655dd77174b88f7be5553d0c59ce25526736db10db4759de89a820f93",
+    "open.json": "583f84199fde55d3431346e217bfc91ae8be2fafb50855eb366f14637a6399ea"
+  }
+}

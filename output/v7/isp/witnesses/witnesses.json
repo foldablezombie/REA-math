@@ -1,0 +1,322 @@
+[
+  {
+    "name": "run1_fork1_alt2_test1",
+    "trial": "endpoint_reach",
+    "candidate": "끝에서 멈추는 뒤쪽 이동",
+    "condition": "허용한 두 다항식 중 하나가 직교성을 깨뜨린다",
+    "witness": {
+      "point": {
+        "a": "-1/2",
+        "b": "0",
+        "d": "-1/2"
+      },
+      "lhs": "0",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork1_alt2_test2",
+    "trial": "endpoint_reach",
+    "candidate": "끝에서 멈추는 뒤쪽 이동",
+    "condition": "정규화한 행렬계수가 끝 좌표 곱의 절반 이상이다",
+    "witness": {
+      "point": {
+        "a": "-1/2",
+        "b": "-1/2",
+        "d": "-1/2"
+      },
+      "lhs": "1/8",
+      "op": ">=",
+      "rhs": "1/2"
+    }
+  },
+  {
+    "name": "run1_fork1_alt3_test1",
+    "trial": "endpoint_reach",
+    "candidate": "앞쪽 이동과 그 수반의 합",
+    "condition": "허용한 두 다항식 중 하나가 직교성을 깨뜨린다",
+    "witness": {
+      "point": {
+        "a": "-1/2",
+        "b": "1",
+        "d": "0"
+      },
+      "lhs": "0",
+      "op": ">",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork1_alt3_test2",
+    "trial": "endpoint_reach",
+    "candidate": "앞쪽 이동과 그 수반의 합",
+    "condition": "정규화한 행렬계수가 끝 좌표 곱의 절반 이상이다",
+    "witness": {
+      "point": {
+        "a": "-1/2",
+        "b": "-1",
+        "d": "-1/2"
+      },
+      "lhs": "7/16",
+      "op": ">=",
+      "rhs": "1/2"
+    }
+  },
+  {
+    "name": "run1_fork1_alt4_test2",
+    "trial": "endpoint_reach",
+    "candidate": "끝을 처음에 잇는 순환 이동",
+    "condition": "정규화한 행렬계수가 끝 좌표 곱의 절반 이상이다",
+    "witness": {
+      "point": {
+        "a": "-1/2",
+        "b": "-1",
+        "d": "1/2"
+      },
+      "lhs": "1/8",
+      "op": ">=",
+      "rhs": "1/2"
+    }
+  },
+  {
+    "name": "run1_fork2_alt1_test1",
+    "trial": "multiplier_product",
+    "candidate": "내부 승수를 모두 영으로 두기",
+    "condition": "전체 곱의 이차항이 소거된다",
+    "witness": {
+      "point": {
+        "n": "1",
+        "r": "1/4"
+      },
+      "lhs": "-1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test2",
+    "trial": "multiplier_product",
+    "candidate": "대칭인 한 쌍씩 이차항만 보정하기",
+    "condition": "전체 곱의 사차항이 소거된다",
+    "witness": {
+      "point": {
+        "n": "1",
+        "r": "1/4"
+      },
+      "lhs": "-1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test3",
+    "trial": "multiplier_product",
+    "candidate": "대칭인 한 쌍씩 이차항만 보정하기",
+    "condition": "모든 내부 승수가 허용 반경 안에 있다",
+    "witness": {
+      "point": {
+        "n": "1",
+        "r": "1/4"
+      },
+      "lhs": "1",
+      "op": "<=",
+      "rhs": "1/256"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test2",
+    "trial": "multiplier_product",
+    "candidate": "역수의 절단식을 그대로 균등 분배하기",
+    "condition": "전체 곱의 사차항이 소거된다",
+    "witness": {
+      "point": {
+        "n": "2",
+        "r": "1/4"
+      },
+      "lhs": "1/4",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test3",
+    "trial": "multiplier_product",
+    "candidate": "역수의 절단식을 그대로 균등 분배하기",
+    "condition": "모든 내부 승수가 허용 반경 안에 있다",
+    "witness": {
+      "point": {
+        "n": "1",
+        "r": "1/4"
+      },
+      "lhs": "1",
+      "op": "<=",
+      "rhs": "1/256"
+    }
+  },
+  {
+    "name": "run1_fork2_alt4_test3",
+    "trial": "multiplier_product",
+    "candidate": "분수 지수 이항급수를 사차항까지 절단하기",
+    "condition": "모든 내부 승수가 허용 반경 안에 있다",
+    "witness": {
+      "point": {
+        "n": "1",
+        "r": "1/4"
+      },
+      "lhs": "1",
+      "op": "<=",
+      "rhs": "1/256"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test1",
+    "trial": "limit_margin",
+    "candidate": "섭동 한도만 매번 절반으로 줄이기",
+    "condition": "첫 이전 뒤 양의 행렬계수 하한이 남는다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "1/16",
+      "op": "<",
+      "rhs": "1/32"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test2",
+    "trial": "limit_margin",
+    "candidate": "섭동 한도만 매번 절반으로 줄이기",
+    "condition": "여덟 번의 이전 뒤에도 양의 하한이 남는다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "1/2",
+      "op": "<",
+      "rhs": "1/32"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test3",
+    "trial": "limit_margin",
+    "candidate": "섭동 한도만 매번 절반으로 줄이기",
+    "condition": "가중 오차의 기하급수가 수렴한다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "1",
+      "op": "<",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test4",
+    "trial": "limit_margin",
+    "candidate": "섭동 한도만 매번 절반으로 줄이기",
+    "condition": "모든 후속 오차를 합쳐도 도달 하한의 사분의 일 이내이다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "1/16",
+      "op": "<=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt2_test1",
+    "trial": "limit_margin",
+    "candidate": "계수 상수의 증가만 보상하기",
+    "condition": "첫 이전 뒤 양의 행렬계수 하한이 남는다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "1/16",
+      "op": "<",
+      "rhs": "1/32"
+    }
+  },
+  {
+    "name": "run1_fork3_alt2_test2",
+    "trial": "limit_margin",
+    "candidate": "계수 상수의 증가만 보상하기",
+    "condition": "여덟 번의 이전 뒤에도 양의 하한이 남는다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "255/2048",
+      "op": "<",
+      "rhs": "1/32"
+    }
+  },
+  {
+    "name": "run1_fork3_alt2_test4",
+    "trial": "limit_margin",
+    "candidate": "계수 상수의 증가만 보상하기",
+    "condition": "모든 후속 오차를 합쳐도 도달 하한의 사분의 일 이내이다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "1/16",
+      "op": "<=",
+      "rhs": "1/128"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test2",
+    "trial": "limit_margin",
+    "candidate": "첫 단계에서 도달 하한을 반영한 뒤 절반씩 줄이기",
+    "condition": "여덟 번의 이전 뒤에도 양의 하한이 남는다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "1/32",
+      "op": "<",
+      "rhs": "1/32"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test3",
+    "trial": "limit_margin",
+    "candidate": "첫 단계에서 도달 하한을 반영한 뒤 절반씩 줄이기",
+    "condition": "가중 오차의 기하급수가 수렴한다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "1",
+      "op": "<",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test4",
+    "trial": "limit_margin",
+    "candidate": "첫 단계에서 도달 하한을 반영한 뒤 절반씩 줄이기",
+    "condition": "모든 후속 오차를 합쳐도 도달 하한의 사분의 일 이내이다",
+    "witness": {
+      "point": {
+        "m": "1/16",
+        "L": "1"
+      },
+      "lhs": "1/256",
+      "op": "<=",
+      "rhs": "0"
+    }
+  }
+]

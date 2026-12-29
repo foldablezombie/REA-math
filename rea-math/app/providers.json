@@ -1,0 +1,26 @@
+{
+  "en": {
+    "writerLabel": "Write with",
+    "reviewerLabel": "Review with",
+    "sameProvider": "Same as writer",
+    "runNote": "Check the paths and run in a terminal with Node 22+, Python 3.9+ and the selected CLIs signed in. Generation sends the relevant proof excerpts to each selected provider. Usage charges may apply."
+  },
+  "ko": {
+    "writerLabel": "해설 집필",
+    "reviewerLabel": "근거·해설 검토",
+    "sameProvider": "집필과 동일",
+    "runNote": "경로를 확인하고 Node 22+, Python 3.9+와 선택한 CLI의 로그인을 준비한 뒤 터미널에서 실행하세요. 생성할 때 선택한 서비스에 단계별로 필요한 증명 일부를 전송하며 비용이 발생할 수 있습니다."
+  },
+  "ja": {
+    "writerLabel": "解説の執筆",
+    "reviewerLabel": "根拠と解説の検討",
+    "sameProvider": "執筆と同じ",
+    "runNote": "パスを確認し、Node 22 以上と Python 3.9 以上を用意して、選択した CLI にログインしてから端末で実行します。生成時は各段階に必要な証明の一部を各サービスに送信します。料金が発生する場合があります。"
+  },
+  "zh": {
+    "writerLabel": "撰写解说",
+    "reviewerLabel": "审查依据与解说",
+    "sameProvider": "与撰写时相同",
+    "runNote": "请核对路径，准备 Node 22+ 和 Python 3.9+，登录选定的 CLI 后在终端运行。生成时会向各服务发送相应阶段所需的证明片段，可能产生费用。"
+  }
+}

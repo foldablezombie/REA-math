@@ -1,0 +1,793 @@
+[
+  {
+    "name": "run1_fork1_alt1_test1",
+    "trial": "orbit_reach",
+    "candidate": "세 칸 이동",
+    "condition": "목표와의 내적이 0이 아니어야 한다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "u": "-1",
+        "v": "-1",
+        "w": "-1"
+      },
+      "lhs": "0",
+      "op": "!=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork1_alt1_test2",
+    "trial": "orbit_reach",
+    "candidate": "세 칸 이동",
+    "condition": "목표의 첫 계수를 재현해야 한다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "u": "-1",
+        "v": "-1",
+        "w": "-1"
+      },
+      "lhs": "-2",
+      "op": "==",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork1_alt1_test3",
+    "trial": "orbit_reach",
+    "candidate": "세 칸 이동",
+    "condition": "그다음 두 계수의 오차가 없어야 한다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "u": "-1",
+        "v": "0",
+        "w": "-1"
+      },
+      "lhs": "1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork1_alt1_test4",
+    "trial": "orbit_reach",
+    "candidate": "세 칸 이동",
+    "condition": "블록의 마지막 계수까지 재현해야 한다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "u": "-1",
+        "v": "-1",
+        "w": "-1"
+      },
+      "lhs": "0",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork1_alt2_test1",
+    "trial": "orbit_reach",
+    "candidate": "첫 계수로 목표 전체를 정규화",
+    "condition": "목표와의 내적이 0이 아니어야 한다",
+    "witness": {
+      "point": {
+        "a": "-1",
+        "b": "-1",
+        "c": "1",
+        "u": "-1",
+        "v": "1",
+        "w": "0"
+      },
+      "lhs": "0",
+      "op": "!=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork1_alt2_test3",
+    "trial": "orbit_reach",
+    "candidate": "첫 계수로 목표 전체를 정규화",
+    "condition": "그다음 두 계수의 오차가 없어야 한다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "u": "-1",
+        "v": "-1",
+        "w": "-1"
+      },
+      "lhs": "1/4",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork1_alt2_test4",
+    "trial": "orbit_reach",
+    "candidate": "첫 계수로 목표 전체를 정규화",
+    "condition": "블록의 마지막 계수까지 재현해야 한다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "u": "-1",
+        "v": "-1",
+        "w": "-1"
+      },
+      "lhs": "-2",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork1_alt3_test1",
+    "trial": "orbit_reach",
+    "candidate": "상수항 이외의 부분을 한 번만 보정",
+    "condition": "목표와의 내적이 0이 아니어야 한다",
+    "witness": {
+      "point": {
+        "a": "-1",
+        "b": "-1",
+        "c": "-1",
+        "u": "0",
+        "v": "0",
+        "w": "1"
+      },
+      "lhs": "0",
+      "op": "!=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork1_alt3_test3",
+    "trial": "orbit_reach",
+    "candidate": "상수항 이외의 부분을 한 번만 보정",
+    "condition": "그다음 두 계수의 오차가 없어야 한다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "u": "-1",
+        "v": "-1",
+        "w": "-1"
+      },
+      "lhs": "1/16",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork1_alt3_test4",
+    "trial": "orbit_reach",
+    "candidate": "상수항 이외의 부분을 한 번만 보정",
+    "condition": "블록의 마지막 계수까지 재현해야 한다",
+    "witness": {
+      "point": {
+        "a": "-2",
+        "b": "-1",
+        "c": "-1",
+        "u": "-1",
+        "v": "-1",
+        "w": "-1"
+      },
+      "lhs": "-5/4",
+      "op": "==",
+      "rhs": "-1"
+    }
+  },
+  {
+    "name": "run1_fork2_alt1_test2",
+    "trial": "multipliers",
+    "candidate": "이차항만 한 번 보정",
+    "condition": "전체 곱의 사차항도 사라져야 한다",
+    "witness": {
+      "point": {
+        "h": "1"
+      },
+      "lhs": "-1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt1_test4",
+    "trial": "multipliers",
+    "candidate": "이차항만 한 번 보정",
+    "condition": "음의 실근이 허용 구간을 벗어나지 않아야 한다",
+    "witness": {
+      "point": {
+        "h": "2"
+      },
+      "lhs": "1/4",
+      "op": "<=",
+      "rhs": "1/16"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test1",
+    "trial": "multipliers",
+    "candidate": "절단한 역다항식의 변수를 축소",
+    "condition": "전체 곱의 이차항이 사라져야 한다",
+    "witness": {
+      "point": {
+        "h": "2"
+      },
+      "lhs": "-3/4",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt2_test2",
+    "trial": "multipliers",
+    "candidate": "절단한 역다항식의 변수를 축소",
+    "condition": "전체 곱의 사차항도 사라져야 한다",
+    "witness": {
+      "point": {
+        "h": "2"
+      },
+      "lhs": "-3/16",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork2_alt3_test3",
+    "trial": "multipliers",
+    "candidate": "이차항의 크기에 맞춰 반복한 이항급수",
+    "condition": "두 근의 곱이 허용 반지름의 제곱 이하여야 한다",
+    "witness": {
+      "point": {
+        "h": "2"
+      },
+      "lhs": "5/32",
+      "op": "<=",
+      "rhs": "1/16"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test1",
+    "trial": "chain",
+    "candidate": "두 사슬에 같은 방향의 이동을 더하기",
+    "condition": "한 벡터의 궤도가 네 차원을 생성해야 한다",
+    "witness": {
+      "point": {
+        "eps": "-1",
+        "x": "-1",
+        "y": "-1",
+        "j": "-1",
+        "k": "-1"
+      },
+      "lhs": "0",
+      "op": "!=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt1_test3",
+    "trial": "chain",
+    "candidate": "두 사슬에 같은 방향의 이동을 더하기",
+    "condition": "제곱의 작용이 지정된 Φ의 eps배와 일치해야 한다",
+    "witness": {
+      "point": {
+        "eps": "-1",
+        "x": "-1",
+        "y": "-1",
+        "j": "-1",
+        "k": "-1"
+      },
+      "lhs": "2",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test2",
+    "trial": "chain",
+    "candidate": "마지막 끝도 처음으로 되돌리는 순환 연결",
+    "condition": "네제곱을 적용하면 영벡터가 되어야 한다",
+    "witness": {
+      "point": {
+        "eps": "-1",
+        "x": "-1",
+        "y": "-1",
+        "j": "-1",
+        "k": "-1"
+      },
+      "lhs": "4",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork3_alt3_test3",
+    "trial": "chain",
+    "candidate": "마지막 끝도 처음으로 되돌리는 순환 연결",
+    "condition": "제곱의 작용이 지정된 Φ의 eps배와 일치해야 한다",
+    "witness": {
+      "point": {
+        "eps": "-1",
+        "x": "-1",
+        "y": "-1",
+        "j": "-1",
+        "k": "-1"
+      },
+      "lhs": "2",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork4_alt1_test1",
+    "trial": "separator",
+    "candidate": "부호를 붙인 혼합항",
+    "condition": "첫 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+    "witness": {
+      "point": {
+        "sg": "1",
+        "eta": "0",
+        "frac": "-1"
+      },
+      "lhs": "-1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork4_alt1_test2",
+    "trial": "separator",
+    "candidate": "부호를 붙인 혼합항",
+    "condition": "마지막 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+    "witness": {
+      "point": {
+        "sg": "-1",
+        "eta": "0",
+        "frac": "-1"
+      },
+      "lhs": "-1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork4_alt1_test4",
+    "trial": "separator",
+    "candidate": "부호를 붙인 혼합항",
+    "condition": "세 입력이 생성하는 부분공간에서 한 부호의 섭동 오차 한계를 지켜야 한다",
+    "witness": {
+      "point": {
+        "sg": "-1",
+        "eta": "0",
+        "frac": "-1"
+      },
+      "lhs": "1",
+      "op": "<=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork4_alt2_test1",
+    "trial": "separator",
+    "candidate": "대각 부호를 제곱하는 방식",
+    "condition": "첫 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+    "witness": {
+      "point": {
+        "sg": "1",
+        "eta": "0",
+        "frac": "-1"
+      },
+      "lhs": "1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork4_alt2_test2",
+    "trial": "separator",
+    "candidate": "대각 부호를 제곱하는 방식",
+    "condition": "마지막 슬롯의 대각 작용이 지정된 부호에 맞아야 한다",
+    "witness": {
+      "point": {
+        "sg": "-1",
+        "eta": "0",
+        "frac": "-1"
+      },
+      "lhs": "1",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork4_alt2_test4",
+    "trial": "separator",
+    "candidate": "대각 부호를 제곱하는 방식",
+    "condition": "세 입력이 생성하는 부분공간에서 한 부호의 섭동 오차 한계를 지켜야 한다",
+    "witness": {
+      "point": {
+        "sg": "-1",
+        "eta": "0",
+        "frac": "-1"
+      },
+      "lhs": "1",
+      "op": "<=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork4_alt3_test3",
+    "trial": "separator",
+    "candidate": "양 끝에서 선형 보간",
+    "condition": "내부 대각과 이동이 모두 사라지면 가운데 슬롯을 소거해야 한다",
+    "witness": {
+      "point": {
+        "sg": "-1",
+        "eta": "0",
+        "frac": "-1"
+      },
+      "lhs": "1/2",
+      "op": "==",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork4_alt3_test4",
+    "trial": "separator",
+    "candidate": "양 끝에서 선형 보간",
+    "condition": "세 입력이 생성하는 부분공간에서 한 부호의 섭동 오차 한계를 지켜야 한다",
+    "witness": {
+      "point": {
+        "sg": "-1",
+        "eta": "0",
+        "frac": "-1"
+      },
+      "lhs": "1/4",
+      "op": "<=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork5_alt1_test3",
+    "trial": "fibers",
+    "candidate": "두 편차의 합에 비례하는 손실",
+    "condition": "모든 부호열을 평균한 기여가 하한의 절반 이상이어야 한다",
+    "witness": {
+      "point": {
+        "dx": "0",
+        "dy": "0"
+      },
+      "lhs": "1/16",
+      "op": ">=",
+      "rhs": "1/2"
+    }
+  },
+  {
+    "name": "run1_fork5_alt2_test2",
+    "trial": "fibers",
+    "candidate": "두 편차의 곱에 비례하는 손실",
+    "condition": "영연산자를 쓰는 곳에서는 양의 기여를 요구하지 않아야 한다",
+    "witness": {
+      "point": {
+        "dx": "0",
+        "dy": "1/4"
+      },
+      "lhs": "0",
+      "op": ">=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork5_alt3_test1",
+    "trial": "fibers",
+    "candidate": "넓은 문턱에서 편차의 합을 제곱한 손실",
+    "condition": "끝 좌표를 복원할 때 노름 하한 1/2을 보장할 여유가 있어야 한다",
+    "witness": {
+      "point": {
+        "dx": "0",
+        "dy": "0"
+      },
+      "lhs": "9/32",
+      "op": "<=",
+      "rhs": "9/64"
+    }
+  },
+  {
+    "name": "run1_fork6_alt1_test1",
+    "trial": "polynomial_error",
+    "candidate": "계수 절댓값의 합",
+    "condition": "첫 기저벡터의 교환 오차를 덮어야 한다",
+    "witness": {
+      "point": {
+        "scale": "1/2",
+        "first": "1",
+        "last": "1/2",
+        "pa": "0",
+        "pb": "-1",
+        "pc": "0"
+      },
+      "lhs": "49/64",
+      "op": "<=",
+      "rhs": "9/16"
+    }
+  },
+  {
+    "name": "run1_fork6_alt1_test2",
+    "trial": "polynomial_error",
+    "candidate": "계수 절댓값의 합",
+    "condition": "둘째 기저벡터의 교환 오차를 덮어야 한다",
+    "witness": {
+      "point": {
+        "scale": "1/2",
+        "first": "1/2",
+        "last": "1/2",
+        "pa": "0",
+        "pb": "-1",
+        "pc": "0"
+      },
+      "lhs": "225/256",
+      "op": "<=",
+      "rhs": "9/16"
+    }
+  },
+  {
+    "name": "run1_fork6_alt1_test3",
+    "trial": "polynomial_error",
+    "candidate": "계수 절댓값의 합",
+    "condition": "두 입력의 선형결합에서도 오차 한계를 지켜야 한다",
+    "witness": {
+      "point": {
+        "scale": "1/2",
+        "first": "1/2",
+        "last": "1/2",
+        "pa": "0",
+        "pb": "-1",
+        "pc": "0"
+      },
+      "lhs": "-2187/16384",
+      "op": ">=",
+      "rhs": "0"
+    }
+  },
+  {
+    "name": "run1_fork6_alt2_test1",
+    "trial": "polynomial_error",
+    "candidate": "X²을 붙이기 전의 차수로 가중",
+    "condition": "첫 기저벡터의 교환 오차를 덮어야 한다",
+    "witness": {
+      "point": {
+        "scale": "0",
+        "first": "-1",
+        "last": "-1",
+        "pa": "-1",
+        "pb": "-1",
+        "pc": "0"
+      },
+      "lhs": "2",
+      "op": "<=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork6_alt2_test2",
+    "trial": "polynomial_error",
+    "candidate": "X²을 붙이기 전의 차수로 가중",
+    "condition": "둘째 기저벡터의 교환 오차를 덮어야 한다",
+    "witness": {
+      "point": {
+        "scale": "0",
+        "first": "-1",
+        "last": "-1",
+        "pa": "-1",
+        "pb": "-1",
+        "pc": "0"
+      },
+      "lhs": "2",
+      "op": "<=",
+      "rhs": "1"
+    }
+  },
+  {
+    "name": "run1_fork6_alt2_test3",
+    "trial": "polynomial_error",
+    "candidate": "X²을 붙이기 전의 차수로 가중",
+    "condition": "두 입력의 선형결합에서도 오차 한계를 지켜야 한다",
+    "witness": {
+      "point": {
+        "scale": "0",
+        "first": "1/2",
+        "last": "-1",
+        "pa": "-1",
+        "pb": "-1",
+        "pc": "0"
+      },
+      "lhs": "-1/2",
+      "op": ">=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork6_alt3_test1",
+    "trial": "polynomial_error",
+    "candidate": "차수별 기여의 최댓값",
+    "condition": "첫 기저벡터의 교환 오차를 덮어야 한다",
+    "witness": {
+      "point": {
+        "scale": "7/8",
+        "first": "1",
+        "last": "1",
+        "pa": "-1",
+        "pb": "-1",
+        "pc": "-1"
+      },
+      "lhs": "5622529/16777216",
+      "op": "<=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork6_alt3_test2",
+    "trial": "polynomial_error",
+    "candidate": "차수별 기여의 최댓값",
+    "condition": "둘째 기저벡터의 교환 오차를 덮어야 한다",
+    "witness": {
+      "point": {
+        "scale": "7/8",
+        "first": "1",
+        "last": "1",
+        "pa": "-1",
+        "pb": "-1",
+        "pc": "0"
+      },
+      "lhs": "42961/262144",
+      "op": "<=",
+      "rhs": "9/64"
+    }
+  },
+  {
+    "name": "run1_fork6_alt3_test3",
+    "trial": "polynomial_error",
+    "candidate": "차수별 기여의 최댓값",
+    "condition": "두 입력의 선형결합에서도 오차 한계를 지켜야 한다",
+    "witness": {
+      "point": {
+        "scale": "7/8",
+        "first": "1",
+        "last": "1",
+        "pa": "-1",
+        "pb": "-1",
+        "pc": "-1"
+      },
+      "lhs": "-32242179375/4398046511104",
+      "op": ">=",
+      "rhs": "201327203025/4398046511104"
+    }
+  },
+  {
+    "name": "run1_fork6_alt5_test4",
+    "trial": "polynomial_error",
+    "candidate": "모든 계수에 최고차수를 적용",
+    "condition": "원래 다항식의 계수 예산 두 배를 넘지 않아야 한다",
+    "witness": {
+      "point": {
+        "scale": "0",
+        "first": "-1",
+        "last": "-1",
+        "pa": "-1",
+        "pb": "-1",
+        "pc": "0"
+      },
+      "lhs": "8",
+      "op": "<=",
+      "rhs": "6"
+    }
+  },
+  {
+    "name": "run1_fork7_alt1_test2",
+    "trial": "tail_budget",
+    "candidate": "이전 섭동 크기를 절반으로 축소",
+    "condition": "새 오차가 가장 최근의 도달성 하한에 배정된 몫을 넘지 않아야 한다",
+    "witness": {
+      "point": {
+        "old": "1/1024",
+        "ratio": "4",
+        "recent": "1/16"
+      },
+      "lhs": "1/512",
+      "op": "<=",
+      "rhs": "1/1024"
+    }
+  },
+  {
+    "name": "run1_fork7_alt1_test3",
+    "trial": "tail_budget",
+    "candidate": "이전 섭동 크기를 절반으로 축소",
+    "condition": "새 오차가 고정된 이전 하한에 배정된 몫도 넘지 않아야 한다",
+    "witness": {
+      "point": {
+        "old": "1/1024",
+        "ratio": "64",
+        "recent": "1/16"
+      },
+      "lhs": "1/32",
+      "op": "<=",
+      "rhs": "1/64"
+    }
+  },
+  {
+    "name": "run1_fork7_alt1_test4",
+    "trial": "tail_budget",
+    "candidate": "이전 섭동 크기를 절반으로 축소",
+    "condition": "분할과 극한 이행의 오차를 빼고도 기준 하한의 4분의 1이 남아야 한다",
+    "witness": {
+      "point": {
+        "old": "1/128",
+        "ratio": "64",
+        "recent": "1/16"
+      },
+      "lhs": "31/128",
+      "op": ">=",
+      "rhs": "1/4"
+    }
+  },
+  {
+    "name": "run1_fork7_alt2_test1",
+    "trial": "tail_budget",
+    "candidate": "과거 하한의 최솟값만으로 결정",
+    "condition": "섭동 크기가 이전 단계의 절반 이하여야 한다",
+    "witness": {
+      "point": {
+        "old": "1/1024",
+        "ratio": "1/4",
+        "recent": "1/16"
+      },
+      "lhs": "1/256",
+      "op": "<=",
+      "rhs": "1/2048"
+    }
+  },
+  {
+    "name": "run1_fork7_alt3_test3",
+    "trial": "tail_budget",
+    "candidate": "이전 섭동과 가장 최근의 하한을 함께 사용",
+    "condition": "새 오차가 고정된 이전 하한에 배정된 몫도 넘지 않아야 한다",
+    "witness": {
+      "point": {
+        "old": "1/1024",
+        "ratio": "64",
+        "recent": "4"
+      },
+      "lhs": "1/32",
+      "op": "<=",
+      "rhs": "1/64"
+    }
+  },
+  {
+    "name": "run1_fork7_alt3_test4",
+    "trial": "tail_budget",
+    "candidate": "이전 섭동과 가장 최근의 하한을 함께 사용",
+    "condition": "분할과 극한 이행의 오차를 빼고도 기준 하한의 4분의 1이 남아야 한다",
+    "witness": {
+      "point": {
+        "old": "1/128",
+        "ratio": "64",
+        "recent": "32"
+      },
+      "lhs": "31/128",
+      "op": ">=",
+      "rhs": "1/4"
+    }
+  }
+]

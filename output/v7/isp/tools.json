@@ -1,0 +1,5 @@
+{
+  "basis": "Only for an invariant subspace problem with cyclic nilpotent blocks. If applicable select basis and compare distinct diagonal versus a single forward nilpotent shift, and optionally two disjoint shorter shifts. The lab enumerates basis-vector reach by powers and invariant coordinate subsets d=2..8. Derive why the counts extend to ALL invariant subspaces for the first two models; show why even the better finite toy fails, what must survive perturbation and how this points to the actual proof. Do not claim global optimality.",
+  "grid": "For other problems with relevant experiments. Contrast first alternatives on a common quantitative test and explain limitations.",
+  "none": "If no applicable numerical model, use an explicit mathematical obstruction or deduction instead."
+}

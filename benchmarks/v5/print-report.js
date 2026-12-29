@@ -16,7 +16,7 @@ const dir=path.resolve(__dirname,'../../output/v5');
      require('node:fs').readFileSync(md,'utf8').split('\n').forEach((line,i)=>{
        const heading=/^## (\d+)\. /.exec(line);
        if(heading)targets[work+'/'+html+'#s'+heading[1]]=
-         'https://github.com/foldablezombie/REA-lean4/blob/v0.1/'+file+'?plain=1#L'+(i+1);
+         'https://github.com/foldablezombie/REA-math/blob/v0.1/'+file+'?plain=1#L'+(i+1);
      });
    }
    await page.evaluate(links=>{
@@ -40,6 +40,6 @@ const dir=path.resolve(__dirname,'../../output/v5');
      return scales;
    });
    console.log(stats);
-   await page.pdf({path:path.join(dir,'comparison.pdf'),format:'A4',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:true,headerTemplate:'<div></div>',footerTemplate:'<div style="width:100%;margin:0 17mm;display:flex;justify-content:space-between;font:9px Arial;color:#43645c"><span>REA-lean4　/　5.0</span><span><span class="pageNumber"></span>　/　<span class="totalPages"></span></span></div>'});
+   await page.pdf({path:path.join(dir,'comparison.pdf'),format:'A4',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:true,headerTemplate:'<div></div>',footerTemplate:'<div style="width:100%;margin:0 17mm;display:flex;justify-content:space-between;font:9px Arial;color:#43645c"><span>REA-math　/　5.0</span><span><span class="pageNumber"></span>　/　<span class="totalPages"></span></span></div>'});
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,11 @@
+{
+  "provider": "codex-exec",
+  "attempt": 1,
+  "inputs": {
+    "prompt": "a33c40ced0876518ec09a84fa265e0847733f1e241a9f58de4600cf96245d75c",
+    "files": {
+      "questions.json": "cb524da332f731507277e1fc97279ce5b137ad3d865e5c53a9a5bddb53341a1b"
+    }
+  },
+  "output": "df83802de68cbac476038aa6182bfdba206aa7dac2ef22e862789ad8f4c550c4"
+}

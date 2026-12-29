@@ -1,0 +1,4 @@
+interface:
+  display_name: "REA-math v0.2"
+  short_description: "Explore Lean 4 proofs from motivation to source in four languages"
+  default_prompt: "$rea-math Compare strategies from the statement alone, then reconstruct the key choices in this Lean proof. Check source evidence, calculations and reader responses separately."

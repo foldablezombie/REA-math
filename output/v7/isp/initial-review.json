@@ -1,0 +1,42 @@
+[
+  {
+    "id": "entry",
+    "reason": "해설 전 응답 partial"
+  },
+  {
+    "id": "multipliers",
+    "reason": "원문 대조 conflict"
+  },
+  {
+    "id": "multipliers",
+    "reason": "본문의 유한 실험 해설은 z²−Az+B의 근을 승수의 제곱이라고 서술한다. 이 근은 1+zX²의 계수이므로 실제로는 u²=−z이다. 절댓값 계산은 유지된다. 독립 문항에도 내부 승수가 선형인자의 u라는 정의가 빠져 있다."
+  },
+  {
+    "id": "multipliers",
+    "reason": "해설 전 응답 partial"
+  },
+  {
+    "id": "chain",
+    "reason": "독립 문항에 단일 사슬을 얻기 위한 ε≠0 조건이 명시되지 않았다. 본문과 전이 문제에서는 이 조건을 구별한다."
+  },
+  {
+    "id": "endpoints",
+    "reason": "독립 문항에는 U의 이동 방향과 구하려는 거듭제곱이 치역과 핵을 판정하는 보조 거듭제곱이라는 설명이 빠져 있다. 실제 도달 작용은 S²p(S)이다."
+  },
+  {
+    "id": "endpoints",
+    "reason": "해설 전 응답 partial"
+  },
+  {
+    "id": "limit",
+    "reason": "원문 대조 uncertain"
+  },
+  {
+    "id": "limit",
+    "reason": "본문에 열거한 매장 위의 교환 오차만으로는 ‖p(Tⱼ₊₁)‖≤‖p(Tⱼ)‖+ℓ(p)τⱼ₊₁이 따르지 않는다. Lean의 Link.aeval_le처럼 새 공간 전체에서 대각 복제와의 노름 차이를 사용한다는 근거를 명시해야 한다."
+  },
+  {
+    "trial": "multiplier_product",
+    "reason": "모든 조건을 매번 만족한 후보가 없습니다."
+  }
+]

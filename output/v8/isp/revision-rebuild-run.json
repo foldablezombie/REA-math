@@ -1,0 +1,12 @@
+{
+  "provider": "codex-exec",
+  "attempt": 1,
+  "inputs": {
+    "prompt": "5ce8415227c741acd5f3029e6e7c35b7de72cab2d0fd83ec0035dcecead0af8a",
+    "files": {
+      "revision-lesson.md": "ef9d01f684a03487b3f0c19381e3fb61dacded0ea99a27d2326940c7225af85d",
+      "revision-challenges.json": "2ab16a79ff7f227feb9a81a60883e0197bae2f8a3b09c999decdd74f0e20a47a"
+    }
+  },
+  "output": "3f117888621024c6c50bc437b6255d37657c8e23a71b0be378401c3db71b9ffa"
+}
