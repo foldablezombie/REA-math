@@ -68,7 +68,8 @@ function content(work,t,katex,mode='file'){
   function row(r,i){
     const location=[r.file,r.line?'L'+r.line:''].filter(Boolean).join(' · ');
     const label=local?r.anchor:title(r,i,t);
-    const values=local?[]:[['temptation',r.temptation],['failure',r.failure],['repair',r.repair],['after',r.after]];
+    const values=local?[]:[['temptation',r.temptation],['dPartial',r.fork?.partial],['failure',r.failure],['repair',r.repair],
+      ['dCost',r.fork?.cost],['dNext',r.fork?.revisit],['after',r.after]].filter(([,x])=>x);
     return '<details class="br-item" id="br-item-'+i+'"><summary><span class="br-id">'+idx(i)+'</span><strong>'+text(label)+'</strong></summary>'+
       '<div class="br-body">'+values.map(([k,v])=>'<p><b>'+esc(t[k])+'</b> '+text(v)+'</p>').join('')+
       '<div class="br-source"><code>'+esc(r.anchor)+'</code> '+esc(location)+'<pre>'+esc(r.quote)+'</pre></div>'+
@@ -81,7 +82,7 @@ function content(work,t,katex,mode='file'){
       '<strong>'+esc(x.trial||x.target||'')+'</strong>';
     return '<li>'+prefix+' '+text(x.reason)+'</li>';
   }
-  const scope=local?t.localHelp:[work.origin==='lean-constants'?t.leanTrace:t.lexical,audit?t.examined:live?t.readerNote:t.raw].join(' · ');
+  const scope=local?t.localHelp:[work.origin==='lean-constants'?t.leanTrace:['compiled-local','export'].includes(work.origin)?work.origin:t.lexical,audit?t.examined:live?t.readerNote:t.raw].join(' · ');
   const tables=trials.map(c=>'<div class="br-trial"><strong>'+esc(c.id)+'</strong>'+
     c.bars.map(b=>'<div><span>'+text(b.label)+'</span><meter max="'+b.total+'" value="'+b.count+'"></meter><code>'+b.count+'/'+b.total+'</code></div>').join('')+'</div>').join('');
   return '<div class="brief"><div class="br-side"><span>'+esc(t.shortReport)+'</span>'+

@@ -1,7 +1,7 @@
 // The local pass uses names, never Lean evaluation or a provider.
 const session=document.querySelector('meta[name=rea-session]')?.content;
 let loaded=null, job=null, pollTimer, serverReport=null;
-const form={root:'./project',file:'Solution.lean',target:'Solution.main',dir:'./book',lang:'all',provider:'codex',reviewer:'same'};
+const form={root:'./project',file:'Solution.lean',target:'Solution.main',dir:'./book',lang:'en',provider:'codex',reviewer:'same'};
 const relative=f=>f.webkitRelativePath?.split('/').slice(1).join('/')||f.name;
 const leaf=s=>s.split('.').at(-1);
 function references(index,n){
@@ -111,7 +111,7 @@ function generate(){
   const n=chosen();
   if(!n||!$('consent').checked||job?.state==='running')return;
   $('consent').checked=false;
-  runJob('generate',{files:loaded.files,entry:n.file,target:n.name,lang:form.lang||lang,writer:form.provider,
+  runJob('generate',{files:loaded.files,entry:n.file,target:n.name,lang:form.lang||'en',writer:form.provider,
     reviewer:form.reviewer==='same'?form.provider:form.reviewer});
 }
 function configure(){
@@ -150,7 +150,7 @@ function configure(){
     const vals=['root','file','target','dir'].map(k=>form[k].trim());
     const valid=vals.every(s=>s&&!s.startsWith('--')&&!/[\u0000-\u001f]/.test(s))&&vals[1].endsWith('.lean');
     $('copy').textContent=t.copy;$('copy').disabled=!valid;
-    $('command').textContent=valid?'node rea-math/scripts/cli.js decompile '+vals.map(quote).join(' ')+' --provider '+form.provider+(form.reviewer==='same'?'':' --reviewer '+form.reviewer)+' --lang '+(form.lang||lang)+' --ui-lang '+lang:'…';
+    $('command').textContent=valid?'node rea-math/scripts/cli.js decompile '+vals.map(quote).join(' ')+' --provider '+form.provider+(form.reviewer==='same'?'':' --reviewer '+form.reviewer)+' --lang '+(form.lang||'en')+' --ui-lang '+lang:'…';
     $('snippet').textContent=chosen()?.statement||'';
     $('recommend').textContent=loaded&&chosen()===loaded.nodes[0]?t.suggest:'';
     $('preview').disabled=!chosen();

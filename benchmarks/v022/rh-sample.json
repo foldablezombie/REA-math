@@ -1,0 +1,303 @@
+{
+  "target": "riemannHypothesis",
+  "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "archive": "14321691aff805c9ab7180b982eb93b9c6d3bbdea6119f74474a91ef623e4262",
+  "names": {
+    "R1": "riemannHypothesis",
+    "R2": "New.zeta_zeros_on_line",
+    "R3": "New.grh",
+    "R4": "DirichletLNonvanishingRightOfHalf",
+    "R5": "RiemannZetaZerosOnLine",
+    "D1": "Parameters",
+    "D2": "Data",
+    "D3": "exists_data",
+    "D4": "Data.budget",
+    "D5": "Data.le_of_hasLogBound",
+    "A1": "Data.seesaw",
+    "A2": "Data.span_short_ramifiedColumns",
+    "A3": "Data.heightPerRow_le",
+    "A4": "Data.IndexLe",
+    "A5": "Data.short_forms",
+    "B1": "Data.ramifiedColumns_fill_rows",
+    "B2": "exists_few_translates",
+    "B3": "Data.enough_forms",
+    "B4": "Data.exists_family_covolumeSq_le",
+    "B5": "LevelPlaces.LevelForm.covolumeSq",
+    "C1": "exists_isFitFamily",
+    "C2": "Data.volume_iota_eq_prod_liftVolume",
+    "C3": "Data.heightLe_liftVolume_ratio",
+    "C4": "Data.heightLe_volume_ratio_sq",
+    "C5": "Data.crude_rows",
+    "C6": "one_determinant",
+    "C7": "Data.heightLe_volume_rows",
+    "C8": "HeightLe.nonneg",
+    "C9": "Data.integral_forms_long",
+    "S1": "Data.abs_mainHeight_add_remainder_le",
+    "S2": "star_inequality",
+    "S3": "Data.remainder_eq",
+    "S4": "primeError",
+    "S5": "primeError_eq_sum",
+    "W1": "isPolar_primeError",
+    "W2": "IsPolar.eventually_moment_le",
+    "W3": "IsPolar.exists_window_sub_mul_le",
+    "W4": "eventually_primeError_le_rpow",
+    "L1": "IsPolar",
+    "L2": "IsPolar.landau",
+    "L3": "zero_density_quadTwist",
+    "L4": "exists_entireL_quadTwist_ne_zero",
+    "L5": "entireL_ne_zero_of_primeError_le",
+    "L6": "entireL"
+  },
+  "links": [
+    [
+      "R1",
+      "R2",
+      "V"
+    ],
+    [
+      "R1",
+      "R3",
+      "V"
+    ],
+    [
+      "R2",
+      "R4",
+      "TV"
+    ],
+    [
+      "R2",
+      "R5",
+      "T"
+    ],
+    [
+      "R3",
+      "R4",
+      "T"
+    ],
+    [
+      "R3",
+      "W4",
+      "V"
+    ],
+    [
+      "R3",
+      "L5",
+      "V"
+    ],
+    [
+      "R3",
+      "D1",
+      "V"
+    ],
+    [
+      "W4",
+      "D3",
+      "V"
+    ],
+    [
+      "W4",
+      "W3",
+      "V"
+    ],
+    [
+      "W4",
+      "W1",
+      "V"
+    ],
+    [
+      "W4",
+      "S2",
+      "V"
+    ],
+    [
+      "W4",
+      "S3",
+      "V"
+    ],
+    [
+      "W4",
+      "D5",
+      "V"
+    ],
+    [
+      "W3",
+      "W2",
+      "V"
+    ],
+    [
+      "W2",
+      "L1",
+      "TV"
+    ],
+    [
+      "W1",
+      "S4",
+      "TV"
+    ],
+    [
+      "W1",
+      "L1",
+      "T"
+    ],
+    [
+      "L5",
+      "L2",
+      "V"
+    ],
+    [
+      "L5",
+      "L4",
+      "V"
+    ],
+    [
+      "L5",
+      "W1",
+      "V"
+    ],
+    [
+      "L5",
+      "L6",
+      "TV"
+    ],
+    [
+      "L4",
+      "L3",
+      "V"
+    ],
+    [
+      "S3",
+      "S5",
+      "V"
+    ],
+    [
+      "S3",
+      "S4",
+      "TV"
+    ],
+    [
+      "S2",
+      "B4",
+      "V"
+    ],
+    [
+      "S2",
+      "C9",
+      "V"
+    ],
+    [
+      "S2",
+      "S1",
+      "V"
+    ],
+    [
+      "S2",
+      "D5",
+      "V"
+    ],
+    [
+      "S2",
+      "D4",
+      "TV"
+    ],
+    [
+      "B4",
+      "A5",
+      "V"
+    ],
+    [
+      "B4",
+      "B3",
+      "V"
+    ],
+    [
+      "B4",
+      "B5",
+      "TV"
+    ],
+    [
+      "A5",
+      "A1",
+      "V"
+    ],
+    [
+      "A5",
+      "A2",
+      "V"
+    ],
+    [
+      "A5",
+      "A3",
+      "V"
+    ],
+    [
+      "A5",
+      "A4",
+      "TV"
+    ],
+    [
+      "B3",
+      "B1",
+      "V"
+    ],
+    [
+      "B3",
+      "B2",
+      "V"
+    ],
+    [
+      "C9",
+      "C1",
+      "V"
+    ],
+    [
+      "C9",
+      "C2",
+      "V"
+    ],
+    [
+      "C9",
+      "C4",
+      "V"
+    ],
+    [
+      "C9",
+      "C7",
+      "V"
+    ],
+    [
+      "C9",
+      "C8",
+      "V"
+    ],
+    [
+      "C4",
+      "C2",
+      "V"
+    ],
+    [
+      "C4",
+      "C3",
+      "V"
+    ],
+    [
+      "C7",
+      "C5",
+      "V"
+    ],
+    [
+      "C7",
+      "C6",
+      "V"
+    ],
+    [
+      "D3",
+      "D2",
+      "TV"
+    ],
+    [
+      "D2",
+      "D1",
+      "TV"
+    ]
+  ]
+}

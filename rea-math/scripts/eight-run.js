@@ -81,6 +81,14 @@ function run(dir,opts={}){
   const prior={...scout,...decision,statement:meta.problem,scope:'statement-and-definitions',inputs:{scout:hashes['scout.json'],results:hashes['observations.json'],decision:hashes['decide.json']},origin:[records.scout,records.decide]};
   put('prior-lock.json',json(prior));
   if(opts.until==='decide')return {preferred:decision.preferred};
+  if(meta.proofMap&&!meta.reuse){
+    const projected=require('./proof-index').load(dir,meta,g);
+    const {roles}=projected.proof;
+    const lines=['From each reachable declaration to its project references. T type, V value, TV both, combined unknown.'];
+    for(const n of projected.g.nodes)if(Object.hasOwn(projected.g.routes,n.name))
+      lines.push(n.name+' -> '+n.deps.map(k=>roles[n.name][k]+' '+k).join(', '));
+    put('proof-index.txt',lines.join('\n')+'\n');src.push('proof-index.txt');
+  }
   stage('hypotheses',[...src,'prior-lock.json'],v=>compute(v,g));
   const trials=experiments(dir,g,!verify);
   hashes['results.json']=digest(get('results.json'));

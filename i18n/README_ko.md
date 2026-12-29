@@ -9,15 +9,27 @@
 
 전체 전략을 복원하고, 단순한 대안이 실패하는 이유와 각 추론의 Lean 근거를 추적합니다.
 
-[`v0.2.1`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[발상 복원과 검토](../rea-math/references/motivated.md) · [영문 논문](../output/rh-0.2.3-auto/paper.md)
 
-[**데모 직접 실행**](https://foldablezombie.github.io/REA-math/ko/) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+[`v0.2.3`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+
+[**데모 직접 실행**](https://foldablezombie.github.io/REA-math/ko/) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
 
 [English](../README.md)　·　**한국어**　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
+
+## 0.2.3의 변화
+
+왜 이 매개변수를 선택했을까요? 더 단순한 방법은 어디에서 막힐까요? 이제 이런 질문을 중심으로 설명 순서를 정하고 각 명제를 본문 문단과 Lean 근거에 연결합니다. 출처와 추론, 발상의 동기를 각각 검토하고 필요한 단원을 최대 두 번 다시 씁니다. 기존 판정이 나빠지지 않으면서 개선된 수정안만 채택합니다.
+
+**기본 결과물은 영어판 하나입니다.** 번역이 필요할 때만 `--lang ko`, `--lang ja`, `--lang zh`를 지정하세요. 기본 실행에서는 번역 모델을 호출하지 않습니다.
+
+**리만가설 사례**에서 여섯 독해 과제의 점수는 0.2.2 자동판 6/12점, 편집판 8/12점, 수동 편집 없이 생성한 0.2.3 자동판 **9/12점**이었습니다. 미해결 검토 항목은 세 건입니다. 언어와 분량이 다른 글을 모델이 평가한 결과이며, 이번 실행에서 Lean 증명을 독립 검증하지 않았습니다.
+
+[보고서 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [세 판 비교 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [평가 방법](../benchmarks/v023/README.md)
 
 ## 수학적 발상을 복원하는 과정
 
@@ -72,7 +84,7 @@ https://github.com/foldablezombie/REA-math 저장소에서 REA-math를 설치하
 
 경로와 정리 이름은 분석할 대상에 맞게 바꾸세요.
 
-### [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+### [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
 
 Node.js 22 이상과 Python 3.9 이상을 준비하고 저장소 루트에서 실행하세요. 터미널에 표시되는 로컬 주소를 브라우저에서 엽니다. 서버는 Ctrl+C로 종료합니다.
 
@@ -100,7 +112,7 @@ node rea-math/scripts/studio.js
 <details>
 <summary>스킬 설치와 CLI 사용법</summary>
 
-[**v0.2.1**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)　[전체판 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)　·　[에이전트 플러그인](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-plugin.zip)　·　[스킬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-skill.zip)　·　[체크섬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/SHA256SUMS.txt)
+[**v0.2.3**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3)　[전체판 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)　·　[에이전트 플러그인](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-plugin.zip)　·　[스킬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-skill.zip)　·　[체크섬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/SHA256SUMS.txt)
 
 | 도구 | 저장소 최상위에서 스킬 설치 | 새 세션에서 호출 |
 |---|---|---|
@@ -197,7 +209,7 @@ $1/16$로 줄여도 오차 추정값은 **허용 한도의 192배**입니다. �
 | [타오 v2](../output/v8/test-tao.json) | 8 / 8 | — |
 | [타오 참고 편집본](../output/v8/test-edited.json) | 8 / 8 | — |
 
-**v0.2.1 · 근거와 한계**　현재 두 분석에는 미해결 항목이 있습니다. 색인 수치는 PROOF.md에 등장하는 선언 이름의 수입니다. 삼각형 검사는 유한한 세 규칙을 두 방식으로 구현해 660건을 대조합니다. **커널 재실행 없음**
+**v0.2.1 · 근거와 한계**　당시 두 분석에는 미해결 항목이 있습니다. 색인 수치는 PROOF.md에 등장하는 선언 이름의 수입니다. 삼각형 검사는 유한한 세 규칙을 두 방식으로 구현해 660건을 대조합니다. **커널 재실행 없음**
 
 | 증명 | 원문 경로 | 색인 선언 | 미해결 |
 |---|---|---|---|
@@ -273,7 +285,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>언어는 어떻게 바꾸나요?</summary>
 
-보고서와 해설 논문은 영어로 열립니다. 상단 메뉴에서 한국어·일본어·중국어 간체로 본문을 바꿀 수 있습니다. 기본 설정인 `--lang all`은 하나의 영어 분석을 세 언어로 번역하며 선택한 집필 서비스에 추가 요청을 보냅니다. 영어만 필요하면 `--lang en`, 영어와 한국어만 필요하면 `--lang ko`를 사용합니다. `--ui-lang`으로 명령줄 안내 언어를 정합니다. [언어 안내](../docs/languages.md)
+REA-math 0.2.3은 영어 원본만 기본으로 생성합니다. 요청한 경우에만 `--lang ko`, `--lang ja`, `--lang zh` 중 하나로 해당 번역을 추가하거나 `--lang all`로 세 번역을 모두 만듭니다. 번역에는 집필 서비스 호출이 추가됩니다. 화면 언어는 `--ui-lang`으로 설정합니다. [언어 안내](../docs/languages.md)
 
 </details>
 
@@ -283,7 +295,7 @@ node benchmarks/v8/verify.js
 새 폴더를 대상으로 지정하세요. 원본을 먼저 대조한 뒤 기존 분석을 재사용하고 집필 서비스에 번역을 요청합니다.
 
 ```sh
-node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
+node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex --lang ko
 ```
 
 </details>
@@ -297,6 +309,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
 
 ## 릴리스와 기여
 
+- [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · 수학적 발상 복원, 문단별 근거 추적, 자동 재집필, 요청 시 번역을 지원합니다.
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · Lean 증명 역공학, 영어 기본 오프라인 보고서, 페이지 간 언어 유지 기능을 제공합니다.
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · Studio와 여러 AI 서비스 연동을 도입했습니다.
 

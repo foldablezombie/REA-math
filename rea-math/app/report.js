@@ -45,7 +45,7 @@ function lesson(r){
   }
   const a=r.essay||{};
   return {title:label(r,position),
-    levels:[a.why||r.before,a.strategy||r.repair,a.concept||r.failure,a.claim||r.claim||r.after,a.derivation||r.derivation||r.use||r.after,r.quote]};
+    levels:[a.why||r.before,a.strategy||r.repair,a.concept||r.failure||r.statement||a.derivation,r.statement||a.claim||r.claim||r.after,a.derivation||r.derivation||r.use||r.after,r.quote]};
 }
 function label(r,i){
   if(work.kind==='demoLabel')return i?t['s'+(i-1)]:t.budget;
@@ -71,8 +71,12 @@ function route(r){
 }
 function trace(r){
   const demo=work.kind==='demoLabel';
+  const details=r.edges?.map(x=>'<p class="minor">'+esc(x.from)+' → '+esc(x.to)+' · '+esc(x.role)+'</p>').join('')||'';
+  const clauses=r.clauses?.map(c=>'<details><summary>'+esc(c.condition)+'</summary><pre>'+esc(c.quote)+'</pre><small>'+
+    esc(c.file)+' L'+esc(String(c.start))+'–'+esc(String(c.end))+'</small></details>').join('')||'';
   return source(r)+(demo?'<a class="link" href="'+EXAMPLE.base+'/'+r.file+'#L'+r.line+'" rel="noreferrer" target="_blank">'+t.sourceLink+' ↗</a>':'')+
-    '<h2>'+t.path+'</h2>'+dependencies(r)+route(r)+
+    '<h2>'+t.path+'</h2>'+dependencies(r)+route(r)+details+clauses+
+    (r.reader?textBlock(t.dReview+' · '+r.reader.status,r.reader.note):'')+
     (r.use?textBlock(t.after,r.use):'')+(r.note?textBlock(t.review,r.note):'')+
     '<p class="minor">'+esc(work.origin||'')+' '+(demo?t.modelNote:work.kind==='offline'?t.localHelp:t.unverified)+'</p>';
 }

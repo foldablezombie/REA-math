@@ -1,0 +1,759 @@
+{
+  "books": [
+    {
+      "name": "rh-0.2.2-auto",
+      "label": "0.2.2 automatic",
+      "anchors": [
+        "entry",
+        "criterion",
+        "remainder",
+        "long",
+        "estimate",
+        "level"
+      ],
+      "related": [
+        [],
+        [
+          "entry"
+        ],
+        [],
+        [
+          "short",
+          "loss"
+        ],
+        [
+          "window"
+        ],
+        [
+          "twist"
+        ]
+      ],
+      "record": "22f4bd3eacc415c952c168f899b7401c57d827272cb9e349e5e000b148b3ce30",
+      "graph": "1b21d02ead31c14c645aafe2ffae110d7ff17f85017cd85fb00a730e6f091a0d",
+      "map": "136b9c6d49ac605b29aee9e0229432b5eb79ebf48e5fc73549e38c4c056f8045",
+      "characters": 12247,
+      "words": 2307,
+      "providerRecords": 14,
+      "recordedAttempts": 14,
+      "translatedFields": 888,
+      "article": "1014ed3e15ec46ca2cab9eb8740b0b881dccdb2a7cc1c7fd7d36767c30e923fa",
+      "language": "en",
+      "languages": [
+        "en",
+        "ko",
+        "ja",
+        "zh"
+      ],
+      "units": 11,
+      "clauses": 49,
+      "forks": 5,
+      "excerpts": 56,
+      "sampled": 33,
+      "sampleSize": 44,
+      "corrections": 0,
+      "correctionCitations": 0,
+      "points": 101,
+      "open": [
+        {
+          "id": "entry",
+          "kind": "reader",
+          "reason": "The weighted prime sums, character range and precise pole removal are unspecified, preventing reconstruction of the transform and its normalization at 1."
+        },
+        {
+          "id": "criterion",
+          "kind": "reader",
+          "reason": "The polar Landau theorem is unstated, so its hypotheses and applicability to this transform cannot be checked."
+        },
+        {
+          "id": "remainder",
+          "kind": "reader",
+          "reason": "The places, their translation, the restricted weights and the original remainder are undefined. The multiplicities T and U cannot be derived."
+        },
+        {
+          "id": "long",
+          "kind": "reader",
+          "reason": "The auxiliary family and compatibility conditions for applying both volume estimates to the same ratio are unspecified."
+        },
+        {
+          "id": "estimate",
+          "kind": "reader",
+          "reason": "The data construction, preserved scale conditions and parameter relations needed to derive the exponent −1/2 + 8ε are absent."
+        },
+        {
+          "id": "level",
+          "kind": "reader",
+          "reason": "The level-change formula and admissibility requirements connecting these congruences to the arithmetic estimate are unstated."
+        }
+      ],
+      "source": 0,
+      "reader": 6,
+      "status": "REVIEW_REQUIRED",
+      "grades": [
+        {
+          "index": 0,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All three recover the cutoff weight, centering and principal-pole removal. None derives the congruence-restricted Λ(n)(1−χ_d(n)) coefficient, specifies the full character range, or establishes the polar coefficient’s sign.",
+          "median": 1
+        },
+        {
+          "index": 1,
+          "scores": [
+            2,
+            1,
+            1
+          ],
+          "reason": "Reader 1 supplies the transform, positive β, real-axis sign condition, eventual bound, complex residue conclusion and contradiction from original orders. Readers 2 and 3 reconstruct the application but omit the transform condition essential to the Landau implication.",
+          "median": 1
+        },
+        {
+          "index": 2,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All recover the stated multiplicities and centered remainder. Reader 3 explicitly warns against division by vanishing cutoff weights. None reconstructs the original remainder and weighted counting identity or handles vanishing arithmetic coefficients sufficiently to derive both multiplicities.",
+          "median": 1
+        },
+        {
+          "index": 3,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All distinguish the independent rows from the shared auxiliary family and correctly explain cancellation of the nonzero volume ratio. None specifies the simultaneous coprimality, denominator and ramification-height constraints beyond generic descriptions.",
+          "median": 1
+        },
+        {
+          "index": 4,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All recover the fixed parameters, common window witness and final bound. None establishes the three preserved inequalities, defines Q and ℓ with the required parameter bounds, or demonstrates that both normalized error terms vanish.",
+          "median": 1
+        },
+        {
+          "index": 5,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All correctly identify the enlarged level, prime class, divisibility conditions, β and eventual estimate. They assert zero transfer without recovering the level-change product or explaining preservation of principality and its connection to the pole exception.",
+          "median": 1
+        }
+      ],
+      "readingInput": "335369233b620955b8be819df7ce2f60016e8ce357840e826f0e7447591a146e",
+      "full": 0,
+      "score": 6
+    },
+    {
+      "name": "rh-0.2.2-ko",
+      "label": "0.2.2 edited",
+      "anchors": [
+        "polar",
+        "criterion",
+        "identity",
+        "height",
+        "bound",
+        "line"
+      ],
+      "related": [
+        [],
+        [
+          "polar"
+        ],
+        [],
+        [
+          "family",
+          "loss"
+        ],
+        [
+          "scale",
+          "window"
+        ],
+        [
+          "entry",
+          "twist"
+        ]
+      ],
+      "record": "d5f30d0a5efbd47bc284ead488ccbffd53d0371e36fee5ad0028c9bc30cb6413",
+      "graph": "1b21d02ead31c14c645aafe2ffae110d7ff17f85017cd85fb00a730e6f091a0d",
+      "map": "136b9c6d49ac605b29aee9e0229432b5eb79ebf48e5fc73549e38c4c056f8045",
+      "characters": 14033,
+      "words": null,
+      "providerRecords": 13,
+      "recordedAttempts": 15,
+      "translatedFields": 0,
+      "article": "84e8bf6a1c5d2c33d5f65a50d5cd44a94c4b323daf2583f886cdb1a6d92c67dc",
+      "language": "ko",
+      "languages": [
+        "ko"
+      ],
+      "units": 14,
+      "clauses": 58,
+      "forks": 8,
+      "excerpts": 46,
+      "sampled": 44,
+      "sampleSize": 44,
+      "corrections": 8,
+      "correctionCitations": 53,
+      "points": 112,
+      "open": [
+        {
+          "id": "polar",
+          "kind": "reader",
+          "reason": "Λ₀, Λ₁의 가중치와 A(s)의 정확한 정의가 없어 변환 항등식과 극 계수의 부호를 재구성할 수 없다."
+        },
+        {
+          "id": "scale",
+          "kind": "reader",
+          "reason": "허용 자료 D의 전체 조건과 보조 소수·부분집합 구성에서 U/log b≤T를 얻는 근거가 생략됐다."
+        },
+        {
+          "id": "short",
+          "kind": "reader",
+          "reason": "f, 국소 이득과 허용 손실의 정의, q의 로그 공식, 행별 높이 공식과 복원 행렬의 구성 근거가 없다."
+        },
+        {
+          "id": "family",
+          "kind": "reader",
+          "reason": "c가 정의되지 않았다. 앞의 정규화 계수 q와 같은지 명시해야 한다. h=H−mΔ+ℓQ도 뒤에서야 정의된다."
+        },
+        {
+          "id": "height",
+          "kind": "reader",
+          "reason": "공통 적합족 θ와 Z의 정의, 두 높이 상계의 도출 및 b≤L의 근거가 없다."
+        },
+        {
+          "id": "loss",
+          "kind": "reader",
+          "reason": "|H|+m|Δ|≤b²x⁹⁹의 근거와 4x⁹⁹ 및 Q의 일차 로그 항을 ℓ²Q에 흡수하는 성장 비교가 없다."
+        },
+        {
+          "id": "identity",
+          "kind": "reader",
+          "reason": "λ_M과 Δ의 정의, x와 x₁이 A 이하라는 근거, 장소 이동으로 가중치의 중복도가 T와 U가 되는 계산이 없다."
+        },
+        {
+          "id": "bound",
+          "kind": "source",
+          "reason": "발췌에는 f/U의 성장 상계와 마지막 로그 지수 비교가 없어 2ε로 비용을 흡수하는 과정은 독립적으로 확인할 수 없다."
+        },
+        {
+          "id": "bound",
+          "kind": "reader",
+          "reason": "f/U+x^(−10⁶+1/2−6ε)≤x^(2ε)을 보장하는 성장 상계와 로그 지수 비교가 제시되지 않았다."
+        },
+        {
+          "trial": "evenZeros",
+          "kind": "sample",
+          "reason": "모든 조건을 매번 만족한 후보가 없습니다."
+        },
+        {
+          "trial": "rankLoss",
+          "kind": "sample",
+          "reason": "같은 조건에서 통과와 실패 양상이 같은 후보들이 있습니다."
+        },
+        {
+          "trial": "simplification",
+          "kind": "check",
+          "reason": "exists_data에서 정확한 등식만 삭제한 존재 명제는 즉시 따른다. t≤v≤t²≤log D.x₁이면 logX₁을 v로 낮춰도 scale의 하한과 두 상한이 유지된다. 경계 v=t²=log D.x₁에서도 실패하지 않는다. 다만 eventually_primeError_le_rpow의 본문이 없어 등식의 다른 사용 여부와 두 오차 추정이 같은 v에서 성립하는지는 확인할 수 없다. D.x=x, 로그 등식, thick 하계와 ε의 두 전제를 보존하고 실제 소비 단계에서 등식 없이 공통 v를 선택하여 최종 부등식까지 연결되는지 확인한다."
+        }
+      ],
+      "source": 1,
+      "reader": 8,
+      "status": "REVIEW_REQUIRED",
+      "grades": [
+        {
+          "index": 0,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All three derive the weight, include every character, and explain principal-pole removal and κ. None recovers paragraph 24’s sign conversion from the logarithmic derivative difference to the pole coefficient with original orders minus twisted orders.",
+          "median": 1
+        },
+        {
+          "index": 1,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All three recover the real-axis sign condition, eventual upper bound and complex residue conclusion, but omit β>0 from the precise implication. Reader 2’s stronger restriction appears only in the twist selection. Reader 1 places the final order argument in the missing field.",
+          "median": 1
+        },
+        {
+          "index": 2,
+          "scores": [
+            2,
+            2,
+            2
+          ],
+          "reason": "All three start from the original place sum, use the common cutoff and bijective −ν shift, retain the weighted identity even for zero weights, and correctly separate U for the baseline from T for the difference before subtracting main terms.",
+          "median": 2
+        },
+        {
+          "index": 3,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All three distinguish y from θ and obtain the correct cancellation, but none explicitly establishes nonvanishing at the common ι. Reader 1 identifies all three fitness conditions, Reader 2 leaves ramified height unspecified, and Reader 3 omits the conditions entirely.",
+          "median": 1
+        },
+        {
+          "index": 4,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All three recover the updated auxiliary point, three preserved inequalities, growth bounds and vanishing exponent ratios. None defines Q=fAℓ³, leaving the connection between the remainder estimate and the final error bound incomplete. Reader 1 also omits the r choice.",
+          "median": 1
+        },
+        {
+          "index": 5,
+          "scores": [
+            2,
+            2,
+            2
+          ],
+          "reason": "All three correctly transfer the zero through finite Euler factors, preserve principality and handle the pole exception. They establish both divisibility conditions for the chosen prime class and apply the eventual bound for each eligible prime at the same enlarged modulus and β.",
+          "median": 2
+        }
+      ],
+      "readingInput": "0deeecbebf6ab137d78fe8196ff3977a54cb86cc12c2ba3c23ad23695fa70888",
+      "full": 2,
+      "score": 8
+    },
+    {
+      "name": "rh-0.2.3-auto",
+      "label": "0.2.3 automatic",
+      "anchors": [
+        "criterion",
+        "criterion",
+        "remainder",
+        "long",
+        "bound",
+        "grh"
+      ],
+      "related": [
+        [],
+        [],
+        [],
+        [
+          "short",
+          "loss"
+        ],
+        [
+          "scale",
+          "window"
+        ],
+        [
+          "entry",
+          "twist"
+        ]
+      ],
+      "record": "0af385fa09b6146bc39068b8d928c0bc72394278bdd4e1bfddcff25edce4edef",
+      "graph": "1b21d02ead31c14c645aafe2ffae110d7ff17f85017cd85fb00a730e6f091a0d",
+      "map": "136b9c6d49ac605b29aee9e0229432b5eb79ebf48e5fc73549e38c4c056f8045",
+      "characters": 44318,
+      "words": 8102,
+      "providerRecords": 23,
+      "recordedAttempts": 23,
+      "translatedFields": 0,
+      "article": "2837c08b774a2a494ac031662306a99246d640171e9bdfdf7f8dd91dcad4f06c",
+      "language": "en",
+      "languages": [
+        "en"
+      ],
+      "units": 12,
+      "clauses": 54,
+      "forks": 11,
+      "excerpts": 116,
+      "sampled": 37,
+      "sampleSize": 44,
+      "corrections": 0,
+      "correctionCitations": 0,
+      "points": 597,
+      "open": [
+        {
+          "id": "scale",
+          "kind": "motivation",
+          "reason": "The preceding counting and scale constraints do not predict which weighted configurations obstruct the arithmetic construction. Give the downstream obstruction requiring their exclusion and explain how its index range yields 324s."
+        },
+        {
+          "trial": "rank_loss",
+          "kind": "sample",
+          "reason": "Some candidates have the same pattern of successes and failures."
+        },
+        {
+          "trial": "inverse",
+          "kind": "check",
+          "reason": "The affine model is internally consistent. For every sufficiently small fixed ε > 0, negligibility requires u > 1/2 − 8ε, and coefficient coverage requires u ≥ ε. The imposed scale floor gives u ≥ 10⁶, including equality. For fixed u, u²(log x)² is eventually below x^(ε/6). However, the excerpt uses 10⁶ directly and omits the definitions establishing the proposed scale constraints and remainder assumptions. It does not establish necessity of that floor. Verify the scale definition, exists_data bounds and final remainder estimate for arbitrary fixed u ≥ 10⁶. Keep the eventual threshold dependent on ε and u."
+        }
+      ],
+      "source": 0,
+      "reader": 0,
+      "status": "REVIEW_REQUIRED",
+      "grades": [
+        {
+          "index": 0,
+          "scores": [
+            2,
+            2,
+            2
+          ],
+          "reason": "All three recover the congruence filter, quadratic factor, endpoint subtraction, full character range, principal extension, positive pole correction and κ subtraction. Readers 2 and 3 additionally exhibit the exact averaged polar term.",
+          "median": 2
+        },
+        {
+          "index": 1,
+          "scores": [
+            2,
+            2,
+            2
+          ],
+          "reason": "All invoke the article’s polar-pair hypothesis, state the real-residue and eventual-bound conditions with the correct quantifiers, and select one prime clearing every twist. Each connects vanishing residues to zero untwisted orders and handles the remaining half-plane.",
+          "median": 2
+        },
+        {
+          "index": 2,
+          "scores": [
+            1,
+            2,
+            1
+          ],
+          "reason": "All recover both weighted multiplicities without dividing by zero. Reader 2 also connects the original remainder to the cutoff identity, κ₁ and the place count explaining AQ cancellation. Readers 1 and 3 merely assert that cancellation.",
+          "median": 1
+        },
+        {
+          "index": 3,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All identify common twists and independent rows and recover the resulting inequality. None specifies the simultaneous coprimality, denominator allowances and ramified-ratio height controls required of the twist family. Reader 1 also leaves the squared-ratio cancellation implicit.",
+          "median": 1
+        },
+        {
+          "index": 4,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "reason": "All recover the window choice, updated scale constraints and negative relative exponents. None establishes the upper bound on f needed for the claimed intermediate exponent or supplies the article’s alternative fixed-constant comparison using f/T.",
+          "median": 1
+        },
+        {
+          "index": 5,
+          "scores": [
+            2,
+            2,
+            2
+          ],
+          "reason": "All correctly transfer an assumed zero through the finite Euler product, preserve principality and exclude the pole. Each constructs the required prime class, verifies both divisibility conditions and applies the eventual estimate at the same modulus and strictly separated β.",
+          "median": 2
+        }
+      ],
+      "readingInput": "542794ad55bdfd4567d99f4db100a634c1e218a15039b50c9c57307206fff5d2",
+      "full": 3,
+      "score": 9,
+      "searchCount": 42,
+      "absentFromSearch": [
+        "Data.crude_rows",
+        "one_determinant"
+      ],
+      "revisits": 566,
+      "audits": [
+        {
+          "id": "entry",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "criterion",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "twist",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "remainder",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "window",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "scale",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "uncertain",
+          "holdout": "supported"
+        },
+        {
+          "id": "long",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "short",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "loss",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "bound",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "grh",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        },
+        {
+          "id": "target",
+          "source": "supported",
+          "reader": "supported",
+          "motivation": "supported",
+          "holdout": "supported"
+        }
+      ],
+      "rounds": {
+        "decisions": [
+          {
+            "round": 1,
+            "before": "e7a1d623cc417facd37cb927f73309aa3a6173b6ef0d15bcb3b46ce7626519a5",
+            "after": "c530327a5d4abdeefc1846660a3a61ddff15ba93151e9f68d264e03afc171854",
+            "remaining": [
+              {
+                "kind": "motivation",
+                "id": "criterion",
+                "status": "uncertain",
+                "blocked": "Explain why the arithmetic comparison needs a positive-part cutoff, or how subtracting 1/x improves the transform sufficiently to motivate its selection."
+              },
+              {
+                "kind": "motivation",
+                "id": "scale",
+                "status": "uncertain",
+                "blocked": "State the required auxiliary prime and generator properties before constructing them, and explain which later arithmetic hypotheses require their congruences, sizes and simultaneous availability."
+              },
+              {
+                "kind": "motivation",
+                "id": "long",
+                "status": "uncertain",
+                "blocked": "Give the connection between R and row norms before introducing the determinant strategy. Explain why a lower volume estimate with main term H would constrain R."
+              }
+            ],
+            "accept": false,
+            "reason": "Regression in motivation / criterion"
+          },
+          {
+            "round": 2,
+            "before": "e7a1d623cc417facd37cb927f73309aa3a6173b6ef0d15bcb3b46ce7626519a5",
+            "after": "2837c08b774a2a494ac031662306a99246d640171e9bdfdf7f8dd91dcad4f06c",
+            "remaining": [
+              {
+                "kind": "motivation",
+                "id": "scale",
+                "status": "uncertain",
+                "blocked": "The preceding counting and scale constraints do not predict which weighted configurations obstruct the arithmetic construction. Give the downstream obstruction requiring their exclusion and explain how its index range yields 324s."
+              }
+            ],
+            "accept": true,
+            "reason": "Improved with no new review gaps"
+          }
+        ],
+        "initial": [
+          {
+            "kind": "reader",
+            "id": "short",
+            "status": "uncertain",
+            "blocked": "Specify that P_g has the ramified subspace as its domain, or establish that restricting to that subspace preserves the range dimension required by the independent range theorem."
+          },
+          {
+            "kind": "motivation",
+            "id": "scale",
+            "status": "uncertain",
+            "blocked": "A reader cannot anticipate these tower and thickness requirements from endpoint flexibility alone. State the arithmetic constraints that dictate the exponents and the forbidden configuration, identifying the losses they must absorb."
+          }
+        ],
+        "final": [
+          {
+            "kind": "motivation",
+            "id": "scale",
+            "status": "uncertain",
+            "blocked": "The preceding counting and scale constraints do not predict which weighted configurations obstruct the arithmetic construction. Give the downstream obstruction requiring their exclusion and explain how its index range yields 324s."
+          }
+        ],
+        "article": "2837c08b774a2a494ac031662306a99246d640171e9bdfdf7f8dd91dcad4f06c",
+        "holdout": []
+      },
+      "arithmetic": {
+        "scope": "Affine exponents only, fixed parameter in the open interval",
+        "terms": [
+          {
+            "label": "Geometric remainder after expanding the budget and canceling a",
+            "exponent": [
+              "-1/2",
+              "32/5"
+            ],
+            "residual": [
+              "0",
+              "-8/5"
+            ],
+            "endpoints": [
+              "0",
+              "-2/125"
+            ],
+            "strict": true
+          },
+          {
+            "label": "Common-window correction",
+            "exponent": [
+              "-1000000",
+              "0"
+            ],
+            "residual": [
+              "-1999999/2",
+              "-8"
+            ],
+            "endpoints": [
+              "-1999999/2",
+              "-49999979/50"
+            ],
+            "strict": true
+          }
+        ],
+        "strict": true
+      },
+      "coverage": 54,
+      "designOrder": [
+        "entry",
+        "twist",
+        "criterion",
+        "scale",
+        "remainder",
+        "short",
+        "long",
+        "loss",
+        "window",
+        "bound",
+        "grh",
+        "target"
+      ],
+      "order": [
+        "entry",
+        "criterion",
+        "twist",
+        "remainder",
+        "window",
+        "scale",
+        "long",
+        "short",
+        "loss",
+        "bound",
+        "grh",
+        "target"
+      ],
+      "orderReason": "Use entry, criterion, twist, remainder, window, scale, long, short, loss, bound, grh, target. Compared with proving twist before criterion, the criterion first explains why one prime must work for every character. Moving remainder and window before scale derives the required flexibility of the auxiliary scale. Presenting long before short identifies exactly what the constructed family must achieve. Bound then discharges the outstanding estimate. The final power comparison has slack because 5 + 2/5 + 1 < 8.",
+      "alternatives": 11,
+      "inverses": 7,
+      "simplifications": 6,
+      "witnesses": 11,
+      "library": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "extended": 297
+    }
+  ],
+  "topics": [
+    "Weighted sums and pole removal",
+    "One-sided Landau criterion",
+    "Counting with the weights intact",
+    "One family for both volumes",
+    "Preserving scales and deriving the exponent",
+    "Changing level and choosing a prime class"
+  ],
+  "tasks": [
+    "Derive the weight in the difference of the two sums. Specify the character range and what is done at the principal pole.",
+    "State the precise implication used for the one-sided estimate. Reconstruct the application and identify the remaining step to nonvanishing.",
+    "Recover both multiplicities from the original remainder, accounting for weights that can vanish.",
+    "Identify the common data for the two volume estimates and explain the cancellation.",
+    "Reconstruct the data choice, the constraints after changing the auxiliary point, and the exponent comparison for the final bound.",
+    "Explain how a zero at the original level and the arithmetic hypotheses both reach the same nonvanishing criterion."
+  ],
+  "controls": [
+    {
+      "valid": "supported",
+      "invalid": "conflict"
+    },
+    {
+      "valid": "supported",
+      "invalid": "conflict"
+    },
+    {
+      "valid": "supported",
+      "invalid": "conflict"
+    },
+    {
+      "valid": "uncertain",
+      "invalid": "conflict"
+    },
+    {
+      "valid": "supported",
+      "invalid": "conflict"
+    },
+    {
+      "valid": "supported",
+      "invalid": "conflict"
+    }
+  ],
+  "sample": {
+    "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "archive": "14321691aff805c9ab7180b982eb93b9c6d3bbdea6119f74474a91ef623e4262"
+  }
+}

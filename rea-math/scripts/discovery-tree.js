@@ -19,11 +19,11 @@ function extract(ctx,root,{depth=4,budget=55,width=5}={}){
     if(nodes.has(name)||nodes.size===budget)continue;
     const n=ctx.by.get(name),w=windowOf(ctx,name,d?2000:3600);
     const candidates=new Map();
-    for(const k of n.deps)if(k!==name)candidates.set(k,'name');
+    for(const k of n.deps)if(k!==name)candidates.set(k,require('./proof-index').role(ctx,name,k)||'name');
     const visible=new Set([n.file]);
     for(const file of visible)for(const child of imports.get(file)||[])visible.add(child);
     const re=/\.([\p{L}_][\p{L}\p{M}\p{N}_'!?℘]*)/gu;
-    for(const [,leaf] of ctx.anchor(name).code.matchAll(re)){
+    if(!ctx.proof)for(const [,leaf] of ctx.anchor(name).code.matchAll(re)){
       if(leaf.length<5)continue;
       const options=(index.get(leaf)||[]).filter(x=>x.file===n.file?x.start<n.start:visible.has(x.file)&&!x.private);
       if(options.length===1&&!candidates.has(options[0].name))candidates.set(options[0].name,'suffix');
@@ -46,7 +46,9 @@ function explain(run,ctx,lesson){
   const tree=extract(ctx,lesson.root);
   run.store('dependencies.json',json(tree));
   const prompt=`Reconstruct one recursive proof path starting from the FIRST entry in tree.json. These are candidates from source text only. Edges marked suffix are especially uncertain. Follow 2 to 4 genuine successive children if possible. Choose a mathematical path that gets inside an important auxiliary lemma. For each step show what breaks in a simpler attempt, the local construction with a calculation, and why the next child is needed. Do not claim that imported or clipped reasoning was reproduced. Return {path:[{name,quote,need,failed,move,use}],boundary}. Each quote must be a literal contiguous substring of that node's code, 8–120 characters. Each name after the root must be in the preceding children list as key. Stop at an unsupported link and specify residual assumptions in boundary. No cycles. Even a leaf needs a path of one. At most 700 words.`;
-  const result=run.request('unfold',prompt,{'tree.json':json(tree)},v=>{
+  const instruction=ctx.proof?prompt.replace('These are candidates from source text only. Edges marked suffix are especially uncertain.',
+    'Direct imported references have roles T (type only), V (value), TV (both) or combined (unsplit). Follow V or TV where possible. Never present a type-only reference as a proof application.'):prompt;
+  const result=run.request('unfold',instruction,{'tree.json':json(tree)},v=>{
     requireText(v,'boundary');
     check(Array.isArray(v.path)&&v.path.length>=1&&v.path.length<=5&&v.path[0].name===lesson.root,'Start at '+lesson.root);
     const seen=new Set();

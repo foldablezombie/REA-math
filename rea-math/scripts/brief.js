@@ -2,7 +2,7 @@
 const path=require('node:path'),fs=require('node:fs');
 const brief=require('../app/brief'),asReport=require('../app/records');
 const locale=require('./locales'),katex=require('../assets/katex/katex.min.js');
-const names=['evidence','editions','exposition','open','results','observations','design','overview'];
+const names=['evidence','editions','exposition','open','results','observations','design','overview','spine','clause-map'];
 function book(dir){
   const data={};
   for(const name of names){

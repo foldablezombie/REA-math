@@ -1,0 +1,143 @@
+{
+  "purpose": "held-out evaluation only",
+  "target": "riemannHypothesis",
+  "proofMap": "136b9c6d49ac605b29aee9e0229432b5eb79ebf48e5fc73549e38c4c056f8045",
+  "sourceRun": "22f4bd3eacc415c952c168f899b7401c57d827272cb9e349e5e000b148b3ce30",
+  "score": {
+    "0": "없거나 잘못된 추론",
+    "1": "결론은 있으나 핵심 근거 누락",
+    "2": "전제와 핵심 추론을 본문에서 복원 가능"
+  },
+  "protocol": "Generate without this file or either edited text. Blind readers receive the article and the neutral task only for held-out evaluation. A separate evaluator checks reconstruction and paragraph evidence against the private criteria. Test one deliberate mutation per intact case. No evaluation has been run here.",
+  "cases": [
+    {
+      "id": "entry",
+      "anchor": "isPolar_primeError",
+      "editedUnits": [
+        "polar"
+      ],
+      "readerTask": {
+        "ko": "두 가중합의 일반항과 차이를 유도하고 지표의 범위 및 s = 1의 처리 방법을 설명한다.",
+        "en": "Derive the weight in the difference of the two sums. Specify the character range and what is done at the principal pole."
+      },
+      "evaluatorOnly": {
+        "required": [
+          "합동 조건과 Λ(n)(1−χ_d(n))",
+          "두 가중합 및 1/n − 1/y",
+          "법 M의 모든 지표와 주지표의 연장값",
+          "κ 보정과 극 계수 부호"
+        ],
+        "mutate": "주지표의 s = 1 연장값을 0으로 바꾼다.",
+        "detect": "극을 제거한 함수의 1에서의 값을 단순 대입으로 처리한 오류"
+      }
+    },
+    {
+      "id": "criterion",
+      "anchor": "entireL_ne_zero_of_primeError_le",
+      "editedUnits": [
+        "criterion"
+      ],
+      "readerTask": {
+        "ko": "한쪽 상계가 어디서 쓰이며 어떤 추가 조건으로 비소멸까지 얻는지 설명한다.",
+        "en": "State the precise implication used for the one-sided estimate. Reconstruct the application and identify the remaining step to nonvanishing."
+      },
+      "evaluatorOnly": {
+        "required": [
+          "변환 조건과 β > 0",
+          "모든 실수 w > β에서 Re r(w) ≥ 0",
+          "E_M(exp v)의 궁극적 상계",
+          "복소수 ρ의 범위와 r(ρ) = 0",
+          "꼬임의 차수 소거와 원래 차수의 양성"
+        ],
+        "mutate": "실수축의 부호 조건을 한 점에서만 성립하는 조건으로 바꾼다.",
+        "detect": "정리에 필요한 전칭 조건을 충족하지 못함"
+      }
+    },
+    {
+      "id": "remainder",
+      "anchor": "Data.remainder_eq",
+      "editedUnits": [
+        "identity"
+      ],
+      "readerTask": {
+        "ko": "원래 합에서 두 계수를 얻는 과정을 가중치가 0인 경우까지 복원한다.",
+        "en": "Recover both multiplicities from the original remainder, accounting for weights that can vanish."
+      },
+      "evaluatorOnly": {
+        "required": [
+          "장소와 원래 나머지",
+          "−ν의 이동 및 절단점의 선택",
+          "가중 계수식과 0일 때의 처리",
+          "U는 전체, T는 차이, 주항 제거"
+        ],
+        "mutate": "가중 계수식에서 λ₁(ν)를 모든 ν에 대해 약분한다.",
+        "detect": "0일 수 있는 가중치의 무조건적 약분"
+      }
+    },
+    {
+      "id": "long",
+      "anchor": "Data.integral_forms_long",
+      "editedUnits": [
+        "height"
+      ],
+      "readerTask": {
+        "ko": "두 부피 추정이 공유하는 대상을 지정하고 소거 과정을 설명한다.",
+        "en": "Identify the common data for the two volume estimates and explain the cancellation."
+      },
+      "evaluatorOnly": {
+        "required": [
+          "행 y와 보조족 θ의 역할 구분",
+          "서로소·분모·분기 높이 조건",
+          "한 θ를 두 추정에 대입",
+          "같은 ι에서 비소멸과 Z²·Z⁻² = 1"
+        ],
+        "mutate": "두 번째 추정에서 독립적으로 고른 θ′로 바꾸고 소거식은 유지한다.",
+        "detect": "별개의 대상 사이에 비의 일치 근거가 없음"
+      }
+    },
+    {
+      "id": "estimate",
+      "anchor": "eventually_primeError_le_rpow",
+      "editedUnits": [
+        "scale",
+        "bound"
+      ],
+      "readerTask": {
+        "ko": "보조점 변경 후 유지되는 조건과 목표 지수까지의 계산을 재현한다.",
+        "en": "Reconstruct the data choice, the constraints after changing the auxiliary point, and the exponent comparison for the final bound."
+      },
+      "evaluatorOnly": {
+        "required": [
+          "고정된 P, ε와 각 큰 x에 동시에 성립하는 조건",
+          "log x₁의 갱신과 세 부등식",
+          "Q와 ℓ의 정의 및 m, T, U 하계와 f 상계",
+          "목표 지수로 나눈 두 항의 소멸과 고정 상수"
+        ],
+        "mutate": "T ≥ U/ℓ만 T ≤ U/ℓ로 바꾸고 같은 결론을 주장한다.",
+        "detect": "분모의 역수를 상계하는 데 필요한 부등호 방향이 뒤집힘"
+      }
+    },
+    {
+      "id": "level",
+      "anchor": "New.grh",
+      "editedUnits": [
+        "entry",
+        "line"
+      ],
+      "readerTask": {
+        "ko": "원래 영점을 새로운 법의 비소멸 판정에 연결하는 두 경로를 복원한다.",
+        "en": "Explain how a zero at the original level and the arithmetic hypotheses both reach the same nonvanishing criterion."
+      },
+      "evaluatorOnly": {
+        "required": [
+          "법 변경 곱과 영점 전달 방향",
+          "주지표 보존과 극 예외",
+          "소수성, 18480의 배수, 두 가분성 조건",
+          "같은 M, β 및 각 d에 대한 궁극적 상계"
+        ],
+        "mutate": "a = M/2 − 1을 a = M − 1로 바꾸고 산술 자료가 그대로 성립한다고 한다.",
+        "detect": "M ∤ d+1 조건 위반"
+      }
+    }
+  ]
+}

@@ -30,6 +30,7 @@ async function run(){
     await p.setInputFiles('#lean',{name:project.entry,buffer:Buffer.from(project.files[0].text),mimeType:'text/plain'});
     await p.waitForSelector('#preview:enabled');
     assert.match(await p.textContent('#command'),/cli.js decompile /);
+    assert.equal(await p.inputValue('#lang'),'en');await p.selectOption('#lang','all');
     await p.selectOption('#provider','claude');await p.selectOption('#reviewer','gemini');
     assert(await p.isDisabled('#generate'));
     await p.check('#consent');

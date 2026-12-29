@@ -21,7 +21,9 @@ function asReport(data,audit,dir,lang='en'){
     if(!path.every(x=>typeof x==='string'))throw Error();
     const linked=trials.filter(x=>u.id==='entry'?data.observations?.trials?.includes(x):u.trials?.includes(x.id));
     const chart=linked.map(x=>bars[trials.indexOf(x)]);
-    return {...p,id:u.id,heading:data.design?.units?.find(x=>x.id===u.id)?.title,essay,chart,route:path,
+    const extra=['0.2.2','0.2.3'].includes(e.release)?{statement:data.spine?.find(x=>x.id===u.id)?.statement,
+      clauses:data['clause-map']?.filter(x=>x.claimId===u.id),reader:u.review?.reader,edges:u.references}:{};
+    return {...p,...extra,id:u.id,heading:u.heading||data.design?.units?.find(x=>x.id===u.id)?.title,essay,chart,route:path,
       file:source?.file,line:u.span?.[0]||source?.start,note:u.review?.referee?.note,verdict:u.review?.referee?.source};
   });
   if(new Set(items.map(x=>x.id)).size!==items.length)throw Error();
@@ -57,6 +59,8 @@ function asReport(data,audit,dir,lang='en'){
     for(const s of copy.overview?.steps||[])fields(s,'title detail');
     for(const r of copy.items){
       fields(r,'heading before temptation failure repair after derivation demand claim use note');
+      fields(r,'statement');fields(r.fork,'partial cost revisit');fields(r.reader,'note gap');
+      for(const c of r.clauses||[])fields(c,'condition');
       fields(r.essay,'why strategy concept claim derivation before temptation failure repair after');
       for(const c of r.candidates||[])fields(c,'label mechanism comparison obstacle');
     }

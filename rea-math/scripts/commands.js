@@ -3,7 +3,7 @@ const path=require('node:path');
 const {prepare,generate}=require('./writer');
 const {publish,audit}=require('./publish');
 function commands([cmd,...args]){
-  if(['decompile','reverse','resume-reverse','audit-reverse','localize'].includes(cmd)){
+  if(['decompile','reverse','resume-reverse','audit-reverse','localize','rebuild-reverse','annotate-reverse'].includes(cmd)){
     console.log(JSON.stringify(require('./discovery').cli(cmd,args),null,2));return true;
   }
   if(['decompile8','prepare8','resume8','publish8','report8','audit8','diff8','remember8','replay8','audit-replay8','test8','audit-test8'].includes(cmd)){

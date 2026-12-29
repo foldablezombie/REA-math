@@ -15,7 +15,8 @@ function ensure(dir,k,s){
   else save(f,s);
 }
 function context(dir,trials){
-  const {graph:g,meta}=input(dir);
+  const {graph,meta}=input(dir);
+  const {g,proof}=require('./proof-index').load(dir,meta,graph);
   check([6,7,8].includes(meta.version),'6.0 입력이 필요합니다.');
   const get=k=>read(path.join(dir,k));
   const by=new Map(g.nodes.map(n=>[n.name,n]));
@@ -29,7 +30,7 @@ function context(dir,trials){
     const code=lines.get(n.file).slice(n.start-1,n.end).join('\n');
     return {name,file:n.file,start:n.start,end:n.end,sha256:digest(code),code};
   };
-  return {dir,g,meta,get,by,routes,anchor,trials:trials||experiments(dir,g)};
+  return {dir,g,meta,get,by,routes,anchor,lines,proof,trials:trials||experiments(dir,g)};
 }
 function mapUnits(ctx,items){
   const {g,routes,anchor,trials}=ctx;

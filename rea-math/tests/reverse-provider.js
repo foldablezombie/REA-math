@@ -12,10 +12,17 @@ module.exports=function reverseProvider(){
       inverse,simplify:{anchor,quote,old:'a',proposal:'b',proof:'c',scope:'d',obligation:'e'},
     },unfold:{path:[{name:anchor,quote,need:'1',failed:'2',move:'3',use:'4'}],boundary:'stop'},
     critique:{inverse:review,simplification:review,path:review,definition:review},
+    statements:['entry','step'].map(id=>({id,statement:'statement',use:'use',clauses:[{source:anchor,condition:'antecedent',quote}]})),
+    'reader-review':['entry','step'].map(id=>({id,status:'supported',note:'readable',gap:null})),
     reconstruction:{title:'Proof',abstract:'a',overview:mock.exposition.overview,limits:'scope',
-      units:['entry','step'].map(id=>({id,before:'a',temptation:'b',failure:'c',repair:'d',after:'e',derivation:'f'}))},
+      units:['entry','step'].map(id=>({id,before:'a',temptation:'b',failure:'c',repair:'d',after:'e',derivation:'f',fork:id==='step'?{partial:'partial',cost:'cost',revisit:'later'}:null}))},
     'source-review':['entry','step'].map(id=>({id,status:'supported',note:'n',gap:null}))
   });
+  for(const v of mock['source-review'])v.support=[3];
+  mock['motivation-review']=structuredClone(mock['reader-review']);
+  mock['final-reading']=structuredClone(mock['reader-review']);
+  mock['explanation-plan']={reason:'Introduce the comparison first',objects:[],growth:null,
+    units:['entry','step'].map(id=>({id,title:'Transitivity',need:'order',derive:'chain',bridge:'bound',symbols:[],extra:[],alternative:null,inverse:null,simplify:null}))};
   return mock;
 }
 

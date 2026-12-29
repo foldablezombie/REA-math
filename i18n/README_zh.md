@@ -9,15 +9,27 @@
 
 还原整体策略，找出简单方案失败的原因，追溯每一步的 Lean 依据。
 
-[`v0.2.1`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[思路还原与审阅](../rea-math/references/motivated.md) · [英文论文](../output/rh-0.2.3-auto/paper.md)
 
-[**体验交互演示**](https://foldablezombie.github.io/REA-math/zh/) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+[`v0.2.3`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+
+[**体验交互演示**](https://foldablezombie.github.io/REA-math/zh/) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
 
 [![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
+
+## 0.2.3 的变化
+
+为什么要这样选择参数？更简单的方法在哪一步遇到困难？新版本围绕这些问题安排讲解顺序，并将每项主张与正文段落和 Lean 依据关联起来。系统分别审阅来源、推理和动机，最多重写相关章节两次。只有至少一项评价改善且其余评价没有下降时，才采用改稿。
+
+**默认只生成英文版。** 需要翻译时再指定 `--lang zh`、`--lang ko` 或 `--lang ja`。默认运行不会调用翻译模型。
+
+**黎曼猜想案例**中，六项阅读任务的得分分别为 0.2.2 自动版 6/12、编辑版 8/12、未经人工编辑的 0.2.3 自动版 **9/12**。仍有三项待审阅。评分由模型给出，各版的语言和篇幅不同。本次运行没有独立验证 Lean 证明。
+
+[报告 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [三版对比 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [评估方法](../benchmarks/v023/README.md)
 
 ## 如何还原数学思路
 
@@ -68,7 +80,7 @@ $$
 
 请替换为自己的路径和定理名。
 
-### [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+### [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
 
 安装 Node.js 22+ 和 Python 3.9+，在仓库根目录运行以下命令。在浏览器中打开终端显示的本机地址。按 Ctrl+C 停止服务。
 
@@ -96,7 +108,7 @@ node rea-math/scripts/studio.js
 <details>
 <summary>安装技能或使用 CLI</summary>
 
-[**v0.2.1**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)　[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-skill.zip)　·　[校验和](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/SHA256SUMS.txt)
+[**v0.2.3**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3)　[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-skill.zip)　·　[校验和](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/SHA256SUMS.txt)
 
 | 工具 | 在仓库根目录安装技能 | 在新会话中调用 |
 |---|---|---|
@@ -269,7 +281,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>如何切换语言？</summary>
 
-报告和解说论文默认以英语打开。通过顶部菜单可以把正文切换为韩语、日语或简体中文。默认选项 `--lang all` 会调用所选写作服务，将同一份英文分析翻译成三种语言，因此会产生额外请求。只需英语时使用 `--lang en`，需要英语和简体中文时使用 `--lang zh`。命令行界面用 `--ui-lang` 设置。[语言指南](../docs/languages.md)
+0.2.3 默认仅生成英文版。需要翻译时请指定 `--lang zh`、`--lang ko`、`--lang ja` 或 `--lang all`。翻译会额外调用模型。界面语言由 `--ui-lang` 设置。
 
 </details>
 
@@ -279,7 +291,7 @@ node benchmarks/v8/verify.js
 请选择新的输出目录。程序会先审计原始记录，再复用已有分析并调用写作服务进行翻译。
 
 ```sh
-node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
+node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex --lang zh
 ```
 
 </details>
@@ -293,6 +305,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
 
 ## 版本与贡献
 
+- [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · 支持还原数学思路、逐段追踪依据、自动改稿和按需翻译。
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · 支持证明逆向分析、默认英文离线报告及跨页面保留语言选择。
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · 引入 Studio 并支持多种 AI 服务。
 

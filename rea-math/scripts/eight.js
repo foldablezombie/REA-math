@@ -57,6 +57,7 @@ function run(api){
   const contrasts={prior:separate(prior.experiment.skip?[]:[prior.experiment],{nodes:[{name:'problem'}]}),proof:separate(trials.spec,g)};
   put('contrasts.json',json(contrasts));put('routes.json',json(ctx.routes));
   const core=[...src,'prior-lock.json','hypotheses.json','results.json','contrasts.json'];
+  if(api.meta.proofMap&&api.meta.reuse&&!api.meta.plan)core.push('proof-map.json');
   const d=stage('design',[...core,'routes.json'],v=>design(ctx,v,api));
   put('mapping.json',json(d.units));put('opening.json',json(d.opening));
   if(opts.until==='design')return {mapped:d.units.length};

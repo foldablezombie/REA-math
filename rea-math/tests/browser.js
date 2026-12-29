@@ -22,12 +22,12 @@ async function run(){
     assert.equal(await page.inputValue('#language'),'en');
     assert.equal(await page.textContent('h1'),words.en.budgetQ);
     await page.click('a[href="#new"]');
-    assert.equal(await page.inputValue('#lang'),'all');
+    assert.equal(await page.inputValue('#lang'),'en');
     assert.equal(await page.inputValue('#provider'),'codex');
     assert.equal(await page.inputValue('#reviewer'),'same');
     assert(!(await page.textContent('#command')).includes('--reviewer'));
     assert((await page.textContent('#command')).startsWith('node rea-math/scripts/cli.js decompile '));
-    assert((await page.textContent('#command')).includes('--lang all --ui-lang en'));
+    assert((await page.textContent('#command')).includes('--lang en --ui-lang en'));
     await page.evaluate(()=>localStorage.setItem('rea-lean4.locale','ja'));
     await page.reload();
     assert.equal(await page.inputValue('#language'),'ja');
@@ -81,7 +81,7 @@ async function run(){
         await page.selectOption('#provider','gemini');
         await page.selectOption('#reviewer','same');
         assert((await page.textContent('#command')).includes('--provider gemini --lang'));
-        assert(cmd.includes('Demo.second')&&cmd.includes("--lang all --ui-lang "+lang)&&cmd.includes("'folder'\\''s name'"));
+        assert(cmd.includes('Demo.second')&&cmd.includes("--lang en --ui-lang "+lang)&&cmd.includes("'folder'\\''s name'"));
         await fit();
         await page.reload();await page.waitForSelector('#choose');
         assert.equal(await page.inputValue('#language'),lang);

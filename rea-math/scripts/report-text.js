@@ -19,10 +19,20 @@ function visit(data,change){
   edit(chain,'boundary');edit(v.simplify,'old proposal proof scope obligation');
   for(const x of Object.values(critique))edit(x,'reason next');
   for(let k=0;k<rows.length;k++){
-    if(k)edit(list[k],'title');
+    if(k||data.supplement?.plan)edit(list[k],'title');
     edit(rows[k].pivot,'before temptation failure repair after derivation');
     edit(review[k],'note gap');
+    if(data.supplement){
+      edit(rows[k].pivot.fork,'partial cost revisit');
+      edit(data.supplement.reader[k],'note gap');
+      if(data.supplement.plan){
+        for(const key of ['motivation','holdout'])edit(data.supplement[key][k],'note gap');
+      }
+      edit(data.supplement.spine[k],'statement use');
+    }
   }
+  for(const x of data.supplement?.clauses||[])edit(x,'condition');
+  for(const x of data.supplement?.notes||[])edit(x,'title body');
   for(const x of open)edit(x,'reason');
   // The same strings also power the Studio detail view.
   for(const x of rows)edit(x.pivot,'demand');

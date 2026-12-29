@@ -11,6 +11,15 @@ function checkPublication(dir,{parent}={}){
   const read=name=>fs.readFileSync(path.join(dir,name),'utf8');
   const data=name=>JSON.parse(read(name+'.json'));
   const meta=data('input'),summary=data('discovery/summary'),article=data('exposition');
+  if(meta.publication.languages.length===1){
+    assert.deepEqual(meta.publication.languages,['en']);
+    assert.equal(meta.lang,'en');
+    assert.equal(summary.lang,'en');
+    assert(!fs.existsSync(path.join(dir,'editions.json'))&&!fs.existsSync(path.join(dir,'translations')));
+    assert(read('paper.md').startsWith('# '+article.title));
+    assert(!read('report.html').includes('id="language"'));
+    return {source:'en',translations:{}};
+  }
   const {passages,texts,source,languages:available}=data('editions');
   assert.equal(meta.publication.parent,parent,'Unexpected source analysis');
   assert.deepEqual(meta.publication.languages,languages);

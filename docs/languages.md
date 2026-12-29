@@ -4,15 +4,15 @@ The [English](../README.md), [Korean](../i18n/README_ko.md), [Japanese](../i18n/
 
 ## English first
 
-New reverse analyses are written once in English. Both `report.html` and `paper.html` open in English, even if the browser uses another language. The selector changes the text, headings, evidence notes and navigation. Links between the two pages preserve the language. Translations are embedded in each file and work offline. For a direct link, use `report.html?lang=ja`. English remains readable with scripting disabled.
+New reverse analyses are written once in English. Both `report.html` and `paper.html` open in English, even if the browser uses another language. English-only publications omit the selector. For explicitly requested translations the selector changes the text, headings, evidence notes and navigation. Links between the two pages preserve the language. Translations are embedded in each file and work offline. For a direct link, use `report.html?lang=ja`. English remains readable with scripting disabled.
 
 | Choice | Published editions |
 |---|---|
-| `--lang all` (default) | English with Korean, Japanese and Simplified Chinese |
-| `--lang en` | English only |
+| `--lang all` | English with Korean, Japanese and Simplified Chinese |
+| `--lang en` (default) | English only |
 | `--lang ko`, `--lang ja` or `--lang zh` | English plus the selected translation |
 
-The selected writer receives additional requests for translation. This can increase generation time and cost. Set `REA_LANG` for a persistent preference. Use `--ui-lang` or `REA_UI_LANG` for CLI messages. Command flags take precedence. The Studio interface remembers its language when storage is available. Open the complete book folder to import its translations. A single evidence file contains only the original analysis. Historical commands such as `decompile8` retain their original language behavior.
+The selected writer receives additional requests for translation. This can increase generation time and cost. Starting in 0.2.3 only an explicit language flag requests translations. The default publication ignores `REA_LANG`. Use `--ui-lang` or `REA_UI_LANG` for CLI messages. Command flags take precedence. The Studio interface remembers its language when storage is available. Open the complete book folder to import its translations. A single evidence file contains only the original analysis. Historical commands such as `decompile8` retain their original language behavior.
 
 ### Translate an existing reverse analysis
 
@@ -25,7 +25,7 @@ The first command audits the source and publishes a separate copy. It reuses the
 
 ## Running the interface
 
-Open `rea-math/REA-math.html` to inspect a Lean project or saved analysis. The five sample models isolate choices in the source. Use `audit-reverse` for 0.2.1 or `audit8` for historical archives.
+Open `rea-math/REA-math.html` to inspect a Lean project or saved analysis. The five sample models isolate choices in the source. Use `audit-reverse` for 0.2.1–0.2.3 or `audit8` for historical archives.
 
 The new analysis page shares its declaration parser and comment stripper with the CLI. It previews named theorems and lemmas. Review the proposed target for unusual Lean syntax. The browser cannot infer an absolute path from a selected file. It never runs uploaded source. The generation CLI sends project excerpts to the configured model. Only run `verify-lean` on a trusted project because it can execute build steps.
 
