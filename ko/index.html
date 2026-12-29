@@ -44,13 +44,17 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean이 증명합니다.<br><span>REA-math가 이유를 설명합니다.</span></h1>
-<p>REA-math는 Lean 4 증명에서 풀이를 떠올릴 단서를 찾고 해설을 원문과 대조합니다.</p>
+<div class="k-method">
+<p>보통 AI에는 완성된 증명을 보여 줍니다. <strong>REA-math는 증명을 가린 채 풀이부터 예상합니다.</strong></p>
+<ol><li><b>예측</b><span>명제와 정의만 보고 풀이를 기록합니다.</span></li><li><b>발상 복원</b><span>증명을 읽고 각 선택의 단서를 찾습니다.</span></li><li><b>근거 연결</b><span>해설을 Lean 원문의 해당 줄과 연결합니다.</span></li><li><b>검토</b><span>논리와 발상의 동기를 따로 평가합니다.</span></li></ol>
+<a href="../kaprekar/report.html#discovery-path" hreflang="en">6174 · 7641 − 1467을 예상한 기록 보기 (EN) ↗</a>
+</div>
 <div class="k-contrast" id="why-this-step">
 <h2>왜 하필 일의 자리를 볼까요?</h2>
 <div class="k-equation"><span>111<b>x</b> + 10y = 68<b>6</b></span> <small>6174 문제의 두 차이 x와 y는 각각 0부터 9 사이입니다.</small></div>
 <dl>
-<dt>AI 풀이</dt><dd>일의 자리를 보면 x = 6입니다.</dd>
-<dt>REA-math · 발상 복원</dt><dd>y를 없애고 싶다면? 10y는 0으로 끝나서 일의 자리에 영향을 주지 않습니다. 111x는 x로 끝나므로 686의 끝자리 6이 곧 x입니다.</dd>
+<dt>AI · 풀이 설명</dt><dd>일의 자리를 보면 x = 6입니다.</dd>
+<dt>REA-math · 발상 복원</dt><dd>y를 없애려면 어디를 볼까요? 10y는 항상 0으로 끝나므로 일의 자리에는 111x의 끝자리 x만 남습니다. 그래서 686의 끝자리 6이 곧 x입니다.</dd>
 </dl>
 <details><summary>같은 AI에 두 방식으로 물어봤습니다</summary><p>같은 Lean 증명을 같은 AI에 두 방식으로 설명해 달라고 요청했습니다. 해설 한 편당 5회 호출했고 여섯 편 모두 정답을 구했습니다. 발상까지 설명하도록 요청한 세 편은 모두 일의 자리를 택한 이유를 밝혔고, 풀이만 요청한 세 편은 바로 계산했습니다. 위 두 문장은 실험 결과를 요약한 예입니다.</p>
 <p><b>이 식은 어디에서 나왔을까요?</b> 결과가 6174가 되려면 양 끝의 차이 x와 가운데 차이 y가 999x + 90y = 6174를 만족해야 합니다. 양변을 9로 나누면 111x + 10y = 686이 됩니다.</p>

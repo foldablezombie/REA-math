@@ -44,13 +44,17 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean proves it.<br><span>REA-math explains why.</span></h1>
-<p>REA-math shows how you might have found a Lean 4 proof and checks the explanation against the code.</p>
+<div class="k-method">
+<p>A typical AI summary starts with the proof. <strong>REA-math predicts a strategy before seeing the proof.</strong></p>
+<ol><li><b>Predict</b><span>Use only the statement and definitions.</span></li><li><b>Reconstruct</b><span>Find the clues behind each proof step.</span></li><li><b>Trace</b><span>Link the explanation to Lean source lines.</span></li><li><b>Review</b><span>Judge logic and motivation separately.</span></li></ol>
+<a href="kaprekar/report.html#discovery-path" hreflang="en">6174 · See the prediction of 7641 − 1467 ↗</a>
+</div>
 <div class="k-contrast" id="why-this-step">
 <h2>Why look at the last digit?</h2>
 <div class="k-equation"><span>111<b>x</b> + 10y = 68<b>6</b></span> <small>In the 6174 puzzle, the two digit gaps x and y range from 0 to 9.</small></div>
 <dl>
-<dt>AI · direct explanation</dt><dd>Compare the last digits. That gives x = 6.</dd>
-<dt>REA-math · how to spot it</dt><dd>How can we eliminate y? The last digit of 10y is always 0. That leaves the last digit of 111x, which is x. Read it straight off 686.</dd>
+<dt>AI · direct answer</dt><dd>Compare the last digits. That gives x = 6.</dd>
+<dt>REA-math · why this step</dt><dd>How can we eliminate y? Since 10y ends in 0, only 111x affects the last digit. It ends in x, so the 6 in 686 gives x = 6.</dd>
 </dl>
 <details><summary>Same model, two instructions</summary><p>We asked the same AI to explain one Lean proof in two ways, with five calls per explanation. All six answers were correct. All three runs with a request for motivation explained why the last digit helps. The three direct explanations went straight to the calculation. The examples above summarize the results.</p>
 <p><b>Where the equation comes from</b> To get 6174, the outer gap x and inner gap y must satisfy 999x + 90y = 6174. Divide by 9 to get 111x + 10y = 686.</p>

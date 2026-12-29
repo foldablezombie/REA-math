@@ -44,7 +44,11 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean 给出证明，<br><span>REA-math 解释原因。</span></h1>
-<p>怎样才能想到下一步？REA-math 从 Lean 4 证明中还原解题思路，并对照源代码检查解释。</p>
+<div class="k-method">
+<p>让 AI 总结证明时，它会先阅读证明。 <strong>REA-math 在看到证明之前就先预测解题思路。</strong></p>
+<ol><li><b>预测</b><span>只看命题和定义，记录解题思路。</span></li><li><b>还原思路</b><span>阅读证明，找出启发每一步的线索。</span></li><li><b>追溯依据</b><span>将解释与 Lean 源码的对应行关联起来。</span></li><li><b>评审</b><span>分别评估推理和每一步的动机。</span></li></ol>
+<a href="../kaprekar/report.html#discovery-path" hreflang="en">6174 · 查看预测 7641 − 1467 的记录 (EN) ↗</a>
+</div>
 <div class="k-contrast" id="why-this-step">
 <h2>为什么要看个位？</h2>
 <div class="k-equation"><span>111<b>x</b> + 10y = 68<b>6</b></span> <small>在 6174 问题中，两个数位差 x 和 y 都是 0 到 9 之间的整数。</small></div>

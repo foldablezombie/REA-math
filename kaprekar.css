@@ -4,7 +4,14 @@
 #kaprekar :is(h1,h2,blockquote):not(:lang(en)){font-family:system-ui,sans-serif;letter-spacing:-.045em}
 .k-story h1:not(:lang(en)){font-size:clamp(27px,3vw,36px)}
 .k-story h1 span{color:var(--green)}
-.k-contrast{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.k-method strong{color:var(--green);display:block}
+.k-method ol{list-style:none;counter-reset:stage;display:grid;gap:6px;margin:14px 0 9px;padding:0;font-size:.85rem;line-height:1.4}
+.k-method li{display:grid;grid-template-columns:22px 6.8em 1fr;align-items:baseline;gap:8px;counter-increment:stage}
+.k-method li:before{content:counter(stage);text-align:center;font:700 .72rem/22px ui-monospace,monospace;background:#d9eee5;border-radius:50%;color:#035342}
+.k-method b{color:var(--green)}
+.k-method li:not(:lang(en)){grid-template-columns:22px 4.5em 1fr}
+.k-method a{font-size:.8rem;text-decoration:underline;text-underline-offset:3px}
+.k-contrast{margin-top:15px;border-top:1px solid var(--line);padding-top:14px}
 .k-contrast h2{font-size:clamp(20px,2vw,25px);margin:0 0 10px}
 .k-equation{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
 .k-equation span{font:600 1.23rem/1.45 ui-monospace,monospace;letter-spacing:-.045em;white-space:nowrap}
@@ -73,7 +80,9 @@
 @media(max-width:480px){
   #kaprekar{gap:11px;padding-top:16px}
   #k-try,.k-panel{padding:16px;border-radius:16px}
-  .k-story>p,.k-panel p,.k-source p{font-size:.86rem}
+  .k-method ol{font-size:.79rem;margin:10px 0 6px}
+  .k-method li{gap:5px}
+  .k-method p,.k-panel p,.k-source p{font-size:.86rem}
   .k-source pre{padding:8px;margin:4px 0 6px;font-size:clamp(11px,3.5vw,14px)}
   .k-contrast dd{font-size:.88rem}
   .k-contrast dl{margin:10px 0 6px}
