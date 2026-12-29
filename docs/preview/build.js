@@ -22,6 +22,7 @@ const excerpts=[['Blocks',42,44],['Lemma2Setup',429,430],['Lemma2Reach',90,91]].
   const source=fs.readFileSync(path.join(root,'output/v8/isp/src/Minimal',name+'.lean'),'utf8');
   return source.split('\n').slice(first-1,last).map(line=>line.trim()).join('\n');
 });
+execFileSync('python3',[path.join(__dirname,'rh.py'),dest],{stdio:'inherit'});
 require('./site')(write,result,excerpts);
 write('googlee59e98f70cf7f7d3.html','google-site-verification: googlee59e98f70cf7f7d3.html');
 const license=fs.readFileSync(path.join(root,'LICENSE'));

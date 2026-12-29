@@ -18,7 +18,7 @@ module.exports={
     check:'What does Lean verify?',
     limits:'The Lean kernel checks formal statements. Neither the browser calculation nor replaying a saved analysis proves the explanation. Follow each deduction in PROOF.md to its declaration and check open.json for unresolved objections.',
     cross:'Read all three comparisons', replay:'Reproduce the checks', chart:'Results for the invariant subspace problem',
-    status:'The saved draft supports six of eight questions. Inspect the two partial answers, rerun the finite tests and check the review items for two Lean 4 examples.',
+    status:'Compare three editions of the Riemann hypothesis explanation on six reading tasks. Explore the invariant subspace benchmark separately and replay the archived checks.',
     note:'Both saved analyses have open review items. The browser checks 220 triangles without running the Lean kernel.',
     scope:'Verification limits',record:'Verification record',workspace:'Workspace'
   },
@@ -40,7 +40,7 @@ module.exports={
     check:'Lean이 검증하는 범위는 어디까지인가요?',
     limits:'Lean 커널은 형식 명제를 검사합니다. 브라우저 계산과 저장된 분석의 재현만으로는 해설의 정확성을 보장할 수 없습니다. PROOF.md에서 각 추론의 원문을 찾아보고 open.json에 남은 이견을 확인하세요.',
     cross:'세 가지 비교 모두 읽기',replay:'검사 재현 방법',chart:'불변부분공간 문제 평가 결과',
-    status:'저장된 초고는 질문 8개 중 6개에 충분한 근거를 제시했습니다. 나머지 두 답변과 두 Lean 4 예시의 미해결 항목을 살펴보고 유한 계산을 재현하세요.'
+    status:'리만가설 해설 세 판을 여섯 가지 독해 과제로 비교합니다. 불변부분공간 문제에 대한 별도 평가와 기존 검토 기록도 살펴보세요.'
   },
   ja:{
     title:'Lean 4 の証明解説ツールと数学デコンパイラ',
@@ -60,7 +60,7 @@ module.exports={
     check:'Lean は何を検証しますか？',
     limits:'Lean カーネルが検査するのは形式化された命題です。ブラウザの計算や保存済みの分析の再現だけでは解説の正しさは保証されません。PROOF.md から宣言をたどり、open.json の未解決項目を確認してください。',
     cross:'3 件の比較をすべて読む',replay:'検査の再現方法',chart:'不変部分空間問題の評価結果',
-    status:'保存済みの草稿は 8 問中 6 問で十分な根拠を示しました。残る 2 問と Lean 4 の証明例の未解決項目を確認し、有限計算を再現できます。'
+    status:'リーマン予想の解説 3 版を六つの読解課題で比較します。不変部分空間問題の評価と過去の検討記録も確認できます。'
   },
   zh:{
     title:'Lean 4 证明解释工具与数学反编译器',
@@ -80,6 +80,6 @@ module.exports={
     check:'Lean 验证了什么？',
     limits:'Lean 内核检查形式化命题。浏览器中的计算和已保存分析的复现都不能保证解说正确。请从 PROOF.md 追溯声明，并查看 open.json 中尚未解决的异议。',
     cross:'阅读全部三组对照',replay:'复现检查',chart:'不变子空间问题的评估结果',
-    status:'已保存的初稿为 8 个问题中的 6 个提供了充分依据。查看其余两个问题和两个 Lean 4 示例的待审核项，并复现有限计算。'
+    status:'通过六项阅读任务比较黎曼猜想的三个讲解版本。另可查看不变子空间问题的评估并重放已有的检查。'
   }
 };

@@ -1,6 +1,8 @@
 # REA-math 0.2.3 · Automatic reconstruction and matched readings
 
-[English paper](../../output/rh-0.2.3-auto/paper.md) · [Open items](../../output/rh-0.2.3-auto/open.json) · [Report ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [Three editions ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip)
+[**Read the report**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**English paper**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**Compare three editions**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
+[Paper source](../../output/rh-0.2.3-auto/paper.md) · [Open items](../../output/rh-0.2.3-auto/open.json) · [Report ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [Three editions ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip)
 
 For offline reproduction, **extract the three-edition ZIP** and run the commands from its root. The archive includes the original books, saved readings, export data and scripts. Open `output/rh-0.2.3-comparison/comparison.html` in a browser. The source repository contains the scripts and a smaller [results file](../../output/rh-0.2.3-comparison/comparison.json).
 

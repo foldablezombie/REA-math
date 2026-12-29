@@ -43,6 +43,8 @@ $$
 
 **黎曼猜想案例**中，六项阅读任务的得分分别为 0.2.2 自动版 6/12、编辑版 8/12、未经人工编辑的 0.2.3 自动版 **9/12**。仍有三项待审阅。评分由模型给出，各版的语言和篇幅不同。本次运行没有独立验证 Lean 证明。
 
+[**查看报告**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**英文论文**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**三版对比**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
 [报告 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [三版对比 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [评估方法](../benchmarks/v023/README.md)
 
 ## 如何从一个小证明还原思路？

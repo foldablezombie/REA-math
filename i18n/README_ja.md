@@ -43,6 +43,8 @@ $$
 
 **リーマン予想の事例**では、6 問の読解評価で 0.2.2 自動版が 6/12、編集版が 8/12、手作業で編集していない 0.2.3 自動版が **9/12** でした。未解決の指摘は 3 件です。言語や分量の異なる文章をモデルが評価したもので、Lean 証明の独立検証は行っていません。
 
+[**報告書を開く**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**英語の論文**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**3 版を比較**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
 [レポート ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [3 版の比較 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [評価方法](../benchmarks/v023/README.md)
 
 ## 小さな証明からどう着想を復元するか

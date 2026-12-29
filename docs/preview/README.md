@@ -2,7 +2,11 @@
 
 [Open the gallery](https://foldablezombie.github.io/REA-math/) · [Project README](../../README.md)
 
-The public site serves two complete saved analyses and two multilingual case summaries. The [Tao comparison](https://foldablezombie.github.io/REA-math/#tao) extracts short Lean passages from the archived ISP source at build time. The [benchmark](../../benchmarks/recovery/README.md) supplies the scores. The triangle diagram evaluates the colouring rule in [Example.lean](../../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) in JavaScript for all 220 triples. A third strategy compares parity alone to test a proposed simplification. The browser does not run Lean or generate an exposition. The workspace can inspect local inputs and open a saved book. Use local Studio for new generations.
+[Riemann hypothesis report](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [English paper](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [Comparison of three editions](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
+The four gallery languages point to the same English 0.2.3 report. The comparison links to the historical automatic and edited 0.2.2 publications and the underlying reading records. All three editions keep their original HTML digests. Only the comparison's relative links change for the web.
+
+The public site also serves two smaller saved analyses and two multilingual case summaries. The [Tao comparison](https://foldablezombie.github.io/REA-math/#tao) extracts short Lean passages from the archived ISP source at build time. The [benchmark](../../benchmarks/recovery/README.md) supplies the scores. The triangle diagram evaluates the colouring rule in [Example.lean](../../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) in JavaScript for all 220 triples. A third strategy compares parity alone to test a proposed simplification. The browser does not run Lean or generate an exposition. The workspace can inspect local inputs and open a saved book. Use local Studio for new generations.
 
 English lives at the project root. Use `ko/`, `ja/` and `zh/` for translations. Older `?lang=ko`, `?lang=ja` and `?lang=zh` links still work with JavaScript. Each edition includes a guide, the complete invariant subspace comparison and the benchmark. The build renders the text, canonical links, language alternatives, social metadata and JSON-LD into HTML. It also writes sitemap.xml, llms.txt, llms-full.txt and the public Google verification file. The canonical URLs and verification file belong to foldablezombie.github.io/REA-math/. Change the URLs and remove the verification file before deploying a fork.
 
@@ -10,7 +14,13 @@ The project is served under a subdirectory. Only the host root can set robots.tx
 
 ## Build and inspect
 
-From the repository root with Node.js 22+ and Python 3.9+, choose an empty destination.
+Use Node.js 22+ and Python 3.9+ from the repository root. For a fresh checkout, fetch the public comparison archive once. The builder verifies its release SHA-256, the saved evaluation, and each article and report hash. It copies only the files listed in `rh.py`. The site works without the archive once built.
+
+```sh
+gh release download v0.2.3 --pattern REA-math-RH-0.2.3-comparison.zip --dir output --skip-existing
+```
+
+Choose an empty destination.
 
 ```sh
 python3 benchmarks/recovery/check.py
@@ -30,6 +40,7 @@ npm install --prefix .work/preview-tools playwright@1.62.1 sharp@0.35.6
 export NODE_PATH="$PWD/.work/preview-tools/node_modules"
 node docs/preview/test.js http://127.0.0.1:8080/
 node docs/preview/check-search.js http://127.0.0.1:8080/
+node docs/preview/check-rh.js http://127.0.0.1:8080/
 node docs/preview/record.js .work/pages docs/rea-math-demo.gif
 node docs/preview/record.js .work/pages docs/rea-math-workspace.gif --workspace
 ```
@@ -42,6 +53,8 @@ GitHub Pages serves the root of the `gh-pages` branch. Publication is manual. Co
 
 ```sh
 node docs/preview/test.js
+node docs/preview/check-search.js
+node docs/preview/check-rh.js
 ```
 
 This checks English defaults, language selection and navigation across both proofs, the three counts, all three Tao comparisons, the benchmark, page widths at 320, 390 and 1280 pixels, and byte equality with the saved report and article files.

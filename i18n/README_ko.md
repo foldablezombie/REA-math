@@ -45,6 +45,8 @@ $G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다.
 
 **리만가설 사례**에서 여섯 독해 과제의 점수는 0.2.2 자동판 6/12점, 편집판 8/12점, 수동 편집 없이 생성한 0.2.3 자동판 **9/12점**이었습니다. 미해결 검토 항목은 세 건입니다. 언어와 분량이 다른 글을 모델이 평가한 결과이며, 이번 실행에서 Lean 증명을 독립 검증하지 않았습니다.
 
+[**보고서 보기**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**영문 해설 논문**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**세 판 비교 보기**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
 [보고서 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [세 판 비교 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [평가 방법](../benchmarks/v023/README.md)
 
 ## 작은 예로 보는 증명 역공학

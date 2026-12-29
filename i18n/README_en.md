@@ -43,6 +43,8 @@ Why choose this parameter? What fails if we try a simpler construction? REA-math
 
 **Riemann hypothesis case study.** On six reading tasks, the automatic 0.2.3 article scored **9/12**, compared with 6/12 for the automatic 0.2.2 article and 8/12 for the edited one. The new article received no manual edits. Three review items remain open. These are model judgments on texts of different lengths and languages. This run did not independently verify the Lean proof.
 
+[**Read the report**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**English paper**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**Compare three editions**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
 [Report ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [Three editions ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [Evaluation](../benchmarks/v023/README.md)
 
 ## How does this work on a small proof?

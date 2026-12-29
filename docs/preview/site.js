@@ -17,6 +17,7 @@ const tag=k=>k==='zh'?'zh-Hans':k;
 const dir=k=>k==='en'?'':k+'/';
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
+const rh=require('./rh');
 const gallery=fs.readFileSync(path.join(__dirname,'gallery.html'),'utf8');
 const studio='node rea-math/scripts/studio.js';
 const check='python3 benchmarks/recovery/check.py';
@@ -65,7 +66,7 @@ function demo(t,k,root,result,excerpts){
     outcome:`${t.count} &nbsp; <b>40 → 12 → 0</b>`,
     bench:benchmark(t,result,false)
   };
-  return gallery.replace(/\{\{(\w+)\}\}/g,(_,key)=>slots[key])
+  return rh.feature(k,root)+gallery.replace(/\{\{(\w+)\}\}/g,(_,key)=>slots[key])
     .replace(/data-t="(\w+)">([^<]*)/g,(_,key,fallback)=>`data-t="${key}">${escape(t[key]??fallback)}`)
     .replace(/id="(field|compare|about|limit|growth|archive)"([^>]*)>/g,(match,key)=>match+escape(t[key]))
     .replace(/data-page="([^"]+)" href="[^"]+"/g,(_,file)=>`data-page="${file}" href="${root}${file}?lang=${k}"`)
@@ -75,7 +76,7 @@ function demo(t,k,root,result,excerpts){
 
 function guide(t,k,root){
   const sample=code+'output/i18n-test/palette-fixed/';
-  return `<article class="guide">
+  return `<article class="guide">${rh.guide(k,root)}
 <h2>${t.method}</h2><p>${t.explanation}</p>
 <h2>${t.example}</h2><p>${t.inspect}</p>
 <div class="links"><a href="../#colour">${t.modes[0]} → ${t.modes[1]} → ${t.modes[2]}</a>
@@ -94,7 +95,7 @@ function head(k,slug,title,description,root){
   const url=base+dir(k)+slug;
   const image=base+'social.png';
   const schema={'@context':'https://schema.org','@graph':[
-    {'@type':'SoftwareSourceCode','@id':base+'#software',name:'REA-math',url:base,codeRepository:github,license:base+'license.txt',
+    {'@type':'SoftwareSourceCode','@id':base+'#software',name:'REA-math',version:'0.2.3',url:base,codeRepository:github,license:base+'license.txt',
       programmingLanguage:['JavaScript','Lean 4','Python'],description:copy[k].summary},
     {'@type':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:tag(k),about:{'@id':base+'#software'},image}
   ]};
@@ -124,7 +125,7 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${tag(l)}" href="${base+dir(
 <meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${json(schema)}</script>
 <link rel="icon" href="${root}mark.svg">
-<link rel="stylesheet" href="${root}style.css">
+<link rel="stylesheet" href="${root}style.css?v=0.2.3">
 ${slug?'':`<script src="${root}colour.js" defer></script>`}
 <script src="${root}gallery.js" defer></script>
 </head>`;
@@ -146,13 +147,13 @@ function publish(write,result,excerpts){
       const root='../'.repeat(route.split('/').length-1);
       const home=slug?'../':'./';
       const body=!slug?demo(t,k,root,result,excerpts):slug==='guide/'?guide(t,k,root):
-        slug==='benchmarks/'?`<section class="wide">${benchmark(t,result,true)}<p class="context">${t.limits}</p><a href="../invariant-subspace-problem/">${t.cross} →</a></section>`:
+        slug==='benchmarks/'?rh.feature(k,root)+`<section class="wide">${benchmark(t,result,true)}<p class="context">${t.limits}</p><a href="../invariant-subspace-problem/">${t.cross} →</a></section>`:
         entries.map((_,i)=>`<section class="wide" id="q${[2,3,5][i]}">${reading(t,i,excerpts,false)}</section>`).join('')+`<div class="links"><a href="../benchmarks/">${t.bench} →</a></div>`;
       const nav=[['',t.home],['guide/',t.guide],['benchmarks/',t.bench],['invariant-subspace-problem/',t.isp]]
         .filter(([s])=>s!==slug).map(([s,name])=>`<a href="${home+s}">${name}</a>`).join('');
       const html=`${head(k,slug,title+' | REA-math',summary,root)}
 <body><header><nav>
-<a class="brand" href="${home}"><img width="32" height="32" src="${root}mark.svg" alt="">REA-math</a>
+<a class="brand" href="${home}"><img width="32" height="32" src="${root}mark.svg" alt="">REA-math <small>0.2.3</small></a>
 <a href="${slug==='guide/'?home:home+'guide/'}">${slug==='guide/'?t.home:t.guide}</a>
 <a data-page="studio.html" href="${root}studio.html?lang=${k}">${t.workspace}</a>
 <a href="${github}">GitHub ↗</a>
@@ -160,7 +161,7 @@ function publish(write,result,excerpts){
 </nav></header>
 <main><div class="hero"><h1>${escape(heading)}</h1><p>${escape(summary)}</p></div>
 ${body}
-<footer><b>${t.scope}</b><p>${t.note}</p><a href="${github}/blob/v0.2.1/output/i18n-test/verification.json">${t.record} ↗</a>
+<footer><b>${t.scope}</b><p>${t.note}</p><a href="${github}/blob/v0.2.3/output/i18n-test/verification.json">${t.record} ↗</a>
 <div class="links">${nav}</div>
 <div class="links">${languages.map(l=>`<a lang="${tag(l)}" data-lang="${l}" href="${root+dir(l)+slug||'./'}">${names[l]}</a>`).join('')}
 <a rel="license" href="${root}license.txt">MIT</a>
@@ -173,6 +174,7 @@ ${body}
     }
   }
   for(const proof of ['palette','chain'])for(const file of ['paper','report'])urls.push(base+proof+'/'+file+'.html');
+  for(const file of ['report','paper','comparison'])urls.push(base+rh.prefix+file+'.html');
   write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')}
@@ -192,6 +194,15 @@ ${t.explanation}
 - [MIT License](${base}license.txt) for REA-math software and documentation. See [third-party notices](${code}THIRD-PARTY-NOTICES.md) for external materials.
 - [Releases](${github}/releases): Studio, agent plugins and skills.
 - [Proof index format](${code}docs/proof-index.md): How to follow evidence back to Lean.
+
+## REA-math 0.2.3
+
+New reports are in English. Translations require an explicit language selection. The Riemann hypothesis case study has three open review items. The scores measure model readings of explanations. No independent kernel check was run.
+
+- [Riemann hypothesis report](${base}${rh.prefix}report.html)
+- [English article](${base}${rh.prefix}paper.html)
+- [Three editions and six reading tasks](${base}${rh.prefix}comparison.html)
+- [Version 0.2.3](${rh.release})
 
 ## Examples and evidence
 

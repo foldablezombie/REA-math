@@ -15,7 +15,7 @@ async function check(){
     };
     const xml=await get('sitemap.xml');
     const urls=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
-    assert.equal(urls.size,20);
+    assert.equal(urls.size,23);
     const titles=new Set();
     for(const url of urls){
       assert(url.startsWith(base));
@@ -58,7 +58,7 @@ async function check(){
     const js=await browser.newPage();
     await js.goto(root+'?lang=ko#tao');
     await js.waitForURL(root+'ko/#tao');
-    console.log('20 sitemap URLs, 16 static documents, language links, metadata, text indexes and legacy URL OK');
+    console.log('23 sitemap URLs, 16 static documents, language links, metadata, text indexes and legacy URL OK');
   }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1});
