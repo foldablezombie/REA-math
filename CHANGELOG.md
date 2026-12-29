@@ -1,0 +1,34 @@
+# REA-math changelog
+
+[Published packages](https://github.com/foldablezombie/REA-math/releases) · [Research and earlier experiments](HISTORY.ko.md)
+
+## [0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) — 2026-12-29
+
+- Inspect the statement and available definitions with `--until question` before any model call. A pinned library checkout can supply missing definitions.
+- On fresh runs, compare a prediction made from the statement alone with the proof. Follow the evidence from a Lean declaration to the article in `discovery-path.json`.
+- Preserve the 0.2.4 revision safeguards. A revision that loses clause evidence or weakens a mathematical judgment is rejected.
+- Existing analyses keep their original review rules. The published Riemann hypothesis examples and scores remain attached to [0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3).
+
+## 0.2.4 — Development only
+
+Added clause-level revision checks and allowed direct explanations where no alternative strategy was needed.
+
+## [0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3)
+
+Study mathematical choices before writing, link paragraphs to evidence and review revisions. Translations are opt-in.
+
+## 0.2.2 — Development only
+
+Combined article generation with a separate study of the proof.
+
+## [0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)
+
+Added direct proof reconstruction and multilingual offline reports.
+
+## [0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2)
+
+Added Studio and support for multiple model providers.
+
+## [0.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.1)
+
+Initial REA-lean4 release.

@@ -11,9 +11,9 @@ REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a poss
 
 [Motivated reconstruction](../rea-math/references/motivated.md) · [English paper](../output/rh-0.2.3-auto/paper.md)
 
-[`v0.2.3`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**Try the live demo**](https://foldablezombie.github.io/REA-math/) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
+[**Try the live demo**](https://foldablezombie.github.io/REA-math/) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
 
@@ -35,7 +35,9 @@ $$
 
 A strategy $G$ combines definitions and lemmas into a proof $X$. Starting from $X$, REA-math reconstructs a possible strategy $\hat{G}$ that explains why each step matters. Several strategies can explain the same proof. The author’s actual thought process remains unknown.
 
-## What’s new in 0.2.3
+## What’s new in 0.2.5
+
+On a fresh run, REA-math records a prediction from the statement alone. It then compares that prediction with the Lean proof. Follow the result from the source to the article in `discovery-path.json`. Use `--until question` to inspect the statement before any model call.
 
 Why choose this parameter? What fails if we try a simpler construction? REA-math now plans the explanation around these questions and links each claim to a passage and its Lean evidence. Separate reviews check the sources, the reasoning and the motivation. The writer can revise a passage twice. A revision must improve at least one judgment without weakening any other.
 
@@ -82,7 +84,7 @@ Install https://github.com/foldablezombie/REA-math and reverse-engineer Solution
 
 Replace the path and theorem with your own.
 
-### [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
+### [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 From the repository root, run the command below with Node.js 22+ and Python 3.9+ installed. The terminal prints a local URL. Open it in your browser. Stop the server with Ctrl+C.
 
@@ -110,7 +112,7 @@ node rea-math/scripts/studio.js
 <details>
 <summary>Install a skill or use the CLI</summary>
 
-[**v0.2.3**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3)　[Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)　·　[Agent plugin](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-plugin.zip)　·　[Skill](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-skill.zip)　·　[Checksums](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/SHA256SUMS.txt)
+[**v0.2.5**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5)　[Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)　·　[Agent plugin](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5-plugin.zip)　·　[Skill](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5-skill.zip)　·　[Checksums](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/SHA256SUMS.txt)
 
 | Host | Install the skill from the repository root | Start a new session |
 |---|---|---|
@@ -283,7 +285,7 @@ Local exploration stays in the browser. The generation button sends the selected
 <details>
 <summary>How do I change the language?</summary>
 
-REA-math 0.2.3 publishes only the English original by default. Explicitly select `--lang ko`, `--lang ja` or `--lang zh` for one additional translation, or `--lang all` for all three. Translation requests call the selected writer. `--ui-lang` affects the interface only. [Language guide](../docs/languages.md)
+REA-math 0.2.5 publishes only the English original by default. Explicitly select `--lang ko`, `--lang ja` or `--lang zh` for one additional translation, or `--lang all` for all three. Translation requests call the selected writer. `--ui-lang` affects the interface only. [Language guide](../docs/languages.md)
 
 </details>
 
@@ -309,6 +311,7 @@ Find the step in the evidence index, follow its Lean location and review the ope
 
 [Development and tests](../docs/development.md) · [Repository guide for agents](../AGENTS.md)
 
+- [v0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · Compare predictions with Lean evidence. [Changelog](../CHANGELOG.md)
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · Motivated explanations, paragraph-level evidence, automatic revision and optional translations.
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · Direct reverse engineering, English-first offline reports and a language switch that follows links.
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · Studio and multi-provider support.

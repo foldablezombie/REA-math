@@ -11,9 +11,9 @@
 
 [발상 복원과 검토](../rea-math/references/motivated.md) · [영문 논문](../output/rh-0.2.3-auto/paper.md)
 
-[`v0.2.3`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**데모 직접 실행**](https://foldablezombie.github.io/REA-math/ko/) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
+[**데모 직접 실행**](https://foldablezombie.github.io/REA-math/ko/) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 [English](../README.md)　·　**한국어**　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
 
@@ -37,7 +37,9 @@ $$
 
 $G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다. REA-math는 $X$에서 출발해 각 단계가 왜 필요한지 설명하는 전략 $\hat{G}$를 복원합니다. 같은 증명을 설명하는 전략은 여럿일 수 있습니다. 복원한 전략은 하나의 가설이며, 저자가 실제로 어떤 생각을 했는지는 알 수 없습니다.
 
-## 0.2.3의 변화
+## 0.2.5의 변화
+
+새 분석에서는 명제만 보고 풀이를 예상한 뒤 실제 Lean 증명과 대조합니다. `discovery-path.json`에서 예상과 Lean 근거, 해설 문단을 함께 확인할 수 있습니다. `--until question`을 쓰면 모델 호출 전에 명제를 확인할 수 있습니다.
 
 왜 이 매개변수를 선택했을까요? 더 단순한 방법은 어디에서 막힐까요? 이제 이런 질문을 중심으로 설명 순서를 정하고 각 명제를 본문 문단과 Lean 근거에 연결합니다. 출처와 추론, 발상의 동기를 각각 검토하고 필요한 단원을 최대 두 번 다시 씁니다. 기존 판정이 나빠지지 않으면서 개선된 수정안만 채택합니다.
 
@@ -86,7 +88,7 @@ https://github.com/foldablezombie/REA-math 저장소에서 REA-math를 설치하
 
 경로와 정리 이름은 분석할 대상에 맞게 바꾸세요.
 
-### [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
+### [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 Node.js 22 이상과 Python 3.9 이상을 준비하고 저장소 루트에서 실행하세요. 터미널에 표시되는 로컬 주소를 브라우저에서 엽니다. 서버는 Ctrl+C로 종료합니다.
 
@@ -114,7 +116,7 @@ node rea-math/scripts/studio.js
 <details>
 <summary>스킬 설치와 CLI 사용법</summary>
 
-[**v0.2.3**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3)　[전체판 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)　·　[에이전트 플러그인](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-plugin.zip)　·　[스킬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-skill.zip)　·　[체크섬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/SHA256SUMS.txt)
+[**v0.2.5**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5)　[전체판 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)　·　[에이전트 플러그인](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5-plugin.zip)　·　[스킬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5-skill.zip)　·　[체크섬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/SHA256SUMS.txt)
 
 | 도구 | 저장소 최상위에서 스킬 설치 | 새 세션에서 호출 |
 |---|---|---|
@@ -287,7 +289,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>언어는 어떻게 바꾸나요?</summary>
 
-REA-math 0.2.3은 영어 원본만 기본으로 생성합니다. 요청한 경우에만 `--lang ko`, `--lang ja`, `--lang zh` 중 하나로 해당 번역을 추가하거나 `--lang all`로 세 번역을 모두 만듭니다. 번역에는 집필 서비스 호출이 추가됩니다. 화면 언어는 `--ui-lang`으로 설정합니다. [언어 안내](../docs/languages.md)
+REA-math 0.2.5은 영어 원본만 기본으로 생성합니다. 요청한 경우에만 `--lang ko`, `--lang ja`, `--lang zh` 중 하나로 해당 번역을 추가하거나 `--lang all`로 세 번역을 모두 만듭니다. 번역에는 집필 서비스 호출이 추가됩니다. 화면 언어는 `--ui-lang`으로 설정합니다. [언어 안내](../docs/languages.md)
 
 </details>
 
@@ -313,6 +315,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 [개발 구조와 테스트](../docs/development.md) · [에이전트용 저장소 안내](../AGENTS.md)
 
+- [v0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 명제만 보고 한 예측과 Lean 증명의 대조 [변경 이력](../CHANGELOG.md)
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · 수학적 발상 복원, 문단별 근거 추적, 자동 재집필, 요청 시 번역을 지원합니다.
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · Lean 증명 역공학, 영어 기본 오프라인 보고서, 페이지 간 언어 유지 기능을 제공합니다.
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · Studio와 여러 AI 서비스 연동을 도입했습니다.

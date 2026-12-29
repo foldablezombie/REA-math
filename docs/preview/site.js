@@ -1,4 +1,5 @@
 'use strict';
+const {version}=require('../../rea-math/scripts/release');
 const entries=[
   ['Blocks.lean#L42-L44','IsBlock','47-L55','10','§8 · pp. 10–11'],
   ['Lemma2Setup.lean#L427-L430','exists_S','51-L57','9','§7 · pp. 9–10'],
@@ -97,7 +98,7 @@ function head(k,slug,title,description,root){
   const isDemo=slug===landau.slug;
   const image=base+(isDemo?'landau.png':'social.png');
   const schema={'@context':'https://schema.org','@graph':[
-    {'@type':'SoftwareSourceCode','@id':base+'#software',name:'REA-math',version:'0.2.3',url:base,codeRepository:github,license:base+'license.txt',
+    {'@type':'SoftwareSourceCode','@id':base+'#software',name:'REA-math',version,url:base,codeRepository:github,license:base+'license.txt',
       programmingLanguage:['JavaScript','Lean 4','Python'],description:copy[k].summary},
     {'@type':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:tag(k),about:{'@id':base+'#software'},image}
   ]};
@@ -127,7 +128,7 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${tag(l)}" href="${base+dir(
 <meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${json(schema)}</script>
 <link rel="icon" href="${root}mark.svg">
-<link rel="stylesheet" href="${root}style.css?v=0.2.3">
+<link rel="stylesheet" href="${root}style.css?v=${version}">
 ${isDemo?`<link rel="stylesheet" href="${root}landau.css">
 `:''}${slug?'':`<script src="${root}colour.js" defer></script>`}
 <script src="${root}gallery.js" defer></script>
@@ -159,7 +160,7 @@ function publish(write,result,excerpts){
         .filter(([s])=>s!==slug).map(([s,name])=>`<a href="${home+s}">${name}</a>`).join('');
       const html=`${head(k,slug,title+' | REA-math',summary,root)}
 <body><header><nav>
-<a class="brand" href="${home}"><img width="32" height="32" src="${root}mark.svg" alt="">REA-math <small>0.2.3</small></a>
+<a class="brand" href="${home}"><img width="32" height="32" src="${root}mark.svg" alt="">REA-math <small>${version}</small></a>
 <a href="${slug==='guide/'?home:home+'guide/'}">${slug==='guide/'?t.home:t.guide}</a>
 <a data-page="studio.html" href="${root}studio.html?lang=${k}">${t.workspace}</a>
 <a href="${github}">GitHub ↗</a>
@@ -201,15 +202,15 @@ ${t.explanation}
 - [Releases](${github}/releases): Studio, agent plugins and skills.
 - [Proof index format](${code}docs/proof-index.md): How to follow evidence back to Lean.
 
-## REA-math 0.2.3
+## REA-math ${version}
 
-New reports are in English. Translations require an explicit language selection. The Riemann hypothesis case study has three open review items. The scores measure model readings of explanations. No independent kernel check was run.
+On fresh runs the system compares predictions from the statement with the Lean proof. New reports are in English. Translations require an explicit language selection. The 0.2.3 Riemann hypothesis case study has three open review items. The scores measure model readings of explanations. No independent kernel check was run.
 
 - [Interactive Riemann hypothesis demo](${base}${landau.slug}) — Change a pole and a sign to test the one-sided Landau criterion.
 - [Riemann hypothesis report](${base}${rh.prefix}report.html)
 - [English article](${base}${rh.prefix}paper.html)
 - [Three editions and six reading tasks](${base}${rh.prefix}comparison.html)
-- [Version 0.2.3](${rh.release})
+- [Version ${version}](${rh.release})
 
 ## Examples and evidence
 

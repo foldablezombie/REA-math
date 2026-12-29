@@ -11,9 +11,9 @@
 
 [思路还原与审阅](../rea-math/references/motivated.md) · [英文论文](../output/rh-0.2.3-auto/paper.md)
 
-[`v0.2.3`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**体验交互演示**](https://foldablezombie.github.io/REA-math/zh/) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
+[**体验交互演示**](https://foldablezombie.github.io/REA-math/zh/) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
 
@@ -35,7 +35,9 @@ $$
 
 按照规则 $G$ 组合定义和引理，就能得到证明 $X$。REA-math 从 $X$ 出发，还原能够解释每一步为何必要的策略 $\hat{G}$。同一个证明可以有多种合理的解释。还原出的策略是一种假设，作者实际的思考过程仍然未知。
 
-## 0.2.3 的变化
+## 0.2.5 的变化
+
+新分析先仅根据命题作出预测，再与实际的 Lean 证明对照。可在 `discovery-path.json` 中追踪预测、Lean 依据和讲解段落。使用 `--until question` 可在调用模型前检查命题。
 
 为什么要这样选择参数？更简单的方法在哪一步遇到困难？新版本围绕这些问题安排讲解顺序，并将每项主张与正文段落和 Lean 依据关联起来。系统分别审阅来源、推理和动机，最多重写相关章节两次。只有至少一项评价改善且其余评价没有下降时，才采用改稿。
 
@@ -82,7 +84,7 @@ $$
 
 请替换为自己的路径和定理名。
 
-### [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)
+### [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 
 安装 Node.js 22+ 和 Python 3.9+，在仓库根目录运行以下命令。在浏览器中打开终端显示的本机地址。按 Ctrl+C 停止服务。
 
@@ -110,7 +112,7 @@ node rea-math/scripts/studio.js
 <details>
 <summary>安装技能或使用 CLI</summary>
 
-[**v0.2.3**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3)　[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-v0.2.3-skill.zip)　·　[校验和](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/SHA256SUMS.txt)
+[**v0.2.5**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5)　[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5-skill.zip)　·　[校验和](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/SHA256SUMS.txt)
 
 | 工具 | 在仓库根目录安装技能 | 在新会话中调用 |
 |---|---|---|
@@ -283,7 +285,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>如何切换语言？</summary>
 
-0.2.3 默认仅生成英文版。需要翻译时请指定 `--lang zh`、`--lang ko`、`--lang ja` 或 `--lang all`。翻译会额外调用模型。界面语言由 `--ui-lang` 设置。
+0.2.5 默认仅生成英文版。需要翻译时请指定 `--lang zh`、`--lang ko`、`--lang ja` 或 `--lang all`。翻译会额外调用模型。界面语言由 `--ui-lang` 设置。
 
 </details>
 
@@ -309,6 +311,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 [开发与测试](../docs/development.md) · [智能体仓库指南](../AGENTS.md)
 
+- [v0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 将命题预测与 Lean 证明进行对照 [版本记录](../CHANGELOG.md)
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · 支持还原数学思路、逐段追踪依据、自动改稿和按需翻译。
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · 支持证明逆向分析、默认英文离线报告及跨页面保留语言选择。
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · 引入 Studio 并支持多种 AI 服务。
