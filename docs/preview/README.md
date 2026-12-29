@@ -4,7 +4,9 @@
 
 The public site serves two complete saved analyses and two multilingual case summaries. The [Tao comparison](https://foldablezombie.github.io/REA-math/#tao) extracts short Lean passages from the archived ISP source at build time. The [benchmark](../../benchmarks/recovery/README.md) supplies the scores. The triangle diagram evaluates the colouring rule in [Example.lean](../../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) in JavaScript for all 220 triples. A third strategy compares parity alone to test a proposed simplification. The browser does not run Lean or generate an exposition. The workspace can inspect local inputs and open a saved book. Use local Studio for new generations.
 
-The default is English. Append `?lang=ko`, `?lang=ja` or `?lang=zh` to link to a translated edition.
+English lives at the project root. Use `ko/`, `ja/` and `zh/` for translations. Older `?lang=ko`, `?lang=ja` and `?lang=zh` links still work with JavaScript. Each edition includes a guide, the complete invariant subspace comparison and the benchmark. The build renders the text, canonical links, language alternatives, social metadata and JSON-LD into HTML. It also writes sitemap.xml, llms.txt, llms-full.txt and the public Google verification file. The canonical URLs and verification file belong to foldablezombie.github.io/REA-math/. Change the URLs and remove the verification file before deploying a fork.
+
+The project is served under a subdirectory. Only the host root can set robots.txt. Preserve any site verification files when updating gh-pages. The social preview uses the same 220 triples as the gallery. To refresh it after changing the example, run `node docs/preview/social.js` with Playwright before building.
 
 ## Build and inspect
 
@@ -27,6 +29,7 @@ npm install --prefix .work/preview-tools playwright@1.62.1 sharp@0.35.6
 .work/preview-tools/node_modules/.bin/playwright install chromium
 export NODE_PATH="$PWD/.work/preview-tools/node_modules"
 node docs/preview/test.js http://127.0.0.1:8080/
+node docs/preview/check-search.js http://127.0.0.1:8080/
 node docs/preview/record.js .work/pages docs/rea-math-demo.gif
 node docs/preview/record.js .work/pages docs/rea-math-workspace.gif --workspace
 ```

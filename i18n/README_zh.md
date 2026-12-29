@@ -11,9 +11,11 @@
 
 [`v0.2.1`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**体验交互演示**](https://foldablezombie.github.io/REA-math/?lang=zh) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/?lang=zh#tao) · [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=zh#bench) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+[**体验交互演示**](https://foldablezombie.github.io/REA-math/zh/) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
+
+[llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
 
@@ -35,7 +37,7 @@ $$
 
 把 12 个顶点分成 3 组，每组 4 个。将每对顶点相连，能否用三种颜色给所有边着色，使每个三角形的三条边都不完全同色？Lean 会检查全部 220 个三角形。**为什么要根据另一端所在的组来选择比较的比特？** 把规则简化，就能看到哪些三角形会再次变成单色。
 
-[![开启比特比较、查看 Lean 证据、打开论文并切换语言的实际操作](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=zh)
+[![开启比特比较、查看 Lean 证据、打开论文并切换语言的实际操作](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/zh/)
 
 220 个三角形中的单色三角形从 **40 个减至 12 个，最后归零**。只比较最低位时仍有 (0, 2, 8)。按对方所在块选择比特，余下 12 个也消失了。
 
@@ -54,7 +56,7 @@ $$
 | [REA 初稿](../output/v8/isp/reading.md#L47-L55) | 三坐标模型排除了循环反馈。单向链保留幂零性并传递信号。 |
 | [陶哲轩的解说](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 特征值互异的对角矩阵要求支集重叠，右移却能到达后面的坐标。在 d 维中，两例分别有 2ᵈ 和 d+1 个不变子空间。 |
 
-**部分还原 · 检验了链，但遗漏了这组比较。** [对照陶哲轩 →](https://foldablezombie.github.io/REA-math/?lang=zh#tao)
+**部分还原 · 检验了链，但遗漏了这组比较。** [对照陶哲轩 →](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/)
 
 ## 快速开始
 
@@ -119,12 +121,12 @@ node rea-math/scripts/cli.js audit-reverse ./analysis
 
 | 证明与源码 | 还原的内容 | 结果 |
 |---|---|---|
-| [不变子空间问题](../output/v8/isp/src/Solution.lean) | 与陶哲轩的解说相比，初稿遗漏了什么？ | [四语摘要](https://foldablezombie.github.io/REA-math/?lang=zh#tao) · [存档 · 한국어](../output/v8/isp/PROOF.md) |
+| [不变子空间问题](../output/v8/isp/src/Solution.lean) | 与陶哲轩的解说相比，初稿遗漏了什么？ | [四语摘要](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [存档 · 한국어](../output/v8/isp/PROOF.md) |
 | [三角形的边着色](../output/i18n-test/palette-fixed/src/Example.lean) | 一个比特如何防止出现单色三角形？ | [报告](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) · [解说论文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) · [证据](../output/i18n-test/palette-fixed/PROOF.zh.md) |
 | [自然数的顺序](../output/i18n-test/chain-fixed/src/Example.lean) | 为什么中间不等式的右端必须是 c？ | [报告](https://foldablezombie.github.io/REA-math/chain/report.html?lang=zh) · [解说论文](https://foldablezombie.github.io/REA-math/chain/paper.html?lang=zh) · [证据](../output/i18n-test/chain-fixed/PROOF.zh.md) |
-| [埃尔德什问题 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 怎样把部分颜色数的下界推广到所有足够大的颜色数？ | [四语摘要](https://foldablezombie.github.io/REA-math/?lang=zh#ramsey) · [存档 · 한국어](../output/ramsey/rea/paper.md) |
+| [埃尔德什问题 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 怎样把部分颜色数的下界推广到所有足够大的颜色数？ | [四语摘要](https://foldablezombie.github.io/REA-math/zh/#ramsey) · [存档 · 한국어](../output/ramsey/rea/paper.md) |
 
-### [为什么要换一个比特来比较？](https://foldablezombie.github.io/REA-math/?lang=zh)
+### [为什么要换一个比特来比较？](https://foldablezombie.github.io/REA-math/zh/)
 
 比较三种规则。中间一项是额外实验。Lean 文件中的开关对应第一项和第三项。
 
@@ -181,7 +183,7 @@ flowchart LR
 
 </details>
 
-## [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=zh#bench)
+## [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/)
 
 这是模型对同一证明的八个问题所作的历史判断。初稿在第 2、3 问上仅部分满足。修订版参考了陶哲轩。分数不能推断一般准确率。
 

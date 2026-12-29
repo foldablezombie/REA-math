@@ -15,7 +15,8 @@ async function test(){
       await page.goto(root);
       assert.equal(await page.inputValue('#lang'),'en');
       for(const k of ['en','ko','ja','zh']){
-        await page.selectOption('#lang',k);
+        if(await page.inputValue('#lang')!==k)await page.selectOption('#lang',k);
+        await page.waitForURL(new URL(k==='en'?'./':k+'/',root).href);
         await fit();
         assert.equal(await page.locator('#grid i').count(),220);
         await page.click('#off');
@@ -45,7 +46,7 @@ async function test(){
           const edition=require(dir+'/editions.json');
           for(const file of ['report','paper']){
             const link=page.locator('[data-page="'+sample+'/'+file+'.html"]');
-            assert.equal(await link.getAttribute('href'),sample+'/'+file+'.html?lang='+k);
+            assert.equal(await link.getAttribute('href'),(k==='en'?'':'../')+sample+'/'+file+'.html?lang='+k);
           }
           const response=page.waitForResponse(r=>r.url().includes('/'+sample+'/report.html'));
           await page.click('[data-page="'+sample+'/report.html"]');

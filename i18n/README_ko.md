@@ -11,9 +11,11 @@
 
 [`v0.2.1`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**데모 직접 실행**](https://foldablezombie.github.io/REA-math/?lang=ko) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/?lang=ko#tao) · [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=ko#bench) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+[**데모 직접 실행**](https://foldablezombie.github.io/REA-math/ko/) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 [English](../README.md)　·　**한국어**　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
+
+[llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
 
@@ -39,7 +41,7 @@ $G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다.
 
 **그런데 왜 선의 반대쪽 꼭짓점이 어느 묶음에 속하는지에 따라 비교할 비트를 바꿨을까요?** 규칙을 하나씩 단순화해 보면 어떤 삼각형에서 문제가 생기는지 드러납니다.
 
-[![비트 비교를 켜고 Lean 근거를 펼친 뒤 해설 논문에서 언어를 바꾸는 실제 화면](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=ko)
+[![비트 비교를 켜고 Lean 근거를 펼친 뒤 해설 논문에서 언어를 바꾸는 실제 화면](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ko/)
 
 삼각형 220개 중 단색 삼각형이 **40 → 12 → 0개**로 줄어듭니다. 최하위 비트만 비교하면 (0, 2, 8)이 남습니다. 상대 블록에 따라 비트를 선택하면 나머지 12개까지 사라집니다.
 
@@ -58,7 +60,7 @@ $G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다.
 | [REA 초고](../output/v8/isp/reading.md#L47-L55) | 세 좌표 모형에서 순환 되먹임을 배제한다. 한 방향 사슬은 멱영성을 유지하면서 신호를 전달한다. |
 | [타오의 해설](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 고윳값이 서로 다른 대각행렬은 두 벡터의 지지가 겹쳐야 한다. 오른쪽 이동은 더 뒤의 좌표에 도달할 수 있다. d차원에서 두 예의 불변부분공간은 각각 2ᵈ개와 d+1개다. |
 
-**부분 복원 · 사슬을 검사했지만 두 후보를 비교하는 이유가 빠졌다.** [타오와 비교 →](https://foldablezombie.github.io/REA-math/?lang=ko#tao)
+**부분 복원 · 사슬을 검사했지만 두 후보를 비교하는 이유가 빠졌다.** [타오와 비교 →](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/)
 
 ## 빠른 시작
 
@@ -123,12 +125,12 @@ node rea-math/scripts/cli.js audit-reverse ./analysis
 
 | 증명과 원문 | 역공학으로 밝히는 내용 | 결과 |
 |---|---|---|
-| [불변부분공간 문제](../output/v8/isp/src/Solution.lean) | 타오와 비교하면 초고에서 무엇이 빠졌을까? | [4개 언어 요약](https://foldablezombie.github.io/REA-math/?lang=ko#tao) · [보관본 · 한국어](../output/v8/isp/PROOF.md) |
+| [불변부분공간 문제](../output/v8/isp/src/Solution.lean) | 타오와 비교하면 초고에서 무엇이 빠졌을까? | [4개 언어 요약](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [보관본 · 한국어](../output/v8/isp/PROOF.md) |
 | [삼각형의 간선 색칠](../output/i18n-test/palette-fixed/src/Example.lean) | 비트 하나가 어떻게 단색 삼각형을 막을까? | [보고서](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ko) · [해설 논문](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ko) · [근거](../output/i18n-test/palette-fixed/PROOF.ko.md) |
 | [자연수의 순서](../output/i18n-test/chain-fixed/src/Example.lean) | 중간 부등식의 오른쪽 끝은 왜 c여야 할까? | [보고서](https://foldablezombie.github.io/REA-math/chain/report.html?lang=ko) · [해설 논문](https://foldablezombie.github.io/REA-math/chain/paper.html?lang=ko) · [근거](../output/i18n-test/chain-fixed/PROOF.ko.md) |
-| [에르되시 문제 183번](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 일부 색 개수에서 얻은 하한을 어떻게 전체로 확장할까? | [4개 언어 요약](https://foldablezombie.github.io/REA-math/?lang=ko#ramsey) · [보관본 · 한국어](../output/ramsey/rea/paper.md) |
+| [에르되시 문제 183번](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 일부 색 개수에서 얻은 하한을 어떻게 전체로 확장할까? | [4개 언어 요약](https://foldablezombie.github.io/REA-math/ko/#ramsey) · [보관본 · 한국어](../output/ramsey/rea/paper.md) |
 
-### [왜 비교할 비트를 바꿀까?](https://foldablezombie.github.io/REA-math/?lang=ko)
+### [왜 비교할 비트를 바꿀까?](https://foldablezombie.github.io/REA-math/ko/)
 
 세 규칙을 비교하세요. 가운데는 별도로 추가한 실험입니다. Lean 파일의 스위치는 첫째와 셋째 규칙에 해당합니다.
 
@@ -185,7 +187,7 @@ $1/16$로 줄여도 오차 추정값은 **허용 한도의 192배**입니다. �
 
 </details>
 
-## [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=ko#bench)
+## [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/)
 
 증명 한 건에 대한 질문 8개를 모델이 판정한 기존 기록입니다. 초고는 2번과 3번에서 부분 충족이었습니다. 편집본은 타오를 참고했습니다. 이 수치로 일반적인 정확도를 추정할 수 없습니다.
 

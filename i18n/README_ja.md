@@ -11,9 +11,11 @@
 
 [`v0.2.1`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**デモを試す**](https://foldablezombie.github.io/REA-math/?lang=ja) · [**タオと比較**](https://foldablezombie.github.io/REA-math/?lang=ja#tao) · [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=ja#bench) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+[**デモを試す**](https://foldablezombie.github.io/REA-math/ja/) · [**タオと比較**](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/) · [使い方とよくある質問](https://foldablezombie.github.io/REA-math/ja/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ja/benchmarks/) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　**日本語**　·　[简体中文](README_zh.md)
+
+[llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
 
@@ -35,7 +37,7 @@ $$
 
 12 個の頂点を 4 個ずつ 3 組に分けます。すべての頂点対を辺で結び、3 辺が同じ色の三角形が一つもできないように 3 色で塗れるでしょうか。Lean は 220 個の三角形をすべて調べます。**なぜ相手の組に応じて比較するビットを変えるのでしょうか。** 規則を単純にすると、どの三角形で失敗するかが見えてきます。
 
-[![ビット比較を有効にし、Lean の根拠を展開して解説論文の言語を切り替える画面](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=ja)
+[![ビット比較を有効にし、Lean の根拠を展開して解説論文の言語を切り替える画面](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ja/)
 
 220 個の三角形のうち単色は **40 → 12 → 0 個**。最下位ビットだけでは (0, 2, 8) が残ります。相手のブロックによってビットを選ぶと残りの 12 個も消えます。
 
@@ -54,7 +56,7 @@ $$
 | [REA 初稿](../output/v8/isp/reading.md#L47-L55) | 3 座標のモデルで循環を棄却する。一方向の鎖なら冪零性を保って信号を伝えられる。 |
 | [タオの解説](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 固有値が相異なる対角行列では台の重なりが必要だが、右シフトなら後方の座標に届く。d 次元で両例の不変部分空間はそれぞれ 2ᵈ 個と d+1 個。 |
 
-**部分的 · 鎖の検査はあるが、この比較が欠けている。** [タオと比較 →](https://foldablezombie.github.io/REA-math/?lang=ja#tao)
+**部分的 · 鎖の検査はあるが、この比較が欠けている。** [タオと比較 →](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/)
 
 ## クイックスタート
 
@@ -119,12 +121,12 @@ node rea-math/scripts/cli.js audit-reverse ./analysis
 
 | 証明と原文 | 復元する内容 | 結果 |
 |---|---|---|
-| [不変部分空間問題](../output/v8/isp/src/Solution.lean) | タオの解説と比べて初稿に欠けていたものは？ | [4 言語の要約](https://foldablezombie.github.io/REA-math/?lang=ja#tao) · [保存版 · 한국어](../output/v8/isp/PROOF.md) |
+| [不変部分空間問題](../output/v8/isp/src/Solution.lean) | タオの解説と比べて初稿に欠けていたものは？ | [4 言語の要約](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/) · [保存版 · 한국어](../output/v8/isp/PROOF.md) |
 | [三角形の辺彩色](../output/i18n-test/palette-fixed/src/Example.lean) | 1 ビットの比較で単色三角形をどう防ぐか。 | [報告書](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ja) · [解説論文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ja) · [根拠](../output/i18n-test/palette-fixed/PROOF.ja.md) |
 | [自然数の順序](../output/i18n-test/chain-fixed/src/Example.lean) | 中間の不等式の右辺が c であるべき理由は何か。 | [報告書](https://foldablezombie.github.io/REA-math/chain/report.html?lang=ja) · [解説論文](https://foldablezombie.github.io/REA-math/chain/paper.html?lang=ja) · [根拠](../output/i18n-test/chain-fixed/PROOF.ja.md) |
-| [エルデシュ問題 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 一部の色数の下界をどう全体に広げるか？ | [4 言語の要約](https://foldablezombie.github.io/REA-math/?lang=ja#ramsey) · [保存版 · 한국어](../output/ramsey/rea/paper.md) |
+| [エルデシュ問題 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 一部の色数の下界をどう全体に広げるか？ | [4 言語の要約](https://foldablezombie.github.io/REA-math/ja/#ramsey) · [保存版 · 한국어](../output/ramsey/rea/paper.md) |
 
-### [なぜ比較するビットを変えるのか](https://foldablezombie.github.io/REA-math/?lang=ja)
+### [なぜ比較するビットを変えるのか](https://foldablezombie.github.io/REA-math/ja/)
 
 三つの規則を比較します。中央は追加実験です。Lean のスイッチは最初と最後の規則に対応します。
 
@@ -181,7 +183,7 @@ $1/16$ に半減しても誤差の評価値が**上限の 192 倍**になりま�
 
 </details>
 
-## [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=ja#bench)
+## [REA-math Bench](https://foldablezombie.github.io/REA-math/ja/benchmarks/)
 
 一つの証明に関する 8 問のモデル判定記録です。初稿は問 2 と 3 が部分的でした。改訂版はタオを参照しています。一般的な精度は推定できません。
 

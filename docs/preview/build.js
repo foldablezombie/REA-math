@@ -7,6 +7,7 @@ const dest=path.resolve(process.argv[2]||path.join(root,'.work/pages'));
 fs.mkdirSync(dest,{recursive:true});
 if(fs.readdirSync(dest).some(k=>k!=='.git'))throw Error('Build into an empty folder');
 function write(file,bytes){
+  fs.mkdirSync(path.dirname(path.join(dest,file)),{recursive:true});
   fs.writeFileSync(path.join(dest,file),bytes,{flag:'wx'});
 }
 const result=JSON.parse(fs.readFileSync(path.join(root,'benchmarks/recovery/results.json')));
@@ -21,10 +22,10 @@ const excerpts=[['Blocks',42,44],['Lemma2Setup',429,430],['Lemma2Reach',90,91]].
   const source=fs.readFileSync(path.join(root,'output/v8/isp/src/Minimal',name+'.lean'),'utf8');
   return source.split('\n').slice(first-1,last).map(line=>line.trim()).join('\n');
 });
-write('excerpts.js','const Excerpts = '+JSON.stringify(excerpts)+';\n');
-write('results.js' ,'const Results = '+JSON.stringify(result)+';\n');
+require('./site')(write,result,excerpts);
+write('googlee59e98f70cf7f7d3.html','google-site-verification: googlee59e98f70cf7f7d3.html');
 write('.nojekyll','');
-for(const file of ['index.html','gallery.js','style.css','colour.js','cases.js'])write(file,fs.readFileSync(path.join(__dirname,file)));
+for(const file of ['gallery.js','style.css','colour.js','social.png'])write(file,fs.readFileSync(path.join(__dirname,file)));
 for(const [file,src] of Object.entries({'mark.svg':'app/mark.svg','studio.html':'REA-math.html','ledger.html':'ledger.html'})){
   write(file,fs.readFileSync(path.join(root,'rea-math',src)));
 }

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite REA-math and identify the release or commit used in your analysis."
+title: "REA-math — A Lean 4 proof explainer and mathematical decompiler"
+type: software
+authors:
+  - name: foldablezombie
+    website: https://github.com/foldablezombie
+repository-code: https://github.com/foldablezombie/REA-math
+url: https://foldablezombie.github.io/REA-math/
+abstract: "REA-math reconstructs possible mathematical strategies from Lean 4 proofs, compares simpler alternatives and links natural language explanations to source declarations."
+keywords:
+  - Lean 4
+  - formal mathematics
+  - proof explanation
+  - informalization
+  - mathematical reasoning

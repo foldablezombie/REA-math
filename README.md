@@ -7,13 +7,15 @@
 
 **Reverse-engineer the mathematics behind Lean 4 proofs.**
 
-Recover the strategy, see why simpler choices fail and trace each step back to Lean.
+REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a possible strategy, test simpler alternatives and trace the natural language explanation to Lean.
 
 [`v0.2.1`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**Try the live demo**](https://foldablezombie.github.io/REA-math/) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/#tao) · [REA-math Bench](https://foldablezombie.github.io/REA-math/#bench) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+[**Try the live demo**](https://foldablezombie.github.io/REA-math/) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 **English**　·　[한국어](i18n/README_ko.md)　·　[日本語](i18n/README_ja.md)　·　[简体中文](i18n/README_zh.md)
+
+[llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](CITATION.cff)
 
 </div>
 
@@ -54,7 +56,7 @@ Returning to the invariant subspace problem, **why start with a shift instead of
 | [REA draft](output/v8/isp/reading.md#L47-L55) | The three-coordinate model rejects cyclic feedback. A one-way chain preserves nilpotence and transmits a signal. |
 | [Tao’s explanation](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | A diagonal matrix with distinct entries needs overlapping supports. A right shift can reach a later coordinate. In dimension d the examples have 2ᵈ versus d+1 invariant subspaces. |
 
-**Partial · The draft tests the chain but misses this comparison.** [Compare with Tao →](https://foldablezombie.github.io/REA-math/#tao)
+**Partial · The draft tests the chain but misses this comparison.** [Compare with Tao →](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/)
 
 ## Quick start
 
@@ -119,7 +121,7 @@ Choose a signed-in CLI. For a single service, omit `--reviewer`. You can also mi
 
 | Proof and input | What the analysis recovers | Open |
 |---|---|---|
-| [Invariant subspaces](output/v8/isp/src/Solution.lean) | Where does the draft fall short of Tao? | [Four-language summary](https://foldablezombie.github.io/REA-math/#tao) · [Archive · 한국어](output/v8/isp/PROOF.md) |
+| [Invariant subspaces](output/v8/isp/src/Solution.lean) | Where does the draft fall short of Tao? | [Four-language summary](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Archive · 한국어](output/v8/isp/PROOF.md) |
 | [Triangle colouring](output/i18n-test/palette-fixed/src/Example.lean) | How can one bit prevent a monochromatic triangle? | [Report](https://foldablezombie.github.io/REA-math/palette/report.html) · [Article](https://foldablezombie.github.io/REA-math/palette/paper.html) · [Evidence](output/i18n-test/palette-fixed/PROOF.md) |
 | [Order on natural numbers](output/i18n-test/chain-fixed/src/Example.lean) | Why must the intermediate comparison end at c? | [Report](https://foldablezombie.github.io/REA-math/chain/report.html) · [Article](https://foldablezombie.github.io/REA-math/chain/paper.html) · [Evidence](output/i18n-test/chain-fixed/PROOF.md) |
 | [Erdős problem 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | How do sparse bounds cover all colour counts? | [Four-language summary](https://foldablezombie.github.io/REA-math/#ramsey) · [Archive · 한국어](output/ramsey/rea/paper.md) |
@@ -181,7 +183,7 @@ Halving gives $1/16$. Its error estimate is **192 times the limit**. Taking the 
 
 </details>
 
-## [REA-math Bench](https://foldablezombie.github.io/REA-math/#bench)
+## [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/)
 
 Saved model judgments on eight questions about one proof. Questions 2 and 3 were partial in the draft. The revision used Tao. These scores cannot estimate general accuracy.
 

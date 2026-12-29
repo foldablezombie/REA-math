@@ -293,3 +293,5 @@ const Cases = {
     ]
   }
 };
+
+module.exports=Cases;

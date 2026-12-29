@@ -1,33 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore Lean 4 proofs with REA-math. Inspect the mathematical idea, the original declarations and the limits of each reconstruction.">
-<title>Proof gallery · REA-math</title>
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
-<script src="colour.js" defer></script>
-<script src="cases.js" defer></script>
-<script src="excerpts.js" defer></script>
-<script src="results.js" defer></script>
-<script src="gallery.js" defer></script>
-</head>
-<body>
-<header><nav>
-<a class="brand" href="./"><img width="32" height="32" src="mark.svg" alt="">REA-math</a>
-<a data-page="studio.html" href="studio.html" data-t="workspace">Workspace</a>
-<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
-<select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
-</nav></header>
-<main>
-<section>
+<section id="colour">
 <div class="intro">
 <div class="tag" data-t="first">01 / Combinatorics</div>
-<h1 data-t="title">Why change the bit?</h1>
+<h2 data-t="title">Why change the bit?</h2>
 <p data-t="lead">Colour every edge between 12 vertices using three colours. Can any triangle have all three edges the same colour?</p>
 <pre><span>theorem</span> no_monochromatic :
   violations true = [] := <span>by</span> decide +kernel</pre>
+<p class="outcome">{{outcome}}</p>
 <p data-t="why">Compare three rules for colouring the edges.</p>
 <div class="links">
 <a class="primary" data-page="palette/report.html" href="palette/report.html" data-t="report">Open report →</a>
@@ -36,6 +14,7 @@
 </div>
 </div>
 <figure>
+{{rules}}
 <div class="bar"><div role="group" aria-label="A / B / C"><button id="off"></button><button id="low"></button><button id="on"></button></div></div>
 <svg viewBox="0 0 410 202" role="img" aria-labelledby="triangle">
 <title id="triangle">Triangle 0, 1, 4</title>
@@ -55,15 +34,12 @@
 <div class="tag" id="field"></div>
 <h2 id="compare"></h2>
 <p id="about"></p>
-<div class="switch" role="group" aria-label="Q2 / Q3 / Q5"><button></button><button></button><button></button></div>
-<div aria-live="polite">
-<h3 id="question"></h3>
-<div class="cards" id="readings"></div>
-<p id="verdict"></p>
-</div></section>
+<div class="switch" role="group" aria-label="Q2 / Q3 / Q5">{{tabs}}</div>
+<div id="comparison" aria-live="polite">{{firstReading}}</div>{{templates}}
+{{ispLink}}</section>
 <section>
 <div class="intro">
-<div class="tag" data-t="second">02 / Order theory</div>
+<div class="tag" data-t="second">03 / Order theory</div>
 <h2 data-t="chain">Which inequality is missing?</h2>
 <p data-t="middle">To reach d using c ≤ d, the first comparison must end at c. An intermediate lemma turns a ≤ b and b ≤ c into exactly the missing premise.</p>
 <div class="links">
@@ -79,14 +55,4 @@
 <div class="links"><a href="https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040">Lean ↗</a><a id="archive" href="https://github.com/foldablezombie/REA-math/blob/main/output/ramsey/rea/paper.md#L885-L924"></a></div></div>
 <div class="equation"><div>K(H) ≤ k &lt; K(H+1)</div><div>H ≥ M</div><div>R(k)<sup>1/k</sup> ≥ H/e<sup>38</sup> ≥ B</div></div>
 </section>
-<section class="wide" id="bench">
-<div class="tag">REA-math Bench / 01</div><h2 id="what"></h2>
-<p id="history"></p><div id="scores" class="cards"></div>
-<p id="current"></p><div id="records"></div>
-<div class="links"><a class="primary" id="protocol" href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery"></a>
-<a id="data" href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json"></a></div></section>
-<footer><b data-t="scope">Verification limits</b>
-<p data-t="note">These are saved analyses. The diagram recomputes the 220 triples in your browser. Neither analysis includes a new Lean kernel check. Both have open review items.</p>
-<a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json" data-t="record">Verification record ↗</a>
-</footer>
-</main></body></html>
+<section class="wide" id="bench">{{bench}}</section>
