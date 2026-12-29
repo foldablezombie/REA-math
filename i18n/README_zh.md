@@ -1,14 +1,17 @@
 <div align="center">
 
-# <img src="../rea-math/app/mark.svg" width="38" align="top" alt=""> REA-math
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
+  <img src="../docs/wordmark-light.svg" width="320" alt="REA-math">
+</picture>
 
-**面向 Lean 4 的数学反编译器**　<sub>v0.2.1</sub>
+**从 Lean 4 证明逆向还原数学思路。**
 
-Codex　·　Claude Code　·　Gemini CLI
+还原整体策略，找出简单方案失败的原因，追溯每一步的 Lean 依据。
 
-Lean 证明了什么？为什么这种构造能奏效？
+[`v0.2.1`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**体验交互演示**](https://foldablezombie.github.io/REA-math/?lang=zh) · [打开报告](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) · [阅读解说论文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+[**体验交互演示**](https://foldablezombie.github.io/REA-math/?lang=zh) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/?lang=zh#tao) · [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=zh#bench) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
 
@@ -16,27 +19,32 @@ Lean 证明了什么？为什么这种构造能奏效？
 
 </div>
 
-**比较一个比特，单色三角形从 40 个变成 0 个。** 关闭比较时，220 个三角形中有 40 个三边同色。开启比较后，一个也没有。浏览器会重新计算两种情况。
+220 个三角形中的单色三角形从 **40 个减至 12 个，最后归零**。只比较最低位时仍有 (0, 2, 8)。按对方所在块选择比特，余下 12 个也消失了。
 
-## 从内核判定到数学思路
+| 读者解说 | 智能体索引 |
+|---|---|
+| [打开报告](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) · [阅读解说论文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) | [PROOF.zh.md](../output/i18n-test/palette-fixed/PROOF.zh.md) · [索引格式](../docs/proof-index.md) |
 
-REA-math 还原证明的整体策略、中间约束及简单替代方案失败的原因。每一步都关联 Lean 声明、计算结果和未解决的问题。
+## 同一证明的四种读法
 
-Lean 通过计算下面的闭表达式来判定命题。逆向分析要解释的是，为什么这条着色规则会使违规列表为空。
+**为何选择移位？** 这里对照并概述去掉注释的 Anthropic Lean 证明与陶哲轩的解说。比较使用参考陶哲轩修改之前的 REA 8 初稿。
 
-```lean
-theorem no_monochromatic : violations true = [] := by decide +kernel
-```
+| 不变子空间问题 | 判断 |
+|---|---|
+| [Lean 源码](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
+| 直译 | 一个向量在多项式作用下生成整个块，其零化理想由 Xᵈ 生成。 |
+| [REA 初稿](../output/v8/isp/reading.md#L47-L55) | 三坐标模型排除了循环反馈。单向链保留幂零性并传递信号。 |
+| [陶哲轩的解说](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 特征值互异的对角矩阵要求支集重叠，右移却能到达后面的坐标。在 d 维中，两例分别有 2ᵈ 和 d+1 个不变子空间。 |
 
-观察顶点 **0、1、4**。连接 0 和 1 的边为颜色 1。如果通往 4 的两条边都直接取顶点 4 所属块的颜色，三条边就会同色。但 0 和 1 的最低位不同，只有一个能与顶点 4 的选定位匹配。因此，连接 1 和 4 的边改变了颜色。解说论文进一步解释了为什么这套推理适用于任意两个块。
-
-[Lean 源码](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [还原的论证](../output/i18n-test/palette-fixed/paper.zh.md) → [待审查项目](../output/i18n-test/palette-fixed/open.json)
+**部分还原 · 检验了链，但遗漏了这组比较。** [对照陶哲轩 →](https://foldablezombie.github.io/REA-math/?lang=zh#tao)
 
 ## 快速开始
 
 ### 在智能体中试用
 
-> 请安装 https://github.com/foldablezombie/REA-math 并逆向分析 ./Solution.lean 中的 Solution.main。说明更简单的策略为何失败，列出每一步推理的 Lean 依据。
+```text
+请安装 https://github.com/foldablezombie/REA-math 并逆向分析 ./Solution.lean 中的 Solution.main。说明更简单的策略为何失败，列出每一步推理的 Lean 依据。
+```
 
 请替换为自己的路径和定理名。
 
@@ -89,14 +97,30 @@ node rea-math/scripts/cli.js audit-reverse ./analysis
 
 </details>
 
-## 按问题选择证明示例
+## 证明示例
 
 | 证明与源码 | 还原的内容 | 结果 |
 |---|---|---|
+| [不变子空间问题](../output/v8/isp/src/Solution.lean) | 与陶哲轩的解说相比，初稿遗漏了什么？ | [四语摘要](https://foldablezombie.github.io/REA-math/?lang=zh#tao) · [存档 · 한국어](../output/v8/isp/PROOF.md) |
 | [三角形的边着色](../output/i18n-test/palette-fixed/src/Example.lean) | 一个比特如何防止出现单色三角形？ | [报告](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) · [解说论文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) · [证据](../output/i18n-test/palette-fixed/PROOF.zh.md) |
 | [自然数的顺序](../output/i18n-test/chain-fixed/src/Example.lean) | 为什么中间不等式的右端必须是 c？ | [报告](https://foldablezombie.github.io/REA-math/chain/report.html?lang=zh) · [解说论文](https://foldablezombie.github.io/REA-math/chain/paper.html?lang=zh) · [证据](../output/i18n-test/chain-fixed/PROOF.zh.md) |
-| [不变子空间问题](../output/v8/isp/src/Solution.lean) | 为什么误差减半后仍然达到上限的 192 倍？ | [存档 · 한국어](../output/v8/isp/PROOF.md) |
-| [埃尔德什问题 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 如何通过递归着色把界推广到其他颜色数？ | [存档 · 한국어](../output/ramsey/rea/paper.md) |
+| [埃尔德什问题 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 怎样把部分颜色数的下界推广到所有足够大的颜色数？ | [四语摘要](https://foldablezombie.github.io/REA-math/?lang=zh#ramsey) · [存档 · 한국어](../output/ramsey/rea/paper.md) |
+
+### [为什么要换一个比特来比较？](https://foldablezombie.github.io/REA-math/?lang=zh)
+
+比较三种规则。中间一项是额外实验。Lean 文件中的开关对应第一项和第三项。
+
+```lean
+theorem no_monochromatic : violations true = [] := by decide +kernel
+```
+
+| 为什么要换一个比特来比较？ | / 220 | 判断 |
+|---|---:|---|
+| 不比较 · (0, 1, 4) | 40 | 三条边都是颜色 1。每个橙色点表示一个反例。 |
+| 最低位 · (0, 2, 8) | 12 | 0 和 2 都是偶数。最低位无法区分它们，三条边都是颜色 2。 |
+| 按块选择 · (0, 2, 8) | 0 | 对方为块 2 时使用次低位。这样能区分 0 和 2，边 2–8 变为颜色 0。 |
+
+[Lean 源码](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [还原的论证](../output/i18n-test/palette-fixed/paper.zh.md) → [待审查项目](../output/i18n-test/palette-fixed/open.json)
 
 ## 如何还原数学思路
 
@@ -149,18 +173,40 @@ flowchart LR
 
 </details>
 
-## 输出文件的用途
+## [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=zh#bench)
 
-| 文件 | 用途 |
-|---|---|
-| [`report.html`](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) | 查看候选策略、数值反例、源码依赖路径和待审查项目。 |
-| [`paper.html`](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) | 按数学推理的顺序阅读论证。 |
-| [`PROOF.zh.md`](../output/i18n-test/palette-fixed/PROOF.zh.md) | 为智能体提供推理、Lean 源码位置和审查意见的索引。 |
-| [`evidence.json`](../output/i18n-test/palette-fixed/evidence.json) · [`open.json`](../output/i18n-test/palette-fixed/open.json) | 核对分析的来源及尚未解决的主张。 |
+这是模型对同一证明的八个问题所作的历史判断。初稿在第 2、3 问上仅部分满足。修订版参考了陶哲轩。分数不能推断一般准确率。
 
-## 验证范围
+| 解说依据 | 满足的问题 | 仍存局限 |
+|---|---|---|
+| [初稿](../output/v8/test-v8.json) | 6 / 8 | Q2 · Q3 |
+| [陶哲轩 v2](../output/v8/test-tao.json) | 8 / 8 | — |
+| [参考陶哲轩的修订版](../output/v8/test-edited.json) | 8 / 8 | — |
+
+**v0.2.1 · 证据与局限**　当前两个案例仍有待审查项。索引数字统计 PROOF.md 中出现的声明名。三角形测试用两份独立实现核对三种有限规则的 660 项结果。 **未重新运行内核**
+
+| 证明 | 源码路径 | 索引声明 | 待审查 |
+|---|---|---|---|
+| [`SmallPalette.no_monochromatic`](../output/i18n-test/palette-fixed/PROOF.zh.md) | 5 / 5 | 5 / 5 | [2](../output/i18n-test/palette-fixed/open.json) |
+| [`Example.chain`](../output/i18n-test/chain-fixed/PROOF.zh.md) | 3 / 3 | 2 / 2 | [1](../output/i18n-test/chain-fixed/open.json) |
+
+使用 Node.js 22 以上和 Python 3.9 以上复查。将 pdftotext 加入 PATH 并把 TAO_PDF 指向 v2 PDF 可核对原件。默认使用存档记录。
+
+```sh
+python3 benchmarks/recovery/check.py
+python3 benchmarks/recovery/providers.py
+```
+
+[评估方法](../benchmarks/recovery/README.md) · [结果](../benchmarks/recovery/results.json) · [服务比较](../benchmarks/recovery/providers.md)
+
+已存 Codex 分析未记录生成时间、令牌和费用。目前没有同条件的 Claude 或 Gemini 结果。比较工具支持统一输入和可选用量记录。
+
+<details>
+<summary>验证范围 · i18n</summary>
 
 **v0.2.1 · 两份证明。** 未指定语言时，两份分析均以英文打开。每份证明的三种译文都引用了同一英文原文的哈希。我们核对了 266 段文字，在 390px 和 1280px 宽度下测试，并修复了六处英语所有格识别错误，随后重新检查四种语言版本。这些检查针对输出的一致性。数学等价性和译文的流畅度仍需单独审查。 [验证记录](../output/i18n-test/verification.json)
+
+</details>
 
 <details>
 <summary>早期基准测试 · 不变子空间问题</summary>
@@ -183,7 +229,25 @@ node benchmarks/v8/verify.js
 
 </details>
 
+## 输出文件的用途
+
+| 文件 | 用途 |
+|---|---|
+| [`report.html`](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) | 查看候选策略、数值反例、源码依赖路径和待审查项目。 |
+| [`paper.html`](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) | 按数学推理的顺序阅读论证。 |
+| [`PROOF.zh.md`](../output/i18n-test/palette-fixed/PROOF.zh.md) | 为智能体提供推理、Lean 源码位置和审查意见的索引。 |
+| [`evidence.json`](../output/i18n-test/palette-fixed/evidence.json) · [`open.json`](../output/i18n-test/palette-fixed/open.json) | 核对分析的来源及尚未解决的主张。 |
+
+[PROOF.zh.md](../output/i18n-test/palette-fixed/PROOF.zh.md) → [`SmallPalette.edge`](../output/i18n-test/palette-fixed/src/Example.lean#L10-L15) → [`open.json`](../output/i18n-test/palette-fixed/open.json) · [索引格式](../docs/proof-index.md)
+
 ## 常见问题
+
+<details>
+<summary>有限计算能验证解说吗？</summary>
+
+结论只覆盖已检查的情况。按名称推断的依赖关系、模型判断与内核验证的命题提供不同的证据。两个当前案例都还有待审查项。
+
+</details>
 
 <details>
 <summary>文件会发送给模型吗？需要安装 Lean 吗？</summary>
@@ -222,6 +286,8 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · 支持证明逆向分析、默认英文离线报告及跨页面保留语言选择。
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · 引入 Studio 并支持多种 AI 服务。
 
-欢迎提交公开证明或报告错误。请提供定理名、Lean 源码行号和有疑问的主张，并先删除私人信息。 [提交问题](https://github.com/foldablezombie/REA-math/issues/new) · [构建示例页面](../docs/preview/README.md)
+欢迎提交公开证明或报告错误。请提供定理名、Lean 源码行号和有疑问的主张，并先删除私人信息。
+
+[提交证明](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [报告不一致](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [使用流程](../docs/workflow.md) · [构建示例页面](../docs/preview/README.md)
 
 案例对比、读者与智能体分别使用的输出，以及分阶段审查都借鉴了 [REA-video](https://github.com/JuneYaooo/rea-video)。[设计笔记](../output/rea-video-review.md) · [开发者指南](../docs/languages.md) · [证明许可证](../output/v8/isp/LICENSE) · [声明](../output/v8/isp/NOTICE)

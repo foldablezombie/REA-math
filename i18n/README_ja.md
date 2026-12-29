@@ -1,14 +1,17 @@
 <div align="center">
 
-# <img src="../rea-math/app/mark.svg" width="38" align="top" alt=""> REA-math
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
+  <img src="../docs/wordmark-light.svg" width="320" alt="REA-math">
+</picture>
 
-**Lean 4 の証明を読み解く数学デコンパイラ**　<sub>v0.2.1</sub>
+**Lean 4 証明から数学的な発想を逆解析します。**
 
-Codex　·　Claude Code　·　Gemini CLI
+方針を復元し、単純な代案が失敗する理由と各推論の Lean 上の根拠を追います。
 
-Lean の証明は何を示し、なぜこの構成でうまくいくのでしょうか。
+[`v0.2.1`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**デモを試す**](https://foldablezombie.github.io/REA-math/?lang=ja) · [報告書を開く](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ja) · [解説論文を読む](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ja) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+[**デモを試す**](https://foldablezombie.github.io/REA-math/?lang=ja) · [**タオと比較**](https://foldablezombie.github.io/REA-math/?lang=ja#tao) · [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=ja#bench) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　**日本語**　·　[简体中文](README_zh.md)
 
@@ -16,27 +19,32 @@ Lean の証明は何を示し、なぜこの構成でうまくいくのでしょ
 
 </div>
 
-**1 ビットの比較で単色三角形が 40 個から 0 個に。** 比較しない場合、220 個の三角形のうち 40 個は 3 辺が同じ色です。比較を有効にすると一つも残りません。ブラウザで両方を計算できます。
+220 個の三角形のうち単色は **40 → 12 → 0 個**。最下位ビットだけでは (0, 2, 8) が残ります。相手のブロックによってビットを選ぶと残りの 12 個も消えます。
 
-## カーネルの判定から数学的な着想へ
+| 読者向け解説 | エージェント用索引 |
+|---|---|
+| [報告書を開く](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ja) · [解説論文を読む](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ja) | [PROOF.ja.md](../output/i18n-test/palette-fixed/PROOF.ja.md) · [索引の形式](../docs/proof-index.md) |
 
-REA-math は証明全体の戦略、中間の制約、単純な代案が失敗する理由を復元します。各段階で Lean の宣言、計算結果、未解決の点を示します。
+## 一つの証明を読む四つの視点
 
-Lean は次の閉じた式を計算して命題を判定します。違反のリストが空になる理由は、辺の色を決める規則にあります。
+**なぜシフトか？** コメントを除いた Anthropic の Lean 証明とテレンス・タオの解説を比較した要約です。REA 8 の初稿はタオを参照した改訂より前のものです。
 
-```lean
-theorem no_monochromatic : violations true = [] := by decide +kernel
-```
+| 不変部分空間問題 | 判定 |
+|---|---|
+| [Lean 原文](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
+| 逐語訳 | 一つのベクトルが多項式の作用でブロックを生成し、その零化イデアルは Xᵈ で生成される。 |
+| [REA 初稿](../output/v8/isp/reading.md#L47-L55) | 3 座標のモデルで循環を棄却する。一方向の鎖なら冪零性を保って信号を伝えられる。 |
+| [タオの解説](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 固有値が相異なる対角行列では台の重なりが必要だが、右シフトなら後方の座標に届く。d 次元で両例の不変部分空間はそれぞれ 2ᵈ 個と d+1 個。 |
 
-頂点 **0、1、4** を考えます。0 と 1 を結ぶ辺は色 1 です。4 に向かう 2 辺に 4 のブロックの色をそのまま使うと、3 辺は同色になります。しかし 0 と 1 の下位ビットは異なるので、4 で選んだビットと一致するのは一方だけです。そのため辺 1–4 の色が変わります。解説論文では、この議論がどのブロック対でも成立する理由をたどります。
-
-[Lean 原文](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [復元した論証](../output/i18n-test/palette-fixed/paper.ja.md) → [未解決項目](../output/i18n-test/palette-fixed/open.json)
+**部分的 · 鎖の検査はあるが、この比較が欠けている。** [タオと比較 →](https://foldablezombie.github.io/REA-math/?lang=ja#tao)
 
 ## クイックスタート
 
 ### エージェントへの依頼例
 
-> https://github.com/foldablezombie/REA-math をインストールし、./Solution.lean の Solution.main を逆解析してください。単純な方針が失敗する理由と各推論の Lean 上の根拠を示してください。
+```text
+https://github.com/foldablezombie/REA-math をインストールし、./Solution.lean の Solution.main を逆解析してください。単純な方針が失敗する理由と各推論の Lean 上の根拠を示してください。
+```
 
 パスと定理名はご自身のものに置き換えてください。
 
@@ -89,14 +97,30 @@ node rea-math/scripts/cli.js audit-reverse ./analysis
 
 </details>
 
-## 問いから選ぶ証明例
+## 証明ギャラリー
 
 | 証明と原文 | 復元する内容 | 結果 |
 |---|---|---|
+| [不変部分空間問題](../output/v8/isp/src/Solution.lean) | タオの解説と比べて初稿に欠けていたものは？ | [4 言語の要約](https://foldablezombie.github.io/REA-math/?lang=ja#tao) · [保存版 · 한국어](../output/v8/isp/PROOF.md) |
 | [三角形の辺彩色](../output/i18n-test/palette-fixed/src/Example.lean) | 1 ビットの比較で単色三角形をどう防ぐか。 | [報告書](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ja) · [解説論文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ja) · [根拠](../output/i18n-test/palette-fixed/PROOF.ja.md) |
 | [自然数の順序](../output/i18n-test/chain-fixed/src/Example.lean) | 中間の不等式の右辺が c であるべき理由は何か。 | [報告書](https://foldablezombie.github.io/REA-math/chain/report.html?lang=ja) · [解説論文](https://foldablezombie.github.io/REA-math/chain/paper.html?lang=ja) · [根拠](../output/i18n-test/chain-fixed/PROOF.ja.md) |
-| [不変部分空間問題](../output/v8/isp/src/Solution.lean) | 誤差を半分にしても上限の 192 倍になるのはなぜか。 | [保存版 · 한국어](../output/v8/isp/PROOF.md) |
-| [エルデシュ問題 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 再帰的な彩色で別の色数に対する評価をどう得るか。 | [保存版 · 한국어](../output/ramsey/rea/paper.md) |
+| [エルデシュ問題 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 一部の色数の下界をどう全体に広げるか？ | [4 言語の要約](https://foldablezombie.github.io/REA-math/?lang=ja#ramsey) · [保存版 · 한국어](../output/ramsey/rea/paper.md) |
+
+### [なぜ比較するビットを変えるのか](https://foldablezombie.github.io/REA-math/?lang=ja)
+
+三つの規則を比較します。中央は追加実験です。Lean のスイッチは最初と最後の規則に対応します。
+
+```lean
+theorem no_monochromatic : violations true = [] := by decide +kernel
+```
+
+| なぜ比較するビットを変えるのか | / 220 | 判定 |
+|---|---:|---|
+| 比較なし · (0, 1, 4) | 40 | 3 辺がすべて色 1 です。オレンジの点は反例を表します。 |
+| 下位ビット · (0, 2, 8) | 12 | 0 と 2 はともに偶数です。最下位ビットでは区別できず、3 辺とも色 2 です。 |
+| ブロック別 · (0, 2, 8) | 0 | 相手がブロック 2 のときは次のビットを使います。0 と 2 が区別でき、辺 2–8 は色 0 になります。 |
+
+[Lean 原文](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [復元した論証](../output/i18n-test/palette-fixed/paper.ja.md) → [未解決項目](../output/i18n-test/palette-fixed/open.json)
 
 ## 数学的な着想を復元する仕組み
 
@@ -149,18 +173,40 @@ $1/16$ に半減しても誤差の評価値が**上限の 192 倍**になりま�
 
 </details>
 
-## 出力ファイルの使い分け
+## [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=ja#bench)
 
-| ファイル | 用途 |
-|---|---|
-| [`report.html`](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ja) | 候補の方針、数値反例、原文の参照経路と未解決項目を確認します。 |
-| [`paper.html`](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ja) | 数学的な論証を順に読みます。 |
-| [`PROOF.ja.md`](../output/i18n-test/palette-fixed/PROOF.ja.md) | エージェントが推論、Lean の参照位置、検討内容をたどるための索引です。 |
-| [`evidence.json`](../output/i18n-test/palette-fixed/evidence.json) · [`open.json`](../output/i18n-test/palette-fixed/open.json) | 分析の出典と未解決の主張を確認します。 |
+一つの証明に関する 8 問のモデル判定記録です。初稿は問 2 と 3 が部分的でした。改訂版はタオを参照しています。一般的な精度は推定できません。
 
-## 検証した範囲
+| 解説の根拠 | 充足した設問 | 残る課題 |
+|---|---|---|
+| [初稿](../output/v8/test-v8.json) | 6 / 8 | Q2 · Q3 |
+| [タオ v2](../output/v8/test-tao.json) | 8 / 8 | — |
+| [タオ参照の改訂版](../output/v8/test-edited.json) | 8 / 8 | — |
+
+**v0.2.1 · 根拠と限界**　現行の 2 例には未解決項目があります。索引は PROOF.md の宣言名を数えます。三角形は 3 規則の独立した二つの実装で 660 件を照合します。 **カーネル再実行なし**
+
+| 証明 | 原文経路 | 索引の宣言 | 未解決 |
+|---|---|---|---|
+| [`SmallPalette.no_monochromatic`](../output/i18n-test/palette-fixed/PROOF.ja.md) | 5 / 5 | 5 / 5 | [2](../output/i18n-test/palette-fixed/open.json) |
+| [`Example.chain`](../output/i18n-test/chain-fixed/PROOF.ja.md) | 3 / 3 | 2 / 2 | [1](../output/i18n-test/chain-fixed/open.json) |
+
+Node.js 22 以上と Python 3.9 以上で再現できます。原本も照合するには pdftotext を PATH に追加し、TAO_PDF に v2 PDF のパスを指定します。既定では保存記録を使います。
+
+```sh
+python3 benchmarks/recovery/check.py
+python3 benchmarks/recovery/providers.py
+```
+
+[評価手順](../benchmarks/recovery/README.md) · [結果](../benchmarks/recovery/results.json) · [サービス比較](../benchmarks/recovery/providers.md)
+
+保存した Codex の生成時間、トークン数、料金は未記録です。同条件の Claude と Gemini の結果もありません。比較ツールで同じ入力と利用記録を扱えます。
+
+<details>
+<summary>検証した範囲 · i18n</summary>
 
 **v0.2.1 · 二つの証明。** 言語オプションを省いて英語で開くこと、各証明の三つの翻訳が同じ英文のハッシュを参照することを確認しました。計 266 箇所を照合し、幅 390px と 1280px で表示を検査しました。英語の所有格を誤認した 6 箇所を修正し、全言語版を再確認しました。検査の対象は出力の整合性です。数学的な同値性と訳文の自然さは別途確認が必要です。 [検証記録](../output/i18n-test/verification.json)
+
+</details>
 
 <details>
 <summary>以前のベンチマーク · 不変部分空間問題</summary>
@@ -183,7 +229,25 @@ node benchmarks/v8/verify.js
 
 </details>
 
+## 出力ファイルの使い分け
+
+| ファイル | 用途 |
+|---|---|
+| [`report.html`](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ja) | 候補の方針、数値反例、原文の参照経路と未解決項目を確認します。 |
+| [`paper.html`](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ja) | 数学的な論証を順に読みます。 |
+| [`PROOF.ja.md`](../output/i18n-test/palette-fixed/PROOF.ja.md) | エージェントが推論、Lean の参照位置、検討内容をたどるための索引です。 |
+| [`evidence.json`](../output/i18n-test/palette-fixed/evidence.json) · [`open.json`](../output/i18n-test/palette-fixed/open.json) | 分析の出典と未解決の主張を確認します。 |
+
+[PROOF.ja.md](../output/i18n-test/palette-fixed/PROOF.ja.md) → [`SmallPalette.edge`](../output/i18n-test/palette-fixed/src/Example.lean#L10-L15) → [`open.json`](../output/i18n-test/palette-fixed/open.json) · [索引の形式](../docs/proof-index.md)
+
 ## よくある質問
+
+<details>
+<summary>有限計算で解説を検証できますか？</summary>
+
+結論は調べた範囲に限られます。名前から推定した依存関係、モデル判定、カーネル検証済みの命題は根拠が異なります。現行の 2 例には確認事項が残ります。
+
+</details>
 
 <details>
 <summary>ファイルはモデルに送られますか？ Lean のインストールは必要ですか？</summary>
@@ -222,6 +286,8 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · 証明の逆解析、英語を既定とするオフライン報告書、ページ間での表示言語の維持に対応しました。
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · Studio と複数の AI サービスへの対応を導入しました。
 
-公開の証明をご提案ください。誤りを報告する場合は、定理名、Lean の行番号、該当する主張を添えてください。非公開情報は除いてください。 [Issue を作成](https://github.com/foldablezombie/REA-math/issues/new) · [ギャラリーのビルド方法](../docs/preview/README.md)
+公開の証明をご提案ください。誤りを報告する場合は、定理名、Lean の行番号、該当する主張を添えてください。非公開情報は除いてください。
+
+[証明を提案](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [不一致を報告](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [使い方](../docs/workflow.md) · [ギャラリーのビルド方法](../docs/preview/README.md)
 
 [REA-video](https://github.com/JuneYaooo/rea-video) の事例比較、読者とエージェント向けの出力の区別、段階的な検討方法を参考にしました。[設計メモ](../output/rea-video-review.md) · [開発者ガイド](../docs/languages.md) · [証明のライセンス](../output/v8/isp/LICENSE) · [告知](../output/v8/isp/NOTICE)

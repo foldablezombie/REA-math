@@ -74,6 +74,8 @@ async function capture(){
       await p.goto(pathToFileURL(path.resolve(process.argv[2],'index.html')).href);
       assert.equal(await p.textContent('#count'),'40');
       await frame(2000);
+      await press('#low',2200);
+      assert.equal(await p.textContent('#count'),'12');
       await press('#on',2150);
       assert.equal(await p.textContent('#count'),'0');
       await press('a.primary',1600,9);

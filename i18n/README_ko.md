@@ -1,14 +1,17 @@
 <div align="center">
 
-# <img src="../rea-math/app/mark.svg" width="38" align="top" alt=""> REA-math
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
+  <img src="../docs/wordmark-light.svg" width="320" alt="REA-math">
+</picture>
 
-**Lean 4 증명을 읽는 수학적 디컴파일러**　<sub>v0.2.1</sub>
+**Lean 4 증명에 담긴 수학적 발상을 역공학합니다.**
 
-Codex　·　Claude Code　·　Gemini CLI
+전체 전략을 복원하고, 단순한 대안이 실패하는 이유와 각 추론의 Lean 근거를 추적합니다.
 
-Lean 증명은 무엇을 보였고, 왜 이 구성이 통할까요?
+[`v0.2.1`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[**데모 직접 실행**](https://foldablezombie.github.io/REA-math/?lang=ko) · [보고서 열기](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ko) · [해설 논문 읽기](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ko) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
+[**데모 직접 실행**](https://foldablezombie.github.io/REA-math/?lang=ko) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/?lang=ko#tao) · [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=ko#bench) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 [English](../README.md)　·　**한국어**　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
 
@@ -16,27 +19,32 @@ Lean 증명은 무엇을 보였고, 왜 이 구성이 통할까요?
 
 </div>
 
-**비트 하나로 단색 삼각형 40개가 사라집니다.** 비트 비교를 끄면 삼각형 220개 중 40개에서 세 변의 색이 같습니다. 비교를 켜면 하나도 남지 않습니다. 브라우저가 두 경우를 직접 계산합니다.
+삼각형 220개 중 단색 삼각형이 **40 → 12 → 0개**로 줄어듭니다. 최하위 비트만 비교하면 (0, 2, 8)이 남습니다. 상대 블록에 따라 비트를 선택하면 나머지 12개까지 사라집니다.
 
-## 커널의 판정에서 수학적 발상까지
+| 사람을 위한 해설 | 에이전트용 색인 |
+|---|---|
+| [보고서 열기](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ko) · [해설 논문 읽기](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ko) | [PROOF.ko.md](../output/i18n-test/palette-fixed/PROOF.ko.md) · [색인 형식](../docs/proof-index.md) |
 
-REA-math는 증명의 전체 전략, 중간 제약과 단순한 대안이 실패하는 이유를 역공학합니다. 각 단계에서 근거가 되는 Lean 선언, 계산 결과와 남은 불확실성을 확인할 수 있습니다.
+## 같은 증명을 읽는 네 가지 방식
 
-Lean은 아래 식을 계산해 정리를 판정합니다. 역공학의 핵심은 어떤 색칠 규칙이 위반 목록을 비우는지 밝히는 데 있습니다.
+**왜 이동 연산자인가?** 주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.
 
-```lean
-theorem no_monochromatic : violations true = [] := by decide +kernel
-```
+| 불변부분공간 문제 | 판단 |
+|---|---|
+| [Lean 원문](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
+| 직역 | 한 벡터에 다항식을 작용시켜 블록 전체를 생성한다. 이 벡터를 소멸시키는 다항식은 Xᵈ의 배수다. |
+| [REA 초고](../output/v8/isp/reading.md#L47-L55) | 세 좌표 모형에서 순환 되먹임을 배제한다. 한 방향 사슬은 멱영성을 유지하면서 신호를 전달한다. |
+| [타오의 해설](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 고윳값이 서로 다른 대각행렬은 두 벡터의 지지가 겹쳐야 한다. 오른쪽 이동은 더 뒤의 좌표에 도달할 수 있다. d차원에서 두 예의 불변부분공간은 각각 2ᵈ개와 d+1개다. |
 
-꼭짓점 **0, 1, 4**를 보세요. 0과 1을 잇는 변의 색은 1입니다. 4로 가는 두 변에 4가 속한 블록의 색을 그대로 쓰면 세 변의 색이 같아집니다. 그런데 0과 1은 최하위 비트가 달라 한쪽만 4에서 선택한 비트와 일치합니다. 그래서 1과 4를 잇는 변의 색이 바뀝니다. 해설 논문은 이 논리가 모든 블록 쌍에서 통하는 이유까지 추적합니다.
-
-[Lean 원문](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [복원된 논증](../output/i18n-test/palette-fixed/paper.ko.md) → [미해결 항목](../output/i18n-test/palette-fixed/open.json)
+**부분 복원 · 사슬을 검사했지만 두 후보를 비교하는 이유가 빠졌다.** [타오와 비교 →](https://foldablezombie.github.io/REA-math/?lang=ko#tao)
 
 ## 빠른 시작
 
 ### 에이전트에서 바로 요청하기
 
-> https://github.com/foldablezombie/REA-math 저장소에서 REA-math를 설치하고 ./Solution.lean의 Solution.main을 역공학해줘. 더 단순한 전략이 실패하는 이유와 각 추론의 Lean 근거를 보여줘.
+```text
+https://github.com/foldablezombie/REA-math 저장소에서 REA-math를 설치하고 ./Solution.lean의 Solution.main을 역공학해줘. 더 단순한 전략이 실패하는 이유와 각 추론의 Lean 근거를 보여줘.
+```
 
 경로와 정리 이름은 분석할 대상에 맞게 바꾸세요.
 
@@ -89,14 +97,30 @@ node rea-math/scripts/cli.js audit-reverse ./analysis
 
 </details>
 
-## 질문으로 고르는 증명 사례
+## 증명 갤러리
 
 | 증명과 원문 | 역공학으로 밝히는 내용 | 결과 |
 |---|---|---|
+| [불변부분공간 문제](../output/v8/isp/src/Solution.lean) | 타오와 비교하면 초고에서 무엇이 빠졌을까? | [4개 언어 요약](https://foldablezombie.github.io/REA-math/?lang=ko#tao) · [보관본 · 한국어](../output/v8/isp/PROOF.md) |
 | [삼각형의 간선 색칠](../output/i18n-test/palette-fixed/src/Example.lean) | 비트 하나가 어떻게 단색 삼각형을 막을까? | [보고서](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ko) · [해설 논문](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ko) · [근거](../output/i18n-test/palette-fixed/PROOF.ko.md) |
 | [자연수의 순서](../output/i18n-test/chain-fixed/src/Example.lean) | 중간 부등식의 오른쪽 끝은 왜 c여야 할까? | [보고서](https://foldablezombie.github.io/REA-math/chain/report.html?lang=ko) · [해설 논문](https://foldablezombie.github.io/REA-math/chain/paper.html?lang=ko) · [근거](../output/i18n-test/chain-fixed/PROOF.ko.md) |
-| [불변부분공간 문제](../output/v8/isp/src/Solution.lean) | 오차를 절반으로 줄여도 상한의 192배가 되는 이유는 무엇일까? | [보관본 · 한국어](../output/v8/isp/PROOF.md) |
-| [에르되시 문제 183번](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 재귀적 색칠로 다른 색상 수에 대한 경계를 어떻게 얻을까? | [보관본 · 한국어](../output/ramsey/rea/paper.md) |
+| [에르되시 문제 183번](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 일부 색 개수에서 얻은 하한을 어떻게 전체로 확장할까? | [4개 언어 요약](https://foldablezombie.github.io/REA-math/?lang=ko#ramsey) · [보관본 · 한국어](../output/ramsey/rea/paper.md) |
+
+### [왜 비교할 비트를 바꿀까?](https://foldablezombie.github.io/REA-math/?lang=ko)
+
+세 규칙을 비교하세요. 가운데는 별도로 추가한 실험입니다. Lean 파일의 스위치는 첫째와 셋째 규칙에 해당합니다.
+
+```lean
+theorem no_monochromatic : violations true = [] := by decide +kernel
+```
+
+| 왜 비교할 비트를 바꿀까? | / 220 | 판단 |
+|---|---:|---|
+| 비교 없음 · (0, 1, 4) | 40 | 세 변의 색이 모두 1입니다. 주황색 점 하나가 반례 하나를 나타냅니다. |
+| 하위 비트 · (0, 2, 8) | 12 | 0과 2는 모두 짝수입니다. 최하위 비트로 구분할 수 없어 세 변의 색이 모두 2가 됩니다. |
+| 블록별 선택 · (0, 2, 8) | 0 | 블록 2를 상대할 때는 두 번째 비트를 씁니다. 0과 2가 구분되면서 변 2–8의 색이 0으로 바뀝니다. |
+
+[Lean 원문](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [복원된 논증](../output/i18n-test/palette-fixed/paper.ko.md) → [미해결 항목](../output/i18n-test/palette-fixed/open.json)
 
 ## 수학적 발상을 복원하는 과정
 
@@ -149,18 +173,40 @@ $1/16$로 줄여도 오차 추정값은 **허용 한도의 192배**입니다. �
 
 </details>
 
-## 결과물 활용법
+## [REA-math Bench](https://foldablezombie.github.io/REA-math/?lang=ko#bench)
 
-| 파일 | 용도 |
-|---|---|
-| [`report.html`](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ko) | 경쟁 전략, 수치 반례, 원문 의존 경로와 미해결 항목을 확인합니다. |
-| [`paper.html`](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ko) | 수학적 논증을 전개 순서대로 읽습니다. |
-| [`PROOF.ko.md`](../output/i18n-test/palette-fixed/PROOF.ko.md) | AI 에이전트가 추론과 Lean 원문 위치, 검토 의견을 찾아볼 수 있는 색인입니다. |
-| [`evidence.json`](../output/i18n-test/palette-fixed/evidence.json) · [`open.json`](../output/i18n-test/palette-fixed/open.json) | 분석의 출처와 검토가 끝나지 않은 주장을 확인합니다. |
+증명 한 건에 대한 질문 8개를 모델이 판정한 기존 기록입니다. 초고는 2번과 3번에서 부분 충족이었습니다. 편집본은 타오를 참고했습니다. 이 수치로 일반적인 정확도를 추정할 수 없습니다.
 
-## 검증한 범위
+| 해설 근거 평가 | 충족한 질문 | 남은 한계 |
+|---|---|---|
+| [초고](../output/v8/test-v8.json) | 6 / 8 | Q2 · Q3 |
+| [타오 v2](../output/v8/test-tao.json) | 8 / 8 | — |
+| [타오 참고 편집본](../output/v8/test-edited.json) | 8 / 8 | — |
+
+**v0.2.1 · 근거와 한계**　현재 두 분석에는 미해결 항목이 있습니다. 색인 수치는 PROOF.md에 등장하는 선언 이름의 수입니다. 삼각형 검사는 유한한 세 규칙을 두 방식으로 구현해 660건을 대조합니다. **커널 재실행 없음**
+
+| 증명 | 원문 경로 | 색인 선언 | 미해결 |
+|---|---|---|---|
+| [`SmallPalette.no_monochromatic`](../output/i18n-test/palette-fixed/PROOF.ko.md) | 5 / 5 | 5 / 5 | [2](../output/i18n-test/palette-fixed/open.json) |
+| [`Example.chain`](../output/i18n-test/chain-fixed/PROOF.ko.md) | 3 / 3 | 2 / 2 | [1](../output/i18n-test/chain-fixed/open.json) |
+
+Node.js 22 이상과 Python 3.9 이상으로 검사를 재현합니다. 원본도 확인하려면 pdftotext를 PATH에 추가하고 TAO_PDF에 v2 PDF 경로를 지정하세요. 기본값은 저장된 대조 기록을 사용합니다.
+
+```sh
+python3 benchmarks/recovery/check.py
+python3 benchmarks/recovery/providers.py
+```
+
+[평가 방법](../benchmarks/recovery/README.md) · [결과](../benchmarks/recovery/results.json) · [서비스 비교](../benchmarks/recovery/providers.md)
+
+저장된 Codex 분석에는 생성 시간, 토큰과 요금 기록이 없습니다. Claude와 Gemini에서 같은 조건으로 실행한 기록도 없습니다. 비교 도구는 동일한 입력과 사용량 기록을 지원합니다.
+
+<details>
+<summary>검증한 범위 · i18n</summary>
 
 **v0.2.1 · 증명 두 건.** 언어 옵션 없이 실행해 영어로 열리는지, 세 번역본이 각 증명에서 같은 영어 원문 해시를 참조하는지 확인했습니다. 266개 구절을 대조하고 390px와 1280px 화면에서 검사했습니다. 영어 소유격 처리 오류가 있었던 6개 구절을 수정한 후 네 언어판을 다시 확인했습니다. 이 검사는 발행 과정의 일관성을 확인합니다. 수학적 동치와 번역의 자연스러움은 별도 검토가 필요합니다. [검증 기록](../output/i18n-test/verification.json)
+
+</details>
 
 <details>
 <summary>이전 벤치마크 · 불변부분공간 문제</summary>
@@ -183,7 +229,25 @@ node benchmarks/v8/verify.js
 
 </details>
 
+## 결과물 활용법
+
+| 파일 | 용도 |
+|---|---|
+| [`report.html`](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ko) | 경쟁 전략, 수치 반례, 원문 의존 경로와 미해결 항목을 확인합니다. |
+| [`paper.html`](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ko) | 수학적 논증을 전개 순서대로 읽습니다. |
+| [`PROOF.ko.md`](../output/i18n-test/palette-fixed/PROOF.ko.md) | AI 에이전트가 추론과 Lean 원문 위치, 검토 의견을 찾아볼 수 있는 색인입니다. |
+| [`evidence.json`](../output/i18n-test/palette-fixed/evidence.json) · [`open.json`](../output/i18n-test/palette-fixed/open.json) | 분석의 출처와 검토가 끝나지 않은 주장을 확인합니다. |
+
+[PROOF.ko.md](../output/i18n-test/palette-fixed/PROOF.ko.md) → [`SmallPalette.edge`](../output/i18n-test/palette-fixed/src/Example.lean#L10-L15) → [`open.json`](../output/i18n-test/palette-fixed/open.json) · [색인 형식](../docs/proof-index.md)
+
 ## 자주 묻는 질문
+
+<details>
+<summary>유한 계산으로 해설을 검증할 수 있나요?</summary>
+
+검사한 경우에만 결론을 내릴 수 있습니다. 이름으로 추정한 의존 관계, 모델 판정, 커널이 검증한 명제는 근거의 성격이 다릅니다. 현재 두 예제 모두 검토할 항목이 남았습니다.
+
+</details>
 
 <details>
 <summary>모델에 파일이 전송되나요? Lean 설치가 필요한가요?</summary>
@@ -222,6 +286,8 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · Lean 증명 역공학, 영어 기본 오프라인 보고서, 페이지 간 언어 유지 기능을 제공합니다.
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · Studio와 여러 AI 서비스 연동을 도입했습니다.
 
-공개 증명을 제안하거나 정리 이름, Lean 원문 행, 의심되는 주장을 함께 알려주세요. 비공개 정보는 먼저 삭제해 주세요. [이슈 등록](https://github.com/foldablezombie/REA-math/issues/new) · [갤러리 빌드 방법](../docs/preview/README.md)
+공개 증명을 제안하거나 정리 이름, Lean 원문 행, 의심되는 주장을 함께 알려주세요. 비공개 정보는 먼저 삭제해 주세요.
+
+[증명 제안](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [오류 신고](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [사용 흐름](../docs/workflow.md) · [갤러리 빌드 방법](../docs/preview/README.md)
 
 [REA-video](https://github.com/JuneYaooo/rea-video)에서 사례 비교 방식과 독자용·에이전트용 결과물 구분, 단계별 검토 방식을 참고했습니다. [설계 기록](../output/rea-video-review.md) · [개발자 안내](../docs/languages.md) · [증명 라이선스](../output/v8/isp/LICENSE) · [고지](../output/v8/isp/NOTICE)

@@ -2,7 +2,7 @@
 
 [Open the gallery](https://foldablezombie.github.io/REA-math/) · [Project README](../../README.md)
 
-The public site serves two saved analyses. The triangle diagram evaluates the colouring rule in [Example.lean](../../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) in JavaScript for all 220 triples. The browser does not run Lean or generate an exposition. The workspace can inspect local inputs and open a saved book. Use local Studio for new generations.
+The public site serves two complete saved analyses and two multilingual case summaries. The [Tao comparison](https://foldablezombie.github.io/REA-math/#tao) extracts short Lean passages from the archived ISP source at build time. The [benchmark](../../benchmarks/recovery/README.md) supplies the scores. The triangle diagram evaluates the colouring rule in [Example.lean](../../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) in JavaScript for all 220 triples. A third strategy compares parity alone to test a proposed simplification. The browser does not run Lean or generate an exposition. The workspace can inspect local inputs and open a saved book. Use local Studio for new generations.
 
 The default is English. Append `?lang=ko`, `?lang=ja` or `?lang=zh` to link to a translated edition.
 
@@ -11,6 +11,7 @@ The default is English. Append `?lang=ko`, `?lang=ja` or `?lang=zh` to link to a
 From the repository root with Node.js 22+ and Python 3.9+, choose an empty destination.
 
 ```sh
+python3 benchmarks/recovery/check.py
 node docs/preview/build.js .work/pages
 python3 -m http.server 8080 --bind 127.0.0.1 --directory .work/pages
 ```
@@ -40,4 +41,4 @@ GitHub Pages serves the root of the `gh-pages` branch. Publication is manual. Co
 node docs/preview/test.js
 ```
 
-This checks English defaults, language selection and navigation across both proofs, the two counts, page widths at 390 and 1280 pixels, and byte equality with the saved report and article files.
+This checks English defaults, language selection and navigation across both proofs, the three counts, all three Tao comparisons, the benchmark, page widths at 320, 390 and 1280 pixels, and byte equality with the saved report and article files.

@@ -5,7 +5,7 @@ const root=process.argv[2]||'https://foldablezombie.github.io/REA-math/';
 async function test(){
   const browser=await chromium.launch();
   try{
-    for(const width of [1280,390]){
+    for(const width of [1280,390,320]){
       const page=await browser.newPage({viewport:{width,height:840},locale:'ko-KR'});
       page.setDefaultTimeout(10000);
       const errors=[];
@@ -21,7 +21,21 @@ async function test(){
         await page.click('#off');
         assert.equal(await page.locator('#grid .bad').count(),40);
         assert.equal(await page.locator('#grid .bad').first().getAttribute('title'),'0, 1, 4');
+        await page.click('#low');
+        assert.equal(await page.locator('#grid .bad').count(),12);
+        assert.equal(await page.locator('#grid .bad').first().getAttribute('title'),'0, 2, 8');
+        assert.equal(await page.textContent('#value'),'2');
         await page.click('#on');
+        assert.equal(await page.locator('#grid .bad').count(),0);
+        assert.deepEqual(await page.locator('#scores b').allTextContents(),['6 / 8','8 / 8','8 / 8']);
+        assert.equal(await page.locator('#records tr').count(),3);
+        for(const [index,number] of [10,9,12].entries()){
+          await page.locator('.switch button').nth(index).click();
+          assert.equal(await page.locator('#readings article').count(),4);
+          assert((await page.textContent('#readings small')).includes(['aeval','lift','∃ μ'][index]));
+          assert.equal(await page.getAttribute('#readings article:last-child a','href'),'https://arxiv.org/pdf/2612.21477v2#page='+number);
+          await fit();
+        }
         assert.equal(await page.textContent('#count'),'0');
         assert.equal(await page.textContent('#value'),'0');
         await fit();
