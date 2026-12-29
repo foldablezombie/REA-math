@@ -3,14 +3,7 @@ const {check}=require('./arithmetic');
 const {digest}=require('./lean');
 const {json}=require('./writer');
 const own=(obj,k)=>Object.hasOwn(obj,k)?obj[k]:[];
-function pathTo(edges,from,to){
-  const queue=new Map([[from,[from]]]);
-  for(const [n,p] of queue){
-    if(n===to)return p;
-    for(const d of own(edges,n))if(!queue.has(d))queue.set(d,[...p,d]);
-  }
-  return null;
-}
+const {pathTo}=require('./pipeline/context');
 // Keep a shared lemma canonical. Stop at the first displayed claim on
 // each branch, instead of confusing all transitive ancestors with parents.
 function parents(edges,name,ids){

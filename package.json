@@ -1,0 +1,15 @@
+{
+  "name": "rea-math-workspace",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node rea-math/tests/run.js",
+    "test:browser": "node rea-math/tests/run.js browser",
+    "test:all": "npm run typecheck && node rea-math/tests/run.js all",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  }
+}

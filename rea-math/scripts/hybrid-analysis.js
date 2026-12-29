@@ -2,28 +2,8 @@
 const {json}=require('./writer'),{check}=require('./arithmetic');
 const {requireText}=require('./discovery-stage'),{packet}=require('./proof-structure');
 const shape='Each unit is {id,before,temptation,failure,repair,after,derivation,fork}. Write the situation, intuitive alternative, obstacle, change, downstream use and a rigorous mathematical paragraph. For a genuine strategic choice fork is {partial,cost,revisit} describing where the simpler idea works, price of the repair and what it enables or still leaves open. For routine steps use fork:null, temptation:"", failure:"", and never invent a false start. All prose fields are strings.';
-function unit(x,id){
-  check(x.id===id,'Expected '+id);
-  requireText(x,'before repair after derivation');
-  if(x.fork!==null){
-    requireText(x,'temptation failure');requireText(x.fork,'partial cost revisit');
-  }else check(typeof x.temptation==='string'&&typeof x.failure==='string','Use text for alternatives');
-}
-function verify(arr,ids){
-  check(Array.isArray(arr)&&arr.length===ids.length,'Return a JSON array of exactly '+ids.length+' reviews in this order: '+ids.join(', ')+'. No separate overview, abstract, clause or limits rows.');
-  arr.forEach((r,i)=>{
-    check(r.id===ids[i]&&['supported','uncertain','conflict'].includes(r.status),'Invalid review '+ids[i]);
-    requireText(r,'note');
-    if(r.status!=='supported'||r.gap!==null)requireText(r,'gap');
-  });
-}
+const {unit,verify,visible:readText,paragraphs}=require('./pipeline/review');
 const reviewPrompt='Return an ordered array [{id,status,note,gap}] for all requested ids. status is supported, uncertain or conflict. Give a specific brief reason in note. gap is null or a precise issue. Do not certify a theorem. Keep under 55 words per item.';
-function readText(model){
-  return {title:model.title,abstract:model.abstract,units:model.units.map(x=>({id:x.id,paragraphs:paragraphs(x)})),limits:model.limits};
-}
-function paragraphs(x){
-  return [x.before,...(x.fork?[x.temptation,x.fork.partial,x.failure]:[]),x.repair,x.derivation,...(x.fork?[x.fork.cost,x.fork.revisit]:[]),x.after];
-}
 function reconstruct(run,ctx){
   const plan=JSON.parse(ctx.get('design.json')),list=[{...plan.opening,id:'entry'},...plan.units],ids=list.map(x=>x.id);
   const {spine,clauses,sources,lock}=ctx.structure;

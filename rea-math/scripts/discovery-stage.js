@@ -69,9 +69,7 @@ function routes(ctx){
   const statement=read(path.join(ctx.dir,'problem.txt'));
   check(digest(statement)===ctx.meta.problem,'Question mismatch');
   const flexible=ctx.meta.release&&!ctx.meta.reuse;
-  const count=flexible?'one to three (avoid inventing unnecessary choices for a simple statement)':'3';
-  const v=ctx.request('directions-blind',
-    'Before any proof is shown, propose '+count+' genuinely different mathematical research programs for this problem. If the input only names the conjecture, explicitly state your assumed definition and uncertainty. Compare an analytic, a structural and a constructive or falsification route when meaningful. Do not guess the author. For each derive a partial result, a concrete obstruction with a worked example, and a falsifiable next obligation. A different choice of a scalar in one plan is not a new program. Return {assumption,criterion,routes:[{id,title,construction,partial,obstruction,next}],preferred,reason}. Use unique short ASCII letter ids. preferred is one id or null. All prose fields are strings. Keep under 550 words.',
+  const v=ctx.request('directions-blind',require('./prompts/research').directions(!!flexible),
     {'problem.txt':statement},w=>{
       requireText(w,'assumption criterion reason');
       check(Array.isArray(w.routes)&&w.routes.length<4&&w.routes.length>=(flexible?1:3),'Invalid number of routes');

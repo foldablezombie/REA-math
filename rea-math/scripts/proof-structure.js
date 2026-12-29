@@ -61,7 +61,7 @@ function prepare(run,ctx){
   const scopeInfo={basis:ctx.g.mode,proofMap:ctx.meta.proofMap||null,choices,units};
   run.store('units.json',json(scopeInfo));run.store('sources.json',json(sources));
   const answers=run.request('statements',
-    'Before drafting, freeze the mathematical statements in unit order. Return an array [{id,statement,use,clauses:[{condition,source,quote}]}]. State the actual conclusion with quantifiers and hypotheses. Give its precise downstream use. For each material side condition or premise cite a short literal substring (at least 3 characters) of one single source code or context.code, with source its exact name among this unit’s anchor, consumer or refs. Include a conclusion clause if there are no hypotheses. Usually 1–3 clauses, more for a joint existence or a delicate application. Check that the SAME object meets all required conditions. In an application match actual arguments to binder names explicitly. Preserve restrictions on scale, domains, signs and quantifier order. Context directives are source hints. T means type-only, V value, TV both, combined unsplit constants, name lexical. Never infer necessity from a graph alone. Keep entries short.',
+    require('./prompts/research').statements,
     {'units.json':json(scopeInfo),'sources.json':json(current?sources.map(({name,code,context})=>({name,code,context})):sources)},v=>validateClaims(v,units,by));
   const spine=answers.map(({id,statement,use},i)=>({id,statement,use,anchor:units[i].anchor,consumer:units[i].consumer,role:units[i].role}));
   const clauses=answers.flatMap(c=>c.clauses.map((r,j)=>{

@@ -307,6 +307,8 @@ Find the step in the evidence index, follow its Lean location and review the ope
 
 ## Releases and contributions
 
+[Development and tests](docs/development.md) · [Repository guide for agents](AGENTS.md)
+
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · Motivated explanations, paragraph-level evidence, automatic revision and optional translations.
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · Direct reverse engineering, English-first offline reports and a language switch that follows links.
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · Studio and multi-provider support.

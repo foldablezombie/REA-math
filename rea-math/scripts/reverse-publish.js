@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {digest}=require('./lean'),{json,save,read}=require('./writer');
-const {check}=require('./arithmetic'),{pathTo}=require('./six-graph');
+const {check}=require('./arithmetic'),{pathTo}=require('./pipeline/context');
 module.exports=function publish(run,ctx,data,opts){
   const {meta,g,dir,get}=ctx,{model,review,list,lesson,chain,critique,strategy}=data;
   const version=meta.release||'0.2.1';

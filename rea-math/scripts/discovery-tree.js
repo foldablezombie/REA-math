@@ -45,9 +45,7 @@ function extract(ctx,root,{depth=4,budget=55,width=5}={}){
 function explain(run,ctx,lesson){
   const tree=extract(ctx,lesson.root);
   run.store('dependencies.json',json(tree));
-  const prompt=`Reconstruct one recursive proof path starting from the FIRST entry in tree.json. These are candidates from source text only. Edges marked suffix are especially uncertain. Follow 2 to 4 genuine successive children if possible. Choose a mathematical path that gets inside an important auxiliary lemma. For each step show what breaks in a simpler attempt, the local construction with a calculation, and why the next child is needed. Do not claim that imported or clipped reasoning was reproduced. Return {path:[{name,quote,need,failed,move,use}],boundary}. Each quote must be a literal contiguous substring of that node's code, 8–120 characters. Each name after the root must be in the preceding children list as key. Stop at an unsupported link and specify residual assumptions in boundary. No cycles. Even a leaf needs a path of one. At most 700 words.`;
-  const instruction=ctx.proof?prompt.replace('These are candidates from source text only. Edges marked suffix are especially uncertain.',
-    'Direct imported references have roles T (type only), V (value), TV (both) or combined (unsplit). Follow V or TV where possible. Never present a type-only reference as a proof application.'):prompt;
+  const instruction=require('./prompts/research').unfold(!!ctx.proof);
   const result=run.request('unfold',instruction,{'tree.json':json(tree)},v=>{
     requireText(v,'boundary');
     check(Array.isArray(v.path)&&v.path.length>=1&&v.path.length<=5&&v.path[0].name===lesson.root,'Start at '+lesson.root);

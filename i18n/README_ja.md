@@ -307,6 +307,8 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 ## リリースと貢献
 
+[開発とテスト](../docs/development.md) · [エージェント向けリポジトリガイド](../AGENTS.md)
+
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · 着想の復元、段落ごとの根拠、自動改稿、指定時のみの翻訳に対応しました。
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · 証明の逆解析、英語を既定とするオフライン報告書、ページ間での表示言語の維持に対応しました。
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · Studio と複数の AI サービスへの対応を導入しました。

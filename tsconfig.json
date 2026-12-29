@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "CommonJS",
+    "types": []
+  },
+  "include": [
+    "rea-math/scripts/pipeline/review.js",
+    "rea-math/scripts/prompts/*.js"
+  ]
+}

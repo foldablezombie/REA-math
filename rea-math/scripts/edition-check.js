@@ -24,7 +24,7 @@ function inspect(lang,source,values,paragraphs){
 function index(data){
   const map=new Map();
   for(const v of data.model.units){
-    const parts=require('./hybrid-analysis').paragraphs(v);
+    const parts=require('./pipeline/review').paragraphs(v);
     parts.forEach((s,i)=>map.set(s,[...map.get(s)||[],v.id+'.'+(i+1)]));
   }
   return map;

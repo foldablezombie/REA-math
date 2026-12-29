@@ -311,6 +311,8 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 ## 릴리스와 기여
 
+[개발 구조와 테스트](../docs/development.md) · [에이전트용 저장소 안내](../AGENTS.md)
+
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · 수학적 발상 복원, 문단별 근거 추적, 자동 재집필, 요청 시 번역을 지원합니다.
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · Lean 증명 역공학, 영어 기본 오프라인 보고서, 페이지 간 언어 유지 기능을 제공합니다.
 - [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · Studio와 여러 AI 서비스 연동을 도입했습니다.

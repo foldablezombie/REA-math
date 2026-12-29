@@ -1,5 +1,5 @@
 'use strict';
-const {paragraphs}=require('./hybrid-analysis');
+const {paragraphs}=require('./pipeline/review');
 const labels={
   ko:['명제와 전제','발상 복원','원고만 읽은 검토','선언과 사용처','직접 참조','공개 또는 로컬 컴파일 기록의 참조를 대조했습니다. 독립적인 커널 재검증과 자연어의 형식 검증은 수행하지 않았습니다.','최초 탐색에는 명제의 이름만 주어졌습니다.','타입','본문','둘 다','구분 없음','이름 추정','독자 검토','전제 인용','근거 자료','해설 순서','사용처','수정 후 별도 대조','원문 위치','수학적 진술','보조정리 경로'],
   en:['Claims and premises','Reconstructed motivation','Reading without sources','Declarations and uses','Direct references','Checked references in imported compilation records. No independent kernel replay or formal verification of prose.','The initial exploration had only the name of the proposition.','Type','Body','Both','Combined','Lexical','Reader','Clause citations','Evidence','Contents','Used by','Independently rechecked','Source','Statement','Proof path'],

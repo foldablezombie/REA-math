@@ -1,0 +1,82 @@
+'use strict';
+// One small deterministic v0.2.3 book, captured before extracting the shared pipeline.
+// Its receipt covers the stage inputs, prompts, review records and rendered bytes.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { cli, execute } = require('../scripts/discovery');
+const { verify, verifySource, unit, choose, flagMissingSupport } = require('../scripts/pipeline/review');
+const sample = require('./reverse-provider')();
+
+const ids = ['entry', 'step'];
+const rows = sample['reader-review'];
+verify(rows, ids);
+assert.throws(() => verify([...rows].reverse(), ids), /Invalid review/);
+assert.throws(() => verify([{ ...rows[0], status: 'conflict' }, rows[1]], ids), /gap/);
+assert.throws(() => unit({ ...sample.reconstruction.units[1], fork: {} }, 'step'), /partial/);
+const support = sample['source-review'];
+verifySource(support, sample.reconstruction.units, [1, 1]);
+for (const invalid of [[], [1.5], [-1], [5], ['1']]) {
+  const invalidRows = [{ ...support[0], support: invalid }, support[1]];
+  assert.throws(() => verifySource(invalidRows, sample.reconstruction.units, [1, 1]), /support/);
+}
+const missing = { ...support[0], support: [0] };
+assert.equal(flagMissingSupport(missing).status, 'uncertain');
+assert.equal(missing.status, 'supported');
+const reviews = { source: rows, reader: rows, motivation: rows };
+assert.throws(() => choose(reviews, { ...reviews, reader: [...rows].reverse() }), /order/);
+assert.throws(() => choose(reviews, { ...reviews, source: [] }), /count/);
+
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rea-pipeline-'));
+try {
+  const writer = path.join(root, 'writer');
+  const dir = path.join(root, 'book');
+  fs.writeFileSync(
+    path.join(root, 'Demo.lean'),
+    'namespace Demo\ntheorem chain (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := Nat.le_trans hab hbc\nend Demo\n',
+  );
+  fs.writeFileSync(
+    writer,
+    '#!/usr/bin/env node\nconst {stage}=JSON.parse(require("node:fs").readFileSync(0));\n' +
+      'console.log(JSON.stringify((' +
+      JSON.stringify(sample) +
+      ')[stage]));',
+    { mode: 0o700 },
+  );
+  const stages = [
+    ['scout', 'scout.json', 'decide.json'],
+    ['decide', 'prior-lock.json', 'hypotheses.json'],
+    ['hypotheses', 'results.json', 'design.json'],
+    ['design', 'mapping.json', 'discovery/spine-lock.json'],
+    ['spine', 'discovery/spine-lock.json', 'discovery/lesson.json'],
+    ['study', 'discovery/lesson.json', 'discovery/reconstruction.json'],
+    ['draft', 'discovery/reconstruction.json', 'discovery/source-review.json'],
+  ];
+  for (const [stage, expected, later] of stages) {
+    const flags = ['--writer', writer, '--until', stage];
+    if (stage === 'scout') cli('decompile', [root, 'Demo.lean', 'Demo.chain', dir, ...flags]);
+    else cli('resume-reverse', [dir, ...flags]);
+    assert(fs.existsSync(path.join(dir, expected)), expected);
+    assert(!fs.existsSync(path.join(dir, later)), later);
+  }
+  const result = cli('resume-reverse', [dir, '--writer', writer]);
+  assert.equal(result.record, 'a506452a2b8dd9597d7eb0c8ac527bdbb4b003b894a6aaf68e8135fed89ff496');
+  fs.unlinkSync(writer);
+  assert.deepEqual(execute(dir, { audit: true }), result);
+  // A reverse run must not load the historical execution or publishing engines.
+  for (const name of [
+    'six',
+    'six-graph',
+    'seven',
+    'seven-run',
+    'eight',
+    'eight-run',
+    'hybrid-analysis',
+  ]) {
+    assert.equal(require.cache[require.resolve('../scripts/' + name)], undefined, name);
+  }
+  console.log('Stage boundaries, review contracts, legacy isolation and v0.2.3 receipt OK');
+} finally {
+  fs.rmSync(root, { recursive: true, force: true });
+}
