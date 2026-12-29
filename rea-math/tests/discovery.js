@@ -102,7 +102,7 @@ assert(!['grade','reader','rebuild'].includes(stage));console.log(JSON.stringify
   assert.equal(copy.parent,result.record);
   assert.equal(copy.graph,result.graph);
   assert.deepEqual(run('audit-reverse',out),copy);
-  assert.equal(result.version,'0.2.3');assert.equal(result.status,'REVIEW_REQUIRED');
+  assert.equal(result.version,'0.2.4');assert.equal(result.status,'REVIEW_REQUIRED');
   assert.equal(result.interval,'(0, 1)');assert.equal(result.depth,0);
   const html=fs.readFileSync(path.join(book,'report.html'),'utf8');
   assert(!html.includes('<script>bad()'));

@@ -26,7 +26,7 @@ function help(){
     '  annotate-reverse <book> <new-dir> <notes.json>',
     '  rebuild-reverse <v0.2.1-book> <new-dir> [--proof-map FILE] [--plan FILE] [--provider <name>]',
     '  localize <existing-book> <new-book> --lang all|en|ko|ja|zh [--provider <name>]',
-    '  --translation-cache <audited 0.2.3 translation folder>',
+    '  --translation-cache <audited 0.2.3 or 0.2.4 translation folder>',
     '  --lang       '+t.outputLanguage+'  (English only by default. Explicit ko, ja, zh or all adds translations.)',
     '  --ui-lang    '+t.uiHelp+'  (REA_UI_LANG, en)', '',
     t.savedBook,

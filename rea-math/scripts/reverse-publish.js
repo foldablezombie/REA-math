@@ -76,7 +76,7 @@ module.exports=function publish(run,ctx,data,opts){
   const summary={version,analysis:'reverse',target:g.target,lang:meta.lang,graph:meta.graph,basis:g.mode,
     pivots:rows.length,paths:rows.filter(x=>x.usePath&&x.targetPath).length,levels:6,modules:g.modules.length,decls:g.nodes.length,
     routes:strategy.routes.length,preferred:strategy.preferred,trials:all.length,points:all.reduce((n,v)=>n+v.points,0),
-    witness:lesson.caseStudy.pair,interval:lesson.affine.label||null,depth:chain.path.length-1,
+    witness:lesson.caseStudy?.pair??null,interval:lesson.affine.label||null,depth:chain.path.length-1,
     reviews:review.map(x=>x.status),issues:open.length,status,semanticCheck:'NOT_FORMALLY_VERIFIED'};
   if(data.supplement){
     const s=data.supplement,units=require('./proof-units').units(ctx,s);

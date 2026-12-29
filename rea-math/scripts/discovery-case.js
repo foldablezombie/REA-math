@@ -12,6 +12,34 @@ function windowOf(ctx,name,size){
 function quote(source,q){
   check(typeof q==='string'&&norm(q).length>=6&&q.length<=280&&norm(source.code).includes(norm(q)),'Use a literal quote from '+source.name);
 }
+// A counterexample and a change of definition are independent. Preserve
+// the full, mandatory case for older releases, including its witness rule.
+function validateCase(x, ids, locate, adaptive) {
+  const m = x.caseStudy, simple = x.simplify;
+  if (!adaptive || m !== null) {
+    requireText(m, 'anchor quote');
+    quote(locate(m.anchor), m.quote);
+    const failure = ['attempt', 'step1', 'step2', 'salvage', 'breaks'];
+    const change = ['oldDefinition', 'newDefinition', 'repair', 'price', 'use'];
+    const worked = !adaptive || failure.some(k => Object.hasOwn(m,k));
+    const changed = !adaptive || change.some(k => Object.hasOwn(m,k));
+    check(worked || changed, 'Use null for an inapplicable case study');
+    if (worked) requireText(m, failure.join(' '));
+    if (changed) {
+      requireText(m, change.join(' '));
+      check(adaptive ? norm(m.oldDefinition) !== norm(m.newDefinition)
+        : m.oldDefinition !== m.newDefinition, 'Provide a distinct repair');
+    }
+    check(adaptive ? m.pair === null || (worked && ids.includes(m.pair))
+      : ids.length ? ids.includes(m.pair) : m.pair === null, 'Invalid witness key');
+  }
+  if (!adaptive || simple !== null) {
+    requireText(simple,'anchor quote old proposal proof scope obligation');
+    quote(locate(simple.anchor), simple.quote);
+    check(simple.old !== simple.proposal, 'Provide a distinct simplification');
+  }
+}
+
 function design(run,ctx,prior){
   const plan=JSON.parse(ctx.get('design.json'));
   const units=[plan.opening,...plan.units];
@@ -22,17 +50,14 @@ function design(run,ctx,prior){
   const choices=forks.flatMap(h=>h.pairs.map((p,i)=>({key:h.id+'/'+i,question:h.question,bridge:h.bridge,...p})));
   const material={'sources.json':json(windows),'forks.json':json(choices),'prior.json':json(prior),'design.json':json(plan)};
   if(ctx.structure)Object.assign(material,{'frozen.json':json(ctx.structure.spine),'clauses.json':json(ctx.structure.clauses)});
-  const v=run.request('discovery-case',require('./prompts/research').caseStudy(!!ctx.structure),material,x=>{
-    requireText(x,'title need comparison problem derivation root rootQuote');
-    requireText(x.caseStudy,'attempt step1 step2 salvage breaks oldDefinition newDefinition repair price use anchor quote');
-    requireText(x.simplify,'anchor quote old proposal proof scope obligation');
-    const ids=choices.map(c=>c.key);
-    check(ids.length?ids.includes(x.caseStudy.pair):x.caseStudy.pair===null,'Invalid witness key');
+  const adaptive=require('./release').adaptive(ctx.meta.release);
+  const v=run.request('discovery-case',require('./prompts/research').caseStudy(!!ctx.structure,adaptive),material,x=>{
+    requireText(x,'title need problem derivation root rootQuote');
+    if(!adaptive||x.comparison!=null)requireText(x,'comparison');
     const locate=k=>{const s=windows.find(v=>v.name===k);check(s,'Missing declaration '+k);return s};
     quote(locate(x.root),x.rootQuote);
     if(ctx.proof)check(Object.hasOwn(ctx.g.routes,x.root),'Root outside projected path');
-    for(const a of [x.caseStudy,x.simplify])quote(locate(a.anchor),a.quote);
-    check(x.caseStudy.oldDefinition!==x.caseStudy.newDefinition&&x.simplify.old!==x.simplify.proposal,'Provide a distinct repair');
+    validateCase(x,choices.map(c=>c.key),locate,adaptive);
     check(x.inverse&&typeof x.inverse==='object'&&!Array.isArray(x.inverse),'Expected inverse as an object with constraints or {skip:"reason"}');
     if(!x.inverse.skip){
       locate(x.inverse.anchor);
@@ -40,8 +65,8 @@ function design(run,ctx,prior){
     }
     solve(x.inverse);
   });
-  const record={...v,affine:solve(v.inverse),contrast:choices.find(c=>c.key===v.caseStudy.pair)||null,
-    references:[...new Set([v.root,v.caseStudy.anchor,v.simplify.anchor,v.inverse.anchor].filter(Boolean))].map(n=>{
+  const record={...v,affine:solve(v.inverse),contrast:choices.find(c=>c.key===v.caseStudy?.pair)||null,
+    references:[...new Set([v.root,v.caseStudy?.anchor,v.simplify?.anchor,v.inverse.anchor].filter(Boolean))].map(n=>{
       const {file,start,end}=ctx.anchor(n);
       return {name:n,file,start,end,route:ctx.g.routes[n]||null};
     })};

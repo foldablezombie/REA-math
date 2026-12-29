@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {invoke,save,json,read}=require('./writer'),{check}=require('./arithmetic');
 const {digest}=require('./lean'),providers=require('./providers'),locale=require('./locales');
-const version='0.2.3';
+const {version, motivated, adaptive}=require('./release');
 function requireText(v,keys){
   for(const k of keys.split(' '))check(typeof v?.[k]==='string'&&v[k].trim()&&v[k].length<=4000,'Invalid text · '+k);
 }
@@ -43,7 +43,7 @@ function session(dir,opts={}){
       let feedback='';
       for(let attempt=1;attempt<=3;attempt++){
         console.error('REA-math · '+name+' '+attempt);
-        const text=(attempt===1&&prefetched.get(name))||invoke(name,provider,instruction+feedback,data,meta.release==='0.2.3'&&['unfold','critique'].includes(name)?'low':'medium');
+        const text=(attempt===1&&prefetched.get(name))||invoke(name,provider,instruction+feedback,data,motivated(meta.release)&&['unfold','critique'].includes(name)?'low':'medium');
         try{
           const answer=JSON.parse(text);
           validate(answer);
@@ -69,11 +69,15 @@ function routes(ctx){
   const statement=read(path.join(ctx.dir,'problem.txt'));
   check(digest(statement)===ctx.meta.problem,'Question mismatch');
   const flexible=ctx.meta.release&&!ctx.meta.reuse;
-  const v=ctx.request('directions-blind',require('./prompts/research').directions(!!flexible),
+  const direct=adaptive(ctx.meta.release)&&!ctx.meta.reuse;
+  const prompt=direct?require('./prompts/adaptive').directions:require('./prompts/research').directions(!!flexible);
+  const v=ctx.request('directions-blind',prompt,
     {'problem.txt':statement},w=>{
       requireText(w,'assumption criterion reason');
       check(Array.isArray(w.routes)&&w.routes.length<4&&w.routes.length>=(flexible?1:3),'Invalid number of routes');
-      for(const r of w.routes){requireText(r,'id title construction partial obstruction next');check(/^[A-Za-z]{1,18}$/.test(r.id),'Bad route id')}
+      for(const r of w.routes){requireText(r,direct?'id title construction next':'id title construction partial obstruction next');
+        if(direct)for(const key of ['partial','obstruction'])if(r[key]!=null)requireText(r,key);
+        check(/^[A-Za-z]{1,18}$/.test(r.id),'Bad route id')}
       for(const k of ['id','title','construction'])check(new Set(w.routes.map(r=>r[k].trim())).size===w.routes.length,'Duplicate '+k);
       check(w.preferred===null||w.routes.some(r=>r.id===w.preferred),'Unknown preferred route');
     });

@@ -6,7 +6,7 @@ const { probe } = require('../trials');
 function validateOpening(ctx, d, api, checkLab) {
   const o = d.opening;
   api.required(o, 'question criterion selected decision limit bridge prior anchor consumer quote lab');
-  api.choices(o.choices, o.selected, 'mechanism comparison');
+  api.choices(o.choices, o.selected, 'mechanism comparison', false, require('../release').adaptive(ctx.meta.release));
   check(new Set(o.choices.map((v) => v.mechanism.trim())).size === o.choices.length, '구성이 서로 같음');
   check(o.question !== o.decision, '문제에 결론을 넣지 마세요.');
   check(

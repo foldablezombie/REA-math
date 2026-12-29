@@ -11,6 +11,7 @@ Run commands from the repository root with Node.js 22+, Python 3.9+ and Git on m
 | `node rea-math/tests/run.js quick` | Arithmetic, trials, review logic, checkpoints, reference maps, library fixtures and offline HTML freshness |
 | `node rea-math/tests/run.js` or `npm test` | Quick checks plus discovery, providers, languages, previous generations and archived receipts |
 | `node rea-math/tests/pipeline.js` | Resume each checkpoint of a small book, compare its receipt and audit it without the writer |
+| `node rea-math/tests/adaptive.js` | Check per-clause evidence, revision rollback, optional examples, rendering and translated comparisons |
 | `node rea-math/tests/archives.js` | Replay the tracked chain, palette and ISP examples |
 | `npm run typecheck` | Strict TypeScript checking of the JS review contracts and prompt builders in [tsconfig.json](../tsconfig.json) |
 | `npm run test:browser` | Studio, offline UI and multilingual report checks |
@@ -39,7 +40,7 @@ flowchart TD
   Research --> Stages["pipeline/stages.js"]
   V7["seven-run.js"] --> Stages
   Research --> Design["pipeline/design.js / context.js"]
-  Design --> Current["v0.2.3 study and article"]
+  Design --> Current["v0.2.3 and v0.2.4 study and article"]
   Design --> Old["historical readers and editions"]
   Current --> Reviews["motivated.js / pipeline/review.js"]
   Reviews --> Publish["reverse-publish.js"]
@@ -49,7 +50,7 @@ flowchart TD
 - [pipeline/research.js](../rea-math/scripts/pipeline/research.js) runs scout, decide, hypotheses and design. Scout and decide only see the statement and prior blind outputs. Proof files become available at hypotheses. [pipeline/stages.js](../rea-math/scripts/pipeline/stages.js) handles stage files, retries and receipts. [discovery-stage.js](../rea-math/scripts/discovery-stage.js) handles the separate discovery record format and batch reviews.
 - [pipeline/context.js](../rea-math/scripts/pipeline/context.js) builds the reference graph, reverse edges and source anchors. [pipeline/design.js](../rea-math/scripts/pipeline/design.js) compares experiments and checks how each unit connects to its consumer.
 - [prompts/research.js](../rea-math/scripts/prompts/research.js) and [prompts/article.js](../rea-math/scripts/prompts/article.js) build discovery and article instructions. Earlier phase templates remain in [eight-prompts.js](../rea-math/scripts/eight-prompts.js) and [locales.js](../rea-math/scripts/locales.js).
-- [pipeline/review.js](../rea-math/scripts/pipeline/review.js) owns paragraph order, blind reader input, verdict validation and revision decisions. [motivated.js](../rea-math/scripts/motivated.js) schedules reviews and selects the final draft. A missing clause pointer stays visible as a gap.
+- [pipeline/review.js](../rea-math/scripts/pipeline/review.js) owns paragraph order, blind reader input, verdict validation and revision decisions. [motivated.js](../rea-math/scripts/motivated.js) schedules reviews and selects the final draft. A missing clause pointer stays visible as a gap. [release.js](../rea-math/scripts/release.js) selects the rules recorded in each book. In 0.2.4, [adaptive.js](../rea-math/scripts/prompts/adaptive.js) describes when to compare alternatives. A lost clause pointer or a reported mathematical regression blocks an edit. See the [revision rules](../rea-math/references/motivated.md#revision-rules-in-024).
 - [reverse-publish.js](../rea-math/scripts/reverse-publish.js) derives evidence, open issues, reports and the audit receipt. Browser sources live under [app/](../rea-math/app/). Rebuild with `node rea-math/app/build.js` after editing bundled sources.
 
 ## Compatibility and evidence
@@ -61,6 +62,7 @@ Read the book's `input.json` before selecting a command. The numeric format vers
 | `analysis: "reverse"`, no release | `audit-reverse` | 0.2.1, reverse-analysis.js |
 | `analysis: "reverse"`, release 0.2.2 | `audit-reverse` | hybrid-analysis.js, article before study |
 | `analysis: "reverse"`, release 0.2.3 | `audit-reverse` | motivated.js, study before article |
+| `analysis: "reverse"`, release 0.2.4 | `audit-reverse` | motivated.js, optional alternatives and clause-level revision checks |
 | Historical format 8 without reverse analysis | `audit8` | eight-run.js and eight.js |
 | Historical formats 7 and 6 | `audit7`, `audit6` | seven-run.js and six.js |
 

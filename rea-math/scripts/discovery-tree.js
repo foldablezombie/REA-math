@@ -45,14 +45,15 @@ function extract(ctx,root,{depth=4,budget=55,width=5}={}){
 function explain(run,ctx,lesson){
   const tree=extract(ctx,lesson.root);
   run.store('dependencies.json',json(tree));
-  const instruction=require('./prompts/research').unfold(!!ctx.proof);
+  const adaptive=require('./release').adaptive(ctx.meta.release);
+  const instruction=require('./prompts/research').unfold(!!ctx.proof,adaptive);
   const result=run.request('unfold',instruction,{'tree.json':json(tree)},v=>{
     requireText(v,'boundary');
     check(Array.isArray(v.path)&&v.path.length>=1&&v.path.length<=5&&v.path[0].name===lesson.root,'Start at '+lesson.root);
     const seen=new Set();
     let parent;
     for(const item of v.path){
-      requireText(item,'name quote need failed move use');
+      requireText(item,adaptive&&item.failed==null?'name quote need move use':'name quote need failed move use');
       const source=tree.find(s=>s.name===item.name);
       check(source&&!seen.has(item.name)&&(!parent||parent.children.some(c=>c.key===item.name)),'Invalid dependency edge to '+item.name);
       quote(source,item.quote);seen.add(item.name);parent=source;

@@ -11,12 +11,16 @@ const required = (v, keys) => {
   for (const k of keys.split(' '))
     check(typeof v?.[k] === 'string' && v[k].trim().length > 0, k + ' 누락');
 };
-function choices(list, selected, keys, optional = false) {
-  check(Array.isArray(list) && list.length >= 2 && list.length <= 5, '경쟁하는 출발점 2–5개 필요');
+function choices(list, selected, keys, optional = false, adaptive = false) {
+  const direct = adaptive && list?.length === 1;
+  if (direct && keys === 'mechanism comparison') keys = 'mechanism';
+  check(Array.isArray(list) && (direct || list.length >= 2) && list.length <= 5, adaptive ? 'Expected 1–5 routes' : '경쟁하는 출발점 2–5개 필요');
   const ids = new Set(),
     labels = new Set();
   for (const v of list) {
-    required(v, 'id label obstacle ' + keys);
+    required(v, 'id label ' + keys);
+    if (!adaptive || v.obstacle != null) required(v, 'obstacle');
+    if (direct && v.comparison != null) required(v, 'comparison');
     check(
       /^[A-Za-z][A-Za-z0-9_-]{0,40}$/.test(v.id) && !ids.has(v.id) && !labels.has(v.label.trim()),
       '후보 식별자 또는 이름 중복',

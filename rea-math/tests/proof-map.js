@@ -8,7 +8,7 @@ const root=fs.mkdtempSync(path.join(os.tmpdir(),'rea-compiled-'));
 const name=k=>path.join(root,k),target='Demo.chain',cli=path.resolve(__dirname,'../scripts/cli.js');
 const run=(...argv)=>JSON.parse(cp.execFileSync(process.execPath,[cli,...argv],{encoding:'utf8',stdio:'pipe'}));
 async function test(){
-  assert.equal(cp.execFileSync(process.execPath,[cli,'--version'],{encoding:'utf8'}).trim(),'REA-math v0.2.3');
+  assert.equal(cp.execFileSync(process.execPath,[cli,'--version'],{encoding:'utf8'}).trim(),'REA-math v0.2.4');
   const proof='namespace Demo\nabbrev R := Nat\ntheorem middle : 0 ≤ (0 : R) := by decide\ntheorem chain (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := Nat.le_trans hab hbc\nend Demo\n';
   fs.writeFileSync(name('Demo.lean'),proof);
   prepare(root,'Demo.lean',target,name('prior'),'',{eight:true,reverse:true,lang:'en'});
@@ -31,6 +31,7 @@ async function test(){
   assert.equal(parent.get('c'),'x');assert.equal(parent.get('d'),'a');
   const mock=require('./reverse-provider')();
   for(const k of ['source','reader','motivation'])mock['rounds/1/'+k+'-review']=structuredClone(mock[k+'-review']);
+  for(const row of mock['rounds/1/source-review'])row.regressions=[];
   mock['reader-review'][1]={id:'step',status:'uncertain',note:'scope',gap:'Need transitivity'};
   mock['rounds/1/rewrite']=[{id:'step',decision:'Show the step',unit:{...mock.reconstruction.units[1],derivation:'By transitivity.'}}];
   fs.writeFileSync(name('writer'),'#!/usr/bin/env node\nconst {stage,files}=JSON.parse(require("node:fs").readFileSync(0));\n'+

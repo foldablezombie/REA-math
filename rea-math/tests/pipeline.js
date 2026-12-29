@@ -7,7 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { cli, execute } = require('../scripts/discovery');
 const { verify, verifySource, unit, choose, flagMissingSupport } = require('../scripts/pipeline/review');
-const sample = require('./reverse-provider')();
+const sample = require('./reverse-provider')(true);
 
 const ids = ['entry', 'step'];
 const rows = sample['reader-review'];
@@ -24,7 +24,7 @@ for (const invalid of [[], [1.5], [-1], [5], ['1']]) {
 const missing = { ...support[0], support: [0] };
 assert.equal(flagMissingSupport(missing).status, 'uncertain');
 assert.equal(missing.status, 'supported');
-const reviews = { source: rows, reader: rows, motivation: rows };
+const reviews = { source: support, reader: rows, motivation: rows };
 assert.throws(() => choose(reviews, { ...reviews, reader: [...rows].reverse() }), /order/);
 assert.throws(() => choose(reviews, { ...reviews, source: [] }), /count/);
 
@@ -55,8 +55,14 @@ try {
   ];
   for (const [stage, expected, later] of stages) {
     const flags = ['--writer', writer, '--until', stage];
-    if (stage === 'scout') cli('decompile', [root, 'Demo.lean', 'Demo.chain', dir, ...flags]);
-    else cli('resume-reverse', [dir, ...flags]);
+    if (stage === 'scout') {
+      require('../scripts/writer').prepare(root, 'Demo.lean', 'Demo.chain', dir, '', {
+        eight: true, reverse: true, release: '0.2.3', lang: 'en',
+        publication: { languages: ['en'], tokenizer: 2 },
+        providers: { writer: 'external', reviewer: 'external' },
+      });
+    }
+    cli('resume-reverse', [dir, ...flags]);
     assert(fs.existsSync(path.join(dir, expected)), expected);
     assert(!fs.existsSync(path.join(dir, later)), later);
   }

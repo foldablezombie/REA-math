@@ -1,5 +1,5 @@
 'use strict';
-module.exports=function reverseProvider(){
+module.exports=function reverseProvider(legacy=false){
   const anchor='Demo.chain',quote='(hab : a ≤ b)';
   const inverse={anchor,unknown:'u',scope:'example',derivation:'algebra',rows:[{a:1,b:0,c:-8,op:'>',why:'lo'},{a:1,b:-1,c:4,op:'<',why:'hi'}],probes:['0','1/2','1']};
   const mock=require('./sample-provider')('en');
@@ -23,6 +23,10 @@ module.exports=function reverseProvider(){
   mock['final-reading']=structuredClone(mock['reader-review']);
   mock['explanation-plan']={reason:'Introduce the comparison first',objects:[],growth:null,
     units:['entry','step'].map(id=>({id,title:'Transitivity',need:'order',derive:'chain',bridge:'bound',symbols:[],extra:[],alternative:null,inverse:null,simplify:null}))};
+  if(!legacy){
+    Object.assign(mock.reconstruction.units[0],{temptation:'',failure:''});
+    mock['explanation-plan'].units[1].alternative={attempt:'b',partial:'partial',breaks:'c',salvage:'d',price:'cost'};
+  }
   return mock;
 }
 

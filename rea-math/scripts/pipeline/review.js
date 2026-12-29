@@ -2,12 +2,14 @@
 
 /**
  * @typedef {{partial:string, cost:string, revisit:string}} Fork
+ * @typedef {{comparison:string} | {reason:string, cost:string} | Fork} Choice
  * @typedef {{id:string, before:string, temptation:string, failure:string,
- *   repair:string, derivation:string, after:string, fork:Fork|null}} Unit
+ *   repair:string, derivation:string, after:string, fork:Choice|null}} Unit
  * @typedef {{title:string, abstract:string, limits:string, units:Unit[]}} Article
  * @typedef {{id:string, status:'supported'|'uncertain'|'conflict',
  *   note:string, gap:string|null}} Verdict
- * @typedef {Verdict & {support:number[]}} SourceVerdict
+ * @typedef {{clause:string, kind:string, reason:string}} Regression
+ * @typedef {Verdict & {support:number[], regressions?:Regression[]}} SourceVerdict
  * @typedef {'source'|'reader'|'motivation'} ReviewKind
  * @typedef {Record<ReviewKind, Verdict[]>} Reviews
  */
@@ -25,12 +27,32 @@ function text(value) {
   return typeof value === 'string' && !!value.trim() && value.length <= 4000;
 }
 
-/** @param {unknown} x @param {string} id @returns {asserts x is Unit} */
-function unit(x, id) {
+/** @param {unknown} x @param {string} id
+ * @param {string} [mode] Omitted only for archived articles.
+ * @returns {asserts x is Unit} */
+function unit(x, id, mode) {
   if (!object(x) || x.id !== id) throw Error('Expected ' + id);
   for (const key of ['before', 'repair', 'after', 'derivation']) {
     if (!text(x[key])) throw Error('Invalid text · ' + key);
   }
+  if (mode === 'direct') {
+    if (x.fork !== null || x.temptation !== '' || x.failure !== '')
+      throw Error('Direct inference must omit alternatives · ' + id);
+    return;
+  }
+  if (mode === 'comparison' || mode === 'definition') {
+    const fork = x.fork;
+    if (!object(fork) || !text(x.temptation) || x.failure !== '')
+      throw Error('Expected a ' + mode + ' without a forced failure · ' + id);
+    if (mode === 'comparison' ? !text(fork.comparison) || Object.keys(fork).length !== 1
+      : !text(fork.reason) || !text(fork.cost) || Object.keys(fork).length !== 2)
+      throw Error('Incomplete ' + mode + ' · ' + id);
+    if (mode === 'definition' && x.temptation.trim() === String(x.repair).trim())
+      throw Error('Definition must change · ' + id);
+    return;
+  }
+  if (mode === 'failure' && (!object(x.fork) || Object.keys(x.fork).length !== 3))
+    throw Error('Expected a worked failure · ' + id);
   if (x.fork === null) {
     if (typeof x.temptation !== 'string' || typeof x.failure !== 'string')
       throw Error('Use text for alternatives');
@@ -71,9 +93,15 @@ function sections(x) {
   const { fork } = x;
   /** @type {Array<[string,string]>} */
   const parts = [['before', x.before]];
-  if (fork) parts.push(['temptation', x.temptation], ['partial', fork.partial], ['failure', x.failure]);
+  if (fork) {
+    parts.push(['temptation', x.temptation]);
+    if ('partial' in fork) parts.push(['partial', fork.partial], ['failure', x.failure]);
+    else if ('comparison' in fork) parts.push(['comparison', fork.comparison]);
+    else parts.push(['reason', fork.reason]);
+  }
   parts.push(['repair', x.repair], ['derivation', x.derivation]);
-  if (fork) parts.push(['cost', fork.cost], ['revisit', fork.revisit]);
+  if (fork && 'cost' in fork) parts.push(['cost', fork.cost]);
+  if (fork && 'revisit' in fork) parts.push(['revisit', fork.revisit]);
   parts.push(['after', x.after]);
   return parts;
 }
@@ -84,8 +112,9 @@ function paragraphs(x) {
 }
 
 /** @param {unknown} rows @param {Unit[]} units @param {number[]} counts
+ *  @param {boolean} [compare]
  *  @returns {asserts rows is SourceVerdict[]} */
-function verifySource(rows, units, counts) {
+function verifySource(rows, units, counts, compare = false) {
   verify(
     rows,
     units.map((u) => u.id),
@@ -100,6 +129,14 @@ function verifySource(rows, units, counts) {
       !row.support.every((j) => Number.isInteger(j) && j >= 0 && j <= max)
     )
       throw Error(row.id + ' needs ' + n + ' support integers from 0 to ' + max);
+    if (compare) {
+      const ids = Array.from({length: n}, (_, j) => row.id + '.' + (j + 1));
+      const kinds = ['premise', 'calculation', 'witness', 'obligation'];
+      if (!('regressions' in row) || !Array.isArray(row.regressions) ||
+          !row.regressions.every(r => object(r) && text(r.clause) && ids.includes(r.clause)
+            && text(r.kind) && kinds.includes(r.kind) && text(r.reason)))
+        throw Error('Invalid regression list · ' + row.id);
+    }
   });
 }
 
@@ -138,8 +175,41 @@ function issuesOf(reviews) {
   );
 }
 
-/** @param {Reviews} prior @param {Reviews} candidate */
-function choose(prior, candidate) {
+// Locked clauses keep their order across drafts. A paragraph may move, but
+// a supported clause cannot lose its pointer, even within an already open unit.
+/** @param {Verdict} row */
+function supportOf(row) {
+  if (!('support' in row) || !Array.isArray(row.support) ||
+      !row.support.every((n) => Number.isInteger(n) && n >= 0))
+    throw Error('Invalid source support · ' + row.id);
+  return /** @type {number[]} */ (row.support);
+}
+
+/** @param {Reviews} prior @param {Reviews} candidate @param {boolean} [guard] */
+function choose(prior, candidate, guard = true) {
+  if (guard) {
+    if (prior.source.length !== candidate.source.length) throw Error('Review count changed · source');
+    /** @type {string[]} */
+    const lostSupport = [];
+    /** @type {Regression[]} */
+    const regressions = [];
+    for (const [i, row] of prior.source.entries()) {
+      const next = candidate.source[i];
+      if (row.id !== next.id) throw Error('Review order changed · source');
+      const before = supportOf(row), after = supportOf(next);
+      if ('regressions' in next && Array.isArray(next.regressions))
+        regressions.push(...next.regressions);
+      if (before.length !== after.length) throw Error('Clause count changed · ' + row.id);
+      before.forEach((p, j) => {
+        if (p > 0 && after[j] === 0) lostSupport.push(row.id + '.' + (j + 1));
+      });
+    }
+    if (lostSupport.length || regressions.length) {
+      const affected = new Set([...lostSupport, ...regressions.map(r => r.clause)]);
+      return { accept: false, reason: 'Regression in clause evidence · ' + [...affected].join(', '),
+        lostSupport, regressions };
+    }
+  }
   let wins = 0;
   for (const k of tags) {
     if (prior[k].length !== candidate[k].length) throw Error('Review count changed · ' + k);

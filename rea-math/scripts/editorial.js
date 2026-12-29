@@ -27,7 +27,7 @@ function notes(ctx,list){
 function amend(previous,out,file,receipt){
   const fs=require('node:fs'),path=require('node:path'),lang=require('./report-language');
   const raw=json(JSON.parse(fs.readFileSync(file,'utf8')));
-  check(['0.2.2','0.2.3'].includes(receipt.version),'Expected a statement-locked book');
+  check(require('./release').locked(receipt.version),'Expected a statement-locked book');
   const editorial={hash:digest(raw),parent:receipt.record};
   lang.copyAnalysis(previous,out,'en',receipt.record,editorial);
   require('./writer').save(path.join(out,'editorial.json'),raw);

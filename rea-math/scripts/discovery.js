@@ -1,4 +1,5 @@
 'use strict';
+const { motivated } = require('./release');
 const { json } = require('./writer');
 const { check } = require('./arithmetic');
 const { session, routes, requireText } = require('./discovery-stage');
@@ -10,13 +11,23 @@ function critic(run, ctx, lesson, chain) {
     ...new Set([...lesson.references.map((r) => r.name), ...chain.path.map((s) => s.name)]),
   ];
   const excerpts = seeds.map((s) => windowOf(ctx, s, 8500));
-  const prompt = require('./prompts/research').critique;
+  const adaptive = require('./release').adaptive(ctx.meta.release);
+  const keys = ['inverse', 'definition', 'simplification', 'path'];
+  const applicable = adaptive ? [
+    ...(!lesson.affine.skip ? ['inverse'] : []),
+    ...(lesson.caseStudy ? ['definition'] : []),
+    ...(lesson.simplify ? ['simplification'] : []),
+    'path',
+  ] : keys;
+  const prompt = adaptive ? require('./prompts/adaptive').critique(applicable)
+    : require('./prompts/research').critique;
   return run.request(
     'critique',
     prompt,
     { 'study.json': json(lesson), 'path.json': json(chain), 'excerpts.json': json(excerpts) },
     (v) => {
-      for (const k of ['inverse', 'definition', 'simplification', 'path']) {
+      if (adaptive) check(Object.keys(v).length === applicable.length, 'Review only applicable parts');
+      for (const k of applicable) {
         requireText(v[k], 'reason next');
         check(['supported', 'uncertain', 'conflict'].includes(v[k].status), 'Unknown status');
       }
@@ -33,7 +44,7 @@ function execute(dir, opts = {}) {
   if (opts.until === 'directions') return { preferred: strategy.preferred };
   const { stopped, ctx } = require('./pipeline/research').research(dir, opts, prepared);
   if (stopped) return stopped;
-  const modern = meta.release === '0.2.3';
+  const modern = motivated(meta.release);
   if (modern) require('./resource-index').load(run, ctx, opts);
   if (meta.release) ctx.structure = require('./proof-structure').prepare(run, ctx);
   if (opts.until === 'spine') return { claims: ctx.structure.spine.length };

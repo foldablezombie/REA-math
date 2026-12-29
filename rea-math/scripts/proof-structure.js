@@ -1,4 +1,5 @@
 'use strict';
+const { motivated } = require('./release');
 const {json}=require('./writer'),{check}=require('./arithmetic'),{digest,mask}=require('./lean');
 const {requireText}=require('./discovery-stage'),{role}=require('./proof-index');
 const {windowOf}=require('./discovery-case');
@@ -42,7 +43,7 @@ function validateClaims(v,units,by){
 function prepare(run,ctx){
   const design=JSON.parse(ctx.get('design.json'));
   const list=[{...design.opening,id:'entry'},...design.units].map(u=>({...u,refs:u.refs||[]}));
-  const current=ctx.meta.release==='0.2.3',fixed=current&&require('./excerpts').extend(ctx,list);
+  const current=motivated(ctx.meta.release),fixed=current&&require('./excerpts').extend(ctx,list);
   const keys=[...new Set(list.flatMap(x=>[x.anchor,x.consumer,...(x.refs||[])]))];
   const sources=packet(ctx,keys,6500);
   if(current)for(const w of sources){

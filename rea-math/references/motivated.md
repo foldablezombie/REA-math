@@ -1,4 +1,4 @@
-# REA-math 0.2.3 · From mathematical constraints to a readable proof
+# REA-math 0.2.4 · From mathematical constraints to a readable proof
 
 ## Generate and check
 
@@ -14,19 +14,27 @@ node rea-math/scripts/cli.js localize BOOK NEW_BOOK --provider codex --lang ko
 node rea-math/scripts/cli.js localize NEXT_BOOK NEW_TRANSLATION --provider codex --lang ko --translation-cache NEW_BOOK
 ```
 
-The first command audits the existing book and publishes into a new directory. Both commands reuse previously recorded analysis. The optional cache must be an audited 0.2.3 multilingual book based on the same source graph. Reuse requires an exact match on an English passage. Token checks run even on reused material. Each translation file records reused passage indices and the parent digest. The separate file `translations/<language>.check.json` links the passages to the English units and flags possible changes to quantifiers, common witnesses, disjunctions and relations. These are heuristic checks, without additional calls. Formula placeholder checks cannot establish semantic equivalence. Verify qualifications and the scope of quantifiers in a translated text before relying on it.
+The first command audits the existing book and publishes into a new directory. Both commands reuse previously recorded analysis. The optional cache must be an audited 0.2.3 or 0.2.4 multilingual book based on the same source graph. Reuse requires an exact match on an English passage. Token checks run even on reused material. Each translation file records reused passage indices and the parent digest. The separate file `translations/<language>.check.json` links the passages to the English units and flags possible changes to quantifiers, common witnesses, disjunctions and relations. These are heuristic checks, without additional calls. Formula placeholder checks cannot establish semantic equivalence. Verify qualifications and the scope of quantifiers in a translated text before relying on it.
 
 ## How an explanation is built
 
-1. Explore strategies from the statement before showing the proof. Lock the proposed models, run finite tests, and match a provisional design to actual proof anchors and consumers.
+1. Explore one or more strategies from the statement before showing the proof. Lock the proposed models, run informative finite tests when available, and match a provisional design to actual proof anchors and consumers.
 2. Collect local declarations and context. Give priority to definitions, abbreviations, structures, classes and instances on the selected paths. Keep the original direct references and freeze claims, downstream uses and literal citations in `discovery/spine-lock.json`.
-3. Explore an alternative to the chosen construction. Record the last useful step and a concrete obstruction. Reconstruct a definition from the failed conditions. Where a scalar model fits, solve its rational affine constraints and probe boundaries. Follow one dependency path. Test a proposed simplification and preserve its scope and objections. This study runs before drafting.
+3. Explain direct steps immediately. Compare real choices under the same criterion. For a useful failed attempt record the last successful step and the obstruction. When a definition changes, derive the change and its cost. Either part may stand alone. Where a scalar model fits, solve its rational affine constraints and probe boundaries. Follow one dependency path. If a simplification is meaningful, test it and preserve its scope and objections. This study runs before drafting.
 4. Construct `explanation-plan.json`. Keep the opening and final goal fixed. Choose the order of intermediate ideas by the questions they resolve. For each unit record the need, derivation, bridge, symbols, evidence and any applicable alternative, inverse calculation and simplification. Record shared witnesses with their actual arguments. Check consistency of repeated identifiers. For power bounds the optional arithmetic check sums rational exponent vectors, checks the direction for signed powers, and tests strict negativity of each residual over an open interval. These checks concern the transcribed data.
 5. Write the paper in discovery order, assigning space to inferential difficulty. The source review checks claims against Lean excerpts and returns a supporting paragraph for each clause or a missing link. `paragraph-map.json` records paragraph hashes, first literal symbol matches and reviewer links. These annotations can be wrong. Reader and motivation reviews receive only the article and reconstruct the logic and discovery independently. The writer's plan is hidden from them.
 6. When a review blocks an inference, collect additional definitions and rewrite the affected text inside its original units. Repeat all three reviews over the entire candidate. Accept a strict improvement with no worse per-unit verdict. Roll back a regression. At most two rounds are attempted. `rounds.json` summarizes decisions. The individual inputs, requests, retrievals, drafts and results remain in `discovery/rounds/`. A final separate reading receives the selected article alone. It cannot trigger editing. Preserve remaining issues in `open.json`.
 7. Render `paper.md`, `paper.html`, `report.html` and `PROOF.md` from the selected version. An explicit editorial edition is separate from automatic generation. It retains the prior reading judgments.
 
 The three independent review requests may run concurrently under the Codex provider. They use separate isolated working directories. Separate sessions may use the same underlying model. No model verdict proves the correctness of the mathematical explanation.
+
+## Revision rules in 0.2.4
+
+The plan chooses one form per unit. A direct step uses `alternative: null` and `fork: null`. A comparison explains a tradeoff without requiring a failure. A worked failure preserves partial progress and names the obstruction. A definition change explains the reason and cost. A rewrite preserves the planned form. The separate study can combine failure and definition change, or omit both. An omitted study or simplification produces no empty report section or artificial review issue.
+
+The source reviewer receives the last accepted text as `previous.json` during revision. The reader and motivation reviewer still receive only the candidate article. The runner checks every locked clause independently. A changed paragraph number is allowed. A change from a positive pointer to zero rejects the candidate even if another clause gained a pointer. The source reviewer also reports new problems with assumptions, calculations, common witnesses or proof obligations. Any reported regression blocks acceptance. Read `lostSupport` and `regressions` in rejected decisions in `rounds.json`. A retry starts from the last accepted text. If neither edit passes, the earlier text and its unresolved issues remain.
+
+Pointer checks are deterministic. Assessments of mathematical meaning depend on the reviewer. Offline replay verifies the recorded inputs and decisions without calling a model. Books created with 0.2.3 retain the original prompts and verdict-only rule.
 
 ## Five questions for reconstructing motivation
 

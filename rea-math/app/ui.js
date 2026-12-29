@@ -71,12 +71,12 @@ function model(i){
   return '<div class="panel"><div class="board"><div class="row"><span class="kicker">'+t.commentary+'</span><div class="tabs" role="group" aria-label="'+t.choice+'">'+['a','b'].map((v,j)=>'<button data-mode="'+j+'">'+t[v+i]+'</button>').join('')+'</div></div><div id="drawing" class="drawing"></div><div class="math" id="formula"></div></div><div class="result" id="result"></div></div><div class="insight"><h2>'+t.learn+'</h2><p id="why" aria-live="polite"></p></div>';
 }
 function strategies(r){
-  if(!r.candidates)return '';
+  if(!r.candidates || r.candidates.length < 2)return '';
   const i=r.choice||0,c=r.candidates[i];
   return '<div class="slab strategies"><h3>'+t.candidates+'</h3><div class="choices">'+
     r.candidates.map((o,j)=>'<button data-option="'+j+'" aria-pressed="'+(i===j)+'">'+esc(o.label)+'</button>').join('')+
     '</div>'+(c.id===r.chosen?'<p class="picked">'+t.picked+'</p>':'')+
-    textBlock(t.reconstruction,c.mechanism)+textBlock(t.try,c.comparison)+textBlock(t.failure,c.obstacle)+'</div>';
+    textBlock(t.reconstruction,c.mechanism)+(c.comparison?textBlock(t.try,c.comparison):'')+(c.obstacle?textBlock(t.failure,c.obstacle):'')+'</div>';
 }
 function readView(r,l){
   const levels=t.depths.split(' / ');
@@ -84,7 +84,9 @@ function readView(r,l){
   const view=depth===5?source(r):'<p class="intro">'+mathText(l.levels[depth])+'</p>';
   const comparison=work===demo?(position?model(position-1):budgetPanel()):
     strategies(r)+(isBudget(r)?budgetPanel():'')+'<div class="slab">'+(work.kind==='offline'?'<p>'+t.localHelp+'</p>'+(depth===5?'':source(r)):
-      ['before','temptation','failure','repair','after'].filter(k=>r[k]!==l.levels[depth]).map(k=>textBlock(t[k],r[k])).join(''))+
+      [['before',r.before],['temptation',r.temptation],['dCompare',r.fork?.comparison],['dPremise',r.fork?.reason],
+       ['dPartial',r.fork?.partial],['failure',r.failure],['repair',r.repair],['dCost',r.fork?.cost],
+       ['dNext',r.fork?.revisit],['after',r.after]].filter(([,v])=>v&&v!==l.levels[depth]).map(([k,v])=>textBlock(t[k],v)).join(''))+
       '<h3>'+t.path+'</h3>'+dependencies(r)+route(r)+'</div>'+
       (r.chart||[]).map(c=>'<div class="slab"><h3>'+esc(c.id)+' · '+t.finite+'</h3>'+c.bars.map(b=>'<div class="barline"><span>'+esc(b.label)+'</span><meter value="'+b.count+'" max="'+b.total+'"></meter><b>'+b.count+'/'+b.total+'</b></div>').join('')+'</div>').join('');
   return switcher+view+comparison+

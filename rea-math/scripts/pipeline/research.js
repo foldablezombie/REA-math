@@ -11,14 +11,17 @@ const { prepareDesign } = require('./design');
 function research(dir, opts, prepared = input(dir)) {
   const { graph: g, meta } = prepared;
   check(meta.version === 8, '8.0 입력 필요');
+  const adaptive = require('../release').adaptive(meta.release);
   const stages = session(dir, opts, meta);
   const { verify, records, hashes, get, put, stage, choices, required } = stages;
   const src = ['index.txt', ...g.modules.map((m) => 'src/' + m.file)];
   const model = { nodes: [{ name: 'problem' }] };
   const assess = (x) => compute(x?.skip ? x : [x], model);
   const scout = stage('scout', ['problem.txt'], (v) => {
-    required(v, 'problem reduction criterion observable reject uncertainty');
-    choices(v.routes, null, 'construction', true);
+    required(v, adaptive && v.experiment?.skip
+      ? 'problem reduction criterion uncertainty'
+      : 'problem reduction criterion observable reject uncertainty');
+    choices(v.routes, null, 'construction', true, adaptive);
     assess(v.experiment);
     if (!v.experiment.skip)
       check(
@@ -30,8 +33,8 @@ function research(dir, opts, prepared = input(dir)) {
   put('observations.json', json(observations));
   if (opts.until === 'scout') return { stopped: { points: observations.trials[0]?.points || 0 } };
   const decision = stage('decide', ['problem.txt', 'scout.json', 'observations.json'], (v) => {
-    required(v, 'reason rival falsifier');
-    choices(scout.routes, v.preferred, 'construction', true);
+    required(v, adaptive && scout.routes.length === 1 ? 'reason' : 'reason rival falsifier');
+    choices(scout.routes, v.preferred, 'construction', true, adaptive);
   });
   const prior = {
     ...scout,

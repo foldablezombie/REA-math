@@ -35,14 +35,16 @@ function render(data,summary,meta,t,ui){
   }
   function article(r,k){
     const x=r.pivot,y=review[k],z=s.reader[k],statement=s.spine[k];
-    const explanation=x.fork?'<div class="fork"><small>'+E(L[1])+'</small>'+P(x.temptation)+P(x.fork.partial)+P(x.failure)+P(x.repair)+'</div>':P(x.repair);
+    const alternative = x.fork && ('partial' in x.fork ? P(x.fork.partial)+P(x.failure)
+      : P(x.fork.comparison || x.fork.reason));
+    const explanation=x.fork?'<div class="fork"><small>'+E(L[1])+'</small>'+P(x.temptation)+alternative+P(x.repair)+'</div>':P(x.repair);
     const material=clauses(r.id).map((c,j)=>{
       const ref=modern&&s.links[k].claims[j].paragraph;
       return '<div class="condition">'+(ref?'<small>'+E(c.id+' → '+ref)+'</small>':'')+P(c.condition)+source({...c,name:c.source},c.quote)+'</div>';
     }).join('');
     const path=r.references.length?r.references.map(v=>'<li><code>'+E(v.from)+'</code> → <code>'+E(v.to)+'</code> <b>'+E(role(v.role))+'</b></li>').join(''):'<li>'+E(r.anchor.name)+'</li>';
     return '<article id="unit-'+E(r.id)+'">'+H(String(k+1).padStart(2,'0')+'　'+title(k))+P(x.before)+explanation+
-      (modern?x.derivation.split(/\n\n+/).map(P).join(''):P(x.derivation))+(x.fork?P(x.fork.cost)+P(x.fork.revisit):'')+P(x.after)+
+      (modern?x.derivation.split(/\n\n+/).map(P).join(''):P(x.derivation))+(x.fork?.cost?P(x.fork.cost):'')+(x.fork?.revisit?P(x.fork.revisit):'')+P(x.after)+
       (y.gap?'<aside>'+label(t.dCorrection,y.gap)+'</aside>':'')+
       supplement(r.id)+
       fold(L[0]+' · '+clauses(r.id).length,label(L[19],statement.statement)+label(L[16],statement.use)+material)+

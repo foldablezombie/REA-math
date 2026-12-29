@@ -23,7 +23,8 @@ function visit(data,change){
     edit(rows[k].pivot,'before temptation failure repair after derivation');
     edit(review[k],'note gap');
     if(data.supplement){
-      edit(rows[k].pivot.fork,'partial cost revisit');
+      const fork=rows[k].pivot.fork;
+      edit(fork,fork && 'partial' in fork ? 'partial cost revisit' : 'comparison reason cost');
       edit(data.supplement.reader[k],'note gap');
       if(data.supplement.plan){
         for(const key of ['motivation','holdout'])edit(data.supplement[key][k],'note gap');

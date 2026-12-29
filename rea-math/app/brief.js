@@ -68,7 +68,7 @@ function content(work,t,katex,mode='file'){
   function row(r,i){
     const location=[r.file,r.line?'L'+r.line:''].filter(Boolean).join(' · ');
     const label=local?r.anchor:title(r,i,t);
-    const values=local?[]:[['temptation',r.temptation],['dPartial',r.fork?.partial],['failure',r.failure],['repair',r.repair],
+    const values=local?[]:[['temptation',r.temptation],['dPartial',r.fork?.partial],['dCompare',r.fork?.comparison],['dPremise',r.fork?.reason],['failure',r.failure],['repair',r.repair],
       ['dCost',r.fork?.cost],['dNext',r.fork?.revisit],['after',r.after]].filter(([,x])=>x);
     return '<details class="br-item" id="br-item-'+i+'"><summary><span class="br-id">'+idx(i)+'</span><strong>'+text(label)+'</strong></summary>'+
       '<div class="br-body">'+values.map(([k,v])=>'<p><b>'+esc(t[k])+'</b> '+text(v)+'</p>').join('')+

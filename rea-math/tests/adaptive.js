@@ -1,0 +1,186 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { cli, execute } = require('../scripts/discovery');
+const { choose, unit, sections } = require('../scripts/pipeline/review');
+const { mode } = require('../scripts/explanation-plan');
+const fixture = require('./reverse-provider');
+
+const ok = { id: 'step', status: 'supported', gap: null, note: 'OK' };
+const open = { ...ok, status: 'uncertain', gap: 'Missing premise' };
+function reviews(support, reader = ok) {
+  return { source: [{ ...open, support }], reader: [reader], motivation: [ok] };
+}
+const old = reviews([1, 0], open);
+const { verifySource } = require('../scripts/pipeline/review');
+const units = [fixture().reconstruction.units[1]];
+const moved = reviews([2, 0]);
+assert.throws(() => verifySource(moved.source, units, [2], true), /regression list/);
+for (const kind of ['calculation', 'premise', 'witness', 'obligation']) {
+  const issue = { clause: 'step.1', kind, reason: 'Bound changed without justification' };
+  moved.source[0].regressions = [issue];
+  verifySource(moved.source, units, [2], true);
+  assert.equal(choose(old, moved).accept, false);
+  issue.clause = 'other.1';
+  assert.throws(() => verifySource(moved.source, units, [2], true), /regression list/);
+}
+assert.equal(choose(old, reviews([0, 0]), false).accept, true); // archived rule
+for (const after of [[0, 0], [0, 2]]) {
+  const rejection = choose(old, reviews(after));
+  assert.equal(rejection.accept, false);
+  assert.deepEqual(rejection.lostSupport, ['step.1']);
+}
+// For three clauses, exhaust all 729 transitions among missing and two
+// valid paragraph positions. Even a net coverage gain cannot hide a loss.
+const patterns = Array.from({ length: 27 }, (_, i) => [i % 3, Math.floor(i / 3) % 3, Math.floor(i / 9)]);
+for (const before of patterns) {
+  for (const after of patterns) {
+    const missing = before.flatMap((p, i) => p && !after[i] ? ['step.' + (i + 1)] : []);
+    const decision = choose(reviews(before, open), reviews(after));
+    assert.equal(decision.accept, missing.length === 0);
+    assert.deepEqual(decision.lostSupport || [], missing);
+  }
+}
+assert(choose(old, reviews([4, 0])).accept); // moved, still supported
+assert(!choose(old, reviews([1, 0], open)).accept); // no strict improvement
+assert.throws(() => choose(old, reviews([1])), /Clause count/);
+assert.throws(() => choose(old, reviews(undefined)), /support/);
+assert.throws(() => mode({ attempt: 'A', comparison: 'B', price: 'mixed' }), /Mixed/);
+assert.throws(() => mode({ oldDefinition: 'A', newDefinition: 'A', reason: 'r', price: 'p' }), /change/);
+const base = fixture().reconstruction.units[0];
+assert.throws(() => unit({ ...base, failure: 'invented' }, 'entry', 'direct'), /Direct/);
+assert.throws(() => unit({ ...base, temptation: 'old', fork: { reason: 'r' } }, 'entry', 'definition'), /Incomplete/);
+assert.throws(() => unit(base, 'entry', 'failure'), /worked/);
+
+function direct() {
+  const m = fixture();
+  const one = { id: 'A', label: 'Chain', construction: 'Apply transitivity' };
+  const route = { id: 'A', title: one.label, construction: one.construction, next: 'Use the common middle term' };
+  m['directions-blind'].routes = [route];
+  m.scout = {
+    problem: 'Compare endpoints', reduction: 'Chain', criterion: 'Order', uncertainty: 'local',
+    routes: [one], experiment: { skip: 'Direct transitivity' },
+  };
+  m.decide = { preferred: 'A', reason: 'Direct inference' };
+  Object.assign(m.design.opening, { choices: [{ ...one, mechanism: one.construction }], selected: 'A' });
+  const study = m['discovery-case'];
+  delete study.comparison;
+  Object.assign(study, { caseStudy: null, simplify: null, inverse: { skip: 'No parameter' } });
+  delete m.unfold.path[0].failed;
+  m.critique = { path: { status: 'supported', reason: 'Direct', next: 'Done' } };
+  m['explanation-plan'].units[1].alternative = null;
+  m.reconstruction.units[1] = { ...base, id: 'step', derivation: 'Original step' };
+  return m;
+}
+
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rea-adaptive-'));
+function publish(key, mock, lang = 'en') {
+  const writer = path.join(root, 'mock-' + key);
+  const dir = path.join(root, key);
+  fs.writeFileSync(writer, `#!/usr/bin/env node
+const {stage,files}=JSON.parse(require('node:fs').readFileSync(0));
+const assert=require('node:assert/strict');
+if(stage.startsWith('rounds/') && stage.endsWith('source-review')){
+  assert.equal(JSON.parse(files['previous.json']).units[1].paragraphs[2],'Original step');
+}
+if(stage.endsWith('reader-review') || stage.endsWith('motivation-review'))
+  assert.deepEqual(Object.keys(files),['article.json']);
+if(stage==='rounds/2/rewrite'){
+  const regression=JSON.parse(files['issues.json']).avoidRegressions;
+  if(regression.regressions.length)assert.equal(regression.regressions[0].kind,'calculation');
+  else assert.deepEqual(regression.lostSupport,['step.1']);
+  assert.equal(JSON.parse(files['article.json']).units[1].derivation,'Original step');
+}
+if(stage==='final-reading')assert(!files['article.json'].includes('Dropped evidence'));
+const answer=stage.startsWith('translate-') ? (${fixture.translate})(stage,files) : (${JSON.stringify(mock)})[stage];
+console.log(JSON.stringify(answer));`, { mode: 0o700 });
+  const args = [root, 'Demo.lean', 'Demo.chain', dir, '--writer', writer, '--lang', lang];
+  let result;
+  if (key === 'direct') {
+    assert.deepEqual(cli('decompile', [...args, '--until', 'draft']), { draft: true });
+    result = cli('resume-reverse', [dir, '--writer', writer]);
+  } else result = cli('decompile', args);
+  fs.unlinkSync(writer);
+  assert.deepEqual(execute(dir, { audit: true }), result);
+  const read = file => fs.readFileSync(path.join(dir, file), 'utf8');
+  return { result, read, json: name => JSON.parse(read(name + '.json')) };
+}
+
+try {
+  fs.writeFileSync(path.join(root, 'Demo.lean'),
+    'namespace Demo\ntheorem chain (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := Nat.le_trans hab hbc\nend Demo\n');
+  const m = direct();
+  m.statements[1].clauses.push({ source: 'Demo.chain', condition: 'Second premise', quote: '(hbc : b ≤ c)' });
+  m['source-review'][1] = { ...open, support: [1, 0] };
+  m['reader-review'][1] = open;
+  for (const round of [1, 2]) {
+    const prefix = 'rounds/' + round + '/';
+    const derivation = round === 1 ? 'Dropped evidence' : 'Restored both premises';
+    m[prefix + 'rewrite'] = [{ id: 'step', decision: 'Revise', unit: { ...m.reconstruction.units[1], derivation } }];
+    m[prefix + 'source-review'] = [m['source-review'][0],
+      round === 1 ? { ...open, support: [0, 2] } : { ...ok, support: [2, 3] }];
+    m[prefix + 'source-review'] = m[prefix + 'source-review'].map(row => ({ ...row, regressions: [] }));
+    for (const k of ['reader', 'motivation']) m[prefix + k + '-review'] = m['motivation-review'];
+  }
+  const book = publish('direct', m);
+  const decisions = book.json('rounds').decisions;
+  assert.deepEqual(decisions.map(d => d.accept), [false, true]);
+  assert.deepEqual(decisions[0].lostSupport, ['step.1']);
+  assert.equal(decisions[1].before, decisions[0].before);
+  assert.equal(book.result.coverage, 3);
+  assert.equal(book.result.witness, null);
+  assert.deepEqual(book.json('forks'), []);
+  assert.deepEqual(book.json('open'), []);
+  assert.match(book.read('paper.md'), /Restored both premises/);
+  assert.doesNotMatch(book.read('report.html'), /Dropped evidence|undefined|>null<|id="(obstruction|repair|simplify|inverse)"/);
+
+  // Both edits move the pointer to a paragraph with a bad bound. An improved
+  // reader verdict cannot override that report, even on the last attempt.
+  const unsafe = structuredClone(m);
+  for (const round of [1, 2]) {
+    const prefix = 'rounds/' + round + '/';
+    unsafe[prefix + 'rewrite'][0].unit.derivation = 'Dropped evidence for the bound';
+    unsafe[prefix + 'source-review'][1] = {
+      ...ok, support: [2, 3],
+      regressions: [{ clause: 'step.1', kind: 'calculation', reason: 'Unjustified strict bound' }],
+    };
+  }
+  const rolledBack = publish('rollback', unsafe);
+  const history = rolledBack.json('rounds');
+  assert.equal(rolledBack.result.rewritten, 0);
+  assert.equal(history.article, history.decisions[0].before);
+  assert.equal(history.decisions[1].regressions[0].clause, 'step.1');
+  assert.match(rolledBack.read('paper.md'), /Original step/);
+  assert.doesNotMatch(rolledBack.read('paper.md'), /Dropped evidence/);
+  assert.equal(rolledBack.json('paragraph-map')[1].claims[1].paragraph, null);
+
+  const mixed = fixture();
+  for (const choice of mixed.design.opening.choices) delete choice.obstacle;
+  const study = mixed['discovery-case'].caseStudy;
+  for (const field of ['attempt', 'step1', 'step2', 'salvage', 'breaks']) delete study[field];
+  const [first, last] = mixed['explanation-plan'].units;
+  first.alternative = { attempt: 'Alternate', comparison: 'Tradeoff' };
+  last.alternative = { oldDefinition: 'Old', newDefinition: 'New', reason: 'Needed bound', price: 'Cost' };
+  const [a, b] = mixed.reconstruction.units;
+  Object.assign(a, { temptation: 'Alternate', fork: { comparison: 'Tradeoff' } });
+  Object.assign(b, { temptation: 'Old', failure: '', repair: 'New', fork: { reason: 'Needed bound', cost: 'Cost' } });
+  const output = publish('mixed', mixed, 'ko');
+  assert.deepEqual(output.json('forks').map(f => f.mode), ['comparison', 'definition']);
+  assert.deepEqual(output.json('paragraph-map').map(u => u.claims[0].paragraph), ['entry.comparison', 'step.reason']);
+  assert.deepEqual(sections(b).map(([id]) => id), ['before','temptation','reason','repair','derivation','cost','after']);
+  assert.match(output.read('paper.md'), /Tradeoff[\s\S]*Needed bound[\s\S]*Cost/);
+  assert.match(output.read('paper.ko.md'), /한국어 Tradeoff[\s\S]*한국어 Needed bound/);
+  assert.doesNotMatch(output.read('report.html'), /undefined|>null</);
+  const worked = fixture();
+  for (const key of ['oldDefinition','newDefinition','repair','price','use'])
+    delete worked['discovery-case'].caseStudy[key];
+  const attempt = publish('failure', worked);
+  assert.equal(attempt.json('forks')[0].mode, 'failure');
+  assert.match(attempt.read('report.html'), /id="obstruction"/);
+  assert.doesNotMatch(attempt.read('report.html'), /id="repair"|undefined|>null</);
+  console.log('Clause regressions, retry from accepted text, direct, comparison and definition paths OK');
+} finally {
+  fs.rmSync(root, { recursive: true, force: true });
+}

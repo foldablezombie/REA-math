@@ -24,6 +24,8 @@ function prepare(root,entry,target,out,base='',options={}){
   const extra=require('./prompts');
   const lang=options.eight?require('./locales').normalize(options.lang):undefined;
   const prompts=options.eight?require('./locales').prompts(lang):options.seven?require('./seven-prompts'):options.six?require('./six-prompts'):{hypotheses:instructions+'\n'+extra.propose,plan:planPrompt+'\n'+extra.plan,paper:paperPrompt+'\n'+extra.paper};
+  const release=options.reverse && (options.release || require('./release').version);
+  if(require('./release').adaptive(release))require('./prompts/adaptive').early(prompts);
   if(options.reverse&&options.proofMap)for(const k of ['design','hypotheses'])prompts[k]+=require('./proof-index').instruction;
   if(options.reverse)for(const key of Object.keys(prompts))if(!reverseStages.includes(key))delete prompts[key];
   const version=options.eight?8:options.seven?7:options.six?6:options.legacy?4:5,open=!!options.open;
@@ -49,7 +51,7 @@ function prepare(root,entry,target,out,base='',options={}){
   write('index.txt',brief(graph));
   write('graph.json',json(graph));
   for(const [key,value] of Object.entries(prompts))write(key+'-prompt.txt',value);
-  const metadata={version,...(options.reverse?{analysis:'reverse',release:require('./discovery-stage').version}:{}),...(options.publication?{publication:options.publication}:{}),project:require('./project').name,...(options.providers?{providers:options.providers}:{}),...(options.side?{side:options.side}:{}),...(problem?{open,...(version===8?{lang,layout:5}:{layout:2}),problem:digest(problem)}:{}),target,entry,base,changes,graph:digest(json(graph)),sources:graph.modules.map(m=>[m.file,m.sha256]),prompts:Object.values(prompts).map(digest)};
+  const metadata={version,...(options.reverse?{analysis:'reverse',release}:{}),...(options.publication?{publication:options.publication}:{}),project:require('./project').name,...(options.providers?{providers:options.providers}:{}),...(options.side?{side:options.side}:{}),...(problem?{open,...(version===8?{lang,layout:5}:{layout:2}),problem:digest(problem)}:{}),target,entry,base,changes,graph:digest(json(graph)),sources:graph.modules.map(m=>[m.file,m.sha256]),prompts:Object.values(prompts).map(digest)};
   if(options.proofMap)require('./proof-index').attach(out,metadata,graph,options.proofMap);
   write('input.json',json(metadata));
   return graph;
@@ -60,6 +62,7 @@ function input(dir){
   if(meta.version===8&&meta.layout>=4){
     const locale=require('./locales');
     const expected=locale.prompts(meta.lang,meta.layout);
+    if(require('./release').adaptive(meta.release)&&!meta.reuse)require('./prompts/adaptive').early(expected);
     if(meta.release&&meta.proofMap&&!meta.reuse)for(const k of ['design','hypotheses'])expected[k]+=require('./proof-index').instruction;
     if(meta.analysis==='reverse')for(const k of Object.keys(expected))if(!reverseStages.includes(k))delete expected[k];
     if(!meta.lang||locale.normalize(meta.lang)!==meta.lang||json(meta.prompts)!==json(Object.values(expected).map(digest)))throw Error('input.json · lang / prompts');
@@ -75,7 +78,7 @@ function input(dir){
       return c.file!==m.file||c.stripped!==m.sha256||strip(s).text!==s;
     }))throw Error('주석 제거 기록 불일치');
   }
-  if(meta.release&&!['0.2.2','0.2.3'].includes(meta.release))throw Error('Unsupported release');
+  if(meta.release&&!require('./release').locked(meta.release))throw Error('Unsupported release');
   if(meta.plan&&digest(get('design.json'))!==meta.plan)throw Error('Changed supplied design');
   if(meta.reuse)for(const [k,h] of Object.entries(meta.reuse.files)){
     if(!/^(?:(?:scout|decide|hypotheses)(?:-run)?\.json|(?:scout|decide|hypotheses|design)-prompt\.txt|discovery\/directions-blind\.json|graph\.json|(?:index|problem)\.txt)$/.test(k)||digest(get(k))!==h)throw Error('Changed prior evidence');

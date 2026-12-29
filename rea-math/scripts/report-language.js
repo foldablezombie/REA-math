@@ -1,4 +1,5 @@
 'use strict';
+const { motivated } = require('./release');
 const fs=require('node:fs'),path=require('node:path');
 const {json,read,save}=require('./writer');
 const {digest}=require('./lean');
@@ -23,7 +24,7 @@ function settings(meta){
 function memory(dir,receipt){
   const load=name=>JSON.parse(read(path.join(dir,name+'.json')));
   const meta=load('input');
-  check(meta.release==='0.2.3'&&meta.lang==='en'&&meta.publication.languages.length>1,'Need an audited translated 0.2.3 book');
+  check(motivated(meta.release)&&meta.lang==='en'&&meta.publication.languages.length>1,'Need an audited translated 0.2.3 or 0.2.4 book');
   const passages=load('editions').passages;
   const values=new Map();
   for(const lang of meta.publication.languages.slice(1)){
@@ -49,7 +50,7 @@ function editions(dir,data,meta,opts,write){
       const cache=fs.existsSync(tmp)?JSON.parse(read(tmp)):{header,values:{}};
       check(json(cache.header)===json(header),'Stale translation cache');
       if(opts.cache){
-        check(meta.release==='0.2.3'&&meta.lang==='en'&&meta.graph===opts.cache.graph,'Translation memory does not match the source graph');
+        check(motivated(meta.release)&&meta.lang==='en'&&meta.graph===opts.cache.graph,'Translation memory does not match the source graph');
         const existing=opts.cache.values.get(lang);
         if(existing){
           cache.reused??={parent:opts.cache.parent,indices:[]};
@@ -72,7 +73,7 @@ function editions(dir,data,meta,opts,write){
       fs.rmSync(tmp,{force:true});
     }
     const {provider,values,reused}=JSON.parse(read(dest));
-    if(reused)check(meta.release==='0.2.3'&&/^[a-f0-9]{64}$/.test(reused.parent)&&Array.isArray(reused.indices)&&
+    if(reused)check(motivated(meta.release)&&/^[a-f0-9]{64}$/.test(reused.parent)&&Array.isArray(reused.indices)&&
       new Set(reused.indices).size===reused.indices.length&&reused.indices.every(i=>Number.isInteger(i)&&i>=0&&i<source.length),'Invalid reuse record');
     check(['codex-exec','claude-code','gemini-cli','external'].includes(provider),'Invalid translation provider');
     check(Array.isArray(values)&&values.length===source.length,'Missing translation · '+lang);
@@ -82,7 +83,7 @@ function editions(dir,data,meta,opts,write){
       checkLanguage(v,master[i].masked,lang);
       return restored;
     });
-    if(meta.release==='0.2.3'&&meta.lang==='en'){
+    if(motivated(meta.release)&&meta.lang==='en'){
       const {inspect,index}=require('./edition-check');
       write('translations/'+lang+'.check.json',json(inspect(lang,source,texts[lang],index(data))));
     }
@@ -113,7 +114,7 @@ function copyAnalysis(previous,dir,requested,record,editorial){
     if(stage==='reconcile'&&!fs.existsSync(path.join(previous,'discovery/reconcile.json')))continue;
     names.push('discovery/'+stage+'.json','discovery/'+stage+'-prompt.txt');
   }
-  if(meta.release==='0.2.3'){
+  if(motivated(meta.release)){
     const hashes=JSON.parse(read(path.join(previous,'evidence.json'))).hashes;
     if(hashes['resources.json'])names.push('resources.json');
     for(const key of Object.keys(hashes))
