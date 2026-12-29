@@ -7,24 +7,28 @@
 
 **Lean이 증명합니다. REA-math가 이유를 설명합니다.**
 
-Lean 4 증명을 넣으면 REA-math가 증명의 발상을 어떻게 떠올릴 수 있었는지 설명하고, 각 단계의 근거를 코드에서 짚어 줍니다.
+Lean 4 증명을 넣으면 풀이를 어떻게 떠올릴 수 있었는지 설명하고 근거 코드를 짚어 줍니다.
 
 [**내 증명 분석하는 법 →**](https://foldablezombie.github.io/REA-math/ko/guide/#setup) · [자동 해설 읽기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Lean 근거 보기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
+
+**Lean 증명 하나에서 찾은 규칙이 384개 입력을 설명합니다.**
 
 **Lean 4 증명**　`kaprekar 10 6174 = 6174 := by decide`
 
 6174의 숫자를 큰 순서로 놓고 거꾸로 쓴 수를 뺍니다. Lean은 계산으로 답을 확인합니다.
 
-**REA-math**　“… 뺄셈 결과는 두 쌍의 숫자 차이로만 결정됩니다.”
-
 <a href="https://foldablezombie.github.io/REA-math/ko/#kaprekar">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-ko.svg">
-    <img src="../docs/kaprekar-ko.gif" width="580" alt="7641에서 1467을 빼면 왜 6174가 될까요? 양 끝의 차이는 6, 가운데 차이는 2이고 999 × 6 + 90 × 2 = 6174입니다.">
+    <img src="../docs/kaprekar-ko.gif" width="580" alt="6174 = 999x + 90y에서 거꾸로 찾은 조건은 양 끝 차이 6, 가운데 차이 2입니다. 0000부터 9999까지 별도로 검사해 384개 입력을 확인했습니다.">
   </picture>
 </a>
 
-이 규칙을 **8532**에 적용해 보세요. 양 끝의 차이는 **6**, 가운데 차이는 **2**로 같아서 8532 − 2358도 **6174**입니다.　[**다른 수로 확인하기 →**](https://foldablezombie.github.io/REA-math/ko/#k-try)
+REA-math는 **6174**에서 거꾸로 출발합니다. 숫자를 큰 순서로 놓았을 때 양 끝의 차이는 **6**, 가운데 차이는 **2**여야 합니다.
+
+0000부터 9999까지 별도로 검사해 보니 384개가 이 조건을 만족했습니다. 그중 27개는 0으로 시작합니다.
+
+[384개 입력 모두 보기](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**다른 수로 확인하기 →**](https://foldablezombie.github.io/REA-math/ko/#k-try)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 소스 **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 

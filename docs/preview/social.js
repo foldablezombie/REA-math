@@ -19,7 +19,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
     </style><main><header>${logo}REA-math</header>
     <h1>Lean proves it. <span>REA-math explains why.</span></h1>
     <section><div><small>LEAN 4 → REA-MATH</small>
-    <p>Lean checks one subtraction. REA&#8209;math explains why just two digit gaps determine the answer.</p>
+    <p>Lean checks one case. REA&#8209;math recovers a rule that explains 384 inputs.</p>
     </div>${diagram}</section></main>`);
     await page.screenshot({path:path.join(__dirname,'social.png')});
     const svg=require('./landau').render('en','').match(/<div class="result negative a7">[\s\S]*?(<svg[\s\S]*?<\/svg>)/)[1];

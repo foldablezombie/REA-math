@@ -9,15 +9,14 @@ function picture(t) {
   <title id="desc">${t.alt}</title>
   <rect width="580" height="230" rx="20" fill="#112f36"/>
   <g text-anchor="middle" font-family="ui-monospace,monospace" font-weight="600" fill="#f8faf6">
-    <text x="290" y="51" font-size="35"><tspan fill="#7ee9cc">7</tspan><tspan fill="#ffad70">64</tspan><tspan fill="#7ee9cc">1</tspan> − <tspan fill="#7ee9cc">1</tspan><tspan fill="#ffad70">46</tspan><tspan fill="#7ee9cc">7</tspan> = 6174</text>
-    <g font-family="system-ui,sans-serif" font-size="23">
-      <text x="155" y="96" fill="#7ee9cc">${t.outer}</text>
-      <text x="425" y="96" fill="#ffad70">${t.inner}</text>
+    <text x="290" y="51" font-size="34">6174 = 999 × <tspan fill="#7ee9cc">x</tspan> + 90 × <tspan fill="#ffad70">y</tspan></text>
+    <g font-family="system-ui,sans-serif" font-size="24">
+      <text x="155" y="101" fill="#7ee9cc">${t.outer}  x = 6</text>
+      <text x="425" y="101" fill="#ffad70">${t.inner}  y = 2</text>
     </g>
-    <text x="155" y="135" font-size="30" fill="#7ee9cc">7 − 1 = 6</text>
-    <text x="425" y="135" font-size="30" fill="#ffad70">6 − 4 = 2</text>
-    <path d="M42 157h496" stroke="#426067" stroke-width="2"/>
-    <text x="290" y="203" font-size="32">999 × <tspan fill="#7ee9cc">6</tspan> + 90 × <tspan fill="#ffad70">2</tspan> = 6174</text>
+    <path d="M42 127h496" stroke="#426067" stroke-width="2"/>
+    <text x="290" y="173" font-size="39"><tspan fill="#7ee9cc" font-family="system-ui,sans-serif">${t.total}</tspan> → 6174</text>
+    <text x="290" y="211" font-size="21" font-family="system-ui,sans-serif" fill="#bad6d5">${t.check} · 0000–9999</text>
   </g>
 </svg>\n`;
 }

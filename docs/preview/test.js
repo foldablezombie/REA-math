@@ -49,6 +49,9 @@ async function test(){
         assert.equal(await result.textContent(),'7173');
         assert.equal(await page.textContent('#k-outer.miss'),'8 − 1 = 7');
         assert.match(await page.innerText('#k-feedback'),/999/);
+        await choose('0062');
+        assert.equal(await page.textContent('#k-sub'),'6200 − 0026');
+        assert.equal(await result.textContent(),'6174');
         await choose('9753');
         assert.equal(await result.textContent(),'6174');
         assert.equal(await page.locator('#k-result .miss').count(),0);

@@ -3,26 +3,22 @@
 (() => {
   const duration = 7800;
   const captions = {
-    en: ['Descending − ascending', 'Two digit gaps', 'Pause', 'Play', 'Replay'],
-    ko: ['내림차순 − 오름차순', '두 쌍의 숫자 차이', '일시정지', '재생', '다시 보기'],
-    ja: ['降順 − 昇順', '二組の数字の差', '一時停止', '再生', 'もう一度'],
-    zh: ['降序 − 升序', '两对数字的差', '暂停', '播放', '重播']
+    en: ['Work backwards','Outer gap','Inner gap','384 inputs','Separate check','Pause','Play','Replay'],
+    ko: ['거꾸로 찾은 규칙','양 끝 차이','가운데 차이','입력 384개','별도 전수 검사','일시정지','재생','다시 보기'],
+    ja: ['逆算した規則','両端の差','中央の差','384 通り','別途全件を確認','一時停止','再生','もう一度'],
+    zh: ['从结果反推','首尾之差','中间之差','384 组输入','单独枚举验证','暂停','播放','重播']
   };
 
-  // Positions use a 720 × 320 grid. Each tile keeps its identity while it moves.
+  // The theorem checks one fixed point. The two gaps come from the explanation.
+  // The count in the last shot comes from a separate enumeration at site build time.
   function draw(ctx, time, labels) {
     const mint = '#7ee9cc', peach = '#ffad70', paper = '#faf9f4';
-    const ink = '#112f36', muted = '#bad6d5';
+    const ink = '#112f36', muted = '#bad6d5', sans = 'system-ui,sans-serif';
     const mix = (a,b,t) => a+(b-a)*t;
     const step = (from,to) => {
       const u = Math.max(0,Math.min(1,(time-from)/(to-from)));
       return u*u*(3-2*u);
     };
-    const sort = step(1060,1630), pair = step(2740,3300);
-    const sorting = step(950,1150)*(1-step(1560,1730));
-    const pairing = step(2630,2810)*(1-step(3220,3450));
-    const split = step(3250,3630), weight = step(3930,4370);
-    const combine = step(4960,5840), answer = step(5780,6240);
     ctx.setTransform(ctx.canvas.width/720,0,0,ctx.canvas.height/320,0,0);
     ctx.fillStyle = ink;
     ctx.fillRect(0,0,720,320);
@@ -35,69 +31,86 @@
       ctx.font = '600 '+size+'px '+face;
       ctx.fillText(value,x,y);
     }
-    function line(x,y,w,h,opacity) {
+    function tile(n,x,y,w,h,color,opacity) {
       ctx.globalAlpha = opacity;
-      ctx.fillStyle = '#57757b';
-      ctx.fillRect(x,y,w,h);
-    }
-    const title = (s,opacity) => text(s,360,29,27,muted,opacity,'system-ui,sans-serif');
-    title('Lean 4   ·   by decide',1-step(900,1090));
-    title('Lean 4   ·   '+labels[0],step(1090,1310)*(1-step(2550,2750)));
-    title('REA-math   ·   '+labels[1],step(2750,3020));
-    line(36,59,648,2,.55);
-    line(359,86,2,125,split*.62);
-
-    const initial = [418,186,534,302];
-    const grouped = [54,414,528,168];
-    const digits = ['7','6','4','1'];
-    digits.forEach((digit,i) => {
-      const before = mix(initial[i],186+116*i,sort);
-      const x = mix(before,grouped[i],pair);
-      // Opposing arcs keep crossing digits from covering each other.
-      const y = 153 + (i%2 ? 47 : -47)*sorting
-        + [0,-29,-29,62][i]*pairing - 40*pair;
-      const crossing = sorting+pairing;
-      const size = 88-20*pair-21*crossing;
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = i===0||i===3 ? mint : peach;
+      ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.roundRect(x-size/2,y-size/2,size,size,13);
+      ctx.roundRect(x-w/2,y-h/2,w,h,Math.min(w*.2,13));
       ctx.fill();
-      text(digit,x,y+3,58-12*pair-10*crossing,ink);
-    });
-    const open = 1-step(910,1090);
-    text('kaprekar 10 6174 = 6174',360,261,42,paper,open);
-    const subtraction = step(1450,1770)*(1-step(2520,2800));
-    text('7641 − 1467 = 6174',360,261,49,paper,subtraction);
-    for (const x of [111,471]) {
-      text('−',x,115,39,paper,split);
-      text('=',x+114,115,36,muted,split);
+      text(n,x,y+2,h*.67,ink,opacity);
     }
-    text('6',285,117,56,mint,split);
-    text('2',645,117,56,peach,split);
-    text('1000 − 1 =',135,193,31,muted,weight);
-    text('100 − 10 =',495,193,31,muted,weight);
-    text('999',285,194,37,mint,weight);
-    text('90',645,194,37,peach,weight);
+    const out = 1-step(3440,3680);
+    const expand = step(850,1410);
+    const equation = step(1310,1510)*out;
+    const x = step(2180,2470), y = step(2750,3040);
+    const lift = step(3610,4040);
 
-    line(36,230,648,2,.55*weight);
-    if (combine>0) {
-      // Carry the place weights and the gaps into their two products.
-      const products = step(5530,5880);
-      const fly = (value,x,end,color) => {
-        text(value,mix(x,end,combine),mix(194,278,combine),mix(36,43,combine),color,step(4960,5260));
-      };
-      fly('999',285,78,mint);
-      fly('90',645,341,peach);
-      text('6',204,264+14*products,43,mint,products);
-      text('2',451,264+14*products,43,peach,products);
-      for (const x of [154,403]) text('×',x,277,38,paper,products);
-      text('+',266,277,39,muted,products);
-      text('=',511,277,40,muted,answer);
-      text('6174',620,278+10*(1-answer),48,paper,answer);
+    // Keep the known result anchored on the left while introducing two unknowns.
+    text('Lean 4   ·   by decide',360,40,29,muted,1-step(840,1000),sans);
+    text('7641 − 1467 = 6174',360,259,48,paper,1-step(850,1130));
+    text('REA-math   ·   '+labels[0],360,32,28,muted,step(1030,1240)*out,sans);
+    for (const [i,d] of [...'6174'].entries()) {
+      const left = mix(360,103,expand);
+      tile(d,left+(i-1.5)*mix(109,41,expand),mix(145,106,expand),
+           mix(92,37,expand),mix(104,60,expand),paper,out);
     }
+    // Dividing by 9 yields 686 = 111x + 10y. The units digit forces x.
+    const row = (yy,first,second,opacity) => {
+      text('=',221,yy,42,muted,opacity);
+      text(first,309,yy,42,paper,opacity);
+      text('×',379,yy,38,paper,opacity);
+      text('+',497,yy,42,muted,opacity);
+      text(second,562,yy,42,paper,opacity);
+      text('×',614,yy,38,paper,opacity);
+      for (const [n,letter,value,color,phase] of [[435,'x','6',mint,x],[670,'y','2',peach,y]]) {
+        text(letter,n,yy-phase*17,46,color,opacity*(1-phase));
+        text(value,n,yy+17*(1-phase),48,color,opacity*phase);
+      }
+    };
+    row(108,'999','90',equation);
+    const divide = step(1450,1780)*out;
+    text('÷9',42,183,27,muted,divide);
+    text('68',125,184,42,paper,divide);
+    text('6',166,184,42,mint,divide);
+    row(184,'111','10',divide);
+    function gaps(label,left,letter,value,phase,color) {
+      const yy = mix(271,40,lift);
+      const alpha = step(1150,1490);
+      text(label,left-44,yy,30,color,alpha,sans);
+      text(letter,left+83,yy+1,40,color,alpha*(1-phase));
+      text('= '+value,left+95,yy+1,41,color,phase);
+    }
+    gaps(labels[1],180,'x','6',x,mint);
+    gaps(labels[2],540,'y','2',y,peach);
+
+    // All three examples are already sorted. Every permutation has the same gaps.
+    for (let i=0;i<3;i++) {
+      const delay = i*145;
+      const u = step(3960+delay,4270+delay);
+      if (!u) continue;
+      const center = 129+231*i;
+      const top = mix(99,121,u);
+      [...['7641','8532','9753'][i]].forEach((n,j) => {
+        tile(n,center+(j-1.5)*48,top,43,61,j===0||j===3?mint:peach,u);
+      });
+      const branch = step(4300+delay,4710+delay);
+      ctx.strokeStyle = '#85afa9';
+      ctx.lineWidth = 3;
+      ctx.globalAlpha = branch;
+      ctx.beginPath();
+      ctx.moveTo(center,161);
+      ctx.lineTo(center,181);
+      ctx.lineTo(mix(center,360,branch),181);
+      ctx.stroke();
+    }
+    const count = step(4550,5000);
+    text(labels[3],220,236+12*(1-count),53,mint,count,sans);
+    text('→',420,237,53,muted,count,sans);
+    text('6174',568,240,66,paper,count);
+    text(labels[4]+'   ·   0000–9999',360,298,26,muted,count,sans);
     ctx.globalAlpha = 1;
   }
+
 
   if (typeof module !== 'undefined') {
     module.exports = {draw, duration, captions};
@@ -131,7 +144,7 @@
   function update() {
     cancelAnimationFrame(frame);
     last = 0;
-    control.textContent = playing ? 'Ⅱ  '+labels[2] : elapsed===duration ? '↻  '+labels[4] : '▶  '+labels[3];
+    control.textContent = playing ? 'Ⅱ  '+labels[5] : elapsed===duration ? '↻  '+labels[7] : '▶  '+labels[6];
     if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
   function still() {

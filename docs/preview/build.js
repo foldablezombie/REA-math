@@ -45,6 +45,8 @@ for(const name of ['palette','chain']){
   }
 }
 // Publish the two audited articles and the source attribution.
+const matches = require('./kaprekar-inputs')();
+write('kaprekar/inputs.txt',matches.join('\n')+'\n');
 write('kaprekar/LICENSE.txt',fs.readFileSync(path.join(__dirname,'kaprekar/LICENSE')));
 const kaprekar = require('./kaprekar/audit.json');
 if (kaprekar.target !== 'PalomarKaprekar.kaprekar_ten_6174') throw Error('Wrong Kaprekar example');

@@ -25,7 +25,7 @@ async function record() {
           return ctx.getImageData(0,0,width,height).data;
         }
         // Use a single palette to keep the moving digits the same color across frames.
-        const samples = [0,1200,1800,3400,4600,5550,6400];
+        const samples = [0,1200,1800,2400,3400,4600,4800,5400];
         const samplesRGBA = new Uint8ClampedArray(width*height*4*samples.length);
         samples.forEach((ms,i) => samplesRGBA.set(pixels(ms),i*width*height*4));
         const palette = quantize(samplesRGBA,191);

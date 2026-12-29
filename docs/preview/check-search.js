@@ -16,7 +16,9 @@ async function check(){
     };
     assert.match(await get('kaprekar/LICENSE.txt'),/Rustem Galyavin/);
     const paper=await get('kaprekar/paper.html');
-    assert(paper.includes(require('./kaprekar-copy').en.quote.slice(2)));
+    assert(paper.includes(require('./kaprekar-copy').en.quote.replace(/…$/,'')));
+    const inputs=(await get('kaprekar/inputs.txt')).trim().split('\n');
+    assert.deepEqual(inputs,require('./kaprekar-inputs')());
     assert(paper.includes('id="unit-entry"'));
     assert((await get('kaprekar/report.html')).includes('id="discovery-path"'));
     const xml=await get('sitemap.xml');
@@ -53,12 +55,13 @@ async function check(){
         if(new URL(link).origin!==new URL(root).origin)continue;
         const path=link.split(/[?#]/)[0];
         assert(path.startsWith(root),link);
-        assert(urls.has(base+path.slice(root.length))||[root+'studio.html',root+'llms.txt',root+'license.txt',root+'kaprekar/LICENSE.txt'].includes(path),link);
+        assert(urls.has(base+path.slice(root.length))||[root+'studio.html',root+'llms.txt',root+'license.txt',root+'kaprekar/LICENSE.txt',root+'kaprekar/inputs.txt'].includes(path),link);
       }
       if (url.endsWith('/guide/')) assert.equal(await page.locator('#setup').count(),1);
       if(await page.locator('#grid').count()){
         assert.equal(await page.isVisible('#k-film'),false);
         assert(await page.isVisible('.k-still'));
+        assert.match(await page.innerText('.k-count'),/384/);
         assert.equal(await page.locator('#k-presets').isVisible(),false);
         assert.equal(await page.innerText('.k-check'),'7641 − 1467 = 6174');
         assert.equal(await page.innerText('.k-identity'),'999 × 6 + 90 × 2 = 6174');

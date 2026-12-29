@@ -11,20 +11,24 @@ Lean 4 の証明を渡すと、どうすればその証明を思いつけるか�
 
 [**自分の証明を分析する方法 →**](https://foldablezombie.github.io/REA-math/ja/guide/#setup) · [解説を読む (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Lean の根拠を見る (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
+**一つの Lean 証明から得た規則で、384 通りの入力を説明できます。**
+
 **Lean 4 の証明**　`kaprekar 10 6174 = 6174 := by decide`
 
 6174 の各桁を大きい順に並べ、逆順の数を引きます。Lean は計算で結果を確かめます。
 
-**REA-math**　“… その差は、二組の数字の差だけで決まります。”
-
 <a href="https://foldablezombie.github.io/REA-math/ja/#kaprekar">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-ja.svg">
-    <img src="../docs/kaprekar-ja.gif" width="580" alt="7641 − 1467 では両端の差が 6、中央の差が 2 なので、999 × 6 + 90 × 2 = 6174 となります。">
+    <img src="../docs/kaprekar-ja.gif" width="580" alt="6174 = 999x + 90y から逆算すると両端の差は 6、中央の差は 2。0000 から 9999 までの別の検算で 384 通りが該当しました。">
   </picture>
 </a>
 
-**8532** にも当てはめてみましょう。両端の差は **6**、中央の差は **2** なので、8532 − 2358 も **6174** です。　[**別の数で試す →**](https://foldablezombie.github.io/REA-math/ja/#k-try)
+REA-math は **6174** から逆算します。数字を降順に並べると、両端の差は **6**、中央の差は **2** に決まります。
+
+0000 から 9999 まで別途調べると、先頭が 0 の 27 通りを含む 384 通りが該当しました。
+
+[全 384 通りを見る](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**別の数で試す →**](https://foldablezombie.github.io/REA-math/ja/#k-try)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · ソース **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 

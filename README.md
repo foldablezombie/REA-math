@@ -11,20 +11,24 @@ Give REA-math a Lean 4 proof. It explains how you might have found the proof and
 
 [**How to analyze your own proof →**](https://foldablezombie.github.io/REA-math/guide/#setup) · [Read the explanation](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Trace it to Lean](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
+**One Lean proof. A rule that explains 384 inputs.**
+
 **Lean 4 proof**　`kaprekar 10 6174 = 6174 := by decide`
 
 Sort the digits of 6174 from largest to smallest, then subtract the reverse. Lean checks the result by computation.
 
-**REA-math**　“… their difference depends only on two digit gaps.”
-
 <a href="https://foldablezombie.github.io/REA-math/#kaprekar">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/kaprekar-en.svg">
-    <img src="docs/kaprekar-en.gif" width="580" alt="REA-math explains why 7641 minus 1467 gives 6174. The outer gap is 6, the inner gap is 2, and 999 × 6 + 90 × 2 = 6174.">
+    <img src="docs/kaprekar-en.gif" width="580" alt="Working backwards from 6174 = 999x + 90y gives an outer gap of 6 and an inner gap of 2. A separate check found 384 matching inputs from 0000 to 9999.">
   </picture>
 </a>
 
-Try the rule on **8532**. The gaps are still **6** and **2**, so 8532 − 2358 also gives **6174**.　[**Try another number →**](https://foldablezombie.github.io/REA-math/#k-try)
+REA-math works backwards from **6174**. The outer digits must differ by **6** and the inner digits by **2** after sorting.
+
+A separate check of 0000–9999 found 384 matches, including 27 with a leading zero.
+
+[See all 384 inputs](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**Try another number →**](https://foldablezombie.github.io/REA-math/#k-try)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · Source **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 

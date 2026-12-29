@@ -35,7 +35,8 @@ function feature(k,root) {
 <div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
 </div>
 <p>${t.rule}</p>
-<details><summary>${t.why}</summary><p>${t.reason}</p><p>${t.scope}</p>
+<p class="k-count">${t.check} · 0000–9999　<a href="${root}kaprekar/inputs.txt">${t.list} ↗</a></p>
+<details><summary>${t.why}</summary><p>${t.method} ${t.reason}</p><p>${t.count} ${t.scope}</p><p>12 × 24 + 8 × 12 = 384</p>
 <a href="${paper}#unit-entry" hreflang="en">${t.evidence}${lang} ↗</a><br>
 <a href="${root}kaprekar/report.html#discovery-path" hreflang="en">${t.trace}${lang} ↗</a></details>
 <a href="${root}kaprekar/report.html" hreflang="en">${t.report}${lang} ↗</a>
@@ -44,7 +45,7 @@ function feature(k,root) {
 <div class="k-compare">
 <h2>${t.apply}</h2><p>${t.extra}</p>
 <div id="k-presets" role="group" aria-label="${t.examples}" hidden>
-${['6174','8532','9753','8531'].map(n=>`<button type="button" aria-pressed="${n==='8532'}">${n}</button>`).join('')}
+${['6174','8532','9753','0062','8531'].map(n=>`<button type="button" aria-pressed="${n==='8532'}">${n}</button>`).join('')}
 </div>
 </div>
 <div class="k-output">

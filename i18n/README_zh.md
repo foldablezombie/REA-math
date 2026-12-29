@@ -11,20 +11,24 @@
 
 [**如何分析自己的证明 →**](https://foldablezombie.github.io/REA-math/zh/guide/#setup) · [阅读自动解析 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [查看 Lean 依据 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
+**从一份 Lean 证明中反推出的规律，可以解释 384 组输入。**
+
 **Lean 4 证明**　`kaprekar 10 6174 = 6174 := by decide`
 
 把 6174 的四个数字从大到小排列，再减去倒序排列的数。Lean 通过计算验证结果。
 
-**REA-math**　“… 两数之差只取决于两对数字各自的差。”
-
 <a href="https://foldablezombie.github.io/REA-math/zh/#kaprekar">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-zh.svg">
-    <img src="../docs/kaprekar-zh.gif" width="580" alt="7641 − 1467 的首尾相差 6，中间相差 2，所以 999 × 6 + 90 × 2 = 6174。">
+    <img src="../docs/kaprekar-zh.gif" width="580" alt="从 6174 = 999x + 90y 反推出首尾相差 6、中间相差 2。单独枚举 0000 到 9999 得到 384 组符合条件的输入。">
   </picture>
 </a>
 
-把这个规律用在 **8532** 上。首尾仍相差 **6**，中间仍相差 **2**，所以 8532 − 2358 也等于 **6174**。　[**换个数字试试 →**](https://foldablezombie.github.io/REA-math/zh/#k-try)
+REA-math 从 **6174** 反推。按降序排列后，首尾必须相差 **6**，中间必须相差 **2**。
+
+单独检验 0000 到 9999，符合条件的共有 384 组，其中 27 组以 0 开头。
+
+[查看全部 384 组输入](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**换个数字试试 →**](https://foldablezombie.github.io/REA-math/zh/#k-try)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 源码 **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 

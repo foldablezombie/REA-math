@@ -200,7 +200,7 @@ ${t.explanation}
 
 ## Start here
 
-- [Kaprekar’s constant 6174](${base}#kaprekar) — How REA-math explains a one-line Lean proof using two digit gaps.
+- [Kaprekar’s constant 6174](${base}#kaprekar) — How REA-math works backwards from 6174 to recover the two digit gaps.
 - [Automatic explanation](${base}kaprekar/paper.html) and [Lean evidence](${base}kaprekar/report.html) for PalomarKaprekar.kaprekar_ten_6174.
 
 - [Guide and FAQ](${base}guide/): Local Studio, supported providers and verification scope.
@@ -264,7 +264,7 @@ ${landau.copy.en.note}
 
 ## Why 6174 is a fixed point
 
-Sort four decimal digits as a ≥ b ≥ c ≥ d, preserving leading zeros. One step gives 999(a − d) + 90(b − c). It gives 6174 exactly when a − d = 6 and b − c = 2. Both 7641 − 1467 and 8532 − 2358 give 6174. The Lean theorem checks K(6174) = 6174. Convergence from other inputs is a separate question.
+Sort four decimal digits as a ≥ b ≥ c ≥ d, preserving leading zeros. One step gives 999(a − d) + 90(b − c). It gives 6174 exactly when a − d = 6 and b − c = 2. Both 7641 − 1467 and 8532 − 2358 give 6174. The Lean theorem checks K(6174) = 6174. A separate enumeration of 0000–9999 confirms [384 matching inputs](${base}kaprekar/inputs.txt), including 27 with a leading zero. Convergence from other inputs is a separate question.
 
 ## Triangle colouring
 
