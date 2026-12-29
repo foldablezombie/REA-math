@@ -44,18 +44,28 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean が証明し、<br><span>REA-math が理由を解説します。</span></h1>
-<p>Lean 4 の証明を渡すと、どうすればその証明を思いつけるかを説明し、各ステップの根拠をコードで示します。</p>
-<div class="k-source">
-<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">01 · Lean 4 の証明 ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
-<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
-<p>6174 の各桁を大きい順に並べ、逆順の数を引きます。Lean は計算で結果を確かめます。</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
+<p>REA-math は Lean 4 の証明から着想の手がかりを探し、解説を元のコードと照合します。</p>
+<div class="k-contrast" id="why-this-step">
+<h2>なぜ一の位を見るのでしょう？</h2>
+<div class="k-equation"><span>111<b>x</b> + 10y = 68<b>6</b></span> <small>6174 の問題では、二つの桁の差 x と y はそれぞれ 0 から 9 までの整数です。</small></div>
+<dl>
+<dt>AI · 解き方の説明</dt><dd>一の位を比べると x = 6 です。</dd>
+<dt>REA-math · 着想の復元</dt><dd>y を消すにはどこを見ればよいでしょうか。10y の末尾は 0、111x の末尾は x。だから 686 の末尾の 6 が x です。</dd>
+</dl>
+<details><summary>同じ AI に二通りの依頼</summary><p>一つの Lean 証明を使った REA-math の実験の要約です。解説ごとに同じモデルを 5 回呼び出し、6 編とも正解しました。着想を尋ねた 3 編はすべて一の位を見る理由を述べ、解き方を尋ねた 3 編はそのまま計算に進みました。</p>
+<p><b>この式はどこから来たのでしょう？</b> 両端の差を x、中央の差を y とすると 999x + 90y = 6174。両辺を 9 で割ると 111x + 10y = 686 です。</p>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/docs/preview/6174-comparison.md" hreflang="en">6 編の抜粋を比較 (EN) ↗</a> · <a href="#tao">テレンス・タオの解説と比較 ↓</a></details>
 </div>
 <div class="links"><a class="primary" href="guide/#setup">自分の証明を分析する方法 →</a>
 <a hreflang="en" href="../kaprekar/paper.html">解説を読む (EN) ↗</a></div>
 </div>
 <div class="k-panel">
-<div class="tag">02 · 自動生成した解説から抜粋・翻訳</div>
-<blockquote cite="../kaprekar/paper.html">“目標の値から逆算すると、二つの差が決まります…”</blockquote>
+<div class="k-source">
+<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">Lean 4 の証明 ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
+<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
+<p>6174 の各桁を降順に並べ、逆順の数を引きます。</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
+</div>
+<h2>一つの証明から、384 通りの入力を説明する規則へ。</h2>
 <div class="k-player" hidden>
 <canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
 <div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
@@ -71,7 +81,9 @@
 </div>
 <p>降順に並べて両端の差が 6、中央の差が 2 なら、一度で 6174 になります。</p>
 <p class="k-count">別途検算 · 0000–9999　<a href="../kaprekar/inputs.txt">全 384 通りを見る ↗</a></p>
-<details><summary>なぜ 6 と 2 で 384 通り？</summary><p>原文は値の範囲を絞り、動画は同じ式を一の位に注目して解きます。 桁を逆順にすると千の位と一の位、百の位と十の位が入れ替わります。両端と中央の差を x、y とすれば結果は 999x + 90y です。これが 6174 なら、9 で割ると 111x + 10y = 686。一の位から x = 6 とわかり、代入すると y = 2 です。</p><p>0000 から 9999 まで別途調べると、先頭が 0 の 27 通りを含む 384 通りが該当しました。 Lean は 6174 が再び 6174 になることを確認します。384 通りは別途数えた結果です。降順にすると 20 通りにまとまります。4 桁が異なる 12 通りは各 24 通り、1 組が同じ 8 通りは各 12 通りに並べ替えられます。</p><p>12 × 24 + 8 × 12 = 384</p>
+<details><summary>なぜ 6 と 2 で 384 通り？</summary><p>自動生成した解説から抜粋・翻訳</p>
+<blockquote cite="../kaprekar/paper.html">“目標の値から逆算すると、二つの差が決まります…”</blockquote>
+<p>原文は値の範囲を絞り、動画は同じ式を一の位に注目して解きます。 桁を逆順にすると千の位と一の位、百の位と十の位が入れ替わります。両端と中央の差を x、y とすれば結果は 999x + 90y です。これが 6174 なら、9 で割ると 111x + 10y = 686。一の位から x = 6 とわかり、代入すると y = 2 です。</p><p>0000 から 9999 まで別途調べると、先頭が 0 の 27 通りを含む 384 通りが該当しました。 Lean は 6174 が再び 6174 になることを確認します。384 通りは別途数えた結果です。降順にすると 20 通りにまとまります。4 桁が異なる 12 通りは各 24 通り、1 組が同じ 8 通りは各 12 通りに並べ替えられます。</p><p>12 × 24 + 8 × 12 = 384</p>
 <a href="../kaprekar/paper.html#unit-entry" hreflang="en">コードから二つの条件を導く過程 (EN) ↗</a><br>
 <a href="../kaprekar/report.html#discovery-path" hreflang="en">予想と証明を比較する (EN) ↗</a></details>
 <a href="../kaprekar/report.html" hreflang="en">Lean の根拠を見る (EN) ↗</a>

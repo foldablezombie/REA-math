@@ -44,18 +44,28 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean이 증명합니다.<br><span>REA-math가 이유를 설명합니다.</span></h1>
-<p>Lean 4 증명을 넣으면 풀이를 어떻게 떠올릴 수 있었는지 설명하고 근거 코드를 짚어 줍니다.</p>
-<div class="k-source">
-<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">01 · Lean 4 증명 ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
-<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
-<p>6174의 숫자를 큰 순서로 놓고 거꾸로 쓴 수를 뺍니다. Lean은 계산으로 답을 확인합니다.</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
+<p>REA-math는 Lean 4 증명에서 풀이를 떠올릴 단서를 찾고 해설을 원문과 대조합니다.</p>
+<div class="k-contrast" id="why-this-step">
+<h2>왜 하필 일의 자리를 볼까요?</h2>
+<div class="k-equation"><span>111<b>x</b> + 10y = 68<b>6</b></span> <small>6174 문제의 두 차이 x와 y는 각각 0부터 9 사이입니다.</small></div>
+<dl>
+<dt>AI 풀이</dt><dd>일의 자리를 보면 x = 6입니다.</dd>
+<dt>REA-math · 발상 복원</dt><dd>y를 없애고 싶다면? 10y는 0으로 끝나서 일의 자리에 영향을 주지 않습니다. 111x는 x로 끝나므로 686의 끝자리 6이 곧 x입니다.</dd>
+</dl>
+<details><summary>같은 AI에 두 방식으로 물어봤습니다</summary><p>같은 Lean 증명을 같은 AI에 두 방식으로 설명해 달라고 요청했습니다. 해설 한 편당 5회 호출했고 여섯 편 모두 정답을 구했습니다. 발상까지 설명하도록 요청한 세 편은 모두 일의 자리를 택한 이유를 밝혔고, 풀이만 요청한 세 편은 바로 계산했습니다. 위 두 문장은 실험 결과를 요약한 예입니다.</p>
+<p><b>이 식은 어디에서 나왔을까요?</b> 결과가 6174가 되려면 양 끝의 차이 x와 가운데 차이 y가 999x + 90y = 6174를 만족해야 합니다. 양변을 9로 나누면 111x + 10y = 686이 됩니다.</p>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/docs/preview/6174-comparison.md" hreflang="en">해설 6편의 해당 대목 비교 (EN) ↗</a> · <a href="#tao">테렌스 타오의 해설과 비교 ↓</a></details>
 </div>
 <div class="links"><a class="primary" href="guide/#setup">내 증명 분석하는 법 →</a>
 <a hreflang="en" href="../kaprekar/paper.html">자동 해설 읽기 (EN) ↗</a></div>
 </div>
 <div class="k-panel">
-<div class="tag">02 · 자동 생성 해설에서 발췌 · 번역</div>
-<blockquote cite="../kaprekar/paper.html">“목표값에서 거꾸로 계산하면 두 차이가 모두 정해집니다…”</blockquote>
+<div class="k-source">
+<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">Lean 4 증명 ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
+<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
+<p>6174의 숫자를 큰 순서로 놓고 거꾸로 쓴 수를 뺍니다.</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
+</div>
+<h2>증명 하나에서 찾은 규칙이 입력 384개를 설명합니다.</h2>
 <div class="k-player" hidden>
 <canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
 <div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
@@ -71,7 +81,9 @@
 </div>
 <p>큰 순서로 정렬한 뒤 양 끝의 차이가 6, 가운데 차이가 2이면 한 번에 6174가 됩니다.</p>
 <p class="k-count">별도 검산 · 0000–9999　<a href="../kaprekar/inputs.txt">384개 입력 모두 보기 ↗</a></p>
-<details><summary>왜 6과 2이고, 왜 384개일까요?</summary><p>원문은 가능한 값의 범위를 좁히고, 영상에서는 같은 식을 일의 자리로 풉니다. 숫자를 뒤집으면 천의 자리와 일의 자리, 백의 자리와 십의 자리가 맞바뀝니다. 양 끝과 가운데의 차이를 x, y라 하면 뺄셈 결과는 999x + 90y입니다. 결과가 6174일 때 양변을 9로 나누면 111x + 10y = 686입니다. 일의 자리를 비교하면 x = 6이고, 이를 대입하면 y = 2입니다.</p><p>0000부터 9999까지 별도로 검사해 보니 384개가 이 조건을 만족했습니다. 그중 27개는 0으로 시작합니다. Lean은 6174가 다시 6174가 된다는 사실을 확인합니다. 384개는 별도로 센 결과입니다. 내림차순으로 정렬하면 20가지가 남습니다. 숫자가 모두 다른 12가지는 각각 24개, 한 쌍이 같은 8가지는 각각 12개의 순열이 있습니다.</p><p>12 × 24 + 8 × 12 = 384</p>
+<details><summary>왜 6과 2이고, 왜 384개일까요?</summary><p>자동 생성 해설에서 발췌 · 번역</p>
+<blockquote cite="../kaprekar/paper.html">“목표값에서 거꾸로 계산하면 두 차이가 모두 정해집니다…”</blockquote>
+<p>원문은 가능한 값의 범위를 좁히고, 영상에서는 같은 식을 일의 자리로 풉니다. 숫자를 뒤집으면 천의 자리와 일의 자리, 백의 자리와 십의 자리가 맞바뀝니다. 양 끝과 가운데의 차이를 x, y라 하면 뺄셈 결과는 999x + 90y입니다. 결과가 6174일 때 양변을 9로 나누면 111x + 10y = 686입니다. 일의 자리를 비교하면 x = 6이고, 이를 대입하면 y = 2입니다.</p><p>0000부터 9999까지 별도로 검사해 보니 384개가 이 조건을 만족했습니다. 그중 27개는 0으로 시작합니다. Lean은 6174가 다시 6174가 된다는 사실을 확인합니다. 384개는 별도로 센 결과입니다. 내림차순으로 정렬하면 20가지가 남습니다. 숫자가 모두 다른 12가지는 각각 24개, 한 쌍이 같은 8가지는 각각 12개의 순열이 있습니다.</p><p>12 × 24 + 8 × 12 = 384</p>
 <a href="../kaprekar/paper.html#unit-entry" hreflang="en">코드에서 두 조건을 유도하는 과정 (EN) ↗</a><br>
 <a href="../kaprekar/report.html#discovery-path" hreflang="en">예상과 실제 증명 비교하기 (EN) ↗</a></details>
 <a href="../kaprekar/report.html" hreflang="en">Lean 근거 보기 (EN) ↗</a>

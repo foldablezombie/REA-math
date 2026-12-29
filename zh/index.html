@@ -44,18 +44,28 @@
 <main><section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">Lean 给出证明，<br><span>REA-math 解释原因。</span></h1>
-<p>输入一份 Lean 4 证明，REA-math 会解释如何想到这种证法，并指出每一步对应的代码。</p>
-<div class="k-source">
-<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">01 · Lean 4 证明 ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
-<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
-<p>把 6174 的四个数字从大到小排列，再减去倒序排列的数。Lean 通过计算验证结果。</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
+<p>怎样才能想到下一步？REA-math 从 Lean 4 证明中还原解题思路，并对照源代码检查解释。</p>
+<div class="k-contrast" id="why-this-step">
+<h2>为什么要看个位？</h2>
+<div class="k-equation"><span>111<b>x</b> + 10y = 68<b>6</b></span> <small>在 6174 问题中，两个数位差 x 和 y 都是 0 到 9 之间的整数。</small></div>
+<dl>
+<dt>AI · 直接讲解</dt><dd>比较个位，得到 x = 6。</dd>
+<dt>REA-math · 还原思路</dt><dd>想消去 y，应该看哪一位？10y 的个位总是 0，所以和的个位只取决于 111x 的个位，也就是 x 本身。因此 x = 6。</dd>
+</dl>
+<details><summary>同一个 AI，两种提问方式</summary><p>以上是 REA-math 针对同一份 Lean 证明所做实验的摘要。每篇解说调用同一模型 5 次，6 篇都算对了。要求还原思路的 3 篇都解释了为什么要看个位，只要求讲解步骤的 3 篇则直接进行了计算。</p>
+<p><b>这个方程是怎么来的？</b> 设首尾之差为 x，中间两位之差为 y，则 999x + 90y = 6174。两边同除以 9，得到 111x + 10y = 686。</p>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/docs/preview/6174-comparison.md" hreflang="en">对比 6 篇解说的原文摘录 (EN) ↗</a> · <a href="#tao">对照陶哲轩的解说 ↓</a></details>
 </div>
 <div class="links"><a class="primary" href="guide/#setup">如何分析自己的证明 →</a>
 <a hreflang="en" href="../kaprekar/paper.html">阅读自动解析 (EN) ↗</a></div>
 </div>
 <div class="k-panel">
-<div class="tag">02 · 自动生成的解析节选 · 译文</div>
-<blockquote cite="../kaprekar/paper.html">“从目标值反推，就能确定两处差值……”</blockquote>
+<div class="k-source">
+<a class="tag" href="https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a221f102261a7407690255cbe143a/Solution.lean#L54-L58">Lean 4 证明 ↗</a> · <a href="../kaprekar/LICENSE.txt">MIT</a>
+<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
+<p>把 6174 的四个数字从大到小排列，再减去倒序排列的数。</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
+</div>
+<h2>从一个证明中找出的规律，可以解释 384 组输入。</h2>
 <div class="k-player" hidden>
 <canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
 <div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
@@ -71,7 +81,9 @@
 </div>
 <p>按降序排列后，首尾相差 6、中间相差 2，就能一步得到 6174。</p>
 <p class="k-count">单独检验 · 0000–9999　<a href="../kaprekar/inputs.txt">查看全部 384 组输入 ↗</a></p>
-<details><summary>为什么是 6、2 和 384？</summary><p>原文通过缩小取值范围求解，动画用个位数字求解同一方程。 反转数字时，千位与个位互换，百位与十位互换。设首尾之差为 x，中间之差为 y，则相减得到 999x + 90y。若结果为 6174，两边除以 9 得 111x + 10y = 686。比较个位可知 x = 6，代入得 y = 2。</p><p>单独检验 0000 到 9999，符合条件的共有 384 组，其中 27 组以 0 开头。 Lean 验证了 6174 经过一次运算仍是 6174。384 组来自单独的枚举。按降序排列后有 20 种组合。12 种数字互异，各有 24 种排列。另 8 种有一对相同的数字，各有 12 种排列。</p><p>12 × 24 + 8 × 12 = 384</p>
+<details><summary>为什么是 6、2 和 384？</summary><p>自动生成的解析节选 · 译文</p>
+<blockquote cite="../kaprekar/paper.html">“从目标值反推，就能确定两处差值……”</blockquote>
+<p>原文通过缩小取值范围求解，动画用个位数字求解同一方程。 反转数字时，千位与个位互换，百位与十位互换。设首尾之差为 x，中间之差为 y，则相减得到 999x + 90y。若结果为 6174，两边除以 9 得 111x + 10y = 686。比较个位可知 x = 6，代入得 y = 2。</p><p>单独检验 0000 到 9999，符合条件的共有 384 组，其中 27 组以 0 开头。 Lean 验证了 6174 经过一次运算仍是 6174。384 组来自单独的枚举。按降序排列后有 20 种组合。12 种数字互异，各有 24 种排列。另 8 种有一对相同的数字，各有 12 种排列。</p><p>12 × 24 + 8 × 12 = 384</p>
 <a href="../kaprekar/paper.html#unit-entry" hreflang="en">查看如何从代码推导出两个条件 (EN) ↗</a><br>
 <a href="../kaprekar/report.html#discovery-path" hreflang="en">对照预测与证明 (EN) ↗</a></details>
 <a href="../kaprekar/report.html" hreflang="en">查看 Lean 依据 (EN) ↗</a>
