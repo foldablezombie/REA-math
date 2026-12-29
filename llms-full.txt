@@ -8,6 +8,7 @@ A Lean proof records how to derive a theorem. REA-math works backwards to propos
 
 - [Guide and FAQ](https://foldablezombie.github.io/REA-math/guide/): Local Studio, supported providers and verification scope.
 - [Source and installation](https://github.com/foldablezombie/REA-math): Codex, Claude Code and Gemini CLI.
+- [MIT License](https://foldablezombie.github.io/REA-math/license.txt) for REA-math software and documentation. See [third-party notices](https://github.com/foldablezombie/REA-math/blob/main/THIRD-PARTY-NOTICES.md) for external materials.
 - [Releases](https://github.com/foldablezombie/REA-math/releases): Studio, agent plugins and skills.
 - [Proof index format](https://github.com/foldablezombie/REA-math/blob/main/docs/proof-index.md): How to follow evidence back to Lean.
 
