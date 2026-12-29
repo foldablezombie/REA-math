@@ -61,6 +61,8 @@ async function check(){
       if(await page.locator('#grid').count()){
         assert.equal(await page.isVisible('#k-film'),false);
         assert(await page.isVisible('.k-still'));
+        assert.equal(await page.locator('#why-this-step dd:visible').count(),2);
+        assert.match(await page.innerText('#why-this-step'),/111x \+ 10y = 686/);
         assert.match(await page.innerText('.k-count'),/384/);
         assert.equal(await page.locator('#k-presets').isVisible(),false);
         assert.equal(await page.innerText('.k-check'),'7641 − 1467 = 6174');

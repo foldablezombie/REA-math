@@ -7,7 +7,24 @@
 
 **Lean proves it. REA-math explains why.**
 
-Give REA-math a Lean 4 proof. It explains how you might have found the proof and links each step to the code.
+REA-math shows how you might have found a Lean 4 proof and checks the explanation against the code.
+
+**Why look at the last digit?**　`111x + 10y = 686`
+
+In the 6174 puzzle, the two digit gaps x and y range from 0 to 9.
+
+| AI · direct explanation | REA-math · how to spot it |
+| :--- | :--- |
+| Compare the last digits. That gives x = 6. | How can we eliminate y? The last digit of 10y is always 0. That leaves the last digit of 111x, which is x. Read it straight off 686. |
+
+<details>
+<summary>Same model, two instructions</summary>
+
+We asked the same AI to explain one Lean proof in two ways, with five calls per explanation. All six answers were correct. All three runs with a request for motivation explained why the last digit helps. The three direct explanations went straight to the calculation. The examples above summarize the results.
+
+[Compare six excerpts](../docs/preview/6174-comparison.md)
+
+</details>
 
 [**How to analyze your own proof →**](https://foldablezombie.github.io/REA-math/guide/#setup) · [Read the explanation](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Trace it to Lean](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
@@ -15,7 +32,7 @@ Give REA-math a Lean 4 proof. It explains how you might have found the proof and
 
 **Lean 4 proof**　`kaprekar 10 6174 = 6174 := by decide`
 
-Sort the digits of 6174 from largest to smallest, then subtract the reverse. Lean checks the result by computation.
+Sort the digits of 6174 in descending order and subtract the reverse. **7641 − 1467 = 6174**
 
 <a href="https://foldablezombie.github.io/REA-math/#kaprekar">
   <picture>
@@ -25,6 +42,8 @@ Sort the digits of 6174 from largest to smallest, then subtract the reverse. Lea
 </a>
 
 REA-math works backwards from **6174**. The outer digits must differ by **6** and the inner digits by **2** after sorting.
+
+To get 6174, the outer gap x and inner gap y must satisfy 999x + 90y = 6174. Divide by 9 to get 111x + 10y = 686.
 
 A separate check of 0000–9999 found 384 matches, including 27 with a leading zero.
 
@@ -42,7 +61,9 @@ A separate check of 0000–9999 found 384 matches, including 27 with a leading z
 
 ## How a reconstruction is built
 
-REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a possible strategy, test simpler alternatives and trace the natural language explanation to Lean.
+REA-math is a Lean 4 proof explainer and mathematical decompiler. It asks three questions about a key step.
+
+**What problem did this step solve? What suggested the move? How far would a simpler approach get?**
 
 Before reading the proof, REA-math predicted that sorting and reversing would give 7641 and 1467. It then checked that prediction against the Lean source. [Compare the prediction with the proof](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 

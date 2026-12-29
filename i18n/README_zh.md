@@ -7,7 +7,24 @@
 
 **Lean 给出证明，REA-math 解释原因。**
 
-输入一份 Lean 4 证明，REA-math 会解释如何想到这种证法，并指出每一步对应的代码。
+怎样才能想到下一步？REA-math 从 Lean 4 证明中还原解题思路，并对照源代码检查解释。
+
+**为什么要看个位？**　`111x + 10y = 686`
+
+在 6174 问题中，两个数位差 x 和 y 都是 0 到 9 之间的整数。
+
+| AI · 直接讲解 | REA-math · 还原思路 |
+| :--- | :--- |
+| 比较个位，得到 x = 6。 | 想消去 y，应该看哪一位？10y 的个位总是 0，所以和的个位只取决于 111x 的个位，也就是 x 本身。因此 x = 6。 |
+
+<details>
+<summary>同一个 AI，两种提问方式</summary>
+
+以上是 REA-math 针对同一份 Lean 证明所做实验的摘要。每篇解说调用同一模型 5 次，6 篇都算对了。要求还原思路的 3 篇都解释了为什么要看个位，只要求讲解步骤的 3 篇则直接进行了计算。
+
+[对比 6 篇解说的原文摘录 (EN)](../docs/preview/6174-comparison.md)
+
+</details>
 
 [**如何分析自己的证明 →**](https://foldablezombie.github.io/REA-math/zh/guide/#setup) · [阅读自动解析 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [查看 Lean 依据 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
@@ -15,7 +32,7 @@
 
 **Lean 4 证明**　`kaprekar 10 6174 = 6174 := by decide`
 
-把 6174 的四个数字从大到小排列，再减去倒序排列的数。Lean 通过计算验证结果。
+把 6174 的四个数字从大到小排列，再减去倒序排列的数。 **7641 − 1467 = 6174**
 
 <a href="https://foldablezombie.github.io/REA-math/zh/#kaprekar">
   <picture>
@@ -25,6 +42,8 @@
 </a>
 
 REA-math 从 **6174** 反推。按降序排列后，首尾必须相差 **6**，中间必须相差 **2**。
+
+设首尾之差为 x，中间两位之差为 y，则 999x + 90y = 6174。两边同除以 9，得到 111x + 10y = 686。
 
 单独检验 0000 到 9999，符合条件的共有 384 组，其中 27 组以 0 开头。
 
@@ -42,7 +61,7 @@ REA-math 从 **6174** 反推。按降序排列后，首尾必须相差 **6**，�
 
 ## 如何还原数学思路
 
-还原整体策略，找出简单方案失败的原因，追溯每一步的 Lean 依据。
+**这一步要解决什么问题？什么线索能让人想到这一步？更简单的方法能走多远？**
 
 在阅读证明之前，REA-math 预测排序和反转会得到 7641 和 1467，然后用实际的 Lean 代码核对了这一预测。 [对照预测与证明 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 

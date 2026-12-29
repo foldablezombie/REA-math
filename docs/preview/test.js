@@ -72,8 +72,17 @@ async function test(){
           assert.equal(await page.textContent('#k-sub'),difference);
           assert.equal(await result.textContent(),answer);
         }
-        await page.click('#kaprekar summary');
-        assert.match(await page.innerText('#kaprekar details'),/999x \+ 90y/);
+        const contrast = page.locator('#why-this-step');
+        const t = require('./kaprekar-copy')[k];
+        assert.deepEqual(await contrast.locator('dd').allTextContents(), [t.step,t.insight]);
+        assert.equal(await contrast.locator('.k-equation span').textContent(),'111x + 10y = 686');
+        await contrast.locator('summary').click();
+        assert(await contrast.getByText(t.studyNote).isVisible());
+        assert.match(await contrast.locator('details').innerText(),/999x \+ 90y/);
+        await fit();
+        await contrast.locator('summary').click();
+        await page.click('.k-panel summary');
+        assert.match(await page.innerText('.k-panel details'),/999x \+ 90y/);
         await fit();
         assert.equal(await page.locator('#grid i').count(),220);
         await page.click('#off');
