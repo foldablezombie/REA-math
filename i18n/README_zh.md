@@ -7,13 +7,19 @@
 
 **Lean 给出证明，REA-math 解释原因。**
 
-Lean 验证了 6174 经过一次运算仍是 6174。为什么 **8532** 也能一步得到 **6174**？
+输入一份 Lean 4 证明，REA-math 会解释如何想到这种证法，并指出每一步对应的代码。
 
-[![Lean 验证了 6174。REA-math 解释为何 8532 也能一步得到 6174。首尾相差 6，中间相差 2。](../docs/kaprekar-zh.svg)](https://foldablezombie.github.io/REA-math/zh/#kaprekar)
+[**如何分析自己的证明 →**](https://foldablezombie.github.io/REA-math/zh/guide/#setup) · [阅读自动解析 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [查看 Lean 依据 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
-将四个数字从大到小排列，再减去倒序排列的数。REA-math 从 6174 反推出两个条件，首尾相差 **6**，中间相差 **2**。
+**Lean 4 证明**　`kaprekar 10 6174 = 6174 := by decide`
 
-[**体验 6174 →**](https://foldablezombie.github.io/REA-math/zh/#kaprekar) · [阅读自动解析 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [查看证明依据 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
+把 6174 的四个数字从大到小排列，再减去倒序排列的数。Lean 通过计算验证结果。
+
+**REA-math**　“… 两数之差只取决于两对数字各自的差。”
+
+[![7641 − 1467 的首尾相差 6，中间相差 2，所以 999 × 6 + 90 × 2 = 6174。](../docs/kaprekar-zh.svg)](https://foldablezombie.github.io/REA-math/zh/#kaprekar)
+
+把这个规律用在 **8532** 上。首尾仍相差 **6**，中间仍相差 **2**，所以 8532 − 2358 也等于 **6174**。　[**换个数字试试 →**](https://foldablezombie.github.io/REA-math/zh/#k-try)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 源码 **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
@@ -28,6 +34,8 @@ Lean 验证了 6174 经过一次运算仍是 6174。为什么 **8532** 也能一
 ## 如何还原数学思路
 
 还原整体策略，找出简单方案失败的原因，追溯每一步的 Lean 依据。
+
+在阅读证明之前，REA-math 预测排序和反转会得到 7641 和 1467，然后用实际的 Lean 代码核对了这一预测。 [对照预测与证明 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 
 [思路还原与审阅](../rea-math/references/motivated.md) · [黎曼猜想相关解读（英文）](../output/rh-0.2.3-auto/paper.md)
 

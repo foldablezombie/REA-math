@@ -5,26 +5,44 @@ const lean = 'https://github.com/galyavin/kaprekar-cycles-lean/blob/da1c63f6fe2a
 function feature(k,root) {
   const t = copy[k];
   const lang = k === 'en' ? '' : ' (EN)';
+  const paper = root+'kaprekar/paper.html';
   return `<section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">${t.slogan[0]}<br><span>${t.slogan[1]}</span></h1>
 <p>${t.summary}</p>
-<div class="k-source"><a href="${lean}">${t.input} · Solution.lean ↗</a> · <a href="${root}kaprekar/LICENSE.txt">MIT</a>
-<pre><span>theorem</span> kaprekar_ten_6174 :
-  kaprekar 10 6174 = 6174 := <span>by decide</span></pre></div>
-<p class="k-lead">${t.lead}</p>
-<div class="links"><a class="primary" hreflang="en" href="${root}kaprekar/paper.html">${t.article}${lang} →</a>
-<a hreflang="en" href="${root}kaprekar/report.html">${t.report}${lang} ↗</a></div>
+<div class="k-source">
+<a class="tag" href="${lean}">01 · ${t.input} ↗</a> · <a href="${root}kaprekar/LICENSE.txt">MIT</a>
+<pre>kaprekar 10 6174 = 6174 := <span>by decide</span></pre>
+<p>${t.lead}</p><div class="k-check">7641 − 1467 = <b>6174</b></div>
 </div>
-<div class="k-panel" data-yes="${t.yes}" data-no="${t.no}" data-same="${t.same}" data-error="${t.error}">
-<div class="tag">${t.output}</div>
-<h2>${t.question}</h2><p>${t.rule}</p>
-<div id="k-result" aria-live="polite" aria-atomic="true">
-<div class="k-digits" aria-hidden="true"><b>8</b><b>5</b><b>3</b><b>2</b></div>
+<div class="links"><a class="primary" href="guide/#setup">${t.start} →</a>
+<a hreflang="en" href="${paper}">${t.article}${lang} ↗</a></div>
+</div>
+<div class="k-panel">
+<div class="tag">02 · ${t.output}</div>
+<blockquote cite="${paper}">“${t.quote}”</blockquote>
+<div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
-<div>${t.outer}<strong id="k-outer">8 − 2 = 6</strong></div>
-<div>${t.inner}<strong id="k-inner">5 − 3 = 2</strong></div>
+<div>${t.outer}<strong>7 − 1 = 6</strong></div>
+<div>${t.inner}<strong>6 − 4 = 2</strong></div>
 </div>
+<div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+<p>${t.rule}</p>
+<details><summary>${t.why}</summary><p>${t.reason}</p><p>${t.scope}</p>
+<a href="${paper}#unit-entry" hreflang="en">${t.evidence}${lang} ↗</a><br>
+<a href="${root}kaprekar/report.html#discovery-path" hreflang="en">${t.trace}${lang} ↗</a></details>
+<a href="${root}kaprekar/report.html" hreflang="en">${t.report}${lang} ↗</a>
+</div>
+<div id="k-try" data-changed="${t.changed}" data-yes="${t.yes}" data-no="${t.no}" data-same="${t.same}" data-error="${t.error}">
+<div class="k-compare">
+<h2>${t.apply}</h2><p>${t.extra}</p>
+<div id="k-presets" role="group" aria-label="${t.examples}" hidden>
+${['6174','8532','9753','8531'].map(n=>`<button type="button" aria-pressed="${n==='8532'}">${n}</button>`).join('')}
+</div>
+</div>
+<div class="k-output">
+<div id="k-result" aria-live="polite" aria-atomic="true">
+<div class="k-values"><span id="k-outer">8 − 2 = 6</span><span id="k-inner">5 − 3 = 2</span></div>
 <div class="k-sum"><span id="k-sub">8532 − 2358</span> = <b id="k-value">6174</b></div>
 </div>
 <form id="k-form" hidden>
@@ -32,7 +50,6 @@ function feature(k,root) {
 <button type="submit">${t.run}</button>
 </form>
 <div id="k-feedback" role="status"></div>
-<details><summary>${t.why}</summary><p>${t.reason}</p><p>${t.scope}</p></details>
-</div></section>`;
+</div></div></section>`;
 }
 module.exports = { feature, copy };

@@ -9,11 +9,18 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
     await page.setContent(`<style>
       body{background:#faf9f4;margin:0;color:#16393e;font:700 34px system-ui}
       header{display:flex;gap:16px;align-items:center;letter-spacing:-1px}header svg{width:52px}
-      h1{font:600 52px/1.15 Georgia;letter-spacing:-2.5px;margin:46px 0 50px}
+      h1{font:600 52px/1.15 Georgia;letter-spacing:-2.5px;margin:38px 0 60px}
       h1 span{color:#00695f}
-      main{padding:56px 76px}main>svg{display:block;width:100%;height:auto}
+      main{padding:48px 76px}
+      section{display:flex;align-items:center;gap:46px}
+      section svg{display:block;flex:none;width:618px;height:auto}
+      p{font:500 30px/1.4 system-ui;color:#36575b;margin:15px 0}
+      small{color:#00695f;font-size:23px}
     </style><main><header>${logo}REA-math</header>
-    <h1>Lean proves it. <span>REA-math explains why.</span></h1>${diagram}</main>`);
+    <h1>Lean proves it. <span>REA-math explains why.</span></h1>
+    <section><div><small>LEAN 4 → REA-MATH</small>
+    <p>Lean checks one subtraction. REA&#8209;math explains why just two digit gaps determine the answer.</p>
+    </div>${diagram}</section></main>`);
     await page.screenshot({path:path.join(__dirname,'social.png')});
     const svg=require('./landau').render('en','').match(/<div class="result negative a7">[\s\S]*?(<svg[\s\S]*?<\/svg>)/)[1];
     await page.setContent(`<style>

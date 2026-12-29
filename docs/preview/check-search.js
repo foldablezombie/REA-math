@@ -15,6 +15,10 @@ async function check(){
       return r.text();
     };
     assert.match(await get('kaprekar/LICENSE.txt'),/Rustem Galyavin/);
+    const paper=await get('kaprekar/paper.html');
+    assert(paper.includes(require('./kaprekar-copy').en.quote.slice(2)));
+    assert(paper.includes('id="unit-entry"'));
+    assert((await get('kaprekar/report.html')).includes('id="discovery-path"'));
     const xml=await get('sitemap.xml');
     const urls=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
     assert.equal(urls.size,29);
@@ -51,7 +55,11 @@ async function check(){
         assert(path.startsWith(root),link);
         assert(urls.has(base+path.slice(root.length))||[root+'studio.html',root+'llms.txt',root+'license.txt',root+'kaprekar/LICENSE.txt'].includes(path),link);
       }
+      if (url.endsWith('/guide/')) assert.equal(await page.locator('#setup').count(),1);
       if(await page.locator('#grid').count()){
+        assert.equal(await page.locator('#k-presets').isVisible(),false);
+        assert.equal(await page.innerText('.k-check'),'7641 − 1467 = 6174');
+        assert.equal(await page.innerText('.k-identity'),'999 × 6 + 90 × 2 = 6174');
         assert.equal(await page.locator('#records tr').count(),3);
         assert.equal(await page.textContent('#k-value'),'6174');
         assert.equal(await page.textContent('#k-sub'),'8532 − 2358');

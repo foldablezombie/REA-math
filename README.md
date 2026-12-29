@@ -7,13 +7,19 @@
 
 **Lean proves it. REA-math explains why.**
 
-Lean checks that 6174 returns to itself. Why does **8532** also give **6174** in one step?
+Give REA-math a Lean 4 proof. It explains how you might have found the proof and links each step to the code.
 
-[![Lean checks 6174. REA-math explains why 8532 also gives 6174 in one step. The outer digits differ by 6 and the inner digits by 2.](docs/kaprekar-en.svg)](https://foldablezombie.github.io/REA-math/#kaprekar)
+[**How to analyze your own proof →**](https://foldablezombie.github.io/REA-math/guide/#setup) · [Read the explanation](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Trace it to Lean](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
-Sort the digits high to low and subtract the reverse. REA-math finds the rule for 6174. The outer digits must differ by **6** and the inner digits by **2**.
+**Lean 4 proof**　`kaprekar 10 6174 = 6174 := by decide`
 
-[**Try 6174 →**](https://foldablezombie.github.io/REA-math/#kaprekar) · [Read the explanation](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [View evidence](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
+Sort the digits of 6174 from largest to smallest, then subtract the reverse. Lean checks the result by computation.
+
+**REA-math**　“… their difference depends only on two digit gaps.”
+
+[![REA-math explains why 7641 minus 1467 gives 6174. The outer gap is 6, the inner gap is 2, and 999 × 6 + 90 × 2 = 6174.](docs/kaprekar-en.svg)](https://foldablezombie.github.io/REA-math/#kaprekar)
+
+Try the rule on **8532**. The gaps are still **6** and **2**, so 8532 − 2358 also gives **6174**.　[**Try another number →**](https://foldablezombie.github.io/REA-math/#k-try)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · Source **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
@@ -28,6 +34,8 @@ Sort the digits high to low and subtract the reverse. REA-math finds the rule fo
 ## How a reconstruction is built
 
 REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a possible strategy, test simpler alternatives and trace the natural language explanation to Lean.
+
+Before reading the proof, REA-math predicted that sorting and reversing would give 7641 and 1467. It then checked that prediction against the Lean source. [Compare the prediction with the proof](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 
 [Motivated reconstruction](rea-math/references/motivated.md) · [Riemann hypothesis paper](output/rh-0.2.3-auto/paper.md)
 

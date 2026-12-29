@@ -7,13 +7,19 @@
 
 **Lean が証明し、REA-math が理由を解説します。**
 
-Lean は 6174 が再び 6174 になることを確かめます。では、なぜ **8532** からも一度で **6174** になるのでしょうか？
+Lean 4 の証明を渡すと、どうすればその証明を思いつけるかを説明し、各ステップの根拠をコードで示します。
 
-[![Lean が確かめた 6174 に、なぜ 8532 からも 1 回で到達できるのか。両端の差は 6、中央の差は 2 です。](../docs/kaprekar-ja.svg)](https://foldablezombie.github.io/REA-math/ja/#kaprekar)
+[**自分の証明を分析する方法 →**](https://foldablezombie.github.io/REA-math/ja/guide/#setup) · [解説を読む (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Lean の根拠を見る (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
-数字を大きい順に並べ、逆順の数を引きます。REA-math が 6174 から逆算した条件は、両端の差が **6**、中央の差が **2** になることです。
+**Lean 4 の証明**　`kaprekar 10 6174 = 6174 := by decide`
 
-[**6174 を試す →**](https://foldablezombie.github.io/REA-math/ja/#kaprekar) · [自動解説を読む (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [根拠を見る (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
+6174 の各桁を大きい順に並べ、逆順の数を引きます。Lean は計算で結果を確かめます。
+
+**REA-math**　“… その差は、二組の数字の差だけで決まります。”
+
+[![7641 − 1467 では両端の差が 6、中央の差が 2 なので、999 × 6 + 90 × 2 = 6174 となります。](../docs/kaprekar-ja.svg)](https://foldablezombie.github.io/REA-math/ja/#kaprekar)
+
+**8532** にも当てはめてみましょう。両端の差は **6**、中央の差は **2** なので、8532 − 2358 も **6174** です。　[**別の数で試す →**](https://foldablezombie.github.io/REA-math/ja/#k-try)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · ソース **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
@@ -28,6 +34,8 @@ Lean は 6174 が再び 6174 になることを確かめます。では、なぜ
 ## 数学的な着想を復元する仕組み
 
 方針を復元し、単純な代案が失敗する理由と各推論の Lean 上の根拠を追います。
+
+REA-math は証明を読む前に、並べ替えと反転で 7641 と 1467 が得られると予想しました。その後、実際の Lean コードと照合しました。 [予想と証明を比較する (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 
 [着想の復元と検討](../rea-math/references/motivated.md) · [リーマン予想に関する解説（英語）](../output/rh-0.2.3-auto/paper.md)
 

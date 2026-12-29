@@ -1,31 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="312" viewBox="0 0 1100 312" role="img" aria-labelledby="desc">
-  <title id="desc">Lean 验证了 6174。REA-math 解释为何 8532 也能一步得到 6174。首尾相差 6，中间相差 2。</title>
-  <rect width="1100" height="312" rx="22" fill="#112f36"/>
-  <g font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#a6e8d9">
-    <text x="44" y="53">Lean 4 证明</text>
-    <text x="828" y="53" text-anchor="middle">REA-math 解析</text>
-  </g>
-  <g font-family="ui-monospace,monospace" font-weight="500" fill="#f8faf6">
-    <text x="44" y="124" font-size="24"><tspan fill="#a9bdff">theorem</tspan> kaprekar_ten_6174 :</text>
-    <text x="44" y="172" font-size="29">kaprekar 10 6174 = 6174</text>
-    <text x="44" y="220" font-size="29">:= <tspan fill="#ffcd99">by decide</tspan></text>
-    <path d="M478 156h82m-19-19 19 19-19 19" fill="none" stroke="#7ee9cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <g text-anchor="middle" font-weight="600">
-      <g transform="translate(655 86)">
-    <rect width="76" height="84" rx="12" fill="#7ee9cc"/>
-    <text x="38" y="60" font-size="54" fill="#112f36">8</text></g>
-  <g transform="translate(745 86)">
-    <rect width="76" height="84" rx="12" fill="#ffad70"/>
-    <text x="38" y="60" font-size="54" fill="#112f36">5</text></g>
-  <g transform="translate(835 86)">
-    <rect width="76" height="84" rx="12" fill="#ffad70"/>
-    <text x="38" y="60" font-size="54" fill="#112f36">3</text></g>
-  <g transform="translate(925 86)">
-    <rect width="76" height="84" rx="12" fill="#7ee9cc"/>
-    <text x="38" y="60" font-size="54" fill="#112f36">2</text></g>
-      <text x="724" y="213" fill="#7ee9cc" font-size="30">8 − 2 = 6</text>
-      <text x="932" y="213" fill="#ffad70" font-size="30">5 − 3 = 2</text>
-      <text x="828" y="268" font-size="34">8532 − 2358 = <tspan fill="#7ee9cc">6174</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="230" viewBox="0 0 580 230" role="img" aria-labelledby="desc">
+  <title id="desc">7641 − 1467 的首尾相差 6，中间相差 2，所以 999 × 6 + 90 × 2 = 6174。</title>
+  <rect width="580" height="230" rx="20" fill="#112f36"/>
+  <g text-anchor="middle" font-family="ui-monospace,monospace" font-weight="600" fill="#f8faf6">
+    <text x="290" y="51" font-size="35"><tspan fill="#7ee9cc">7</tspan><tspan fill="#ffad70">64</tspan><tspan fill="#7ee9cc">1</tspan> − <tspan fill="#7ee9cc">1</tspan><tspan fill="#ffad70">46</tspan><tspan fill="#7ee9cc">7</tspan> = 6174</text>
+    <g font-family="system-ui,sans-serif" font-size="23">
+      <text x="155" y="96" fill="#7ee9cc">首尾之差</text>
+      <text x="425" y="96" fill="#ffad70">中间之差</text>
     </g>
+    <text x="155" y="135" font-size="30" fill="#7ee9cc">7 − 1 = 6</text>
+    <text x="425" y="135" font-size="30" fill="#ffad70">6 − 4 = 2</text>
+    <path d="M42 157h496" stroke="#426067" stroke-width="2"/>
+    <text x="290" y="203" font-size="32">999 × <tspan fill="#7ee9cc">6</tspan> + 90 × <tspan fill="#ffad70">2</tspan> = 6174</text>
   </g>
 </svg>

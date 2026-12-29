@@ -23,6 +23,17 @@ async function test(){
         assert.equal(await page.textContent('#k-outer'),'8 − 2 = 6');
         assert.equal(await page.textContent('#k-inner'),'5 − 3 = 2');
         const seed = page.locator('#k-seed');
+        const choose = n => page.locator('#k-presets button').filter({hasText:n}).click();
+        await choose('8531');
+        assert.equal(await result.textContent(),'7173');
+        assert.equal(await page.textContent('#k-outer.miss'),'8 − 1 = 7');
+        assert.match(await page.innerText('#k-feedback'),/999/);
+        await choose('9753');
+        assert.equal(await result.textContent(),'6174');
+        assert.equal(await page.locator('#k-result .miss').count(),0);
+        assert.equal(await page.textContent('#k-presets [aria-pressed=true]'),'9753');
+        assert.equal(await page.innerText('.k-identity'),'999 × 6 + 90 × 2 = 6174');
+        assert.equal(await page.getAttribute('#kaprekar .primary','href'),'guide/#setup');
         await seed.fill('12a3');
         await page.click('#k-form button');
         assert.equal(await seed.getAttribute('aria-invalid'),'true');

@@ -7,13 +7,19 @@
 
 **Lean이 증명합니다. REA-math가 이유를 설명합니다.**
 
-Lean은 6174가 다시 6174가 된다는 걸 확인합니다. 그런데 **8532**도 왜 한 번에 **6174**가 될까요?
+Lean 4 증명을 넣으면 REA-math가 증명의 발상을 어떻게 떠올릴 수 있었는지 설명하고, 각 단계의 근거를 코드에서 짚어 줍니다.
 
-[![Lean은 6174를 확인합니다. REA-math는 8532도 한 번에 6174가 되는 이유를 설명합니다. 양 끝의 차이는 6, 가운데 차이는 2입니다.](../docs/kaprekar-ko.svg)](https://foldablezombie.github.io/REA-math/ko/#kaprekar)
+[**내 증명 분석하는 법 →**](https://foldablezombie.github.io/REA-math/ko/guide/#setup) · [자동 해설 읽기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Lean 근거 보기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
 
-숫자를 큰 순서로 놓고 거꾸로 쓴 수를 뺍니다. REA-math가 6174에서 거꾸로 찾아낸 조건은 두 가지입니다. 양 끝의 차이는 **6**, 가운데 두 자리의 차이는 **2**입니다.
+**Lean 4 증명**　`kaprekar 10 6174 = 6174 := by decide`
 
-[**6174 체험하기 →**](https://foldablezombie.github.io/REA-math/ko/#kaprekar) · [자동 해설 읽기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [증명 근거 보기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
+6174의 숫자를 큰 순서로 놓고 거꾸로 쓴 수를 뺍니다. Lean은 계산으로 답을 확인합니다.
+
+**REA-math**　“… 뺄셈 결과는 두 쌍의 숫자 차이로만 결정됩니다.”
+
+[![7641에서 1467을 빼면 왜 6174가 될까요? 양 끝의 차이는 6, 가운데 차이는 2이고 999 × 6 + 90 × 2 = 6174입니다.](../docs/kaprekar-ko.svg)](https://foldablezombie.github.io/REA-math/ko/#kaprekar)
+
+이 규칙을 **8532**에 적용해 보세요. 양 끝의 차이는 **6**, 가운데 차이는 **2**로 같아서 8532 − 2358도 **6174**입니다.　[**다른 수로 확인하기 →**](https://foldablezombie.github.io/REA-math/ko/#k-try)
 
 [`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 소스 **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
@@ -28,6 +34,8 @@ Lean은 6174가 다시 6174가 된다는 걸 확인합니다. 그런데 **8532**
 ## 수학적 발상을 복원하는 과정
 
 전체 전략을 복원하고, 단순한 대안이 실패하는 이유와 각 추론의 Lean 근거를 추적합니다.
+
+REA-math는 증명을 읽기 전에 정렬과 뒤집기로 7641과 1467을 얻을 것이라고 예상했습니다. 그다음 이 예상이 실제 Lean 코드와 맞는지 확인했습니다. [예상과 실제 증명 비교하기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 
 [발상 복원과 검토](../rea-math/references/motivated.md) · [리만 가설 관련 영문 해설](../output/rh-0.2.3-auto/paper.md)
 

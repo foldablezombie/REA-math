@@ -85,7 +85,7 @@ function guide(t,k,root){
 <div class="links"><a href="../#colour">${t.modes[0]} → ${t.modes[1]} → ${t.modes[2]}</a>
 <a href="${root}palette/paper.html?lang=${k}">${t.paper||'Read article'}</a></div>
 <h2>${t.local}</h2><p>${t.privacy}</p>
-<h2>${t.setup}</h2><p>${t.run}</p><pre>${studio}</pre>
+<h2 id="setup">${t.setup}</h2><p>${t.run}</p><pre>${studio}</pre>
 <div class="links"><a href="${github}/releases">GitHub Releases ↗</a>
 <a href="${code}rea-math/references/providers.md">Codex · Claude Code · Gemini CLI ↗</a></div>
 <h2>${t.check}</h2><p>${t.limits}</p>
@@ -199,7 +199,7 @@ ${t.explanation}
 
 ## Start here
 
-- [Kaprekar’s constant 6174](${base}#kaprekar) — Which four digits produce 6174 in one subtraction?
+- [Kaprekar’s constant 6174](${base}#kaprekar) — How REA-math explains a one-line Lean proof using two digit gaps.
 - [Automatic explanation](${base}kaprekar/paper.html) and [Lean evidence](${base}kaprekar/report.html) for PalomarKaprekar.kaprekar_ten_6174.
 
 - [Guide and FAQ](${base}guide/): Local Studio, supported providers and verification scope.
