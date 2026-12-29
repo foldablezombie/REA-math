@@ -6,51 +6,41 @@
 
 Codex　·　Claude Code　·　Gemini CLI
 
-Reverse-engineer the mathematics behind a Lean proof.
+What does the proof do, and why does this construction work?
+
+[**Try the live demo**](https://foldablezombie.github.io/REA-math/) · [Open the report](https://foldablezombie.github.io/REA-math/palette/report.html) · [Read the article](https://foldablezombie.github.io/REA-math/palette/paper.html) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 **English**　·　[한국어](i18n/README_ko.md)　·　[日本語](i18n/README_ja.md)　·　[简体中文](i18n/README_zh.md)
 
-[Open the workspace](rea-math/REA-math.html) · [Quick start](#quick-start) · [Examples](#examples) · [Example paper](output/i18n-test/palette-fixed/paper.md) · [PROOF.md](output/i18n-test/palette-fixed/PROOF.md) · [Benchmarks](#benchmarks)
-
-[**v0.2.1**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)　[Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)　·　[Agent plugin](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-plugin.zip)　·　[Skill](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-skill.zip)　·　[Checksums](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/SHA256SUMS.txt)
+[![Switch the bit comparison on, inspect the Lean evidence, then open the article and change languages](docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/)
 
 </div>
 
-| Lean 4 source | What would make you choose this line? |
-|---|---|
-| [`set τ' : ℝ := min …`](output/v8/isp/src/Minimal/Construction.lean#L104) | Halving the step controls its size. In this example the error estimate multiplies it by **48**. The smaller bound protects what earlier steps have already achieved. |
+**One bit rules out 40 triangles.** Without the bit comparison, 40 of the 220 triangles have a single colour. With it, none do. The demo recomputes both counts in your browser.
 
-**Trace strategy, source dependencies and unresolved claims.**
-
-## Reverse engineering a Lean proof
+## From a kernel decision to a mathematical idea
 
 REA-math reconstructs the global strategy, intermediate constraints and failure of simpler alternatives. Each step points to the Lean declaration, the calculation and the remaining uncertainty.
 
-```sh
-node rea-math/scripts/cli.js decompile examples/order Example.lean Example.chain ./analysis --provider codex
-node rea-math/scripts/cli.js audit-reverse ./analysis
+Lean settles the following claim by evaluating a closed expression. The interesting question is why the edge rule makes the list empty.
+
+```lean
+theorem no_monochromatic : violations true = [] := by decide +kernel
 ```
 
-Open `report.html` for the reconstructed argument, `paper.html` for the article and `PROOF.md` for the source index. `audit-reverse` replays the saved evidence offline. A kernel check is separate.
+Look at vertices **0, 1 and 4**. The edge from 0 to 1 has colour 1. If both edges to 4 simply take the colour of its block, all three edges match. But 0 and 1 have different low bits. Only one can match the bit chosen at 4, so the edge from 1 to 4 changes colour. The article explains why this reasoning extends to every pair of blocks.
 
-## One proof, four languages
-
-REA-math reconstructs the proof once in English. The report and article open in English and include Korean, Japanese and Simplified Chinese translations. Switch languages offline using the menu. Links between the two pages keep your selection.
-
-| Lean 4 | HTML | Markdown |
-|---|---|---|
-| Natural number inequalities | [Report](output/i18n-test/chain-fixed/report.html) | [Article](output/i18n-test/chain-fixed/paper.md) |
-| Triangle colouring | [Report](output/i18n-test/palette-fixed/report.html) | [Article](output/i18n-test/palette-fixed/paper.md) |
-
-Translations use additional calls to the writer. Use `--lang en` for English alone or `--lang ja` for English and Japanese. To translate an existing reverse analysis into a new folder, run
-
-```sh
-node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
-```
-
-Two Lean proofs supplied 266 distinct passages across the two analyses. We checked the English source hashes, protected expressions, Lean quotations and navigation at 390 and 1280 pixels. We corrected six passages where English possessives were mistaken for variables. These checks cover publication integrity. Translation quality and mathematical claims still need review. [Verification](output/i18n-test/verification.json)
+[Lean source](output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [Recovered argument](output/i18n-test/palette-fixed/paper.md) → [Open review items](output/i18n-test/palette-fixed/open.json)
 
 ## Quick start
+
+### Try this request in your agent
+
+> Install https://github.com/foldablezombie/REA-math and reverse-engineer Solution.main in ./Solution.lean. Show why simpler strategies fail and link each deduction to Lean.
+
+Replace the path and theorem with your own.
+
+### [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 From the repository root, run the command below with Node.js 22+ and Python 3.9+ installed. The terminal prints a local URL. Open it in your browser. Stop the server with Ctrl+C.
 
@@ -62,19 +52,23 @@ node rea-math/scripts/studio.js
 
 **Generate an exposition.** Select a signed-in writer, reviewer and report language. Confirm the transfer and click **Generate exposition**. The app sends selected Lean files to the local server and relevant stage inputs to the providers. Charges may apply. Reports go to `rea-books/run-…/book`. The app runs `audit-reverse` after generation.
 
+**[Explore without a model](https://foldablezombie.github.io/REA-math/studio.html#new)** · Choose a Lean file or folder and inspect inferred dependencies in your browser. Open a saved report folder to see its reconstruction. The hosted workspace handles local exploration. Run Studio locally with a signed-in provider to generate a new analysis.
+
+<details>
+<summary>Watch the workspace open a Lean file and inspect a saved analysis</summary>
+
+![Watch the workspace open a Lean file and inspect a saved analysis](docs/rea-math-workspace.gif)
+
 **Offline option.** After downloading the project, open [REA-math.html](rea-math/REA-math.html) directly for the five models, local outlines and saved reports. GitHub displays the source. **Open evidence** loads a single `evidence.json`. **Open report folder** also reads the analysis and available finite trials. Open the folder to include saved translations. Audit imported records separately.
 
 **Verify → Compare report files**　Compare files with the supplied SHA-256 manifest. This only checks consistency within the folder.
 
-### Try this request in your agent
+</details>
 
-```text
-Reverse-engineer the proof in this repository and cite the source of each key deduction. Solution.not_ISP · output/v8/isp/src/Solution.lean
-```
+<details>
+<summary>Install a skill or use the CLI</summary>
 
-### Choose a writing and review service
-
-Choose a signed-in CLI. For a single service, omit `--reviewer`. You can also mix providers, for example `--provider claude --reviewer gemini`. Both services receive the material needed for their stages. Usage charges may apply.
+[**v0.2.1**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)　[Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)　·　[Agent plugin](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-plugin.zip)　·　[Skill](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-skill.zip)　·　[Checksums](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/SHA256SUMS.txt)
 
 | Host | Install the skill from the repository root | Start a new session |
 |---|---|---|
@@ -84,21 +78,49 @@ Choose a signed-in CLI. For a single service, omit `--reviewer`. You can also mi
 
 [Skill and plugin setup](rea-math/references/providers.md) · `node rea-math/scripts/install.js all` · `--provider codex|claude|gemini`
 
-<details>
-<summary>Command line · preview the sample or generate a report</summary>
-
-The initial comparison uses only the statement. The source analysis follows after the alternatives are recorded.
+Run these commands from the repository or full ZIP. The example invokes the selected writer. The audit replays saved records offline.
 
 ```sh
-node rea-math/scripts/cli.js decompile output/v8/isp/src Solution.lean Solution.not_ISP ./preview --provider gemini --lang en --ui-lang en --until directions
-node rea-math/scripts/cli.js resume-reverse ./preview
-node rea-math/scripts/cli.js audit-reverse ./preview
-node rea-math/scripts/studio.js ./preview
+node rea-math/scripts/cli.js decompile examples/order Example.lean Example.chain ./analysis --provider codex
+node rea-math/scripts/cli.js audit-reverse ./analysis
 ```
+
+Choose a signed-in CLI. For a single service, omit `--reviewer`. You can also mix providers, for example `--provider claude --reviewer gemini`. Both services receive the material needed for their stages. Usage charges may apply.
 
 </details>
 
-## Why isn't halving the error enough?
+## Choose a proof by the question it answers
+
+| Proof and input | What the analysis recovers | Open |
+|---|---|---|
+| [Triangle colouring](output/i18n-test/palette-fixed/src/Example.lean) | How can one bit prevent a monochromatic triangle? | [Report](https://foldablezombie.github.io/REA-math/palette/report.html) · [Article](https://foldablezombie.github.io/REA-math/palette/paper.html) · [Evidence](output/i18n-test/palette-fixed/PROOF.md) |
+| [Order on natural numbers](output/i18n-test/chain-fixed/src/Example.lean) | Why must the intermediate comparison end at c? | [Report](https://foldablezombie.github.io/REA-math/chain/report.html) · [Article](https://foldablezombie.github.io/REA-math/chain/paper.html) · [Evidence](output/i18n-test/chain-fixed/PROOF.md) |
+| [Invariant subspaces](output/v8/isp/src/Solution.lean) | Why does halving an error still overshoot the budget by a factor of 192? | [Archive · 한국어](output/v8/isp/PROOF.md) |
+| [Erdős problem 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | How does a recursive colouring extend a bound to other colour counts? | [Archive · 한국어](output/ramsey/rea/paper.md) |
+
+## How a reconstruction is built
+
+[Terence Tao’s blog](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/) and [expository paper](https://arxiv.org/abs/2612.21477v2) ask how a reader could have arrived at the construction. REA-math pairs that question with [REA](https://github.com/morluto/rea), which works backwards from a finished artifact.
+
+$$
+\underbrace{G \longrightarrow X}_{\text{Build and check in Lean 4}}
+\qquad
+\underbrace{X \longrightarrow \hat{G}}_{\text{Recover a strategy with REA}}
+$$
+
+$G$ organizes definitions and lemmas into a proof $X$. Several strategies $\hat{G}$ can explain the same proof. A reconstruction explains why the steps fit together. The author’s actual thought process remains unknown.
+
+```mermaid
+flowchart LR
+    A["L0 · Source"] --> B["L1 · Calculation"] --> C["L2 · Lemma"] --> D["L3 · Idea"] --> E["L4 · Strategy"] --> F["L5 · Motivation"]
+```
+
+1. **Start with the statement.** Compare candidate strategies and record what would rule each one out before reading the proof.
+2. **Follow the evidence.** Find where each choice is used, check competing ideas on finite examples when appropriate and keep inconclusive cases open.
+3. An independent pass compares the reconstructed steps against Lean excerpts and numerical records. Disputed claims trigger a second pass with more evidence.
+
+<details>
+<summary>Why isn't halving the error enough?</summary>
 
 [Anthropic’s proof of the invariant subspace problem](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces) builds an operator one finite stage at a time. Here are two conditions on the size of the next change.
 
@@ -114,48 +136,6 @@ node rea-math/scripts/studio.js ./preview
 
 Halving gives $1/16$. Its error estimate is **192 times the limit**. Taking the smaller of the two allowed step sizes gives $1/3072$. You can see Lean [make that choice with `min`](output/v8/isp/src/Minimal/Construction.lean#L99-L108).
 
-<details>
-<summary>Why does the lower bound survive infinitely many steps?</summary>
-
-Fix a stage $b$ with lower bound $\mu_b$. Every later minimum is at most $\mu_b$. So the next error can use at most $1/8$ of that bound, the following one $1/16$, then $1/32$, and so on.
-
-$$
-\sum_{j=0}^{k-1}\gamma_{b+1+j}
-\le \mu_b \sum_{j=0}^{k-1} 2^{-(j+3)}
-\le \frac{\mu_b}{4}.
-$$
-
-The [Lean lemma `sum_gam_le`](output/v8/isp/src/Minimal/Tower.lean#L152-L165) bounds every finite sum. However far we continue, these errors together consume at most a quarter of the original lower bound.
-
-</details>
-
-## Examples
-
-| Question | What to look for | Source and result |
-|---|---|---|
-| How do you build an operator with no nontrivial closed invariant subspace? | **Functional analysis · 8.0** — Follow the construction from a finite block to a bound that survives the limit. | [Lean](output/v8/isp/src/Solution.lean) · [First strategy](output/v8/isp/proof/00-entry.md) · [Limit](output/v8/isp/proof/08-limit.md) |
-| Why leave the last link open? | **Linear algebra · 8.0** — Compare three constructions in a finite model of the same proof. Closing the loop destroys nilpotence. | [Experiment](rea-math/REA-math.html#entry/read) · [Calculations](output/v8/isp/proof/02-chain.md) |
-| How do bounds at special color counts extend to all large counts? | **Combinatorics · 5.0 archive** — Trace the recursive coloring in Erdős problem #183 and the step that fills the gaps. | [OpenAI Lean source](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) · [Exposition](output/ramsey/rea/paper.md) |
-| How does the middle term disappear? | `Example.chain` → `Example.bridge` | [Example.lean](examples/order/Example.lean) · [Bridge.lean](examples/order/Bridge.lean) |
-
-The archived articles and reviews are in Korean. They retain the original project name so their checksums stay valid. The first two rows share one proof. The third is an earlier case study, outside the 8.0 benchmark.
-
-## How it works
-
-[Terence Tao’s blog](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/) and [expository paper](https://arxiv.org/abs/2612.21477v2) ask how a reader could have arrived at the construction. REA-math pairs that question with [REA](https://github.com/morluto/rea), which works backwards from a finished artifact.
-
-$$
-\underbrace{G \longrightarrow X}_{\text{Build and check in Lean 4}}
-\qquad
-\underbrace{X \longrightarrow \hat{G}}_{\text{Recover a strategy with REA}}
-$$
-
-$G$ organizes definitions and lemmas into a proof $X$. Several strategies $\hat{G}$ can explain the same proof. A reconstruction explains why the steps fit together. The author’s actual thought process remains unknown.
-
-1. **Start with the statement.** Compare candidate strategies and record what would rule each one out before reading the proof.
-2. **Follow the evidence.** Find where each choice is used, check competing ideas on finite examples when appropriate and keep inconclusive cases open.
-3. An independent pass compares the reconstructed steps against Lean excerpts and numerical records. Disputed claims trigger a second pass with more evidence.
-
 ### One choice at six levels
 
 | Depth | The error example |
@@ -167,17 +147,23 @@ $G$ organizes definitions and lemmas into a proof $X$. Several strategies $\hat{
 | L1 · Derivation | Divide the permitted error by $24L$, then compare with half the previous allowance. |
 | L0 · Source | [`Link.τ_half` and `Link.γ_le`](output/v8/isp/src/Minimal/Construction.lean#L81-L82) · [`min`](output/v8/isp/src/Minimal/Construction.lean#L104) |
 
-### Outputs
+</details>
 
-| Goal | Open the saved example |
+## What the files are for
+
+| File | Use |
 |---|---|
-| Proof reconstruction | `report.html` · `paper.html` |
-| Find one idea, its Lean dependencies and a failed alternative | [PROOF.md](output/v8/isp/PROOF.md) → [Timeline](output/v8/isp/proof/timeline.md) → [One choice](output/v8/isp/proof/05-budget.md) |
-| Inspect evidence and unresolved questions | [evidence.json](output/v8/isp/evidence.json) · [open.json](output/v8/isp/open.json) |
+| [`report.html`](https://foldablezombie.github.io/REA-math/palette/report.html) | Inspect alternatives, numerical witnesses, source paths and unresolved claims. |
+| [`paper.html`](https://foldablezombie.github.io/REA-math/palette/paper.html) | Read the argument in mathematical order. |
+| [`PROOF.md`](output/i18n-test/palette-fixed/PROOF.md) | Give an agent a compact index of deductions, Lean locations and review notes. |
+| [`evidence.json`](output/i18n-test/palette-fixed/evidence.json) · [`open.json`](output/i18n-test/palette-fixed/open.json) | Check the provenance of the analysis and inspect outstanding objections. |
 
-`PROOF.md` is the project’s index for selective reading. An agent can follow a single entry and check the cited declaration. In the explorer, choose **Open evidence** to load `evidence.json`.
+## What was measured
 
-## Benchmarks
+**v0.2.1 · Two proofs.** Both fresh runs opened in English without a language flag. The three translations shared the same source digest for each proof. We tested 266 passages at 390 and 1280 pixels, corrected six passages affected by English possessives and rechecked all four editions. These tests measure publication integrity. They do not establish mathematical equivalence or translation fluency. [Test records](output/i18n-test/verification.json)
+
+<details>
+<summary>Earlier benchmark · invariant subspaces</summary>
 
 For [one comment-stripped proof](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces), the 8.0 run processed 13 files and 3,713 lines. The checks below measure different things.
 
@@ -194,6 +180,8 @@ Replay the saved checks offline. The default run checks the saved receipt for Ta
 ```sh
 node benchmarks/v8/verify.js
 ```
+
+</details>
 
 ## FAQ
 
@@ -212,14 +200,28 @@ New reports and papers open in English. Use the menu to switch the full text to 
 </details>
 
 <details>
-<summary>How can I suggest a proof or report a problem?</summary>
+<summary>How do I translate a saved analysis?</summary>
 
-For a new example, share a public repository, commit, Lean file, theorem and the step you want to understand. For a correction, include the affected `proof/*.md` entry, the source line and a counterexample if available. Remove private material before sharing.
+Use a new destination folder. The source is audited first. This command reuses the analysis and asks the writer for translations.
+
+```sh
+node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
+```
 
 </details>
 
-## Project notes
+<details>
+<summary>How do I check a disputed explanation?</summary>
 
-**v0.2.1**　The default workflow reconstructs the proof directly from Lean. Earlier analysis archives remain readable.
+Find the step in the evidence index, follow its Lean location and review the open claims. A successful replay can still return `REVIEW_REQUIRED`. It checks consistency with stored material. A Lean kernel check is separate.
+
+</details>
+
+## Releases and contributions
+
+- [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · Direct reverse engineering, English-first offline reports and a language switch that follows links.
+- [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · Studio and multi-provider support.
+
+Suggest a public proof or report a mismatch with the theorem, Lean lines and the claim in question. Remove private data first. [Open an issue](https://github.com/foldablezombie/REA-math/issues/new) · [Build the gallery](docs/preview/README.md)
 
 [REA-video](https://github.com/JuneYaooo/rea-video) inspired the side-by-side examples, separate reader and agent outputs, and staged review. [Design notes](output/rea-video-review.md) · [Developer guide](docs/languages.md) · [Proof license](output/v8/isp/LICENSE) · [Notice](output/v8/isp/NOTICE)

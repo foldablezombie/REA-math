@@ -6,51 +6,41 @@
 
 Codex　·　Claude Code　·　Gemini CLI
 
-从 Lean 证明中逆向还原数学思路。
+Lean 证明了什么？为什么这种构造能奏效？
+
+[**体验交互演示**](https://foldablezombie.github.io/REA-math/?lang=zh) · [打开报告](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) · [阅读解说论文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
 
-[打开工作区](../rea-math/REA-math.html) · [快速开始](#快速开始) · [案例](#案例) · [解说论文示例](../output/i18n-test/palette-fixed/paper.zh.md) · [PROOF.md](../output/i18n-test/palette-fixed/PROOF.zh.md) · [基准测试](#基准测试)
-
-[**v0.2.1**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)　[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-skill.zip)　·　[校验和](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/SHA256SUMS.txt)
+[![开启比特比较、查看 Lean 证据、打开论文并切换语言的实际操作](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=zh)
 
 </div>
 
-| Lean 4 原文 | 为什么需要这一行？ |
-|---|---|
-| [`set τ' : ℝ := min …`](../output/v8/isp/src/Minimal/Construction.lean#L104) | 即使把步长减半，误差仍可能被放大 **48 倍**。取两个上界中较小的一个，才能保护先前得到的下界。 |
+**比较一个比特，单色三角形从 40 个变成 0 个。** 关闭比较时，220 个三角形中有 40 个三边同色。开启比较后，一个也没有。浏览器会重新计算两种情况。
 
-**追踪证明策略、源码依赖和未解决的主张。**
-
-## Lean 证明逆向分析
+## 从内核判定到数学思路
 
 REA-math 还原证明的整体策略、中间约束及简单替代方案失败的原因。每一步都关联 Lean 声明、计算结果和未解决的问题。
 
-```sh
-node rea-math/scripts/cli.js decompile examples/order Example.lean Example.chain ./analysis --provider codex
-node rea-math/scripts/cli.js audit-reverse ./analysis
+Lean 通过计算下面的闭表达式来判定命题。逆向分析要解释的是，为什么这条着色规则会使违规列表为空。
+
+```lean
+theorem no_monochromatic : violations true = [] := by decide +kernel
 ```
 
-`report.html` 展示逆向分析，`paper.html` 提供解说文章，`PROOF.md` 保存源码索引。`audit-reverse` 离线核对记录。内核验证需另行执行。
+观察顶点 **0、1、4**。连接 0 和 1 的边为颜色 1。如果通往 4 的两条边都直接取顶点 4 所属块的颜色，三条边就会同色。但 0 和 1 的最低位不同，只有一个能与顶点 4 的选定位匹配。因此，连接 1 和 4 的边改变了颜色。解说论文进一步解释了为什么这套推理适用于任意两个块。
 
-## 一份证明，四种语言
-
-REA-math 用英语对 Lean 证明进行一次逆向分析。报告和解说论文默认打开英文版，同时包含韩语、日语和简体中文译文。可以离线切换语言，在两页之间跳转时会保留所选语言。
-
-| Lean 4 | HTML | Markdown |
-|---|---|---|
-| 自然数不等式的传递性 | [报告](../output/i18n-test/chain-fixed/report.html) | [解说论文](../output/i18n-test/chain-fixed/paper.zh.md) |
-| 三角形的边着色 | [报告](../output/i18n-test/palette-fixed/report.html) | [解说论文](../output/i18n-test/palette-fixed/paper.zh.md) |
-
-翻译会额外调用写作服务。仅需英语时使用 `--lang en`，需要英语和简体中文时使用 `--lang zh`。如需保留原有分析并在新目录中生成译文，请运行以下命令。
-
-```sh
-node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
-```
-
-我们核对了两份 Lean 证明中共266段文字的英文原文哈希、受保护的公式和标识符以及 Lean 引文，并在390px和1280px宽度下测试了语言切换和页面跳转。已修复六处把英语所有格误识别为变量的问题。译文的流畅度和数学正确性仍需另外审查。 [验证记录](../output/i18n-test/verification.json)
+[Lean 源码](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [还原的论证](../output/i18n-test/palette-fixed/paper.zh.md) → [待审查项目](../output/i18n-test/palette-fixed/open.json)
 
 ## 快速开始
+
+### 在智能体中试用
+
+> 请安装 https://github.com/foldablezombie/REA-math 并逆向分析 ./Solution.lean 中的 Solution.main。说明更简单的策略为何失败，列出每一步推理的 Lean 依据。
+
+请替换为自己的路径和定理名。
+
+### [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)
 
 安装 Node.js 22+ 和 Python 3.9+，在仓库根目录运行以下命令。在浏览器中打开终端显示的本机地址。按 Ctrl+C 停止服务。
 
@@ -62,19 +52,23 @@ node rea-math/scripts/studio.js
 
 **生成解说**　选择已登录的撰写和审查服务以及报告语言，确认发送后点击 **生成解说**。所选 Lean 文件将传到本地服务器，各分析阶段所需的资料交给所选服务，可能产生费用。输出保存在 `rea-books/run-…/book`，随后自动运行 `audit-reverse`。
 
+**[无需模型即可查看](https://foldablezombie.github.io/REA-math/studio.html?lang=zh#new)** · 选择 Lean 文件或目录后，浏览器会推断依赖关系。打开保存的报告文件夹即可查看还原的论证。网页版支持本地浏览。要生成新分析，请在本机运行 Studio 并选择已登录的服务。
+
+<details>
+<summary>在工作区中打开 Lean 文件并查看已保存的分析及其依据</summary>
+
+![在工作区中打开 Lean 文件并查看已保存的分析及其依据](../docs/rea-math-workspace.gif)
+
 **离线使用**　下载后直接打开 [REA-math.html](../rea-math/REA-math.html) 即可查看五个模型、本地分析和已有报告。GitHub 只显示源码。**打开记录** 可读取 `evidence.json`，**打开报告文件夹** 还可加载论证和有限实验。打开文件夹还可加载保存的译文。导入记录需要另行核对。
 
 **验证 → 核对报告文件**　按随附的 SHA-256 清单比对文件。此操作仅检查文件夹内部的一致性。
 
-### 在智能体中试用
+</details>
 
-```text
-请逆向分析该仓库中的证明，并给出每个关键推论的源码依据。 Solution.not_ISP · output/v8/isp/src/Solution.lean
-```
+<details>
+<summary>安装技能或使用 CLI</summary>
 
-### 选择撰写和审查服务
-
-请选择已登录的 CLI。只用一个服务时可以省略 `--reviewer`。例如，使用 `--provider claude --reviewer gemini` 让 Claude 撰写、Gemini 审查。每个服务都会收到相应阶段所需的材料，可能产生费用。
+[**v0.2.1**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)　[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-skill.zip)　·　[校验和](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/SHA256SUMS.txt)
 
 | 工具 | 在仓库根目录安装技能 | 在新会话中调用 |
 |---|---|---|
@@ -84,21 +78,49 @@ node rea-math/scripts/studio.js
 
 [技能与插件安装指南](../rea-math/references/providers.md) · `node rea-math/scripts/install.js all` · `--provider codex|claude|gemini`
 
-<details>
-<summary>在命令行准备示例或生成新解说</summary>
-
-最初仅依据命题比较策略。记录候选方案后再分析证明。
+请在仓库或完整版 ZIP 的根目录运行。生成时会调用所选服务，审计则离线核对已保存的记录。
 
 ```sh
-node rea-math/scripts/cli.js decompile output/v8/isp/src Solution.lean Solution.not_ISP ./preview --provider gemini --lang zh --ui-lang zh --until directions
-node rea-math/scripts/cli.js resume-reverse ./preview
-node rea-math/scripts/cli.js audit-reverse ./preview
-node rea-math/scripts/studio.js ./preview
+node rea-math/scripts/cli.js decompile examples/order Example.lean Example.chain ./analysis --provider codex
+node rea-math/scripts/cli.js audit-reverse ./analysis
 ```
+
+请选择已登录的 CLI。只用一个服务时可以省略 `--reviewer`。例如，使用 `--provider claude --reviewer gemini` 让 Claude 撰写、Gemini 审查。每个服务都会收到相应阶段所需的材料，可能产生费用。
 
 </details>
 
-## 为什么每次把误差减半还不够？
+## 按问题选择证明示例
+
+| 证明与源码 | 还原的内容 | 结果 |
+|---|---|---|
+| [三角形的边着色](../output/i18n-test/palette-fixed/src/Example.lean) | 一个比特如何防止出现单色三角形？ | [报告](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) · [解说论文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) · [证据](../output/i18n-test/palette-fixed/PROOF.zh.md) |
+| [自然数的顺序](../output/i18n-test/chain-fixed/src/Example.lean) | 为什么中间不等式的右端必须是 c？ | [报告](https://foldablezombie.github.io/REA-math/chain/report.html?lang=zh) · [解说论文](https://foldablezombie.github.io/REA-math/chain/paper.html?lang=zh) · [证据](../output/i18n-test/chain-fixed/PROOF.zh.md) |
+| [不变子空间问题](../output/v8/isp/src/Solution.lean) | 为什么误差减半后仍然达到上限的 192 倍？ | [存档 · 한국어](../output/v8/isp/PROOF.md) |
+| [埃尔德什问题 183](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) | 如何通过递归着色把界推广到其他颜色数？ | [存档 · 한국어](../output/ramsey/rea/paper.md) |
+
+## 如何还原数学思路
+
+[陶哲轩的博客](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)和[解说论文](https://arxiv.org/abs/2612.21477v2)都在探讨读者如何自己想到这个构造。REA-math 把这个问题与 [REA](https://github.com/morluto/rea) 从成品反推构造规则的方法结合起来。
+
+$$
+\underbrace{G \longrightarrow X}_{\text{用 Lean 4 构造并验证}}
+\qquad
+\underbrace{X \longrightarrow \hat{G}}_{\text{用 REA 还原策略}}
+$$
+
+$G$ 表示将定义和引理组织成证明 $X$ 的规则。同一个证明可能有多种合理的解释 $\hat{G}$。还原出的动机是一种教学假设，用来说明各个步骤为何能够衔接。作者实际的思考过程仍然未知。
+
+```mermaid
+flowchart LR
+    A["L0 · 源码"] --> B["L1 · 计算"] --> C["L2 · 引理"] --> D["L3 · 思路"] --> E["L4 · 策略"] --> F["L5 · 动机"]
+```
+
+1. **从命题出发。** 在阅读证明前比较候选策略，并记录什么结果可以排除每种策略。
+2. **追踪证据。** 找出每个选择在何处被使用。适合做有限实验时，比较不同方案。无法区分的情况留待进一步研究。
+3. 单独复核重构步骤与 Lean 原文及数值记录。存在争议的论断将通过扩大原文范围并结合计算结果再次核查。
+
+<details>
+<summary>为什么每次把误差减半还不够？</summary>
 
 [Anthropic 对不变子空间问题的证明](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces)通过一系列有限维的构造逐步得到一个算子。每次进入下一阶段时，变化的幅度必须同时满足两个条件。
 
@@ -114,48 +136,6 @@ node rea-math/scripts/studio.js ./preview
 
 把步长减半到 $1/16$ 后，得到的误差估计值是**上限的 192 倍**。取两个条件各自允许的最大步长中较小的那个，就得到 $1/3072$。这正是 [Lean 代码中 `min` 的作用](../output/v8/isp/src/Minimal/Construction.lean#L99-L108)。
 
-<details>
-<summary>为什么重复无穷多次仍能保住下界？</summary>
-
-固定一个已经得到正下界 $\mu_b$ 的阶段 $b$。此后各阶段记录的最小下界都不超过 $\mu_b$。因此，下一步的误差最多占这个下界的 $1/8$，再下一步最多占 $1/16$，接下来是 $1/32$，依此类推。
-
-$$
-\sum_{j=0}^{k-1}\gamma_{b+1+j}
-\le \mu_b \sum_{j=0}^{k-1} 2^{-(j+3)}
-\le \frac{\mu_b}{4}.
-$$
-
-[Lean 引理 `sum_gam_le`](../output/v8/isp/src/Minimal/Tower.lean#L152-L165) 给出了任意有限部分和的上界。无论再走多少步，这些误差的总和都不超过基准下界的四分之一。
-
-</details>
-
-## 案例
-
-| 数学问题 | 可以探索的思路 | 源码与结果 |
-|---|---|---|
-| 怎样用一个算子排除所有非平凡的闭不变子空间？ | **泛函分析 · 8.0** — 追踪如何让有限维块上的下界在取极限后依然成立。 | [Lean](../output/v8/isp/src/Solution.lean) · [最初的策略](../output/v8/isp/proof/00-entry.md) · [极限](../output/v8/isp/proof/08-limit.md) |
-| 为什么要让链条的末端保持开放？ | **线性代数 · 8.0** — 在同一证明的有限模型中比较三种构造。首尾相连会破坏幂零性。 | [实验](../rea-math/REA-math.html#entry/read) · [计算](../output/v8/isp/proof/02-chain.md) |
-| 怎样把特定颜色数下的下界推广到所有充分大的颜色数？ | **组合数学 · 5.0 存档** — 阅读埃尔德什第 183 号问题中的递归染色，以及填补相邻阶段之间空隙的论证。 | [OpenAI 的 Lean 源码](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) · [解说](../output/ramsey/rea/paper.md) |
-| 中间项如何消去？ | `Example.chain` → `Example.bridge` | [Example.lean](../examples/order/Example.lean) · [Bridge.lean](../examples/order/Bridge.lean) |
-
-存档中的文章和审查记录为韩文。为保留原有校验值，存档沿用了当时的项目名。前两例来自同一个证明。第三例是早期版本的案例，未计入 8.0 基准测试。
-
-## 工作原理
-
-[陶哲轩的博客](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)和[解说论文](https://arxiv.org/abs/2612.21477v2)都在探讨读者如何自己想到这个构造。REA-math 把这个问题与 [REA](https://github.com/morluto/rea) 从成品反推构造规则的方法结合起来。
-
-$$
-\underbrace{G \longrightarrow X}_{\text{用 Lean 4 构造并验证}}
-\qquad
-\underbrace{X \longrightarrow \hat{G}}_{\text{用 REA 还原策略}}
-$$
-
-$G$ 表示将定义和引理组织成证明 $X$ 的规则。同一个证明可能有多种合理的解释 $\hat{G}$。还原出的动机是一种教学假设，用来说明各个步骤为何能够衔接。作者实际的思考过程仍然未知。
-
-1. **从命题出发。** 在阅读证明前比较候选策略，并记录什么结果可以排除每种策略。
-2. **追踪证据。** 找出每个选择在何处被使用。适合做有限实验时，比较不同方案。无法区分的情况留待进一步研究。
-3. 单独复核重构步骤与 Lean 原文及数值记录。存在争议的论断将通过扩大原文范围并结合计算结果再次核查。
-
 ### 从六个层次理解同一个选择
 
 | 层次 | 开头的误差示例 |
@@ -167,17 +147,23 @@ $G$ 表示将定义和引理组织成证明 $X$ 的规则。同一个证明可�
 | L1 · 推导 | 将允许的误差除以 $24L$，再与上一步允许步长的一半比较。 |
 | L0 · 源码 | [`Link.τ_half` 和 `Link.γ_le`](../output/v8/isp/src/Minimal/Construction.lean#L81-L82) · [`min`](../output/v8/isp/src/Minimal/Construction.lean#L104) |
 
-### 输出
+</details>
 
-| 目标 | 打开已有示例 |
+## 输出文件的用途
+
+| 文件 | 用途 |
 |---|---|
-| 还原证明结构 | `report.html` · `paper.html` |
-| 查找一个思路涉及的 Lean 声明和失败的方案 | [PROOF.md](../output/v8/isp/PROOF.md) → [思路顺序](../output/v8/isp/proof/timeline.md) → [具体选择](../output/v8/isp/proof/05-budget.md) |
-| 查看证据与未解决的问题 | [evidence.json](../output/v8/isp/evidence.json) · [open.json](../output/v8/isp/open.json) |
+| [`report.html`](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) | 查看候选策略、数值反例、源码依赖路径和待审查项目。 |
+| [`paper.html`](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) | 按数学推理的顺序阅读论证。 |
+| [`PROOF.zh.md`](../output/i18n-test/palette-fixed/PROOF.zh.md) | 为智能体提供推理、Lean 源码位置和审查意见的索引。 |
+| [`evidence.json`](../output/i18n-test/palette-fixed/evidence.json) · [`open.json`](../output/i18n-test/palette-fixed/open.json) | 核对分析的来源及尚未解决的主张。 |
 
-`PROOF.md` 是项目中按需阅读的索引。智能体可以从一个条目追踪到引用的声明。在浏览器界面中选择“**打开记录**”即可载入 `evidence.json`。
+## 验证范围
 
-## 基准测试
+**v0.2.1 · 两份证明。** 未指定语言时，两份分析均以英文打开。每份证明的三种译文都引用了同一英文原文的哈希。我们核对了 266 段文字，在 390px 和 1280px 宽度下测试，并修复了六处英语所有格识别错误，随后重新检查四种语言版本。这些检查针对输出的一致性。数学等价性和译文的流畅度仍需单独审查。 [验证记录](../output/i18n-test/verification.json)
+
+<details>
+<summary>早期基准测试 · 不变子空间问题</summary>
 
 8.0 实验对[一个证明](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces)的 13 个文件、3,713 行代码去除了注释。下面各项检查衡量的内容不同。
 
@@ -194,6 +180,8 @@ $G$ 表示将定义和引理组织成证明 $X$ 的规则。同一个证明可�
 ```sh
 node benchmarks/v8/verify.js
 ```
+
+</details>
 
 ## 常见问题
 
@@ -212,14 +200,28 @@ node benchmarks/v8/verify.js
 </details>
 
 <details>
-<summary>如何推荐证明或报告错误？</summary>
+<summary>如何翻译已有分析？</summary>
 
-推荐案例时，请提供公开仓库、提交版本、Lean 文件、定理名称和希望理解的步骤。报告错误时，请附上相关的 `proof/*.md` 条目和源码行，如有反例也请提供。分享前请移除私密信息。
+请选择新的输出目录。程序会先审计原始记录，再复用已有分析并调用写作服务进行翻译。
+
+```sh
+node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
+```
 
 </details>
 
-## 项目动态
+<details>
+<summary>怎样核对有疑问的解说？</summary>
 
-**v0.2.1**　默认流程直接从 Lean 还原证明结构。仍可打开旧分析记录。
+从证据索引找到相关推理，查看 Lean 源码和待审查项目。即使审计通过，仍可能显示 `REVIEW_REQUIRED`。审计检查已保存记录的一致性。Lean 内核验证是单独的步骤。
+
+</details>
+
+## 版本与贡献
+
+- [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · 支持证明逆向分析、默认英文离线报告及跨页面保留语言选择。
+- [v0.2](https://github.com/foldablezombie/REA-math/releases/tag/v0.2) · 引入 Studio 并支持多种 AI 服务。
+
+欢迎提交公开证明或报告错误。请提供定理名、Lean 源码行号和有疑问的主张，并先删除私人信息。 [提交问题](https://github.com/foldablezombie/REA-math/issues/new) · [构建示例页面](../docs/preview/README.md)
 
 案例对比、读者与智能体分别使用的输出，以及分阶段审查都借鉴了 [REA-video](https://github.com/JuneYaooo/rea-video)。[设计笔记](../output/rea-video-review.md) · [开发者指南](../docs/languages.md) · [证明许可证](../output/v8/isp/LICENSE) · [声明](../output/v8/isp/NOTICE)

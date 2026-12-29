@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore two Lean 4 proofs with REA-math. Inspect the mathematical idea, the original declarations and the limits of each reconstruction.">
+<title>Proof gallery · REA-math</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="./"><img width="32" height="32" src="mark.svg" alt="">REA-math</a>
+<a data-page="studio.html" href="studio.html" data-t="workspace">Workspace</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
+</nav></header>
+<main>
+<section>
+<div class="intro">
+<div class="tag" data-t="first">01 / Combinatorics</div>
+<h1 data-t="title">Why compare one bit?</h1>
+<p data-t="lead">Colour every edge between 12 vertices using three colours. Can any triangle have all three edges the same colour?</p>
+<pre><span>theorem</span> no_monochromatic :
+  violations true = [] := <span>by</span> decide +kernel</pre>
+<p data-t="why">Lean checks a finite list. To see what makes it empty, switch on the bit comparison and watch the edge from 1 to 4.</p>
+<div class="links">
+<a class="primary" data-page="palette/report.html" href="palette/report.html" data-t="report">Open report →</a>
+<a data-page="palette/paper.html" href="palette/paper.html" data-t="paper">Read article</a>
+<a data-source="palette" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Lean ↗</a>
+</div>
+</div>
+<figure>
+<div class="bar"><code>matchBits</code><div role="group" aria-label="matchBits"><button aria-pressed="true" id="off">false</button><button aria-pressed="false" id="on">true</button></div></div>
+<svg viewBox="0 0 410 202" role="img" aria-labelledby="triangle">
+<title id="triangle">Triangle 0, 1, 4</title>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M68 158L205 36" /><path d="M68 158H342"/><path id="edge" d="M205 36L342 158"/>
+</g>
+<g class="vertices"><circle cx="68" cy="158" r="21"/><circle cx="205" cy="36" r="21"/><circle cx="342" cy="158" r="21"/></g>
+<g class="numbers"><text x="68" y="165">0</text><text x="205" y="43">1</text><text x="342" y="165">4</text></g>
+<g class="values"><text x="112" y="91">1</text><text x="205" y="144">1</text><text id="value" x="298" y="91">1</text></g>
+</svg>
+<div aria-live="polite"><div class="score"><span data-t="count">Monochromatic triangles</span><b><strong id="count">40</strong> / 220</b></div>
+<div id="grid" aria-hidden="true"></div>
+<figcaption id="reason"></figcaption></div>
+</figure>
+</section>
+<section>
+<div class="intro">
+<div class="tag" data-t="second">02 / Order theory</div>
+<h2 data-t="chain">Which inequality is missing?</h2>
+<p data-t="middle">To reach d using c ≤ d, the first comparison must end at c. An intermediate lemma turns a ≤ b and b ≤ c into exactly the missing premise.</p>
+<div class="links">
+<a class="primary" data-page="chain/report.html" href="chain/report.html" data-t="report">Open report →</a>
+<a data-page="chain/paper.html" href="chain/paper.html" data-t="paper">Read article</a>
+<a data-source="chain" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/examples/order/Example.lean">Lean ↗</a>
+</div>
+</div>
+<div class="equation"><div>a ≤ b　 b ≤ c</div><div><b>a ≤ c</b>　 c ≤ d</div><div>a ≤ d</div></div>
+</section>
+<footer><b data-t="scope">Verification limits</b>
+<p data-t="note">These are saved analyses. The diagram recomputes the 220 triples in your browser. Neither analysis includes a new Lean kernel check. Both have open review items.</p>
+<a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json" data-t="record">Verification record ↗</a>
+</footer>
+</main></body></html>
