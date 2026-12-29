@@ -36,3 +36,6 @@ jobs:
         run: npx playwright install --with-deps chromium
       - run: npm run typecheck
       - run: node rea-math/tests/run.js ${{ matrix.suite }}
+      - run: node benchmarks/discovery/test.js
+      - if: matrix.suite == 'all'
+        run: node benchmarks/discovery/browser.js
