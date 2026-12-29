@@ -13,6 +13,8 @@ Run commands from the repository root with Node.js 22+, Python 3.9+ and Git on m
 | `node rea-math/tests/pipeline.js` | Resume 0.2.3 and 0.2.4 books, compare their captured receipts and audit them without the writer |
 | `node rea-math/tests/forecast.js` | Check proof isolation, local and locked definitions, prediction binding, actual proof excerpts and motivation links |
 | `node rea-math/tests/adaptive.js` | Check per-clause evidence, revision rollback, optional examples, rendering and translated comparisons |
+| `node benchmarks/discovery/test.js` | Exercise the [blind ISP study](../benchmarks/discovery/README.md) with two generation policies and synthetic readers and reviewers |
+| `node benchmarks/discovery/browser.js` | Check the offline reader and expert forms in Chromium |
 | `node rea-math/tests/archives.js` | Replay the tracked chain, palette and ISP examples |
 | `npm run typecheck` | Strict TypeScript checking of the JS review contracts and prompt builders in [tsconfig.json](../tsconfig.json) |
 | `npm run test:browser` | Studio, offline UI and multilingual report checks |

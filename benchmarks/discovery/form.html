@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mathematics reading study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#22332f;font:16px/1.55 system-ui,sans-serif}
+header,main,footer{max-width:1500px;margin:auto;padding:18px 3vw}header,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header{border-bottom:1px solid #cbd4cf}h1{font:600 24px Georgia,serif;margin:0 auto 0 0}h2{font:500 25px/1.25 Georgia,serif}
+button,.button,select,input,textarea{font:inherit;border:1px solid #a4b4ab;border-radius:6px;background:white;color:inherit;padding:8px 12px;max-width:100%}
+button,.button,select{cursor:pointer}button:hover,.button:hover{background:#e4efe8}#finish{background:#145d52;color:white;border-color:#145d52}
+#intro{margin:10vh auto;max-width:600px;padding:24px}small,summary{color:#37655b;font-weight:600}summary{cursor:pointer}
+main{padding-top:0}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2vw;align-items:start}
+aside{position:sticky;top:10px}pre,article{background:white;border:1px solid #d7ddd7;border-radius:10px;padding:20px}
+pre{font:16px/1.65 ui-monospace,monospace;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh}
+article{margin:14px 0;overflow-wrap:anywhere}blockquote{padding-left:14px;margin:10px 0;border-left:3px solid #508473;white-space:pre-wrap}
+textarea{width:100%;min-height:6em;display:block;margin:5px 0 10px}label{display:block}#identity{margin:14px 0}
+footer{border-top:1px solid #cbd4cf}#message{color:#9a4119;max-width:800px;margin:0 auto;padding:0 12px}
+[hidden]{display:none!important}@media(max-width:850px){.grid{grid-template-columns:100%}aside{position:static}pre{max-height:42vh}article{padding:14px}}
+</style>
+<header><h1>Mathematics reading study</h1><small>Offline worksheet</small>
+<label class="button" id="open">Open assigned packet<input hidden type="file" id="packet" accept=".json"></label></header>
+<p role="status" id="message"></p>
+<div id="intro"><h2>Work with your assigned reading.</h2><p>Open the JSON packet from the coordinator. Use a private reader or reviewer code. Your work stays in this window until you download it. Save a draft before closing the page.</p></div>
+<main hidden id="main">
+<h2 id="problem"></h2><details open><summary>Instructions</summary><p id="instructions"></p></details>
+<div id="identity" class="row"></div>
+<div class="grid">
+<aside><div class="row"><small id="kind"></small><select id="task" aria-label="Task"></select></div>
+<pre id="source" tabindex="0"></pre><button id="cite">Add selected excerpt</button></aside>
+<section id="response"></section>
+</div>
+</main>
+<footer id="actions" hidden><button id="save">Save draft</button>
+<label class="button">Load draft<input hidden type="file" id="draft" accept=".json"></label>
+<button id="finish">Download completed response</button></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let packet, reply, expert, filename;
+const message = text => { $('message').textContent = text; };
+function add(parent, tag, text) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function field(parent, name, obj, key, kind='textarea') {
+  const label = add(parent,'label',name+' ');
+  const node = add(label,kind);
+  if (kind === 'select') {
+    for (const n of ['','0','1','2']) node.add(new Option(n || 'Choose',n));
+  }
+  node.value = obj[key] ?? '';
+  node.maxLength = key === 'reader' || key === 'expert' ? 48 : 4000;
+  node.oninput = () => {
+    obj[key] = kind === 'select' ? (node.value ? Number(node.value) : null) : node.value;
+    message('');
+  };
+  return node;
+}
+function show() {
+  const i = $('task').selectedIndex, box = $('response');
+  box.replaceChildren();
+  const c = expert ? packet.cases[i] : packet;
+  $('kind').textContent = expert ? 'Case' : 'Question';
+  $('cite').hidden = expert || !c.material;
+  $('source').textContent = c.material || 'No reading supplied. Use mathematical reasoning.';
+  $('source').scrollTop = 0;
+  if (!expert) {
+    const a = reply.answers[i];
+    add(box,'h2',packet.questions[i].prompt);
+    field(box,'Justification',a,'answer');
+    add(box,'small','Excerpts · select 8–240 characters from the reading in order');
+    const list = add(box,'div');
+    function excerpts() {
+      list.replaceChildren();
+      a.quotes.forEach((q,k) => {
+        const row = add(list,'blockquote',q+' ');
+        add(row,'button','Remove').onclick = () => { a.quotes.splice(k,1); excerpts(); };
+      });
+    }
+    excerpts();
+    $('cite').onclick = () => {
+      const s = getSelection(), q = s.toString();
+      if (!s.rangeCount || !$('source').contains(s.getRangeAt(0).commonAncestorContainer)
+          || q.trim().length < 8 || q.length > 240 || a.quotes.length >= 4)
+        return message('Select a valid excerpt in the reading. Four excerpts maximum.');
+      let cursor=0;
+      for (const text of [...a.quotes,q]) {
+        const at = c.material.indexOf(text,cursor);
+        if (at < 0) return message('Select non-overlapping excerpts in reading order.');
+        cursor = at + text.length;
+      }
+      a.quotes.push(q); excerpts(); message('');
+    };
+  } else {
+    c.responses.forEach((answer,j) => {
+      const q = packet.questions[j], mark = reply.evaluations[i].marks[j];
+      const article = add(box,'article');
+      add(article,'small','Question '+(j+1));
+      add(article,'h2',q.prompt);
+      if (j===0) {
+        const d=add(article,'details');
+        add(d,'summary','Only this preview was available for this question');
+        add(d,'pre',c.preview || 'No reading');
+      }
+      add(article,'p',answer.answer);
+      for (const quote of answer.quotes) add(article,'blockquote',quote);
+      add(article,'small','Rubric');
+      add(article,'p',q.rubric);
+      const row=add(article,'div');row.className='row';
+      field(row,'Reasoning',mark,'reasoning','select');
+      if (c.material) field(row,'Support',mark,'support','select');
+      else add(row,'span','Support · N/A');
+      field(article,'Rationale',mark,'reason');
+    });
+  }
+}
+function render() {
+  $('main').hidden = $('actions').hidden = false;
+  $('intro').hidden = $('open').hidden = true;
+  $('problem').textContent=packet.problem;
+  $('instructions').textContent=packet.instructions;
+  const identity=$('identity');
+  identity.replaceChildren();
+  field(identity,expert?'Reviewer code':'Reader code',reply,expert?'expert':'reader','input');
+  if (expert) {
+    field(identity,'Field of expertise',reply,'expertise','input');
+    const check=add(add(identity,'label','I evaluated independently '),'input');
+    check.type='checkbox'; check.checked=reply.independent;
+    check.onchange=()=>{reply.independent=check.checked};
+  }
+  $('task').replaceChildren();
+  const n = expert ? packet.cases.length : packet.questions.length;
+  for (let i=1;i<=n;i++) $('task').add(new Option(i+' / '+n));
+  $('task').onchange=show;
+  show();
+}
+async function openFile(input, draft) {
+  try {
+    const file=input.files[0];
+    if (!file) return;
+    const value=JSON.parse(await file.text());
+    if (draft) {
+      if (value.ticket!==packet.ticket) throw Error('Choose a draft for this packet.');
+      reply=value;
+    } else {
+      if (!value.response || !value.questions || !value.ticket) throw Error('Expected an assigned packet.');
+      filename=file.name;
+      packet=value; expert=!!packet.cases;
+      reply={...structuredClone(packet.response),ticket:packet.ticket};
+    }
+    render(); message('');
+  } catch(e) { message(e.message); }
+  finally { input.value=''; }
+}
+function download(draft) {
+  if (!draft) {
+    if (!/^[a-zA-Z0-9_-]{2,48}$/.test(expert?reply.expert:reply.reader))
+      return message('Use a code with 2–48 letters, numbers, hyphens or underscores.');
+    if (expert && (!reply.expertise.trim() || !reply.independent)) return message('Complete the reviewer declaration.');
+    const i = expert ? reply.evaluations.findIndex((r,k)=>r.marks.some((m,j)=>
+      !m.reason.trim() || m.reasoning===null || (packet.cases[k].material && m.support===null)
+      || (m.support>0 && !packet.cases[k].responses[j].quotes.length)
+      || (m.id==='need' && m.support===2 && packet.cases[k].responses[j].quotes.length<2)))
+      : reply.answers.findIndex(a=>!a.answer.trim());
+    if (i>=0) return message('Check '+(expert?'case ':'question ')+(i+1)+' for missing fields or unsupported marks.');
+  }
+  const a=document.createElement('a');
+  a.download=draft?'draft-'+filename:filename;
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(reply,null,2)],{type:'application/json'}));
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  message(draft?'Draft exported.':'Return the downloaded response to the coordinator.');
+}
+$('packet').onchange=e=>openFile(e.target,false);
+$('draft').onchange=e=>openFile(e.target,true);
+$('save').onclick=()=>download(true);
+$('finish').onclick=()=>download(false);
+</script>
+</html>
