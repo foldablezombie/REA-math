@@ -13,7 +13,8 @@ A typical AI summary starts with the proof.<br>**REA-math predicts a strategy be
 
 $$
 \underbrace{G \longrightarrow X}_{\text{Build and check in Lean 4}}
-
+$$
+$$
 \underbrace{X \longrightarrow \hat{G}}_{\text{Recover a strategy with REA}}
 $$
 
