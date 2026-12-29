@@ -11,12 +11,16 @@
 
 A typical AI summary starts with the proof.<br>**REA-math predicts a strategy before seeing the proof.**
 
+</div>
+
 $$
 \underbrace{G \longrightarrow X}_{\text{Build and check in Lean 4}}
 $$
 $$
 \underbrace{X \longrightarrow \hat{G}}_{\text{Recover a strategy with REA}}
 $$
+
+<div align="center">
 
 **Predict → Reconstruct → Trace → Review**<br>[6174 · See the prediction of 7641 − 1467 ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 

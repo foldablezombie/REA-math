@@ -11,6 +11,8 @@
 
 AI に証明の要約を頼むと、まず証明を読みます。<br>**REA-math は証明を読む前に方針を予想します。**
 
+</div>
+
 $$
 \underbrace{G \longrightarrow X}_{\text{Lean 4 による構成と検証}}
 $$
@@ -18,6 +20,8 @@ $$
 $$
 \underbrace{X \longrightarrow \hat{G}}_{\text{REA による方針の復元}}
 $$
+
+<div align="center">
 
 **予想 → 着想の復元 → 根拠の対応 → 検討**<br>[6174 · 7641 − 1467 と予想した記録を見る (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 

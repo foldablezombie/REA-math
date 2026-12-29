@@ -11,6 +11,8 @@
 
 让 AI 总结证明时，它会先阅读证明。<br>**REA-math 在看到证明之前就先预测解题思路。**
 
+</div>
+
 $$
 \underbrace{G \longrightarrow X}_{\text{用 Lean 4 构造并验证}}
 $$
@@ -18,6 +20,8 @@ $$
 $$
 \underbrace{X \longrightarrow \hat{G}}_{\text{用 REA 还原策略}}
 $$
+
+<div align="center">
 
 **预测 → 还原思路 → 追溯依据 → 评审**<br>[6174 · 查看预测 7641 − 1467 的记录 (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 
