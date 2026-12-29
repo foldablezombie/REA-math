@@ -24,6 +24,9 @@ const excerpts=[['Blocks',42,44],['Lemma2Setup',429,430],['Lemma2Reach',90,91]].
 });
 require('./site')(write,result,excerpts);
 write('googlee59e98f70cf7f7d3.html','google-site-verification: googlee59e98f70cf7f7d3.html');
+const license=fs.readFileSync(path.join(root,'LICENSE'));
+if(!license.equals(fs.readFileSync(path.join(root,'rea-math','LICENSE'))))throw Error('Standalone license differs from root LICENSE');
+write('license.txt',license);
 write('.nojekyll','');
 for(const file of ['gallery.js','style.css','colour.js','social.png'])write(file,fs.readFileSync(path.join(__dirname,file)));
 for(const [file,src] of Object.entries({'mark.svg':'app/mark.svg','studio.html':'REA-math.html','ledger.html':'ledger.html'})){

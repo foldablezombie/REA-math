@@ -15,7 +15,7 @@ REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a poss
 
 **English**　·　[한국어](i18n/README_ko.md)　·　[日本語](i18n/README_ja.md)　·　[简体中文](i18n/README_zh.md)
 
-[llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](CITATION.cff)
+[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](CITATION.cff)
 
 </div>
 
@@ -301,3 +301,7 @@ Suggest a public proof or report a mismatch with the theorem, Lean lines and the
 [Submit a proof](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [Report a mismatch](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [Workflow](docs/workflow.md) · [Build the gallery](docs/preview/README.md)
 
 [REA-video](https://github.com/JuneYaooo/rea-video) inspired the side-by-side examples, separate reader and agent outputs, and staged review. [Design notes](output/rea-video-review.md) · [Developer guide](docs/languages.md) · [Proof license](output/v8/isp/LICENSE) · [Notice](output/v8/isp/NOTICE)
+
+## License
+
+REA-math’s original software and accompanying documentation are available under the [MIT License](LICENSE). Third-party code, proofs and excerpts retain their own terms. See [third-party notices](THIRD-PARTY-NOTICES.md).

@@ -94,7 +94,7 @@ function head(k,slug,title,description,root){
   const url=base+dir(k)+slug;
   const image=base+'social.png';
   const schema={'@context':'https://schema.org','@graph':[
-    {'@type':'SoftwareSourceCode','@id':base+'#software',name:'REA-math',url:base,codeRepository:github,
+    {'@type':'SoftwareSourceCode','@id':base+'#software',name:'REA-math',url:base,codeRepository:github,license:base+'license.txt',
       programmingLanguage:['JavaScript','Lean 4','Python'],description:copy[k].summary},
     {'@type':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:tag(k),about:{'@id':base+'#software'},image}
   ]};
@@ -131,6 +131,7 @@ ${slug?'':`<script src="${root}colour.js" defer></script>`}
 }
 
 function publish(write,result,excerpts){
+  const notices={en:'Third-party notices',ko:'외부 자료 고지',ja:'第三者の著作物に関する表示',zh:'第三方声明'};
   const urls=[];
   for(const k of languages){
     const t={...labels[k],...cases[k],...copy[k],title:cases[k].title};
@@ -162,6 +163,8 @@ ${body}
 <footer><b>${t.scope}</b><p>${t.note}</p><a href="${github}/blob/v0.2.1/output/i18n-test/verification.json">${t.record} ↗</a>
 <div class="links">${nav}</div>
 <div class="links">${languages.map(l=>`<a lang="${tag(l)}" data-lang="${l}" href="${root+dir(l)+slug||'./'}">${names[l]}</a>`).join('')}
+<a rel="license" href="${root}license.txt">MIT</a>
+<a href="${code}THIRD-PARTY-NOTICES.md">${notices[k]} ↗</a>
 <a href="${root}llms.txt">llms.txt</a></div></footer>
 </main></body></html>\n`;
       if(/undefined|\{\{/.test(html))throw Error('Missing translation in '+route);
@@ -186,6 +189,7 @@ ${t.explanation}
 
 - [Guide and FAQ](${base}guide/): Local Studio, supported providers and verification scope.
 - [Source and installation](${github}): Codex, Claude Code and Gemini CLI.
+- [MIT License](${base}license.txt) for REA-math software and documentation. See [third-party notices](${code}THIRD-PARTY-NOTICES.md) for external materials.
 - [Releases](${github}/releases): Studio, agent plugins and skills.
 - [Proof index format](${code}docs/proof-index.md): How to follow evidence back to Lean.
 

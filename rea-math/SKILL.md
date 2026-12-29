@@ -1,5 +1,6 @@
 ---
 name: rea-math
+license: MIT
 description: Reverse-engineer a Lean 4 proof into its mathematical strategy and evidence. Compare strategies from the statement, test simpler alternatives and trace each choice to its Lean declaration. Use for proof decompilation, evidence review, or independent reconstruction in English, Korean, Japanese or Simplified Chinese.
 ---
 

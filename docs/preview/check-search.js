@@ -27,7 +27,9 @@ async function check(){
       assert.equal(await value('meta[property="og:url"]','content'),url);
       assert.equal(await value('meta[property="og:image"]','content'),base+'social.png');
       assert.equal(await page.locator('h1').count(),1);
-      const metadata=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'][1];
+      const [software,metadata]=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+      assert.equal(software.license,base+'license.txt');
+      assert.equal(await page.locator('a[rel=license]').evaluate(a=>a.href),root+'license.txt');
       assert.equal(metadata.url,url);
       assert.equal(metadata.name,await page.title());
       assert.equal(metadata.description,await value('meta[name=description]','content'));
@@ -43,7 +45,7 @@ async function check(){
         if(new URL(link).origin!==new URL(root).origin)continue;
         const path=link.split(/[?#]/)[0];
         assert(path.startsWith(root),link);
-        assert(urls.has(base+path.slice(root.length))||[root+'studio.html',root+'llms.txt'].includes(path),link);
+        assert(urls.has(base+path.slice(root.length))||[root+'studio.html',root+'llms.txt',root+'license.txt'].includes(path),link);
       }
       if(await page.locator('#grid').count()){
         assert.equal(await page.locator('#records tr').count(),3);
@@ -51,6 +53,7 @@ async function check(){
       }
     }
     assert.equal(titles.size,16);
+    assert.equal(await get('license.txt'),require('node:fs').readFileSync(require('node:path').join(__dirname,'../../LICENSE'),'utf8'));
     assert((await get('llms-full.txt')).startsWith(await get('llms.txt')));
     const js=await browser.newPage();
     await js.goto(root+'?lang=ko#tao');

@@ -15,7 +15,7 @@
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
 
-[llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
+[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
 
@@ -301,3 +301,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
 [提交证明](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [报告不一致](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [使用流程](../docs/workflow.md) · [构建示例页面](../docs/preview/README.md)
 
 案例对比、读者与智能体分别使用的输出，以及分阶段审查都借鉴了 [REA-video](https://github.com/JuneYaooo/rea-video)。[设计笔记](../output/rea-video-review.md) · [开发者指南](../docs/languages.md) · [证明许可证](../output/v8/isp/LICENSE) · [声明](../output/v8/isp/NOTICE)
+
+## 许可证
+
+REA-math 的原创软件及配套文档采用 [MIT 许可证](../LICENSE)。第三方代码、证明及引文仍适用各自的原有条款。详见[第三方声明](../THIRD-PARTY-NOTICES.md)。

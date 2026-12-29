@@ -15,7 +15,7 @@
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　**日本語**　·　[简体中文](README_zh.md)
 
-[llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
+[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
 
@@ -301,3 +301,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
 [証明を提案](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [不一致を報告](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [使い方](../docs/workflow.md) · [ギャラリーのビルド方法](../docs/preview/README.md)
 
 [REA-video](https://github.com/JuneYaooo/rea-video) の事例比較、読者とエージェント向けの出力の区別、段階的な検討方法を参考にしました。[設計メモ](../output/rea-video-review.md) · [開発者ガイド](../docs/languages.md) · [証明のライセンス](../output/v8/isp/LICENSE) · [告知](../output/v8/isp/NOTICE)
+
+## ライセンス
+
+REA-math 独自のソフトウェアと付属文書には [MIT ライセンス](../LICENSE) が適用されます。第三者のコード、証明、引用にはそれぞれ元の条件が適用されます。[第三者の著作物に関する表示](../THIRD-PARTY-NOTICES.md)をご覧ください。

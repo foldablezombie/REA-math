@@ -15,7 +15,7 @@
 
 [English](../README.md)　·　**한국어**　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
 
-[llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
+[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
 
@@ -305,3 +305,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
 [증명 제안](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [오류 신고](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [사용 흐름](../docs/workflow.md) · [갤러리 빌드 방법](../docs/preview/README.md)
 
 [REA-video](https://github.com/JuneYaooo/rea-video)에서 사례 비교 방식과 독자용·에이전트용 결과물 구분, 단계별 검토 방식을 참고했습니다. [설계 기록](../output/rea-video-review.md) · [개발자 안내](../docs/languages.md) · [증명 라이선스](../output/v8/isp/LICENSE) · [고지](../output/v8/isp/NOTICE)
+
+## 라이선스
+
+REA-math가 자체 개발한 소프트웨어와 관련 문서에는 [MIT 라이선스](../LICENSE)를 적용합니다. 외부 코드, 증명, 인용문에는 각각 원래의 조건이 적용됩니다. [외부 자료 출처와 라이선스](../THIRD-PARTY-NOTICES.md)를 참고하세요.
