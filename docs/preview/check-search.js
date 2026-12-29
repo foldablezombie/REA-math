@@ -15,7 +15,7 @@ async function check(){
     };
     const xml=await get('sitemap.xml');
     const urls=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
-    assert.equal(urls.size,23);
+    assert.equal(urls.size,27);
     const titles=new Set();
     for(const url of urls){
       assert(url.startsWith(base));
@@ -25,7 +25,7 @@ async function check(){
       const value=(selector,attr)=>page.locator(selector).getAttribute(attr);
       assert.equal(await value('link[rel=canonical]','href'),url);
       assert.equal(await value('meta[property="og:url"]','content'),url);
-      assert.equal(await value('meta[property="og:image"]','content'),base+'social.png');
+      assert.equal(await value('meta[property="og:image"]','content'),base+(url.endsWith('riemann-hypothesis/demo/')?'landau.png':'social.png'));
       assert.equal(await page.locator('h1').count(),1);
       const [software,metadata]=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
       assert.equal(software.license,base+'license.txt');
@@ -52,13 +52,13 @@ async function check(){
         assert((await page.innerText('body')).includes('40 → 12 → 0'));
       }
     }
-    assert.equal(titles.size,16);
+    assert.equal(titles.size,20);
     assert.equal(await get('license.txt'),require('node:fs').readFileSync(require('node:path').join(__dirname,'../../LICENSE'),'utf8'));
     assert((await get('llms-full.txt')).startsWith(await get('llms.txt')));
     const js=await browser.newPage();
     await js.goto(root+'?lang=ko#tao');
     await js.waitForURL(root+'ko/#tao');
-    console.log('23 sitemap URLs, 16 static documents, language links, metadata, text indexes and legacy URL OK');
+    console.log('27 sitemap URLs, 20 static documents, language links, metadata, text indexes and legacy URL OK');
   }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1});

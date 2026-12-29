@@ -1,0 +1,39 @@
+.hero .tag{margin-bottom:14px;letter-spacing:.05em}
+.landau{margin-top:24px;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.controls,.controls div,.test,.legend{display:flex;align-items:center;gap:10px}
+.controls,.test{justify-content:space-between}
+.controls,.controls div,.legend{flex-wrap:wrap}
+.controls,.tip{padding:16px 24px}
+.landau small{font:650 .83rem system-ui;color:#365c60;margin-right:6px}
+.controls label{position:relative;cursor:pointer}
+.controls input{position:absolute;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.controls span{display:block;font:600 .91rem system-ui;border:1px solid #bbcdca;border-radius:7px;padding:10px 16px}
+.controls label:hover span{background:#ecf5f1}
+.controls input:checked+span{background:#103f43;color:white;border-color:#103f43}
+.controls input:focus-visible+span{outline:3px solid #c97c3d;outline-offset:3px}
+.result{display:grid;grid-template-columns:1.35fr 1fr;border-top:1px solid var(--line)}
+.landau:has([value="1"]:checked) .negative,.landau:has([value="-1"]:checked) .positive,
+.landau:has([value="5"]:checked) .result:not(.a5),
+.landau:has([value="6"]:checked) .result:not(.a6),
+.landau:has([value="7"]:checked) .result:not(.a7){display:none}
+.plot{padding:20px 24px;align-self:center}
+.legend{gap:8px 20px;font:1.05rem/1.35 Georgia,serif}
+.legend span:before{content:'';display:inline-block;width:22px;vertical-align:middle;margin-right:7px;border-bottom:3px solid #007869}
+.legend span:last-child:before{border-bottom:3px dashed #b74c26}
+.plot svg{display:block;width:100%;margin-top:8px}
+.plot text{font:16px ui-monospace,monospace;fill:#456467}
+.panel{background:#eef4f1;padding:20px 24px;font-size:.93rem}
+.phi{font:1.62rem Georgia,serif;margin:8px 0 18px}
+.test{padding:10px 0;border-top:1px solid #cadbd5}
+.test b{white-space:nowrap}
+.ok{color:#006654}.warn{color:#a53714}
+.panel p{margin-top:8px}
+.tip{font-size:.9rem;border-top:1px solid var(--line)}
+.explain{align-items:start;border:0;padding:40px 0 0}
+.explain h2{font-size:clamp(1.6rem,3vw,2rem)}
+.explain p+p{margin-top:14px}
+@media(max-width:840px){.result{grid-template-columns:1fr}.plot,.controls,.panel,.tip{padding:16px}.controls div{gap:6px}.controls small{min-width:50px}.controls span{padding:10px}.legend{font-size:1rem}.plot text{font-size:20px}}
+@media(forced-colors:active){.controls input:checked+span{outline:3px solid Highlight}}
+.plot .axis{stroke:#c3d2ce}
+.plot .error{stroke:#007869}
+.plot .ceiling{stroke:#bc5023}

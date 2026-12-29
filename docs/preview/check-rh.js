@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const {chromium}=require('playwright');
 const {prefix}=require('./rh');
+const landau=require('./landau');
 const {books}=require('../../output/rh-0.2.3-comparison/comparison.json');
 const root=process.argv[2]||'https://foldablezombie.github.io/REA-math/';
 const base=root+prefix;
@@ -20,8 +21,28 @@ async function main(){
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),url);
       return response;
     }
+    const demo=await browser.newPage({javaScriptEnabled:false});
     for(const k of ['','ko/','ja/','zh/']){
+      const text=landau.copy[k.slice(0,2)||'en'];
+      const url=root+k+landau.slug;
+      await demo.goto(url);
+      assert.equal(await demo.locator('.result:visible .phi').textContent(),'Φ(s) = −1 / (s − 7/8)');
+      for(const width of [320,1280]){
+        await demo.setViewportSize({width,height:860});
+        for(const sign of [-1,1])for(const pole of [5,6,7]){
+          await demo.locator('input[name=sign][value="'+sign+'"]').check();
+          await demo.locator('input[name=a][value="'+pole+'"]').check();
+          const result=demo.locator('.result:visible');
+          assert.equal(await result.count(),1);
+          const expected=[pole!==7||sign===-1,pole!==7||sign===1,pole===7];
+          assert.deepEqual(await result.locator('.test b').allTextContents(),expected.map(x=>x?text.yes:text.no));
+          const path=await result.locator('.error').getAttribute('d');
+          assert(Math.abs(parseFloat(path.split(' ').at(-1))-(119-100*sign*Math.exp(pole-8)))<0.01);
+          assert(await demo.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),url);
+        }
+      }
       await visit(root+k);
+      assert.equal(await page.locator('#riemann .primary').evaluate(a=>a.href),url);
       assert.deepEqual(await page.locator('#riemann li b').allTextContents(),['6 / 12','8 / 12','9 / 12']);
       assert.deepEqual(await page.locator('#riemann a[hreflang]').evaluateAll(a=>a.map(x=>x.href)),
         ['report','paper','comparison'].map(f=>base+f+'.html'));
@@ -79,6 +100,7 @@ async function main(){
     for(const id of anchors.get(base+'comparison.html')||[])
       assert(await page.evaluate(id=>!!document.getElementById(id),id),id);
     assert.deepEqual(errors,[]);
+    console.log('Six demo states in four languages without scripts at both widths OK');
     console.log('All four galleries, six published HTML hashes, six tasks, article anchors and '+files.size+' linked resources OK');
   }finally{await browser.close()}
 }

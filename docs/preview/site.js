@@ -18,6 +18,7 @@ const dir=k=>k==='en'?'':k+'/';
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 const rh=require('./rh');
+const landau=require('./landau');
 const gallery=fs.readFileSync(path.join(__dirname,'gallery.html'),'utf8');
 const studio='node rea-math/scripts/studio.js';
 const check='python3 benchmarks/recovery/check.py';
@@ -93,7 +94,8 @@ function guide(t,k,root){
 
 function head(k,slug,title,description,root){
   const url=base+dir(k)+slug;
-  const image=base+'social.png';
+  const isDemo=slug===landau.slug;
+  const image=base+(isDemo?'landau.png':'social.png');
   const schema={'@context':'https://schema.org','@graph':[
     {'@type':'SoftwareSourceCode','@id':base+'#software',name:'REA-math',version:'0.2.3',url:base,codeRepository:github,license:base+'license.txt',
       programmingLanguage:['JavaScript','Lean 4','Python'],description:copy[k].summary},
@@ -118,7 +120,7 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${tag(l)}" href="${base+dir(
 <meta property="og:image" content="${image}">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
+<meta property="og:image:alt" content="${isDemo?escape(title):'REA-math · Lean 4 · 40 → 12 → 0'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escape(title)}">
 <meta name="twitter:description" content="${escape(description)}">
@@ -126,7 +128,8 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${tag(l)}" href="${base+dir(
 <script type="application/ld+json">${json(schema)}</script>
 <link rel="icon" href="${root}mark.svg">
 <link rel="stylesheet" href="${root}style.css?v=0.2.3">
-${slug?'':`<script src="${root}colour.js" defer></script>`}
+${isDemo?`<link rel="stylesheet" href="${root}landau.css">
+`:''}${slug?'':`<script src="${root}colour.js" defer></script>`}
 <script src="${root}gallery.js" defer></script>
 </head>`;
 }
@@ -136,8 +139,10 @@ function publish(write,result,excerpts){
   const urls=[];
   for(const k of languages){
     const t={...labels[k],...cases[k],...copy[k],title:cases[k].title};
+    const study=landau.copy[k];
     const pages=[
       ['',copy[k].title,t.heading,t.summary],
+      [landau.slug,study.title,study.heading,study.intro],
       ['guide/',t.guideTitle,t.guideTitle,t.intro],
       ['invariant-subspace-problem/',t.isp+' · Terence Tao',t.isp,t.about],
       ['benchmarks/',t.bench+' · Lean 4',t.bench,t.status]
@@ -145,8 +150,9 @@ function publish(write,result,excerpts){
     for(const [slug,title,heading,summary] of pages){
       const route=dir(k)+slug;
       const root='../'.repeat(route.split('/').length-1);
-      const home=slug?'../':'./';
-      const body=!slug?demo(t,k,root,result,excerpts):slug==='guide/'?guide(t,k,root):
+      const isDemo=slug===landau.slug;
+      const home=isDemo?'../../':slug?'../':'./';
+      const body=isDemo?landau.render(k,root):!slug?demo(t,k,root,result,excerpts):slug==='guide/'?guide(t,k,root):
         slug==='benchmarks/'?rh.feature(k,root)+`<section class="wide">${benchmark(t,result,true)}<p class="context">${t.limits}</p><a href="../invariant-subspace-problem/">${t.cross} →</a></section>`:
         entries.map((_,i)=>`<section class="wide" id="q${[2,3,5][i]}">${reading(t,i,excerpts,false)}</section>`).join('')+`<div class="links"><a href="../benchmarks/">${t.bench} →</a></div>`;
       const nav=[['',t.home],['guide/',t.guide],['benchmarks/',t.bench],['invariant-subspace-problem/',t.isp]]
@@ -159,9 +165,9 @@ function publish(write,result,excerpts){
 <a href="${github}">GitHub ↗</a>
 <select id="lang" aria-label="${t.language}">${languages.map(l=>`<option value="${l}" lang="${tag(l)}"${k===l?' selected':''}>${names[l]}</option>`).join('')}</select>
 </nav></header>
-<main><div class="hero"><h1>${escape(heading)}</h1><p>${escape(summary)}</p></div>
+<main><div class="hero">${isDemo?`<div class="tag">${study.tag}</div>`:''}<h1>${escape(heading)}</h1><p>${escape(summary)}</p></div>
 ${body}
-<footer><b>${t.scope}</b><p>${t.note}</p><a href="${github}/blob/v0.2.3/output/i18n-test/verification.json">${t.record} ↗</a>
+<footer>${isDemo?`<b>${study.scope}</b><p>${study.note}</p><a href="${root}${rh.prefix}report.html" hreflang="en">${rh.copy[k].report} →</a>`:`<b>${t.scope}</b><p>${t.note}</p><a href="${github}/blob/v0.2.3/output/i18n-test/verification.json">${t.record} ↗</a>`}
 <div class="links">${nav}</div>
 <div class="links">${languages.map(l=>`<a lang="${tag(l)}" data-lang="${l}" href="${root+dir(l)+slug||'./'}">${names[l]}</a>`).join('')}
 <a rel="license" href="${root}license.txt">MIT</a>
@@ -199,6 +205,7 @@ ${t.explanation}
 
 New reports are in English. Translations require an explicit language selection. The Riemann hypothesis case study has three open review items. The scores measure model readings of explanations. No independent kernel check was run.
 
+- [Interactive Riemann hypothesis demo](${base}${landau.slug}) — Change a pole and a sign to test the one-sided Landau criterion.
 - [Riemann hypothesis report](${base}${rh.prefix}report.html)
 - [English article](${base}${rh.prefix}paper.html)
 - [Three editions and six reading tasks](${base}${rh.prefix}comparison.html)
@@ -236,6 +243,16 @@ ${t.run}
 ${t.check}
 
 ${t.limits}
+
+## Riemann hypothesis demo
+
+${landau.copy.en.intro}
+
+${landau.copy.en.integral}
+
+${landau.copy.en.example}
+
+${landau.copy.en.note}
 
 ## Triangle colouring
 

@@ -2,7 +2,9 @@
 
 [Open the gallery](https://foldablezombie.github.io/REA-math/) · [Project README](../../README.md)
 
-[Riemann hypothesis report](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [English paper](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [Comparison of three editions](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+[Interactive Riemann hypothesis demo](https://foldablezombie.github.io/REA-math/riemann-hypothesis/demo/) · [Riemann hypothesis report](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [English paper](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [Comparison of three editions](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
+The interactive demo illustrates the sign hypothesis in `IsPolar.landau` with six exponential examples. All four languages have their own demo. The build renders each graph and its exact test results in HTML. Radio buttons select the examples even without JavaScript.
 
 The four gallery languages point to the same English 0.2.3 report. The comparison links to the historical automatic and edited 0.2.2 publications and the underlying reading records. All three editions keep their original HTML digests. Only the comparison's relative links change for the web.
 
@@ -10,7 +12,7 @@ The public site also serves two smaller saved analyses and two multilingual case
 
 English lives at the project root. Use `ko/`, `ja/` and `zh/` for translations. Older `?lang=ko`, `?lang=ja` and `?lang=zh` links still work with JavaScript. Each edition includes a guide, the complete invariant subspace comparison and the benchmark. The build renders the text, canonical links, language alternatives, social metadata and JSON-LD into HTML. It also writes sitemap.xml, llms.txt, llms-full.txt and the public Google verification file. The canonical URLs and verification file belong to foldablezombie.github.io/REA-math/. Change the URLs and remove the verification file before deploying a fork.
 
-The project is served under a subdirectory. Only the host root can set robots.txt. Preserve any site verification files when updating gh-pages. The social preview uses the same 220 triples as the gallery. To refresh it after changing the example, run `node docs/preview/social.js` with Playwright before building.
+The project is served under a subdirectory. Only the host root can set robots.txt. Preserve any site verification files when updating gh-pages. The gallery and the Landau demo have separate social previews. To refresh them after changing either example, run `node docs/preview/social.js` with Playwright before building.
 
 ## Build and inspect
 
