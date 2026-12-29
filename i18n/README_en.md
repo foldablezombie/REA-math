@@ -1,5 +1,7 @@
 <div align="center">
 
+[English](../README.md) · [한국어](README_ko.md) · [日本語](README_ja.md) · [简体中文](README_zh.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
   <img src="../docs/wordmark-light.svg" width="240" alt="REA-math">
@@ -7,15 +9,19 @@
 
 **Lean proves it. REA-math explains why.**
 
-REA-math shows how you might have found a Lean 4 proof and checks the explanation against the code.
+A typical AI summary starts with the proof.<br>**REA-math predicts a strategy before seeing the proof.**
 
-**Why look at the last digit?**　`111x + 10y = 686`
+$`\underbrace{G \longrightarrow X}_{\text{Build and check in Lean 4}}`$　$`\underbrace{X \longrightarrow \hat{G}}_{\text{Recover a strategy with REA}}`$
+
+**Predict → Reconstruct → Trace → Review**<br>[6174 · See the prediction of 7641 − 1467 ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+
+**Why look at the last digit?**<br>`111x + 10y = 686`
 
 In the 6174 puzzle, the two digit gaps x and y range from 0 to 9.
 
-| AI · direct explanation | REA-math · how to spot it |
+| AI · direct answer | REA-math · why this step |
 | :--- | :--- |
-| Compare the last digits. That gives x = 6. | How can we eliminate y? The last digit of 10y is always 0. That leaves the last digit of 111x, which is x. Read it straight off 686. |
+| Compare the last digits. That gives x = 6. | How can we eliminate y? Since 10y ends in 0, only 111x affects the last digit. It ends in x, so the 6 in 686 gives x = 6. |
 
 <details>
 <summary>Same model, two instructions</summary>
@@ -53,8 +59,6 @@ A separate check of 0000–9999 found 384 matches, including 27 with a leading z
 
 [Triangle puzzle](https://foldablezombie.github.io/REA-math/#colour) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
 
-[English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
-
 [![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
@@ -65,19 +69,14 @@ REA-math is a Lean 4 proof explainer and mathematical decompiler. It asks three 
 
 **What problem did this step solve? What suggested the move? How far would a simpler approach get?**
 
-Before reading the proof, REA-math predicted that sorting and reversing would give 7641 and 1467. It then checked that prediction against the Lean source. [Compare the prediction with the proof](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+1. **Predict**　Use only the statement and definitions.
+2. **Reconstruct**　Find the clues behind each proof step.
+3. **Trace**　Link the explanation to Lean source lines.
+4. **Review**　Judge logic and motivation separately.
 
 [Motivated reconstruction](../rea-math/references/motivated.md) · [Riemann hypothesis paper](../output/rh-0.2.3-auto/paper.md)
 
 In his [blog](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/) and [expository paper](https://arxiv.org/abs/2612.21477v2) on the invariant subspace problem, Terence Tao asks how someone might have found the construction in the first place. REA-math applies that question to Lean proofs. It uses [REA](https://github.com/morluto/rea) to work backwards from a finished proof to the choices that make it work.
-
-$$
-\underbrace{G \longrightarrow X}_{\text{Build and check in Lean 4}}
-$$
-
-$$
-\underbrace{X \longrightarrow \hat{G}}_{\text{Recover a strategy with REA}}
-$$
 
 A strategy $G$ combines definitions and lemmas into a proof $X$. Starting from $X$, REA-math reconstructs a possible strategy $\hat{G}$ that explains why each step matters. Several strategies can explain the same proof. The author’s actual thought process remains unknown.
 

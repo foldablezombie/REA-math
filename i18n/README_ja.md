@@ -1,5 +1,7 @@
 <div align="center">
 
+[English](../README.md) · [한국어](README_ko.md) · **日本語** · [简体中文](README_zh.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
   <img src="../docs/wordmark-light.svg" width="240" alt="REA-math">
@@ -7,9 +9,13 @@
 
 **Lean が証明し、REA-math が理由を解説します。**
 
-REA-math は Lean 4 の証明から着想の手がかりを探し、解説を元のコードと照合します。
+AI に証明の要約を頼むと、まず証明を読みます。<br>**REA-math は証明を読む前に方針を予想します。**
 
-**なぜ一の位を見るのでしょう？**　`111x + 10y = 686`
+$`\underbrace{G \longrightarrow X}_{\text{Lean 4 による構成と検証}}`$　$`\underbrace{X \longrightarrow \hat{G}}_{\text{REA による方針の復元}}`$
+
+**予想 → 着想の復元 → 根拠の対応 → 検討**<br>[6174 · 7641 − 1467 と予想した記録を見る (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+
+**なぜ一の位を見るのでしょう？**<br>`111x + 10y = 686`
 
 6174 の問題では、二つの桁の差 x と y はそれぞれ 0 から 9 までの整数です。
 
@@ -53,8 +59,6 @@ REA-math は **6174** から逆算します。数字を降順に並べると、�
 
 [三角形の塗り分け](https://foldablezombie.github.io/REA-math/ja/#colour) · [**タオと比較**](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/) · [使い方とよくある質問](https://foldablezombie.github.io/REA-math/ja/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ja/benchmarks/) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
 
-[English](../README.md)　·　[한국어](README_ko.md)　·　**日本語**　·　[简体中文](README_zh.md)
-
 [![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
@@ -63,19 +67,14 @@ REA-math は **6174** から逆算します。数字を降順に並べると、�
 
 **この段階で何を解決したかったのか。何が次の一手のヒントになるのか。もっと簡単な方法でどこまで進めるのか。**
 
-REA-math は証明を読む前に、並べ替えと反転で 7641 と 1467 が得られると予想しました。その後、実際の Lean コードと照合しました。 [予想と証明を比較する (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+1. **予想**　命題と定義だけを見て方針を記録します。
+2. **着想の復元**　証明を読み、各手の手がかりを探ります。
+3. **根拠の対応**　解説を Lean の該当行に結び付けます。
+4. **検討**　論理と着想の動機を別々に評価します。
 
 [着想の復元と検討](../rea-math/references/motivated.md) · [リーマン予想に関する解説（英語）](../output/rh-0.2.3-auto/paper.md)
 
 不変部分空間問題を扱った[テレンス・タオのブログ](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)と[解説論文](https://arxiv.org/abs/2612.21477v2)では、最初から問題に取り組んだとき、どうすればこの構成を思いつけるかを問います。REA-math はこの問いを Lean の証明に当てはめ、[REA](https://github.com/morluto/rea) の方法で完成した証明から構成の規則をたどります。
-
-$$
-\underbrace{G \longrightarrow X}_{\text{Lean 4 による構成と検証}}
-$$
-
-$$
-\underbrace{X \longrightarrow \hat{G}}_{\text{REA による方針の復元}}
-$$
 
 規則 $G$ に従って定義と補題を組み合わせると、証明 $X$ ができます。REA-math は $X$ から各段階の必要性を説明する方針 $\hat{G}$ を復元します。同じ証明を説明できる方針は複数あり得ます。復元した方針は一つの仮説であり、著者の実際の思考過程は分かりません。
 

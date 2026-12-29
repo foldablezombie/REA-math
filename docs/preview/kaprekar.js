@@ -10,7 +10,11 @@ function feature(k,root) {
   return `<section id="kaprekar" aria-labelledby="k-title">
 <div class="k-story">
 <h1 id="k-title">${t.slogan[0]}<br><span>${t.slogan[1]}</span></h1>
-<p>${t.summary}</p>
+<div class="k-method">
+<p>${t.summary} <strong>${t.focus}</strong></p>
+<ol>${t.workflow.map(([name,action])=>`<li><b>${name}</b><span>${action}</span></li>`).join('')}</ol>
+<a href="${root}kaprekar/report.html#discovery-path" hreflang="en">${t.record}${lang} ↗</a>
+</div>
 <div class="k-contrast" id="why-this-step">
 <h2>${t.question}</h2>
 <div class="k-equation"><span>111<b>x</b> + 10y = 68<b>6</b></span> <small>${t.digits}</small></div>

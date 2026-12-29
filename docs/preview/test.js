@@ -74,6 +74,11 @@ async function test(){
         }
         const contrast = page.locator('#why-this-step');
         const t = require('./kaprekar-copy')[k];
+        const method = page.locator('.k-method');
+        assert.equal(await method.locator('strong').textContent(),t.focus);
+        assert.deepEqual(await method.locator('li b').allTextContents(),t.workflow.map(([name])=>name));
+        assert.deepEqual(await method.locator('li span').allTextContents(),t.workflow.map(([,action])=>action));
+        assert.equal(await method.locator('a').evaluate(a=>a.href),new URL('kaprekar/report.html#discovery-path',root).href);
         assert.deepEqual(await contrast.locator('dd').allTextContents(), [t.step,t.insight]);
         assert.equal(await contrast.locator('.k-equation span').textContent(),'111x + 10y = 686');
         await contrast.locator('summary').click();

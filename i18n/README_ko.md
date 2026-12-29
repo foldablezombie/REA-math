@@ -1,21 +1,27 @@
 <div align="center">
 
+[English](../README.md) · **한국어** · [日本語](README_ja.md) · [简体中文](README_zh.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
   <img src="../docs/wordmark-light.svg" width="240" alt="REA-math">
 </picture>
 
-**Lean이 증명합니다. REA-math가 이유를 설명합니다.**
+**Lean이 증명합니다.<br>REA-math가 이유를 설명합니다.**
 
-REA-math는 Lean 4 증명에서 풀이를 떠올릴 단서를 찾고 해설을 원문과 대조합니다.
+보통 AI에는 완성된 증명을 보여 줍니다.<br>**REA-math는 증명을 가린 채 풀이부터 예상합니다.**
 
-**왜 하필 일의 자리를 볼까요?**　`111x + 10y = 686`
+$`\underbrace{G \longrightarrow X}_{\text{Lean 4를 통한 구성과 검증}}`$　$`\underbrace{X \longrightarrow \hat{G}}_{\text{REA를 통한 규칙 복원}}`$
+
+**예측 → 발상 복원 → 근거 연결 → 검토**<br>[6174 · 7641 − 1467을 예상한 기록 보기 (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+
+**왜 하필 일의 자리를 볼까요?**<br>`111x + 10y = 686`
 
 6174 문제의 두 차이 x와 y는 각각 0부터 9 사이입니다.
 
-| AI 풀이 | REA-math · 발상 복원 |
+| AI · 풀이 설명 | REA-math · 발상 복원 |
 | :--- | :--- |
-| 일의 자리를 보면 x = 6입니다. | y를 없애고 싶다면? 10y는 0으로 끝나서 일의 자리에 영향을 주지 않습니다. 111x는 x로 끝나므로 686의 끝자리 6이 곧 x입니다. |
+| 일의 자리를 보면 x = 6입니다. | y를 없애려면 어디를 볼까요? 10y는 항상 0으로 끝나므로 일의 자리에는 111x의 끝자리 x만 남습니다. 그래서 686의 끝자리 6이 곧 x입니다. |
 
 <details>
 <summary>같은 AI에 두 방식으로 물어봤습니다</summary>
@@ -53,8 +59,6 @@ REA-math는 **6174**에서 거꾸로 출발합니다. 숫자를 큰 순서로 �
 
 [삼각형 색칠 문제](https://foldablezombie.github.io/REA-math/ko/#colour) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
 
-[English](../README.md)　·　**한국어**　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
-
 [![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
@@ -63,21 +67,16 @@ REA-math는 **6174**에서 거꾸로 출발합니다. 숫자를 큰 순서로 �
 
 **이 단계에서 무엇을 해결해야 했을까요? 어떤 단서로 이 방법을 떠올릴 수 있을까요? 더 쉬운 방법으로는 어디까지 풀릴까요?**
 
-REA-math는 증명을 읽기 전에 정렬과 뒤집기로 7641과 1467을 얻을 것이라고 예상했습니다. 그다음 이 예상이 실제 Lean 코드와 맞는지 확인했습니다. [예상과 실제 증명 비교하기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+1. **예측**　명제와 정의만 보고 풀이를 기록합니다.
+2. **발상 복원**　증명을 읽고 각 선택의 단서를 찾습니다.
+3. **근거 연결**　해설을 Lean 원문의 해당 줄과 연결합니다.
+4. **검토**　논리와 발상의 동기를 따로 평가합니다.
 
 [발상 복원과 검토](../rea-math/references/motivated.md) · [리만 가설 관련 영문 해설](../output/rh-0.2.3-auto/paper.md)
 
 테렌스 타오는 불변부분공간 문제를 다룬 [블로그](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)와 [해설 논문](https://arxiv.org/abs/2612.21477v2)에서 한 가지 질문을 던집니다. **완성된 증명을 보기 전이라면 어떻게 이런 구성을 떠올릴 수 있었을까요?**
 
 REA-math는 Lean 증명에 같은 질문을 던집니다. 완성된 결과물에서 그 안에 담긴 규칙을 거꾸로 추적하는 [REA](https://github.com/morluto/rea)의 방법을 씁니다.
-
-$$
-\underbrace{G \longrightarrow X}_{\text{Lean 4를 통한 구성과 검증}}
-$$
-
-$$
-\underbrace{X \longrightarrow \hat{G}}_{\text{REA를 통한 규칙 복원}}
-$$
 
 $G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다. REA-math는 $X$에서 출발해 각 단계가 왜 필요한지 설명하는 전략 $\hat{G}$를 복원합니다. 같은 증명을 설명하는 전략은 여럿일 수 있습니다. 복원한 전략은 하나의 가설이며, 저자가 실제로 어떤 생각을 했는지는 알 수 없습니다.
 

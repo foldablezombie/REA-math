@@ -1,5 +1,7 @@
 <div align="center">
 
+[English](../README.md) · [한국어](README_ko.md) · [日本語](README_ja.md) · **简体中文**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/wordmark-dark.svg">
   <img src="../docs/wordmark-light.svg" width="240" alt="REA-math">
@@ -7,9 +9,13 @@
 
 **Lean 给出证明，REA-math 解释原因。**
 
-怎样才能想到下一步？REA-math 从 Lean 4 证明中还原解题思路，并对照源代码检查解释。
+让 AI 总结证明时，它会先阅读证明。<br>**REA-math 在看到证明之前就先预测解题思路。**
 
-**为什么要看个位？**　`111x + 10y = 686`
+$`\underbrace{G \longrightarrow X}_{\text{用 Lean 4 构造并验证}}`$　$`\underbrace{X \longrightarrow \hat{G}}_{\text{用 REA 还原策略}}`$
+
+**预测 → 还原思路 → 追溯依据 → 评审**<br>[6174 · 查看预测 7641 − 1467 的记录 (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+
+**为什么要看个位？**<br>`111x + 10y = 686`
 
 在 6174 问题中，两个数位差 x 和 y 都是 0 到 9 之间的整数。
 
@@ -53,8 +59,6 @@ REA-math 从 **6174** 反推。按降序排列后，首尾必须相差 **6**，�
 
 [三角形染色](https://foldablezombie.github.io/REA-math/zh/#colour) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
 
-[English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
-
 [![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 </div>
@@ -63,19 +67,14 @@ REA-math 从 **6174** 反推。按降序排列后，首尾必须相差 **6**，�
 
 **这一步要解决什么问题？什么线索能让人想到这一步？更简单的方法能走多远？**
 
-在阅读证明之前，REA-math 预测排序和反转会得到 7641 和 1467，然后用实际的 Lean 代码核对了这一预测。 [对照预测与证明 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+1. **预测**　只看命题和定义，记录解题思路。
+2. **还原思路**　阅读证明，找出启发每一步的线索。
+3. **追溯依据**　将解释与 Lean 源码的对应行关联起来。
+4. **评审**　分别评估推理和每一步的动机。
 
 [思路还原与审阅](../rea-math/references/motivated.md) · [黎曼猜想相关解读（英文）](../output/rh-0.2.3-auto/paper.md)
 
 [陶哲轩的博客](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)和[解说论文](https://arxiv.org/abs/2612.21477v2)围绕不变子空间问题提出了一个问题。**如果从头开始，怎样才能想到这样的构造？** REA-math 把这个问题带到 Lean 证明中，运用 [REA](https://github.com/morluto/rea) 的方法，从完成的证明反推构造背后的规则。
-
-$$
-\underbrace{G \longrightarrow X}_{\text{用 Lean 4 构造并验证}}
-$$
-
-$$
-\underbrace{X \longrightarrow \hat{G}}_{\text{用 REA 还原策略}}
-$$
 
 按照规则 $G$ 组合定义和引理，就能得到证明 $X$。REA-math 从 $X$ 出发，还原能够解释每一步为何必要的策略 $\hat{G}$。同一个证明可以有多种合理的解释。还原出的策略是一种假设，作者实际的思考过程仍然未知。
 
