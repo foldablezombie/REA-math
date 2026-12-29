@@ -41,8 +41,9 @@
 <main><div class="hero"><h1>如何用 REA-math 解读 Lean 4 证明</h1><p>阅读已保存的示例，或在浏览器中打开 Lean 文件。使用本地 Studio 和 Codex、Claude Code 或 Gemini CLI 生成新解说。</p></div>
 <article class="guide"><h2><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3">REA-math 0.2.3 ↗</a></h2><p>0.2.3 根据数学选择的动机安排讲解顺序，分别审阅来源、推理和动机，最多重写相关章节两次。默认只生成英文版，指定语言时才翻译。</p>
 <pre>--lang ko  |  --lang ja  |  --lang zh  |  --lang all</pre>
-<h2>黎曼猜想 · 分析案例 · 英文</h2><p>为什么素数加权和的上界能排除零点的存在？可追溯每一步的 Lean 依据，也可比较三个版本如何解释相同的六个推理步骤。</p><div class="links rh-links"><a class="primary" href="../../riemann-hypothesis/report.html" hreflang="en">打开报告 →</a>
-<a href="../../riemann-hypothesis/paper.html" hreflang="en">阅读论文</a>
+<h2>黎曼猜想 · 交互式案例</h2><p>为什么素数加权和的上界能排除零点的存在？改变符号和极点的位置，看看 Lean 证明在哪里用到了这些条件。</p><div class="links rh-links"><a class="primary" href="../../zh/riemann-hypothesis/demo/">体验演示 →</a>
+<a href="../../riemann-hypothesis/report.html" hreflang="en">英文报告</a>
+<a href="../../riemann-hypothesis/paper.html" hreflang="en">英文解说</a>
 <a href="../../riemann-hypothesis/comparison.html" hreflang="en">三版对比 →</a></div>
 <h2>什么是数学反编译？</h2><p>Lean 证明记录了推导定理的过程。REA-math 从结果反向分析，解释选取某个引理或构造的可能原因。同一证明可以有多种思路，无法据此确定作者当时的真实想法。</p>
 <h2>选择哪一位为什么重要？</h2><p>观察三角形 (0, 2, 8)。只比较奇偶性时三条边的颜色都是 2。按分块选择时，次低位区分了 0 和 2，使边 2–8 改变颜色，三角形不再同色。</p>

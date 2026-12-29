@@ -16,6 +16,7 @@ A Lean proof records how to derive a theorem. REA-math works backwards to propos
 
 New reports are in English. Translations require an explicit language selection. The Riemann hypothesis case study has three open review items. The scores measure model readings of explanations. No independent kernel check was run.
 
+- [Interactive Riemann hypothesis demo](https://foldablezombie.github.io/REA-math/riemann-hypothesis/demo/) — Change a pole and a sign to test the one-sided Landau criterion.
 - [Riemann hypothesis report](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html)
 - [English article](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html)
 - [Three editions and six reading tasks](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
@@ -54,6 +55,16 @@ From the repository root with Node.js 22+ and Python 3.9+, start Studio. Open th
 What does Lean verify?
 
 The Lean kernel checks formal statements. Neither the browser calculation nor replaying a saved analysis proves the explanation. Follow each deduction in PROOF.md to its declaration and check open.json for unresolved objections.
+
+## Riemann hypothesis demo
+
+An upper bound on a prime error leaves its negative side uncontrolled. Explore why a Lean proof of the Riemann hypothesis also checks the sign of a residue.
+
+Take E(v) = ±exp((a−1)v) for v ≥ 0. Multiply by exp((1−s)v) and integrate from zero to infinity. For Re(s) > a the result is ±1/(s−a). The formula extends beyond that region. The coefficient of 1/(s−a) is the residue.
+
+Set a = 7/8 and choose the negative sign. The curve stays below the bound, but the transform has a pole with residue −1. The lemma requires nonnegative residues at every real point to the right of β.
+
+These exponentials illustrate one condition in the proof. The actual prime error is more complex. REA-math 0.2.3 reconstructed an argument from existing Lean sources. Three review items remain open. Verification of the source proof does not certify this explanation.
 
 ## Triangle colouring
 

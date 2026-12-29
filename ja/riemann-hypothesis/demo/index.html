@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>リーマン予想のデモ · 留数の符号が重要な理由 | REA-math</title>
+<meta name="description" content="素数分布の誤差に上界があっても、負の方向の大きさは分かりません。リーマン予想の Lean 証明で留数の符号も調べる理由を探ります。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://foldablezombie.github.io/REA-math/ja/riemann-hypothesis/demo/">
+<link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/riemann-hypothesis/demo/">
+<link rel="alternate" hreflang="ko" href="https://foldablezombie.github.io/REA-math/ko/riemann-hypothesis/demo/">
+<link rel="alternate" hreflang="ja" href="https://foldablezombie.github.io/REA-math/ja/riemann-hypothesis/demo/">
+<link rel="alternate" hreflang="zh-Hans" href="https://foldablezombie.github.io/REA-math/zh/riemann-hypothesis/demo/">
+<link rel="alternate" hreflang="x-default" href="https://foldablezombie.github.io/REA-math/riemann-hypothesis/demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REA-math">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="リーマン予想のデモ · 留数の符号が重要な理由 | REA-math">
+<meta property="og:description" content="素数分布の誤差に上界があっても、負の方向の大きさは分かりません。リーマン予想の Lean 証明で留数の符号も調べる理由を探ります。">
+<meta property="og:url" content="https://foldablezombie.github.io/REA-math/ja/riemann-hypothesis/demo/">
+<meta property="og:image" content="https://foldablezombie.github.io/REA-math/landau.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="リーマン予想のデモ · 留数の符号が重要な理由 | REA-math">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="リーマン予想のデモ · 留数の符号が重要な理由 | REA-math">
+<meta name="twitter:description" content="素数分布の誤差に上界があっても、負の方向の大きさは分かりません。リーマン予想の Lean 証明で留数の符号も調べる理由を探ります。">
+<meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/landau.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","version":"0.2.3","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ja/riemann-hypothesis/demo/#page","url":"https://foldablezombie.github.io/REA-math/ja/riemann-hypothesis/demo/","name":"リーマン予想のデモ · 留数の符号が重要な理由 | REA-math","description":"素数分布の誤差に上界があっても、負の方向の大きさは分かりません。リーマン予想の Lean 証明で留数の符号も調べる理由を探ります。","inLanguage":"ja","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/landau.png"}]}</script>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../../style.css?v=0.2.3">
+<link rel="stylesheet" href="../../../landau.css">
+
+<script src="../../../gallery.js" defer></script>
+</head>
+<body><header><nav>
+<a class="brand" href="../../"><img width="32" height="32" src="../../../mark.svg" alt="">REA-math <small>0.2.3</small></a>
+<a href="../../guide/">使い方</a>
+<a data-page="studio.html" href="../../../studio.html?lang=ja">作業画面</a>
+<a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
+<select id="lang" aria-label="言語"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja" selected>日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
+</nav></header>
+<main><div class="hero"><div class="tag">リーマン予想 · 片側評価とランダウの判定法</div><h1>上界だけでは何を見落とすか</h1><p>素数分布の誤差に上界があっても、負の方向の大きさは分かりません。リーマン予想の Lean 証明で留数の符号も調べる理由を探ります。</p></div>
+<div class="landau">
+<div class="controls">
+<div role="group" aria-label="符号"><small>符号</small>
+<label><input name="sign" type="radio" value="1"><span>+ 正</span></label>
+<label><input name="sign" type="radio" value="-1" checked><span>− 負</span></label></div>
+<div role="group" aria-label="極 a"><small>極 a</small>
+<label><input name="a" type="radio" value="5"><span>5/8</span></label><label><input name="a" type="radio" value="6"><span>3/4</span></label><label><input name="a" type="radio" value="7" checked><span>7/8</span></label>
+</div></div>
+<div aria-live="polite" aria-atomic="true"><div class="result negative a5">
+<div class="plot">
+<div class="legend"><span>E(v) = −e<sup>−3v/8</sup></span><span>上界 e<sup>−v/4</sup></span></div>
+<svg viewBox="0 0 516 246" role="img"><title>E(v) = −exp(−3v/8). 極は β の左にあります。対象の領域で両方の条件を満たします。</title>
+<path d="M41 19H489M41 219H489M41 119H489M41 19V219" class="axis" fill="none"/>
+<text x="23" y="25">1</text><text x="23" y="124">0</text><text x="21" y="224">−1</text>
+<text x="41" y="240">0</text><text x="153" y="240">2</text><text x="265" y="240">4</text><text x="377" y="240">6</text><text x="489" y="240">8</text><text x="504" y="111">v</text>
+<path d="M41 219.00L45 216.36L49 213.78L53 211.28L57 208.84L61 206.47L65 204.15L69 201.90L73 199.71L77 197.58L81 195.50L85 193.48L89 191.51L93 189.59L97 187.73L101 185.91L105 184.14L109 182.42L113 180.75L117 179.11L121 177.53L125 175.98L129 174.47L133 173.01L137 171.58L141 170.19L145 168.84L149 167.52L153 166.24L157 164.99L161 163.77L165 162.59L169 161.44L173 160.32L177 159.22L181 158.16L185 157.13L189 156.12L193 155.14L197 154.18L201 153.25L205 152.35L209 151.47L213 150.61L217 149.77L221 148.96L225 148.17L229 147.40L233 146.65L237 145.91L241 145.20L245 144.51L249 143.84L253 143.18L257 142.54L261 141.92L265 141.31L269 140.72L273 140.15L277 139.59L281 139.05L285 138.52L289 138.00L293 137.50L297 137.01L301 136.53L305 136.07L309 135.62L313 135.18L317 134.75L321 134.34L325 133.93L329 133.54L333 133.15L337 132.78L341 132.41L345 132.06L349 131.71L353 131.38L357 131.05L361 130.73L365 130.42L369 130.12L373 129.83L377 129.54L381 129.26L385 128.99L389 128.73L393 128.47L397 128.22L401 127.98L405 127.74L409 127.51L413 127.28L417 127.06L421 126.85L425 126.64L429 126.44L433 126.24L437 126.05L441 125.87L445 125.68L449 125.51L453 125.34L457 125.17L461 125.01L465 124.85L469 124.69L473 124.54L477 124.40L481 124.25L485 124.11L489 123.98" class="error" fill="none" stroke-width="4"/>
+<path d="M41 19.00L45 20.77L49 22.51L53 24.22L57 25.89L61 27.54L65 29.16L69 30.75L73 32.31L77 33.85L81 35.35L85 36.83L89 38.29L93 39.72L97 41.12L101 42.50L105 43.85L109 45.18L113 46.49L117 47.77L121 49.03L125 50.27L129 51.49L133 52.68L137 53.86L141 55.01L145 56.14L149 57.25L153 58.35L157 59.42L161 60.47L165 61.51L169 62.53L173 63.53L177 64.51L181 65.47L185 66.42L189 67.35L193 68.27L197 69.16L201 70.05L205 70.91L209 71.76L213 72.60L217 73.42L221 74.23L225 75.02L229 75.80L233 76.56L237 77.31L241 78.05L245 78.78L249 79.49L253 80.19L257 80.87L261 81.55L265 82.21L269 82.86L273 83.50L277 84.13L281 84.75L285 85.35L289 85.95L293 86.53L297 87.11L301 87.67L305 88.23L309 88.77L313 89.31L317 89.83L321 90.35L325 90.86L329 91.35L333 91.84L337 92.32L341 92.80L345 93.26L349 93.72L353 94.16L357 94.60L361 95.03L365 95.46L369 95.88L373 96.28L377 96.69L381 97.08L385 97.47L389 97.85L393 98.23L397 98.59L401 98.95L405 99.31L409 99.66L413 100.00L417 100.34L421 100.67L425 100.99L429 101.31L433 101.62L437 101.93L441 102.23L445 102.53L449 102.82L453 103.11L457 103.39L461 103.66L465 103.94L469 104.20L473 104.46L477 104.72L481 104.97L485 105.22L489 105.47" class="ceiling" fill="none" stroke-dasharray="7 5" stroke-width="3"/></svg>
+</div>
+<div class="panel"><small>変換 &nbsp; · &nbsp; β = 3/4</small>
+<div class="phi">Φ(s) = −1 / (s − 5/8)</div><div class="test">上界を満たす<b class="ok">はい</b></div><div class="test">実数 x > β で留数の符号条件を満たす<b class="ok">はい</b></div><div class="test">β の右に極がある<b class="ok">いいえ</b></div><p>極は β の左にあります。対象の領域で両方の条件を満たします。</p></div>
+</div>
+<div class="result negative a6">
+<div class="plot">
+<div class="legend"><span>E(v) = −e<sup>−v/4</sup></span><span>上界 e<sup>−v/4</sup></span></div>
+<svg viewBox="0 0 516 246" role="img"><title>E(v) = −exp(−v/4). 極はちょうど β にあります。補題が極を除くのは β より真に右の領域です。</title>
+<path d="M41 19H489M41 219H489M41 119H489M41 19V219" class="axis" fill="none"/>
+<text x="23" y="25">1</text><text x="23" y="124">0</text><text x="21" y="224">−1</text>
+<text x="41" y="240">0</text><text x="153" y="240">2</text><text x="265" y="240">4</text><text x="377" y="240">6</text><text x="489" y="240">8</text><text x="504" y="111">v</text>
+<path d="M41 219.00L45 217.23L49 215.49L53 213.78L57 212.11L61 210.46L65 208.84L69 207.25L73 205.69L77 204.15L81 202.65L85 201.17L89 199.71L93 198.28L97 196.88L101 195.50L105 194.15L109 192.82L113 191.51L117 190.23L121 188.97L125 187.73L129 186.51L133 185.32L137 184.14L141 182.99L145 181.86L149 180.75L153 179.65L157 178.58L161 177.53L165 176.49L169 175.47L173 174.47L177 173.49L181 172.53L185 171.58L189 170.65L193 169.73L197 168.84L201 167.95L205 167.09L209 166.24L213 165.40L217 164.58L221 163.77L225 162.98L229 162.20L233 161.44L237 160.69L241 159.95L245 159.22L249 158.51L253 157.81L257 157.13L261 156.45L265 155.79L269 155.14L273 154.50L277 153.87L281 153.25L285 152.65L289 152.05L293 151.47L297 150.89L301 150.33L305 149.77L309 149.23L313 148.69L317 148.17L321 147.65L325 147.14L329 146.65L333 146.16L337 145.68L341 145.20L345 144.74L349 144.28L353 143.84L357 143.40L361 142.97L365 142.54L369 142.12L373 141.72L377 141.31L381 140.92L385 140.53L389 140.15L393 139.77L397 139.41L401 139.05L405 138.69L409 138.34L413 138.00L417 137.66L421 137.33L425 137.01L429 136.69L433 136.38L437 136.07L441 135.77L445 135.47L449 135.18L453 134.89L457 134.61L461 134.34L465 134.06L469 133.80L473 133.54L477 133.28L481 133.03L485 132.78L489 132.53" class="error" fill="none" stroke-width="4"/>
+<path d="M41 19.00L45 20.77L49 22.51L53 24.22L57 25.89L61 27.54L65 29.16L69 30.75L73 32.31L77 33.85L81 35.35L85 36.83L89 38.29L93 39.72L97 41.12L101 42.50L105 43.85L109 45.18L113 46.49L117 47.77L121 49.03L125 50.27L129 51.49L133 52.68L137 53.86L141 55.01L145 56.14L149 57.25L153 58.35L157 59.42L161 60.47L165 61.51L169 62.53L173 63.53L177 64.51L181 65.47L185 66.42L189 67.35L193 68.27L197 69.16L201 70.05L205 70.91L209 71.76L213 72.60L217 73.42L221 74.23L225 75.02L229 75.80L233 76.56L237 77.31L241 78.05L245 78.78L249 79.49L253 80.19L257 80.87L261 81.55L265 82.21L269 82.86L273 83.50L277 84.13L281 84.75L285 85.35L289 85.95L293 86.53L297 87.11L301 87.67L305 88.23L309 88.77L313 89.31L317 89.83L321 90.35L325 90.86L329 91.35L333 91.84L337 92.32L341 92.80L345 93.26L349 93.72L353 94.16L357 94.60L361 95.03L365 95.46L369 95.88L373 96.28L377 96.69L381 97.08L385 97.47L389 97.85L393 98.23L397 98.59L401 98.95L405 99.31L409 99.66L413 100.00L417 100.34L421 100.67L425 100.99L429 101.31L433 101.62L437 101.93L441 102.23L445 102.53L449 102.82L453 103.11L457 103.39L461 103.66L465 103.94L469 104.20L473 104.46L477 104.72L481 104.97L485 105.22L489 105.47" class="ceiling" fill="none" stroke-dasharray="7 5" stroke-width="3"/></svg>
+</div>
+<div class="panel"><small>変換 &nbsp; · &nbsp; β = 3/4</small>
+<div class="phi">Φ(s) = −1 / (s − 3/4)</div><div class="test">上界を満たす<b class="ok">はい</b></div><div class="test">実数 x > β で留数の符号条件を満たす<b class="ok">はい</b></div><div class="test">β の右に極がある<b class="ok">いいえ</b></div><p>極はちょうど β にあります。補題が極を除くのは β より真に右の領域です。</p></div>
+</div>
+<div class="result negative a7">
+<div class="plot">
+<div class="legend"><span>E(v) = −e<sup>−v/8</sup></span><span>上界 e<sup>−v/4</sup></span></div>
+<svg viewBox="0 0 516 246" role="img"><title>E(v) = −exp(−v/8). 上界を満たしても、7/8 の極の留数は −1 です。ここで符号条件が効きます。</title>
+<path d="M41 19H489M41 219H489M41 119H489M41 19V219" class="axis" fill="none"/>
+<text x="23" y="25">1</text><text x="23" y="124">0</text><text x="21" y="224">−1</text>
+<text x="41" y="240">0</text><text x="153" y="240">2</text><text x="265" y="240">4</text><text x="377" y="240">6</text><text x="489" y="240">8</text><text x="504" y="111">v</text>
+<path d="M41 219.00L45 218.11L49 217.23L53 216.36L57 215.49L61 214.63L65 213.78L69 212.94L73 212.11L77 211.28L81 210.46L85 209.65L89 208.84L93 208.04L97 207.25L101 206.47L105 205.69L109 204.92L113 204.15L117 203.40L121 202.65L125 201.90L129 201.17L133 200.44L137 199.71L141 198.99L145 198.28L149 197.58L153 196.88L157 196.19L161 195.50L165 194.82L169 194.15L173 193.48L177 192.82L181 192.16L185 191.51L189 190.87L193 190.23L197 189.59L201 188.97L205 188.35L209 187.73L213 187.12L217 186.51L221 185.91L225 185.32L229 184.73L233 184.14L237 183.56L241 182.99L245 182.42L249 181.86L253 181.30L257 180.75L261 180.20L265 179.65L269 179.11L273 178.58L277 178.05L281 177.53L285 177.00L289 176.49L293 175.98L297 175.47L301 174.97L305 174.47L309 173.98L313 173.49L317 173.01L321 172.53L325 172.05L329 171.58L333 171.11L337 170.65L341 170.19L345 169.73L349 169.28L353 168.84L357 168.39L361 167.95L365 167.52L369 167.09L373 166.66L377 166.24L381 165.82L385 165.40L389 164.99L393 164.58L397 164.17L401 163.77L405 163.37L409 162.98L413 162.59L417 162.20L421 161.82L425 161.44L429 161.06L433 160.69L437 160.32L441 159.95L445 159.58L449 159.22L453 158.87L457 158.51L461 158.16L465 157.81L469 157.47L473 157.13L477 156.79L481 156.45L485 156.12L489 155.79" class="error" fill="none" stroke-width="4"/>
+<path d="M41 19.00L45 20.77L49 22.51L53 24.22L57 25.89L61 27.54L65 29.16L69 30.75L73 32.31L77 33.85L81 35.35L85 36.83L89 38.29L93 39.72L97 41.12L101 42.50L105 43.85L109 45.18L113 46.49L117 47.77L121 49.03L125 50.27L129 51.49L133 52.68L137 53.86L141 55.01L145 56.14L149 57.25L153 58.35L157 59.42L161 60.47L165 61.51L169 62.53L173 63.53L177 64.51L181 65.47L185 66.42L189 67.35L193 68.27L197 69.16L201 70.05L205 70.91L209 71.76L213 72.60L217 73.42L221 74.23L225 75.02L229 75.80L233 76.56L237 77.31L241 78.05L245 78.78L249 79.49L253 80.19L257 80.87L261 81.55L265 82.21L269 82.86L273 83.50L277 84.13L281 84.75L285 85.35L289 85.95L293 86.53L297 87.11L301 87.67L305 88.23L309 88.77L313 89.31L317 89.83L321 90.35L325 90.86L329 91.35L333 91.84L337 92.32L341 92.80L345 93.26L349 93.72L353 94.16L357 94.60L361 95.03L365 95.46L369 95.88L373 96.28L377 96.69L381 97.08L385 97.47L389 97.85L393 98.23L397 98.59L401 98.95L405 99.31L409 99.66L413 100.00L417 100.34L421 100.67L425 100.99L429 101.31L433 101.62L437 101.93L441 102.23L445 102.53L449 102.82L453 103.11L457 103.39L461 103.66L465 103.94L469 104.20L473 104.46L477 104.72L481 104.97L485 105.22L489 105.47" class="ceiling" fill="none" stroke-dasharray="7 5" stroke-width="3"/></svg>
+</div>
+<div class="panel"><small>変換 &nbsp; · &nbsp; β = 3/4</small>
+<div class="phi">Φ(s) = −1 / (s − 7/8)</div><div class="test">上界を満たす<b class="ok">はい</b></div><div class="test">実数 x > β で留数の符号条件を満たす<b class="warn">いいえ</b></div><div class="test">β の右に極がある<b class="warn">はい</b></div><p>上界を満たしても、7/8 の極の留数は −1 です。ここで符号条件が効きます。</p></div>
+</div>
+<div class="result positive a5">
+<div class="plot">
+<div class="legend"><span>E(v) = e<sup>−3v/8</sup></span><span>上界 e<sup>−v/4</sup></span></div>
+<svg viewBox="0 0 516 246" role="img"><title>E(v) = exp(−3v/8). 極は β の左にあります。対象の領域で両方の条件を満たします。</title>
+<path d="M41 19H489M41 219H489M41 119H489M41 19V219" class="axis" fill="none"/>
+<text x="23" y="25">1</text><text x="23" y="124">0</text><text x="21" y="224">−1</text>
+<text x="41" y="240">0</text><text x="153" y="240">2</text><text x="265" y="240">4</text><text x="377" y="240">6</text><text x="489" y="240">8</text><text x="504" y="111">v</text>
+<path d="M41 19.00L45 21.64L49 24.22L53 26.72L57 29.16L61 31.53L65 33.85L69 36.10L73 38.29L77 40.42L81 42.50L85 44.52L89 46.49L93 48.41L97 50.27L101 52.09L105 53.86L109 55.58L113 57.25L117 58.89L121 60.47L125 62.02L129 63.53L133 64.99L137 66.42L141 67.81L145 69.16L149 70.48L153 71.76L157 73.01L161 74.23L165 75.41L169 76.56L173 77.68L177 78.78L181 79.84L185 80.87L189 81.88L193 82.86L197 83.82L201 84.75L205 85.65L209 86.53L213 87.39L217 88.23L221 89.04L225 89.83L229 90.60L233 91.35L237 92.09L241 92.80L245 93.49L249 94.16L253 94.82L257 95.46L261 96.08L265 96.69L269 97.28L273 97.85L277 98.41L281 98.95L285 99.48L289 100.00L293 100.50L297 100.99L301 101.47L305 101.93L309 102.38L313 102.82L317 103.25L321 103.66L325 104.07L329 104.46L333 104.85L337 105.22L341 105.59L345 105.94L349 106.29L353 106.62L357 106.95L361 107.27L365 107.58L369 107.88L373 108.17L377 108.46L381 108.74L385 109.01L389 109.27L393 109.53L397 109.78L401 110.02L405 110.26L409 110.49L413 110.72L417 110.94L421 111.15L425 111.36L429 111.56L433 111.76L437 111.95L441 112.13L445 112.32L449 112.49L453 112.66L457 112.83L461 112.99L465 113.15L469 113.31L473 113.46L477 113.60L481 113.75L485 113.89L489 114.02" class="error" fill="none" stroke-width="4"/>
+<path d="M41 19.00L45 20.77L49 22.51L53 24.22L57 25.89L61 27.54L65 29.16L69 30.75L73 32.31L77 33.85L81 35.35L85 36.83L89 38.29L93 39.72L97 41.12L101 42.50L105 43.85L109 45.18L113 46.49L117 47.77L121 49.03L125 50.27L129 51.49L133 52.68L137 53.86L141 55.01L145 56.14L149 57.25L153 58.35L157 59.42L161 60.47L165 61.51L169 62.53L173 63.53L177 64.51L181 65.47L185 66.42L189 67.35L193 68.27L197 69.16L201 70.05L205 70.91L209 71.76L213 72.60L217 73.42L221 74.23L225 75.02L229 75.80L233 76.56L237 77.31L241 78.05L245 78.78L249 79.49L253 80.19L257 80.87L261 81.55L265 82.21L269 82.86L273 83.50L277 84.13L281 84.75L285 85.35L289 85.95L293 86.53L297 87.11L301 87.67L305 88.23L309 88.77L313 89.31L317 89.83L321 90.35L325 90.86L329 91.35L333 91.84L337 92.32L341 92.80L345 93.26L349 93.72L353 94.16L357 94.60L361 95.03L365 95.46L369 95.88L373 96.28L377 96.69L381 97.08L385 97.47L389 97.85L393 98.23L397 98.59L401 98.95L405 99.31L409 99.66L413 100.00L417 100.34L421 100.67L425 100.99L429 101.31L433 101.62L437 101.93L441 102.23L445 102.53L449 102.82L453 103.11L457 103.39L461 103.66L465 103.94L469 104.20L473 104.46L477 104.72L481 104.97L485 105.22L489 105.47" class="ceiling" fill="none" stroke-dasharray="7 5" stroke-width="3"/></svg>
+</div>
+<div class="panel"><small>変換 &nbsp; · &nbsp; β = 3/4</small>
+<div class="phi">Φ(s) = 1 / (s − 5/8)</div><div class="test">上界を満たす<b class="ok">はい</b></div><div class="test">実数 x > β で留数の符号条件を満たす<b class="ok">はい</b></div><div class="test">β の右に極がある<b class="ok">いいえ</b></div><p>極は β の左にあります。対象の領域で両方の条件を満たします。</p></div>
+</div>
+<div class="result positive a6">
+<div class="plot">
+<div class="legend"><span>E(v) = e<sup>−v/4</sup></span><span>上界 e<sup>−v/4</sup></span></div>
+<svg viewBox="0 0 516 246" role="img"><title>E(v) = exp(−v/4). 極はちょうど β にあります。補題が極を除くのは β より真に右の領域です。</title>
+<path d="M41 19H489M41 219H489M41 119H489M41 19V219" class="axis" fill="none"/>
+<text x="23" y="25">1</text><text x="23" y="124">0</text><text x="21" y="224">−1</text>
+<text x="41" y="240">0</text><text x="153" y="240">2</text><text x="265" y="240">4</text><text x="377" y="240">6</text><text x="489" y="240">8</text><text x="504" y="111">v</text>
+<path d="M41 19.00L45 20.77L49 22.51L53 24.22L57 25.89L61 27.54L65 29.16L69 30.75L73 32.31L77 33.85L81 35.35L85 36.83L89 38.29L93 39.72L97 41.12L101 42.50L105 43.85L109 45.18L113 46.49L117 47.77L121 49.03L125 50.27L129 51.49L133 52.68L137 53.86L141 55.01L145 56.14L149 57.25L153 58.35L157 59.42L161 60.47L165 61.51L169 62.53L173 63.53L177 64.51L181 65.47L185 66.42L189 67.35L193 68.27L197 69.16L201 70.05L205 70.91L209 71.76L213 72.60L217 73.42L221 74.23L225 75.02L229 75.80L233 76.56L237 77.31L241 78.05L245 78.78L249 79.49L253 80.19L257 80.87L261 81.55L265 82.21L269 82.86L273 83.50L277 84.13L281 84.75L285 85.35L289 85.95L293 86.53L297 87.11L301 87.67L305 88.23L309 88.77L313 89.31L317 89.83L321 90.35L325 90.86L329 91.35L333 91.84L337 92.32L341 92.80L345 93.26L349 93.72L353 94.16L357 94.60L361 95.03L365 95.46L369 95.88L373 96.28L377 96.69L381 97.08L385 97.47L389 97.85L393 98.23L397 98.59L401 98.95L405 99.31L409 99.66L413 100.00L417 100.34L421 100.67L425 100.99L429 101.31L433 101.62L437 101.93L441 102.23L445 102.53L449 102.82L453 103.11L457 103.39L461 103.66L465 103.94L469 104.20L473 104.46L477 104.72L481 104.97L485 105.22L489 105.47" class="error" fill="none" stroke-width="4"/>
+<path d="M41 19.00L45 20.77L49 22.51L53 24.22L57 25.89L61 27.54L65 29.16L69 30.75L73 32.31L77 33.85L81 35.35L85 36.83L89 38.29L93 39.72L97 41.12L101 42.50L105 43.85L109 45.18L113 46.49L117 47.77L121 49.03L125 50.27L129 51.49L133 52.68L137 53.86L141 55.01L145 56.14L149 57.25L153 58.35L157 59.42L161 60.47L165 61.51L169 62.53L173 63.53L177 64.51L181 65.47L185 66.42L189 67.35L193 68.27L197 69.16L201 70.05L205 70.91L209 71.76L213 72.60L217 73.42L221 74.23L225 75.02L229 75.80L233 76.56L237 77.31L241 78.05L245 78.78L249 79.49L253 80.19L257 80.87L261 81.55L265 82.21L269 82.86L273 83.50L277 84.13L281 84.75L285 85.35L289 85.95L293 86.53L297 87.11L301 87.67L305 88.23L309 88.77L313 89.31L317 89.83L321 90.35L325 90.86L329 91.35L333 91.84L337 92.32L341 92.80L345 93.26L349 93.72L353 94.16L357 94.60L361 95.03L365 95.46L369 95.88L373 96.28L377 96.69L381 97.08L385 97.47L389 97.85L393 98.23L397 98.59L401 98.95L405 99.31L409 99.66L413 100.00L417 100.34L421 100.67L425 100.99L429 101.31L433 101.62L437 101.93L441 102.23L445 102.53L449 102.82L453 103.11L457 103.39L461 103.66L465 103.94L469 104.20L473 104.46L477 104.72L481 104.97L485 105.22L489 105.47" class="ceiling" fill="none" stroke-dasharray="7 5" stroke-width="3"/></svg>
+</div>
+<div class="panel"><small>変換 &nbsp; · &nbsp; β = 3/4</small>
+<div class="phi">Φ(s) = 1 / (s − 3/4)</div><div class="test">上界を満たす<b class="ok">はい</b></div><div class="test">実数 x > β で留数の符号条件を満たす<b class="ok">はい</b></div><div class="test">β の右に極がある<b class="ok">いいえ</b></div><p>極はちょうど β にあります。補題が極を除くのは β より真に右の領域です。</p></div>
+</div>
+<div class="result positive a7">
+<div class="plot">
+<div class="legend"><span>E(v) = e<sup>−v/8</sup></span><span>上界 e<sup>−v/4</sup></span></div>
+<svg viewBox="0 0 516 246" role="img"><title>E(v) = exp(−v/8). 留数は +1 ですが、誤差の減衰が遅すぎて上界を超えます。</title>
+<path d="M41 19H489M41 219H489M41 119H489M41 19V219" class="axis" fill="none"/>
+<text x="23" y="25">1</text><text x="23" y="124">0</text><text x="21" y="224">−1</text>
+<text x="41" y="240">0</text><text x="153" y="240">2</text><text x="265" y="240">4</text><text x="377" y="240">6</text><text x="489" y="240">8</text><text x="504" y="111">v</text>
+<path d="M41 19.00L45 19.89L49 20.77L53 21.64L57 22.51L61 23.37L65 24.22L69 25.06L73 25.89L77 26.72L81 27.54L85 28.35L89 29.16L93 29.96L97 30.75L101 31.53L105 32.31L109 33.08L113 33.85L117 34.60L121 35.35L125 36.10L129 36.83L133 37.56L137 38.29L141 39.01L145 39.72L149 40.42L153 41.12L157 41.81L161 42.50L165 43.18L169 43.85L173 44.52L177 45.18L181 45.84L185 46.49L189 47.13L193 47.77L197 48.41L201 49.03L205 49.65L209 50.27L213 50.88L217 51.49L221 52.09L225 52.68L229 53.27L233 53.86L237 54.44L241 55.01L245 55.58L249 56.14L253 56.70L257 57.25L261 57.80L265 58.35L269 58.89L273 59.42L277 59.95L281 60.47L285 61.00L289 61.51L293 62.02L297 62.53L301 63.03L305 63.53L309 64.02L313 64.51L317 64.99L321 65.47L325 65.95L329 66.42L333 66.89L337 67.35L341 67.81L345 68.27L349 68.72L353 69.16L357 69.61L361 70.05L365 70.48L369 70.91L373 71.34L377 71.76L381 72.18L385 72.60L389 73.01L393 73.42L397 73.83L401 74.23L405 74.63L409 75.02L413 75.41L417 75.80L421 76.18L425 76.56L429 76.94L433 77.31L437 77.68L441 78.05L445 78.42L449 78.78L453 79.13L457 79.49L461 79.84L465 80.19L469 80.53L473 80.87L477 81.21L481 81.55L485 81.88L489 82.21" class="error" fill="none" stroke-width="4"/>
+<path d="M41 19.00L45 20.77L49 22.51L53 24.22L57 25.89L61 27.54L65 29.16L69 30.75L73 32.31L77 33.85L81 35.35L85 36.83L89 38.29L93 39.72L97 41.12L101 42.50L105 43.85L109 45.18L113 46.49L117 47.77L121 49.03L125 50.27L129 51.49L133 52.68L137 53.86L141 55.01L145 56.14L149 57.25L153 58.35L157 59.42L161 60.47L165 61.51L169 62.53L173 63.53L177 64.51L181 65.47L185 66.42L189 67.35L193 68.27L197 69.16L201 70.05L205 70.91L209 71.76L213 72.60L217 73.42L221 74.23L225 75.02L229 75.80L233 76.56L237 77.31L241 78.05L245 78.78L249 79.49L253 80.19L257 80.87L261 81.55L265 82.21L269 82.86L273 83.50L277 84.13L281 84.75L285 85.35L289 85.95L293 86.53L297 87.11L301 87.67L305 88.23L309 88.77L313 89.31L317 89.83L321 90.35L325 90.86L329 91.35L333 91.84L337 92.32L341 92.80L345 93.26L349 93.72L353 94.16L357 94.60L361 95.03L365 95.46L369 95.88L373 96.28L377 96.69L381 97.08L385 97.47L389 97.85L393 98.23L397 98.59L401 98.95L405 99.31L409 99.66L413 100.00L417 100.34L421 100.67L425 100.99L429 101.31L433 101.62L437 101.93L441 102.23L445 102.53L449 102.82L453 103.11L457 103.39L461 103.66L465 103.94L469 104.20L473 104.46L477 104.72L481 104.97L485 105.22L489 105.47" class="ceiling" fill="none" stroke-dasharray="7 5" stroke-width="3"/></svg>
+</div>
+<div class="panel"><small>変換 &nbsp; · &nbsp; β = 3/4</small>
+<div class="phi">Φ(s) = 1 / (s − 7/8)</div><div class="test">上界を満たす<b class="warn">いいえ</b></div><div class="test">実数 x > β で留数の符号条件を満たす<b class="ok">はい</b></div><div class="test">β の右に極がある<b class="warn">はい</b></div><p>留数は +1 ですが、誤差の減衰が遅すぎて上界を超えます。</p></div>
+</div></div>
+<div class="tip"><b>境界を試す</b> &nbsp; 符号を負にしたまま極を 7/8 から 3/4 に動かすと、どの条件が変わりますか。</div>
+</div>
+<section class="explain">
+<div><div class="tag">01 · 例を計算する</div><h2>符号はどこに現れるか</h2><p>v ≥ 0 で E(v) = ±exp((a−1)v) とします。exp((1−s)v) を掛けて 0 から無限大まで積分すると、Re(s) > a で ±1/(s−a) を得ます。この式は領域の外にも延長できます。1/(s−a) の係数が留数です。</p><p>極を 7/8 に置き、負を選びます。曲線は上界の下にありますが、変換後の関数の極で留数は −1 です。補題では β より大きい各実数で留数が非負であることを求めます。</p></div>
+<div><div class="tag">02 · 証明をたどる</div><h2>極から零点へ</h2><p>零点を除く段階でランダウの補題を使います。上界 <code>hw</code> と符号条件 <code>hr</code> を探してください。他の解析的仮定の下で、この二つの条件から Re(s) > β の全域で留数が 0 になります。</p><p>証明では零点の寄与の相殺を防ぐ二次ひねりを選びます。すると留数が消えるためには、対応する零点の重複度がすべて 0 でなければなりません。</p>
+<div class="links"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28-L36">Lean で零点を除く段階 ↗</a>
+<a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L88-L93">IsPolar.landau ↗</a></div></div></section>
+<div class="links"><a class="primary" href="../../../riemann-hypothesis/paper.html#unit-criterion" hreflang="en">英語の解説を読む →</a>
+<a href="https://math.mit.edu/~drew/shortgrh/">原証明の検証記録 ↗</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/output/rh-0.2.3-auto/open.json">未解決項目 ↗</a></div>
+<footer><b>例の範囲</b><p>この指数関数は証明の一条件を説明する例です。実際の素数の誤差はより複雑です。REA-math 0.2.3 は既存の Lean 証明から論証を再構成しました。検討中の項目が 3 件あります。原証明の検証は、この解説の正しさを保証しません。</p><a href="../../../riemann-hypothesis/report.html" hreflang="en">英語レポート →</a>
+<div class="links"><a href="../../">証明ギャラリー</a><a href="../../guide/">使い方</a><a href="../../benchmarks/">ベンチマーク</a><a href="../../invariant-subspace-problem/">Lean 4 で読む不変部分空間問題</a></div>
+<div class="links"><a lang="en" data-lang="en" href="../../../riemann-hypothesis/demo/">English</a><a lang="ko" data-lang="ko" href="../../../ko/riemann-hypothesis/demo/">한국어</a><a lang="ja" data-lang="ja" href="../../../ja/riemann-hypothesis/demo/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../../../zh/riemann-hypothesis/demo/">简体中文</a>
+<a rel="license" href="../../../license.txt">MIT</a>
+<a href="https://github.com/foldablezombie/REA-math/blob/main/THIRD-PARTY-NOTICES.md">第三者の著作物に関する表示 ↗</a>
+<a href="../../../llms.txt">llms.txt</a></div></footer>
+</main></body></html>

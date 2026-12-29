@@ -16,6 +16,7 @@ A Lean proof records how to derive a theorem. REA-math works backwards to propos
 
 New reports are in English. Translations require an explicit language selection. The Riemann hypothesis case study has three open review items. The scores measure model readings of explanations. No independent kernel check was run.
 
+- [Interactive Riemann hypothesis demo](https://foldablezombie.github.io/REA-math/riemann-hypothesis/demo/) — Change a pole and a sign to test the one-sided Landau criterion.
 - [Riemann hypothesis report](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html)
 - [English article](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html)
 - [Three editions and six reading tasks](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)

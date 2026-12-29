@@ -41,8 +41,9 @@
 <main><div class="hero"><h1>REA-math で Lean 4 の証明を解説する方法</h1><p>保存済みの例を読むか、ブラウザで Lean ファイルを開きます。新しい解説はローカルの Studio から Codex、Claude Code、Gemini CLI で生成できます。</p></div>
 <article class="guide"><h2><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3">REA-math 0.2.3 ↗</a></h2><p>0.2.3 は数学的な選択の理由に沿って説明を構成します。出典、推論、動機を個別に検討し、該当箇所を最大 2 回書き直します。既定では英語版のみを生成し、言語を指定したときだけ翻訳します。</p>
 <pre>--lang ko  |  --lang ja  |  --lang zh  |  --lang all</pre>
-<h2>リーマン予想 · 分析例 · 英語</h2><p>素数の重み付き和の上界から、なぜ零点の存在を排除できるのでしょうか。Lean の根拠をたどり、同じ六つの推論を 3 版で読み比べられます。</p><div class="links rh-links"><a class="primary" href="../../riemann-hypothesis/report.html" hreflang="en">報告書を開く →</a>
-<a href="../../riemann-hypothesis/paper.html" hreflang="en">解説論文</a>
+<h2>リーマン予想 · 体験型の解説</h2><p>素数の重み付き和の上界から、なぜ零点の存在を排除できるのでしょうか。符号と極の位置を変えて、Lean 証明のどこで条件を使うか調べてみましょう。</p><div class="links rh-links"><a class="primary" href="../../ja/riemann-hypothesis/demo/">デモを試す →</a>
+<a href="../../riemann-hypothesis/report.html" hreflang="en">英語レポート</a>
+<a href="../../riemann-hypothesis/paper.html" hreflang="en">英語解説</a>
 <a href="../../riemann-hypothesis/comparison.html" hreflang="en">3 版を比較 →</a></div>
 <h2>数学のデコンパイルとは？</h2><p>Lean の証明は定理を導く過程を記録します。REA-math はその過程を逆にたどり、特定の補題や構成が役立つ理由を探ります。同じ証明に複数の方針があり得るため、著者の実際の思考は特定できません。</p>
 <h2>どのビットを選ぶかがなぜ重要なのか？</h2><p>三角形 (0, 2, 8) に注目します。偶奇だけを比較すると三辺とも色は 2 です。ブロック別の規則では下から 2 番目のビットで 0 と 2 を区別し、辺 2–8 の色が変わります。</p>
