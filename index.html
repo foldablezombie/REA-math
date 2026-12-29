@@ -29,6 +29,7 @@
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=0.2.5">
 <link rel="stylesheet" href="kaprekar.css">
+<script src="kaprekar-motion.js" defer></script>
 <script src="kaprekar-demo.js" defer></script>
 <script src="colour.js" defer></script>
 <script src="gallery.js" defer></script>
@@ -55,12 +56,19 @@
 <div class="k-panel">
 <div class="tag">02 · From the generated explanation</div>
 <blockquote cite="kaprekar/paper.html">“… their difference depends only on two digit gaps.”</blockquote>
+<div class="k-player" hidden>
+<canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
+<div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
+<button type="button" id="k-play" aria-controls="k-film"></button></div>
+</div>
+<div class="k-still">
 <div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
 <div>Outer gap<strong>7 − 1 = 6</strong></div>
 <div>Inner gap<strong>6 − 4 = 2</strong></div>
 </div>
 <div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+</div>
 <p>The only gaps that give 6174 are 6 on the outside and 2 on the inside.</p>
 <details><summary>Where do 6 and 2 come from?</summary><p>Reversing the digits swaps thousands with units and hundreds with tens. For outer and inner gaps x and y, the difference is 999x + 90y. Set this to 6174 and divide by 9 to get 111x + 10y = 686. The last digit forces x = 6. Substitution gives y = 2.</p><p>This demo tests one subtraction. The report explains the fixed point. The browser does not run Lean.</p>
 <a href="kaprekar/paper.html#unit-entry" hreflang="en">How the gaps follow from the code ↗</a><br>

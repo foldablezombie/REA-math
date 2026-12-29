@@ -29,6 +29,7 @@
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../style.css?v=0.2.5">
 <link rel="stylesheet" href="../kaprekar.css">
+<script src="../kaprekar-motion.js" defer></script>
 <script src="../kaprekar-demo.js" defer></script>
 <script src="../colour.js" defer></script>
 <script src="../gallery.js" defer></script>
@@ -55,12 +56,19 @@
 <div class="k-panel">
 <div class="tag">02 · 자동 생성 해설에서 발췌 · 번역</div>
 <blockquote cite="../kaprekar/paper.html">“… 뺄셈 결과는 두 쌍의 숫자 차이로만 결정됩니다.”</blockquote>
+<div class="k-player" hidden>
+<canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
+<div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
+<button type="button" id="k-play" aria-controls="k-film"></button></div>
+</div>
+<div class="k-still">
 <div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
 <div>양 끝의 차이<strong>7 − 1 = 6</strong></div>
 <div>가운데 차이<strong>6 − 4 = 2</strong></div>
 </div>
 <div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+</div>
 <p>6174가 나오려면 양 끝의 차이는 6, 가운데 두 자리의 차이는 2여야 합니다.</p>
 <details><summary>왜 하필 6과 2일까요?</summary><p>숫자를 뒤집으면 천의 자리와 일의 자리, 백의 자리와 십의 자리가 맞바뀝니다. 양 끝과 가운데의 차이를 x, y라 하면 뺄셈 결과는 999x + 90y입니다. 결과가 6174일 때 양변을 9로 나누면 111x + 10y = 686입니다. 일의 자리를 비교하면 x = 6이고, 이를 대입하면 y = 2입니다.</p><p>이 예시는 뺄셈 한 번을 보여 줍니다. 보고서는 6174가 고정점인 이유를 다룹니다. 브라우저에서 Lean을 실행하지 않습니다.</p>
 <a href="../kaprekar/paper.html#unit-entry" hreflang="en">코드에서 두 조건을 유도하는 과정 (EN) ↗</a><br>

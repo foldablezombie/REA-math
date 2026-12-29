@@ -29,6 +29,7 @@
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../style.css?v=0.2.5">
 <link rel="stylesheet" href="../kaprekar.css">
+<script src="../kaprekar-motion.js" defer></script>
 <script src="../kaprekar-demo.js" defer></script>
 <script src="../colour.js" defer></script>
 <script src="../gallery.js" defer></script>
@@ -55,12 +56,19 @@
 <div class="k-panel">
 <div class="tag">02 · 自动生成的解析节选 · 译文</div>
 <blockquote cite="../kaprekar/paper.html">“… 两数之差只取决于两对数字各自的差。”</blockquote>
+<div class="k-player" hidden>
+<canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
+<div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
+<button type="button" id="k-play" aria-controls="k-film"></button></div>
+</div>
+<div class="k-still">
 <div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
 <div>首尾之差<strong>7 − 1 = 6</strong></div>
 <div>中间之差<strong>6 − 4 = 2</strong></div>
 </div>
 <div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+</div>
 <p>只有首尾相差 6、中间相差 2，结果才会是 6174。</p>
 <details><summary>为什么是 6 和 2？</summary><p>反转数字时，千位与个位互换，百位与十位互换。设首尾之差为 x，中间之差为 y，则相减得到 999x + 90y。若结果为 6174，两边除以 9 得 111x + 10y = 686。比较个位可知 x = 6，代入得 y = 2。</p><p>此处只演示一次减法。报告解释了为何 6174 是不动点。浏览器不会运行 Lean。</p>
 <a href="../kaprekar/paper.html#unit-entry" hreflang="en">查看如何从代码推导出两个条件 (EN) ↗</a><br>

@@ -29,6 +29,7 @@
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../style.css?v=0.2.5">
 <link rel="stylesheet" href="../kaprekar.css">
+<script src="../kaprekar-motion.js" defer></script>
 <script src="../kaprekar-demo.js" defer></script>
 <script src="../colour.js" defer></script>
 <script src="../gallery.js" defer></script>
@@ -55,12 +56,19 @@
 <div class="k-panel">
 <div class="tag">02 · 自動生成した解説から抜粋・翻訳</div>
 <blockquote cite="../kaprekar/paper.html">“… その差は、二組の数字の差だけで決まります。”</blockquote>
+<div class="k-player" hidden>
+<canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
+<div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
+<button type="button" id="k-play" aria-controls="k-film"></button></div>
+</div>
+<div class="k-still">
 <div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
 <div>両端の差<strong>7 − 1 = 6</strong></div>
 <div>中央の差<strong>6 − 4 = 2</strong></div>
 </div>
 <div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+</div>
 <p>6174 になるのは、両端の差が 6、中央の差が 2 のときだけです。</p>
 <details><summary>なぜ 6 と 2 なのか？</summary><p>桁を逆順にすると千の位と一の位、百の位と十の位が入れ替わります。両端と中央の差を x、y とすれば結果は 999x + 90y です。これが 6174 なら、9 で割ると 111x + 10y = 686。一の位から x = 6 とわかり、代入すると y = 2 です。</p><p>ここでは引き算を 1 回だけ行います。レポートでは 6174 が不動点である理由を説明します。ブラウザで Lean は実行しません。</p>
 <a href="../kaprekar/paper.html#unit-entry" hreflang="en">コードから二つの条件を導く過程 (EN) ↗</a><br>
