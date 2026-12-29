@@ -11,7 +11,13 @@
 
 보통 AI에는 완성된 증명을 보여 줍니다.<br>**REA-math는 증명을 가린 채 풀이부터 예상합니다.**
 
-$`\underbrace{G \longrightarrow X}_{\text{Lean 4를 통한 구성과 검증}}`$　$`\underbrace{X \longrightarrow \hat{G}}_{\text{REA를 통한 규칙 복원}}`$
+$$
+\underbrace{G \longrightarrow X}_{\text{Lean 4를 통한 구성과 검증}}
+$$
+
+$$
+\underbrace{X \longrightarrow \hat{G}}_{\text{REA를 통한 규칙 복원}}
+$$
 
 **예측 → 발상 복원 → 근거 연결 → 검토**<br>[6174 · 7641 − 1467을 예상한 기록 보기 (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
 
