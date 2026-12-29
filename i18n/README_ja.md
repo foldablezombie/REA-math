@@ -17,7 +17,12 @@ Lean 4 の証明を渡すと、どうすればその証明を思いつけるか�
 
 **REA-math**　“… その差は、二組の数字の差だけで決まります。”
 
-[![7641 − 1467 では両端の差が 6、中央の差が 2 なので、999 × 6 + 90 × 2 = 6174 となります。](../docs/kaprekar-ja.svg)](https://foldablezombie.github.io/REA-math/ja/#kaprekar)
+<a href="https://foldablezombie.github.io/REA-math/ja/#kaprekar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-ja.svg">
+    <img src="../docs/kaprekar-ja.gif" width="580" alt="7641 − 1467 では両端の差が 6、中央の差が 2 なので、999 × 6 + 90 × 2 = 6174 となります。">
+  </picture>
+</a>
 
 **8532** にも当てはめてみましょう。両端の差は **6**、中央の差は **2** なので、8532 − 2358 も **6174** です。　[**別の数で試す →**](https://foldablezombie.github.io/REA-math/ja/#k-try)
 

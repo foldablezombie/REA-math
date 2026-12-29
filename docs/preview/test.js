@@ -18,6 +18,27 @@ async function test(){
         if(await page.inputValue('#lang')!==k)await page.selectOption('#lang',k);
         await page.waitForURL(new URL(k==='en'?'./':k+'/',root).href);
         await fit();
+        assert(await page.isVisible('#k-film'));
+        if (width===1280 && k==='en') {
+          const at = () => page.$eval('#k-progress',p=>p.value);
+          await page.waitForFunction(()=>document.querySelector('#k-progress').value>0);
+          await page.click('#k-play');
+          const paused = await at();
+          await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+          assert.equal(await at(),paused);
+          await page.click('#k-play');
+          await page.waitForFunction(n=>document.querySelector('#k-progress').value>n,paused);
+          await page.emulateMedia({reducedMotion:'reduce'});
+          await page.waitForFunction(()=>document.querySelector('#k-progress').value===7800);
+          await page.reload();
+          assert.equal(await at(),7800);
+          await page.click('#k-play');
+          await page.waitForFunction(()=>{
+            const p=document.querySelector('#k-progress');
+            return p.value>0 && p.value<p.max;
+          });
+          await page.emulateMedia({reducedMotion:'no-preference'});
+        }
         const result = page.locator('#k-value');
         assert.equal(await result.textContent(),'6174');
         assert.equal(await page.textContent('#k-outer'),'8 − 2 = 6');

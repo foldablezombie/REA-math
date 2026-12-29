@@ -17,7 +17,12 @@ Sort the digits of 6174 from largest to smallest, then subtract the reverse. Lea
 
 **REA-math**　“… their difference depends only on two digit gaps.”
 
-[![REA-math explains why 7641 minus 1467 gives 6174. The outer gap is 6, the inner gap is 2, and 999 × 6 + 90 × 2 = 6174.](../docs/kaprekar-en.svg)](https://foldablezombie.github.io/REA-math/#kaprekar)
+<a href="https://foldablezombie.github.io/REA-math/#kaprekar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-en.svg">
+    <img src="../docs/kaprekar-en.gif" width="580" alt="REA-math explains why 7641 minus 1467 gives 6174. The outer gap is 6, the inner gap is 2, and 999 × 6 + 90 × 2 = 6174.">
+  </picture>
+</a>
 
 Try the rule on **8532**. The gaps are still **6** and **2**, so 8532 − 2358 also gives **6174**.　[**Try another number →**](https://foldablezombie.github.io/REA-math/#k-try)
 

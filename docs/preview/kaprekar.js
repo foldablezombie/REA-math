@@ -21,12 +21,19 @@ function feature(k,root) {
 <div class="k-panel">
 <div class="tag">02 · ${t.output}</div>
 <blockquote cite="${paper}">“${t.quote}”</blockquote>
+<div class="k-player" hidden>
+<canvas id="k-film" width="1440" height="640" aria-hidden="true"></canvas>
+<div class="k-controls"><progress id="k-progress" max="7800" value="0" aria-hidden="true"></progress>
+<button type="button" id="k-play" aria-controls="k-film"></button></div>
+</div>
+<div class="k-still">
 <div class="k-digits" aria-hidden="true"><b>7</b><b>6</b><b>4</b><b>1</b></div>
 <div class="k-gaps">
 <div>${t.outer}<strong>7 − 1 = 6</strong></div>
 <div>${t.inner}<strong>6 − 4 = 2</strong></div>
 </div>
 <div class="k-identity">999 × <b>6</b> + 90 × <b>2</b> = 6174</div>
+</div>
 <p>${t.rule}</p>
 <details><summary>${t.why}</summary><p>${t.reason}</p><p>${t.scope}</p>
 <a href="${paper}#unit-entry" hreflang="en">${t.evidence}${lang} ↗</a><br>

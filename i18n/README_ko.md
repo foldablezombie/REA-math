@@ -17,7 +17,12 @@ Lean 4 증명을 넣으면 REA-math가 증명의 발상을 어떻게 떠올릴 �
 
 **REA-math**　“… 뺄셈 결과는 두 쌍의 숫자 차이로만 결정됩니다.”
 
-[![7641에서 1467을 빼면 왜 6174가 될까요? 양 끝의 차이는 6, 가운데 차이는 2이고 999 × 6 + 90 × 2 = 6174입니다.](../docs/kaprekar-ko.svg)](https://foldablezombie.github.io/REA-math/ko/#kaprekar)
+<a href="https://foldablezombie.github.io/REA-math/ko/#kaprekar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-ko.svg">
+    <img src="../docs/kaprekar-ko.gif" width="580" alt="7641에서 1467을 빼면 왜 6174가 될까요? 양 끝의 차이는 6, 가운데 차이는 2이고 999 × 6 + 90 × 2 = 6174입니다.">
+  </picture>
+</a>
 
 이 규칙을 **8532**에 적용해 보세요. 양 끝의 차이는 **6**, 가운데 차이는 **2**로 같아서 8532 − 2358도 **6174**입니다.　[**다른 수로 확인하기 →**](https://foldablezombie.github.io/REA-math/ko/#k-try)
 

@@ -36,12 +36,18 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory .work/pages
 
 Visit [localhost](http://127.0.0.1:8080/). The builder runs `audit-reverse` on the two public examples under `output/i18n-test` and checks the HTML digests. It copies the gallery, the offline viewer and the audited report and article for each proof. The checks cover stored records and file integrity. Review any outstanding mathematical claims separately.
 
+## Animate the 6174 proof
+
+The homepage plays a 7.8-second illustration of the archived explanation once, when at least 70% of the canvas is visible. The last frame stays on screen. Reduced motion starts at that frame. Without scripting, the static diagram remains visible. The four GitHub READMEs use localized looping GIFs and request the static SVG when reduced motion is enabled.
+
+To regenerate the four GIFs from the same drawing code, install `gifenc@1.0.3` alongside the development tools below and run `node docs/preview/kaprekar-record.js`. The recorder uses Chromium and a 40 ms sampling interval, combining identical frames. The deployed player has no codec dependency. Keep the numeric diagram and alt text in sync with the fixed-point proof.
+
 ## Test and record
 
 Only the tests and GIF recorder require Playwright and Chromium. The recorder also uses Sharp. Install these tools in an isolated directory.
 
 ```sh
-npm install --prefix .work/preview-tools playwright@1.62.1 sharp@0.35.6
+npm install --prefix .work/preview-tools playwright@1.62.1 sharp@0.35.6 gifenc@1.0.3
 .work/preview-tools/node_modules/.bin/playwright install chromium
 export NODE_PATH="$PWD/.work/preview-tools/node_modules"
 node docs/preview/test.js http://127.0.0.1:8080/

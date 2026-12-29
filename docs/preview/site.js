@@ -132,6 +132,7 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${tag(l)}" href="${base+dir(
 <link rel="stylesheet" href="${root}style.css?v=${version}">
 ${isDemo?`<link rel="stylesheet" href="${root}landau.css">
 `:''}${slug?'':`<link rel="stylesheet" href="${root}kaprekar.css">
+<script src="${root}kaprekar-motion.js" defer></script>
 <script src="${root}kaprekar-demo.js" defer></script>
 <script src="${root}colour.js" defer></script>`}
 <script src="${root}gallery.js" defer></script>

@@ -57,6 +57,8 @@ async function check(){
       }
       if (url.endsWith('/guide/')) assert.equal(await page.locator('#setup').count(),1);
       if(await page.locator('#grid').count()){
+        assert.equal(await page.isVisible('#k-film'),false);
+        assert(await page.isVisible('.k-still'));
         assert.equal(await page.locator('#k-presets').isVisible(),false);
         assert.equal(await page.innerText('.k-check'),'7641 − 1467 = 6174');
         assert.equal(await page.innerText('.k-identity'),'999 × 6 + 90 × 2 = 6174');

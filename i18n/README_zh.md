@@ -17,7 +17,12 @@
 
 **REA-math**　“… 两数之差只取决于两对数字各自的差。”
 
-[![7641 − 1467 的首尾相差 6，中间相差 2，所以 999 × 6 + 90 × 2 = 6174。](../docs/kaprekar-zh.svg)](https://foldablezombie.github.io/REA-math/zh/#kaprekar)
+<a href="https://foldablezombie.github.io/REA-math/zh/#kaprekar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-zh.svg">
+    <img src="../docs/kaprekar-zh.gif" width="580" alt="7641 − 1467 的首尾相差 6，中间相差 2，所以 999 × 6 + 90 × 2 = 6174。">
+  </picture>
+</a>
 
 把这个规律用在 **8532** 上。首尾仍相差 **6**，中间仍相差 **2**，所以 8532 − 2358 也等于 **6174**。　[**换个数字试试 →**](https://foldablezombie.github.io/REA-math/zh/#k-try)
 

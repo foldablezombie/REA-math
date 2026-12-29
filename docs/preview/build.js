@@ -29,7 +29,7 @@ const license=fs.readFileSync(path.join(root,'LICENSE'));
 if(!license.equals(fs.readFileSync(path.join(root,'rea-math','LICENSE'))))throw Error('Standalone license differs from root LICENSE');
 write('license.txt',license);
 write('.nojekyll','');
-for(const file of ['kaprekar.css','kaprekar-demo.js','gallery.js','style.css','colour.js','social.png','landau.css','landau.png'])write(file,fs.readFileSync(path.join(__dirname,file)));
+for(const file of ['kaprekar.css','kaprekar-motion.js','kaprekar-demo.js','gallery.js','style.css','colour.js','social.png','landau.css','landau.png'])write(file,fs.readFileSync(path.join(__dirname,file)));
 for(const [file,src] of Object.entries({'mark.svg':'app/mark.svg','studio.html':'REA-math.html','ledger.html':'ledger.html'})){
   write(file,fs.readFileSync(path.join(root,'rea-math',src)));
 }
