@@ -6,6 +6,9 @@ A Lean proof records how to derive a theorem. REA-math works backwards to propos
 
 ## Start here
 
+- [Kaprekar’s constant 6174](https://foldablezombie.github.io/REA-math/#kaprekar) — Which four digits produce 6174 in one subtraction?
+- [Automatic explanation](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) and [Lean evidence](https://foldablezombie.github.io/REA-math/kaprekar/report.html) for PalomarKaprekar.kaprekar_ten_6174.
+
 - [Guide and FAQ](https://foldablezombie.github.io/REA-math/guide/): Local Studio, supported providers and verification scope.
 - [Source and installation](https://github.com/foldablezombie/REA-math): Codex, Claude Code and Gemini CLI.
 - [MIT License](https://foldablezombie.github.io/REA-math/license.txt) for REA-math software and documentation. See [third-party notices](https://github.com/foldablezombie/REA-math/blob/main/THIRD-PARTY-NOTICES.md) for external materials.
