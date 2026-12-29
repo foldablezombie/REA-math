@@ -1,0 +1,43 @@
+{
+  "version": "0.2.1",
+  "name": "directions-blind",
+  "prompt": "d0f9b5f86d3194b1990f5d715c1c42ea220d08ad1ee39eddf1608e5d46473ce5",
+  "inputs": {
+    "problem.txt": "ef66bebea0f2bb0ff0234b7c8be9c961c37ecd1ac628d9c31c70c231275f2d52"
+  },
+  "provider": "codex-exec",
+  "attempt": 1,
+  "answer": {
+    "assumption": "The supplied Lean definitions are complete. Vertices are 0 through 11, and edge is evaluated only on increasing pairs. The claim excludes monochromatic triangles when matchBits is true.",
+    "criterion": "Compare three programs before proving anything. A counts monochromatic triangles through degree and rainbow identities. S derives local incompatibilities from the block structure. C constructs an exhaustive computational certificate. Success means proving that every increasing triple fails the filter predicate.",
+    "routes": [
+      {
+        "id": "A",
+        "title": "Analytic triangle counting",
+        "construction": "Count same-colour wedges and independently enumerate rainbow triangles by block occupancy.",
+        "partial": "Every vertex has colour degrees 4,4,3 in some order. Each external block contributes two edges of each participating colour, and internal degrees are 2,1,0. Thus the wedge count is 12(6+6+3)=180. Writing M and R for monochromatic and rainbow counts gives 180=220−R+2M, hence R=40+2M.",
+        "obstruction": "Degree counts alone cannot establish M=0. For example, M=1 and R=42 also satisfy the identity, with 177 bichromatic triangles.",
+        "next": "Prove R=40 independently. Check that three distinct blocks contribute 16 rainbow triangles and exactly two occupied blocks contribute 24."
+      },
+      {
+        "id": "S",
+        "title": "Structural bit incompatibility",
+        "construction": "Partition vertices into three blocks of four. Interpret each vertex within its block as two binary coordinates indexed by the other colours.",
+        "partial": "An internal edge of colour c has endpoints differing in coordinate c. A monochromatic triangle spanning two blocks would require both endpoints to agree in that coordinate, since both cross edges impose the same equality or inequality against the third vertex. Three distinct blocks are impossible because their three pairwise colour sets have empty intersection. Within one block, the parity-changing edges form a bipartite graph and the remaining edges form a matching.",
+        "obstruction": "The argument depends on bit matching. With matchBits=false, vertices 0,1,4 give three edges of colour 1, so block membership alone cannot suffice.",
+        "next": "Formalize the coordinate-difference lemma for all 18 internal pairs and verify both possible increasing orientations of the external vertex."
+      },
+      {
+        "id": "C",
+        "title": "Exhaustive finite certificate",
+        "construction": "Evaluate the closed Lean proposition using decidable equality, optionally splitting the computation by smallest vertex.",
+        "partial": "The generator produces 12 choose 3=220 triples, partitioned into 12 internal, 144 two-block and 64 three-block cases. For example, triple (0,1,4) yields colours (1,1,0), so the predicate rejects it.",
+        "obstruction": "Checking only consecutive triples misses relevant cases. With matching disabled, all consecutive triples inside a block are nonmonochromatic, yet (0,1,4) violates the claim.",
+        "next": "Run Lean's decide on the stated equality and require successful kernel verification. If reduction exceeds limits, certify the eleven nonempty-or-trivial smallest-vertex slices separately."
+      }
+    ],
+    "preferred": "S",
+    "reason": "The structural argument covers every block pattern and explains exactly why matching eliminates monochromatic triangles. It also supplies reusable lemmas without relying on an unexecuted computation."
+  },
+  "hash": "20ccdef3929d4103e16e0c468b8c3f2a37eb67792f097011a6295aedd6a77a06"
+}

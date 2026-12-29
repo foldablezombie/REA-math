@@ -34,8 +34,12 @@ function run(cmd,args){
       api(dir,{audit:true});return JSON.parse(fs.readFileSync(path.join(dir,'evidence.json'),'utf8'));
     }));
   }
-  if(['audit8','publish8'].includes(cmd)){
-    n(1);return api(args[0],{[cmd.slice(0,-1)]:true});
+  if(cmd==='audit8'){n(1);return api(args[0],{audit:true})}
+  if(cmd==='report8'||cmd==='publish8'){
+    if(cmd!=='report8'||args.length!==2)n(1);
+    const result=api(args[0],cmd==='report8'?{audit:true}:{publish:true});
+    const report=require('./brief').write(args[0],args[1]);
+    return cmd==='report8'?{report,...result}:result;
   }
   const options={writer:opt('--writer')||selected,reviewer:opt('--reviewer'),until:opt('--until'),memory:opt('--memory')};
   if(options.until&&!['scout','decide','hypotheses','design','exposition','seal','source','zoom','reader','rebuild','grade','revision'].includes(options.until))throw Error(t.invalidStage+' · --until');
@@ -57,6 +61,8 @@ function run(cmd,args){
     // Unlabelled 8.0 archives predate language selection and contain Korean text.
     if(requested&&locale.normalize(requested)!==(JSON.parse(fs.readFileSync(path.join(dir,'input.json'))).lang||'ko'))throw Error(t.cliHint);
   }
-  return api(dir,options);
+  const result=api(dir,options);
+  if(result.record)require('./brief').write(dir);
+  return result;
 }
 module.exports=run;

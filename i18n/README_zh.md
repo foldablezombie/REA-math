@@ -2,7 +2,7 @@
 
 # <img src="../rea-math/app/mark.svg" width="38" align="top" alt=""> REA-math
 
-**面向 Lean 4 的数学反编译器**　<sub>v0.2</sub>
+**面向 Lean 4 的数学反编译器**　<sub>v0.2.1</sub>
 
 Codex　·　Claude Code　·　Gemini CLI
 
@@ -10,9 +10,9 @@ Codex　·　Claude Code　·　Gemini CLI
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
 
-[打开工作区](../rea-math/REA-math.html) · [快速开始](#快速开始) · [案例](#案例) · [解说论文（韩文）](../output/v8/isp/paper.pdf) · [PROOF.md](../output/v8/isp/PROOF.md) · [基准测试](#基准测试)
+[打开工作区](../rea-math/REA-math.html) · [快速开始](#快速开始) · [案例](#案例) · [解说论文示例](../output/i18n-test/palette-fixed/paper.zh.md) · [PROOF.md](../output/i18n-test/palette-fixed/PROOF.zh.md) · [基准测试](#基准测试)
 
-[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2/REA-math-v0.2.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2/REA-math-v0.2-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2/REA-math-v0.2-skill.zip)
+[**v0.2.1**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)　[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-skill.zip)　·　[校验和](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/SHA256SUMS.txt)
 
 </div>
 
@@ -20,9 +20,35 @@ Codex　·　Claude Code　·　Gemini CLI
 |---|---|
 | [`set τ' : ℝ := min …`](../output/v8/isp/src/Minimal/Construction.lean#L104) | 即使把步长减半，误差仍可能被放大 **48 倍**。取两个上界中较小的一个，才能保护先前得到的下界。 |
 
-[![动手计算 · 围绕同一个思路，切换解说、重新推导、Lean 依据和验证。](../docs/explorer-zh.png)](../rea-math/REA-math.html)
+**追踪证明策略、源码依赖和未解决的主张。**
 
-**围绕同一个思路，切换解说、重新推导、Lean 依据和验证。**
+## Lean 证明逆向分析
+
+REA-math 还原证明的整体策略、中间约束及简单替代方案失败的原因。每一步都关联 Lean 声明、计算结果和未解决的问题。
+
+```sh
+node rea-math/scripts/cli.js decompile examples/order Example.lean Example.chain ./analysis --provider codex
+node rea-math/scripts/cli.js audit-reverse ./analysis
+```
+
+`report.html` 展示逆向分析，`paper.html` 提供解说文章，`PROOF.md` 保存源码索引。`audit-reverse` 离线核对记录。内核验证需另行执行。
+
+## 一份证明，四种语言
+
+REA-math 用英语对 Lean 证明进行一次逆向分析。报告和解说论文默认打开英文版，同时包含韩语、日语和简体中文译文。可以离线切换语言，在两页之间跳转时会保留所选语言。
+
+| Lean 4 | HTML | Markdown |
+|---|---|---|
+| 自然数不等式的传递性 | [报告](../output/i18n-test/chain-fixed/report.html) | [解说论文](../output/i18n-test/chain-fixed/paper.zh.md) |
+| 三角形的边着色 | [报告](../output/i18n-test/palette-fixed/report.html) | [解说论文](../output/i18n-test/palette-fixed/paper.zh.md) |
+
+翻译会额外调用写作服务。仅需英语时使用 `--lang en`，需要英语和简体中文时使用 `--lang zh`。如需保留原有分析并在新目录中生成译文，请运行以下命令。
+
+```sh
+node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
+```
+
+我们核对了两份 Lean 证明中共266段文字的英文原文哈希、受保护的公式和标识符以及 Lean 引文，并在390px和1280px宽度下测试了语言切换和页面跳转。已修复六处把英语所有格误识别为变量的问题。译文的流畅度和数学正确性仍需另外审查。 [验证记录](../output/i18n-test/verification.json)
 
 ## 快速开始
 
@@ -32,26 +58,18 @@ Codex　·　Claude Code　·　Gemini CLI
 node rea-math/scripts/studio.js
 ```
 
-**从示例开始**　选择 **两个条件**，观察最大步长从 `1/16` 变成 `1/3072`。把上限改为 `1/128`，打开 **重新推导**。查看提示前先写下答案，再核对变式题。关闭标签页前可导出记录。
+**导入证明**　在 **新建分析** 中选择 Lean 文件或项目文件夹，确认推荐的定理。**本地探索** 无需登录即可按名称推断依赖、检查声明位置、核对原文行。可以试用 [Example.lean](../examples/order/Example.lean)，或选择 `output/v8/isp/src` 下的 `Solution.not_ISP`。
 
-**导入证明**　在 **新建分析** 中选择 Lean 文件或项目文件夹，确认推荐的定理。**本地探索** 无需登录即可按名称推断依赖、练习重建证明、核对原文行。可以试用 [Example.lean](../examples/order/Example.lean)，或选择 `output/v8/isp/src` 下的 `Solution.not_ISP`。
+**生成解说**　选择已登录的撰写和审查服务以及报告语言，确认发送后点击 **生成解说**。所选 Lean 文件将传到本地服务器，各分析阶段所需的资料交给所选服务，可能产生费用。输出保存在 `rea-books/run-…/book`，随后自动运行 `audit-reverse`。
 
-**生成解说**　选择已登录的撰写和审查服务以及报告语言，确认发送后点击 **生成解说**。所选 Lean 文件将传到本地服务器，各分析阶段所需的资料交给所选服务，可能产生费用。输出保存在 `rea-books/run-…/book`，随后自动运行 `audit8`。
-
-**核对已有报告**　以下命令无需调用模型即可重新核对保存的韩文分析。**验证** 显示 11 条路径和 8 个待复核项，可以追踪到对应的 Lean 依据。`REVIEW_REQUIRED` 表示仍需复核。自然语言解说未经形式验证。
-
-```sh
-node rea-math/scripts/studio.js output/v8/isp
-```
-
-**离线使用**　下载后直接打开 [REA-math.html](../rea-math/REA-math.html) 即可查看五个模型、本地分析和已有报告。GitHub 只显示源码。**打开记录** 可读取 `evidence.json`，**打开报告文件夹** 还可加载练习和有限实验。保留原稿语言，导入记录需要另行核对。
+**离线使用**　下载后直接打开 [REA-math.html](../rea-math/REA-math.html) 即可查看五个模型、本地分析和已有报告。GitHub 只显示源码。**打开记录** 可读取 `evidence.json`，**打开报告文件夹** 还可加载论证和有限实验。打开文件夹还可加载保存的译文。导入记录需要另行核对。
 
 **验证 → 核对报告文件**　按随附的 SHA-256 清单比对文件。此操作仅检查文件夹内部的一致性。
 
 ### 在智能体中试用
 
 ```text
-使用本仓库的 REA-math 用简体中文解说 output/v8/isp/src/Solution.lean 中的 Solution.not_ISP。先仅根据命题比较策略，再给出一个失败的方案、解决问题的 Lean 代码、一道变式题和核对结果。
+请逆向分析该仓库中的证明，并给出每个关键推论的源码依据。 Solution.not_ISP · output/v8/isp/src/Solution.lean
 ```
 
 ### 选择撰写和审查服务
@@ -69,12 +87,12 @@ node rea-math/scripts/studio.js output/v8/isp
 <details>
 <summary>在命令行准备示例或生成新解说</summary>
 
-第一行在本地准备命题。查看 `preview/problem.txt`，如需用 Gemini CLI 继续，请执行最后三行。每次都要使用新文件夹。
+最初仅依据命题比较策略。记录候选方案后再分析证明。
 
 ```sh
-node rea-math/scripts/cli.js prepare8 output/v8/isp/src Solution.lean Solution.not_ISP ./preview --provider gemini --lang zh --ui-lang zh
-node rea-math/scripts/cli.js resume8 ./preview
-node rea-math/scripts/cli.js audit8 ./preview
+node rea-math/scripts/cli.js decompile output/v8/isp/src Solution.lean Solution.not_ISP ./preview --provider gemini --lang zh --ui-lang zh --until directions
+node rea-math/scripts/cli.js resume-reverse ./preview
+node rea-math/scripts/cli.js audit-reverse ./preview
 node rea-math/scripts/studio.js ./preview
 ```
 
@@ -92,26 +110,9 @@ node rea-math/scripts/studio.js ./preview
 
 **即使变化很小，估计误差时也可能被大幅放大。** 第一个条件把允许的步长减半。第二个条件保护此前得到的正下界。在[误差估计式](../output/v8/isp/src/Minimal/Construction.lean#L91-L94)中，步长要乘以 $24L$，而 $L$ 可能随阶段增大。
 
-试算一个例子。假设当前允许的步长是 $1/8$，放大倍数是 $48$。如果放大后的误差不能超过 $1/64$，下一步最多能走多远？
-
 ![减半得到 1/16，乘以 48 得到 3，超过上限。选取 1/3072，乘以 48 刚好得到 1/64。](../docs/error-budget.svg)
 
 把步长减半到 $1/16$ 后，得到的误差估计值是**上限的 192 倍**。取两个条件各自允许的最大步长中较小的那个，就得到 $1/3072$。这正是 [Lean 代码中 `min` 的作用](../output/v8/isp/src/Minimal/Construction.lean#L99-L108)。
-
-<details>
-<summary><strong>自己试一试</strong> · 如果此前的下界减半，会发生什么？</summary>
-
-保持 $n=1$、$L=2$ 和 $\tau_1=1/8$ 不变。只把第二个条件中此前各个下界的最小值 $m$ 从 $1/4$ 改为 $1/8$。此时 $\tau_2$ 的最大值是多少？
-
-<details>
-<summary>展开计算过程</summary>
-
-新的上限是 $2^{-4}/8=1/128$。第一个条件仍然允许步长达到 $1/16$，但第二个条件要求 $48\tau_2\le 1/128$。因此最大步长为 $1/6144$。这些数值是为单独考察两个不等式而设定的练习数据，与证明中实际构造的数列有别。
-
-[Lean 结构体中的条件](../output/v8/isp/src/Minimal/Construction.lean#L77-L85) · [练习与审查记录（韩文）](../output/v8/isp/proof/05-budget.md)
-
-</details>
-</details>
 
 <details>
 <summary>为什么重复无穷多次仍能保住下界？</summary>
@@ -135,7 +136,7 @@ $$
 | 怎样用一个算子排除所有非平凡的闭不变子空间？ | **泛函分析 · 8.0** — 追踪如何让有限维块上的下界在取极限后依然成立。 | [Lean](../output/v8/isp/src/Solution.lean) · [最初的策略](../output/v8/isp/proof/00-entry.md) · [极限](../output/v8/isp/proof/08-limit.md) |
 | 为什么要让链条的末端保持开放？ | **线性代数 · 8.0** — 在同一证明的有限模型中比较三种构造。首尾相连会破坏幂零性。 | [实验](../rea-math/REA-math.html#entry/read) · [计算](../output/v8/isp/proof/02-chain.md) |
 | 怎样把特定颜色数下的下界推广到所有充分大的颜色数？ | **组合数学 · 5.0 存档** — 阅读埃尔德什第 183 号问题中的递归染色，以及填补相邻阶段之间空隙的论证。 | [OpenAI 的 Lean 源码](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) · [解说](../output/ramsey/rea/paper.md) |
-| 中间项如何消去？ | **序关系 · 本地结构分析** — 选择 `examples/order`，从 `Example.chain` 追溯到辅助引理，再隐藏证明尝试重建。 | [Example.lean](../examples/order/Example.lean) · [Bridge.lean](../examples/order/Bridge.lean) |
+| 中间项如何消去？ | `Example.chain` → `Example.bridge` | [Example.lean](../examples/order/Example.lean) · [Bridge.lean](../examples/order/Bridge.lean) |
 
 存档中的文章和审查记录为韩文。为保留原有校验值，存档沿用了当时的项目名。前两例来自同一个证明。第三例是早期版本的案例，未计入 8.0 基准测试。
 
@@ -153,7 +154,7 @@ $G$ 表示将定义和引理组织成证明 $X$ 的规则。同一个证明可�
 
 1. **从命题出发。** 在阅读证明前比较候选策略，并记录什么结果可以排除每种策略。
 2. **追踪证据。** 找出每个选择在何处被使用。适合做有限实验时，比较不同方案。无法区分的情况留待进一步研究。
-3. **检验解说。** 将源码核对和读者评估分开。考察读者能否重新推导某一步的理由并用于变式题，保留初稿和修订历史。
+3. 单独复核重构步骤与 Lean 原文及数值记录。存在争议的论断将通过扩大原文范围并结合计算结果再次核查。
 
 ### 从六个层次理解同一个选择
 
@@ -166,11 +167,11 @@ $G$ 表示将定义和引理组织成证明 $X$ 的规则。同一个证明可�
 | L1 · 推导 | 将允许的误差除以 $24L$，再与上一步允许步长的一半比较。 |
 | L0 · 源码 | [`Link.τ_half` 和 `Link.γ_le`](../output/v8/isp/src/Minimal/Construction.lean#L81-L82) · [`min`](../output/v8/isp/src/Minimal/Construction.lean#L104) |
 
-### 面向读者与智能体的输出
+### 输出
 
 | 目标 | 打开已有示例 |
 |---|---|
-| 按六个层次阅读，或在查看提示前尝试解题 | [论文](../output/v8/isp/paper.html) · [练习](../output/v8/isp/workshop.html) |
+| 还原证明结构 | `report.html` · `paper.html` |
 | 查找一个思路涉及的 Lean 声明和失败的方案 | [PROOF.md](../output/v8/isp/PROOF.md) → [思路顺序](../output/v8/isp/proof/timeline.md) → [具体选择](../output/v8/isp/proof/05-budget.md) |
 | 查看证据与未解决的问题 | [evidence.json](../output/v8/isp/evidence.json) · [open.json](../output/v8/isp/open.json) |
 
@@ -185,9 +186,6 @@ $G$ 表示将定义和引理组织成证明 $X$ 的规则。同一个证明可�
 | 从数学思路通向目标定理的路径 | 追踪到 11/11 条 |
 | 用独立实现核对有限计算 | 903/903 项一致 |
 | 经过 Lean 验证的具体数值失败案例 | 9 个 |
-| 模型认为材料足以回答的阅读题数，共 8 题 | 7.0 修订版 **8/8** · 8.0 初稿 **6/8** · 8.0 修订版 **8/8** · 陶哲轩 **8/8** |
-
-8.0 修订时参考了陶哲轩的解说。评估模型即使没有阅读材料也答对了全部 6 道数值题。这些分数无法证明学习效果，也无法证明解说能力与陶哲轩相当。**自然语言解说尚未经过形式化验证。**
 
 [评估方法与局限（韩文）](../benchmarks/v8/README.md) · [对比结果](../output/v8/index.html) · [复核记录](../output/v8/verification.json)
 
@@ -209,7 +207,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>如何切换语言？</summary>
 
-默认语言是英语。可选值为 `en`、`ko`、`ja` 和 `zh`。用 `--lang` 设置新文章的语言，用 `--ui-lang` 设置命令行消息的语言。`REA_LANG` 和 `REA_UI_LANG` 分别设置两者的默认值。菜单切换的是界面语言。要生成其他语言的文章，请使用新目录。部分诊断信息和 [2.0 版复核工具](../rea-math/ledger.html)仍使用韩文。[语言指南](../docs/languages.md)
+报告和解说论文默认以英语打开。通过顶部菜单可以把正文切换为韩语、日语或简体中文。默认选项 `--lang all` 会调用所选写作服务，将同一份英文分析翻译成三种语言，因此会产生额外请求。只需英语时使用 `--lang en`，需要英语和简体中文时使用 `--lang zh`。命令行界面用 `--ui-lang` 设置。[语言指南](../docs/languages.md)
 
 </details>
 
@@ -222,8 +220,6 @@ node benchmarks/v8/verify.js
 
 ## 项目动态
 
-**v0.2** 将证明探索、思路重建和报告验证整合在同一个工作区。下文的 8.0 等数字表示分析引擎和存档报告的版本。
-
-**8.0** 支持逐项追踪证据与修订历史。**7.0** 引入了重新推导初始策略的练习。**6.0** 引入了六个阅读层次。[历史版本（韩文）](../HISTORY.ko.md)
+**v0.2.1**　默认流程直接从 Lean 还原证明结构。仍可打开旧分析记录。
 
 案例对比、读者与智能体分别使用的输出，以及分阶段审查都借鉴了 [REA-video](https://github.com/JuneYaooo/rea-video)。[设计笔记](../output/rea-video-review.md) · [开发者指南](../docs/languages.md) · [证明许可证](../output/v8/isp/LICENSE) · [声明](../output/v8/isp/NOTICE)

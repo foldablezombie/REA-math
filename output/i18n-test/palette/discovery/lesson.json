@@ -1,0 +1,194 @@
+{
+  "title": "Matching bits to eliminate monochromatic triangles",
+  "need": "Colour the edges on twelve vertices with three colours so that every triangle contains at least two colours.",
+  "comparison": "The preferred pre-proof route was structural bit incompatibility. It explains the construction but requires coordinate lemmas and both block orientations. That route was absent from the Lean proof. The actual proof uses kernel decision because the entire finite proposition is computable.",
+  "problem": "Keep the internal colouring of three consecutive blocks of four. Choose between the two block colours on each cross edge and certify that no monochromatic triangle survives.",
+  "derivation": "With matching enabled, each vertex has colour degrees 4,4,3 in some order. The same-colour wedge count is 12(6+6+3)=180. For M monochromatic and R rainbow triangles, 180=220−R+2M, so R=40+2M. Even M=1,R=42 satisfies this equation. Counting therefore needs an independent rainbow count. Instead, observe that an internal edge of colour j separates the bits designated for j. Both endpoints receiving colour j from one outside vertex would force those bits equal. Within one block, parity-changing edges are bipartite and the remaining edges form a matching. Across three blocks, the three available colour pairs have empty intersection. The actual certificate enumerates 12+144+64=220 increasing triples and decides that the enabled filter is empty.",
+  "root": "SmallPalette.no_monochromatic",
+  "rootQuote": "theorem no_monochromatic : violations true = [] := by decide +kernel",
+  "caseStudy": {
+    "pair": "internal/0",
+    "attempt": "In block 0, isolate offset 0 by colouring its incident edges 1 and all other edges 2. Keep the supplied cross rule fixed.",
+    "step1": "Write an offset as a+2b. At the shared input a=1,b=0, the anchor and its low and high flips are 1,0,3. The old colours are (1,2,1). The repaired colours are also (1,2,1). Both pass.",
+    "step2": "At a=0,b=0, the vertices are 0,1,2. The old colours are (1,1,2). This triangle is mixed, but edge (0,2) has colour 1 despite equal low bits 0=0.",
+    "salvage": "The old partition prevents all-colour-1 triangles because its colour-1 graph is a star. It also handles every internal triangle containing offset 0 in isolation.",
+    "breaks": "The failed test is 'No colour 1 edge joins equal low bits'. The high-flip indicator gives 1=0, false. Indeed bit(0,1)=bit(2,1)=bit(4,0)=0, so the old triangle (0,2,4) has colours (1,1,1). The remaining internal triangle (1,2,3) is also monochromatic.",
+    "oldDefinition": "Give an internal pair colour 1 exactly when one endpoint is offset 0.",
+    "newDefinition": "In block i, give unequal low bits colour (i+1) mod 3 and equal low bits colour (i+2) mod 3.",
+    "repair": "At (0,0), the repaired colours are (1,2,1). The offending indicator falls from 1 to 0, giving 0=0. The cross triangle becomes (2,1,1). No regression occurs on the supplied internal grid.",
+    "price": "Colour 1 now occupies four edges instead of three in block 0. Compatibility requires selecting the correct coordinate for each neighbouring block.",
+    "use": "SmallPalette.edge combines the repaired partition with bit matching. SmallPalette.violations then compares all three edge colours. The enabled list is empty, while disabling matching produces 40 violations.",
+    "anchor": "SmallPalette.edge",
+    "quote": "if u % 2 != v % 2 then (i+1) % 3 else (i+2) % 3"
+  },
+  "inverse": {
+    "anchor": "SmallPalette.violations",
+    "unknown": "A real acceptance threshold u for the number of successful equality checks.",
+    "scope": "Unverified local reformulation of the filter. Fix both equality weights at 1, the edge colours and the enumeration. Allow additive score error of magnitude at most e. Accept when the observed score is at least u.",
+    "derivation": "A monochromatic triple scores 2. A mixed triple scores at most 1, attained by enabled (0,1,4) with colours (1,1,0). Disabled (0,1,4) attains 2. Rejecting the largest perturbed mixed score requires 1+e<u. Accepting the smallest perturbed monochromatic score requires u≤2−e. Thus fixed u works for all sufficiently small positive e exactly when 1<u<2.",
+    "rows": [
+      {
+        "a": "1",
+        "b": "-1",
+        "c": "-1",
+        "op": ">",
+        "why": "Reject mixed triples with one successful equality."
+      },
+      {
+        "a": "1",
+        "b": "-2",
+        "c": "1",
+        "op": "<=",
+        "why": "Accept monochromatic triples despite downward error."
+      },
+      {
+        "a": "1",
+        "b": "0",
+        "c": "-1",
+        "op": ">",
+        "why": "Reject score-zero triples. This follows from the stronger score-one bound."
+      }
+    ],
+    "probes": [
+      "1",
+      "5/4",
+      "3/2",
+      "2"
+    ]
+  },
+  "simplify": {
+    "anchor": "SmallPalette.edge",
+    "quote": "else if !matchBits || bit u j == bit v i then j else i",
+    "old": "Agreement always selects the larger block colour.",
+    "proposal": "Allow an independent Boolean choice for each unordered block pair determining whether agreement selects the larger or smaller colour.",
+    "proof": "Fix an outside vertex of block j. For either choice, receiving colour j forces every neighbour in block i to have one fixed designated bit, either the outside bit or its complement. An internal colour-j edge separates those bits, so its endpoints cannot both qualify. The one-block and three-block arguments remain unchanged.",
+    "scope": "Unverified generalization covering 2³=8 agreement conventions on these three blocks with the supplied internal colouring.",
+    "obligation": "Formalize the coordinate-separation lemma, prove the fixed-bit implication for both endpoint orders, and connect the generalized colouring to the increasing-triple filter."
+  },
+  "affine": {
+    "set": {
+      "lo": {
+        "value": "1",
+        "closed": false
+      },
+      "hi": {
+        "value": "2",
+        "closed": false
+      }
+    },
+    "label": "(1, 2)",
+    "steps": [
+      {
+        "alone": "(1, ∞)",
+        "joint": "(1, ∞)"
+      },
+      {
+        "alone": "(−∞, 2)",
+        "joint": "(1, 2)"
+      },
+      {
+        "alone": "(0, ∞)",
+        "joint": "(1, 2)"
+      }
+    ],
+    "keep": [
+      0,
+      1
+    ],
+    "removed": [
+      2
+    ],
+    "necessary": [
+      {
+        "index": 0,
+        "without": "(−∞, 2)"
+      },
+      {
+        "index": 1,
+        "without": "(1, ∞)"
+      }
+    ],
+    "examples": [
+      {
+        "value": "1",
+        "fail": 0
+      },
+      {
+        "value": "5/4",
+        "fail": -1
+      },
+      {
+        "value": "3/2",
+        "fail": -1
+      },
+      {
+        "value": "2",
+        "fail": 1
+      }
+    ]
+  },
+  "contrast": {
+    "key": "internal/0",
+    "question": "Which internal colourings exclude monochromatic triangles while remaining compatible with the fixed cross edge rule?",
+    "bridge": "Work in block 0. The anchor has low bit a and high bit b. Obtain two further vertices by flipping its low bit and its high bit separately. These triangles exhaust the four internal triples. Outputs p, q and r indicate colour 1 on the low flip, high flip and opposite edge respectively. Zero denotes colour 2. With the supplied cross rule fixed, colour 1 edges must separate low bits and colour 2 edges must separate high bits. The alternative internal partitions are teaching hypotheses. The model omits the other blocks and checks compatibility through bit separation.",
+    "old": "Separate offset zero from the other vertices",
+    "repair": "Assign colour 1 across low bit differences",
+    "shared": {
+      "a": "1",
+      "b": "0"
+    },
+    "witness": {
+      "point": {
+        "a": "0",
+        "b": "0"
+      },
+      "common": 3,
+      "test": "No colour 1 edge joins equal low bits",
+      "op": "==",
+      "old": [
+        "1",
+        "0",
+        false
+      ],
+      "repair": [
+        "0",
+        "0",
+        true
+      ]
+    },
+    "regression": null,
+    "invalid": 0
+  },
+  "references": [
+    {
+      "name": "SmallPalette.no_monochromatic",
+      "file": "Example.lean",
+      "start": 30,
+      "end": 30,
+      "route": [
+        "SmallPalette.no_monochromatic"
+      ]
+    },
+    {
+      "name": "SmallPalette.edge",
+      "file": "Example.lean",
+      "start": 10,
+      "end": 15,
+      "route": [
+        "SmallPalette.no_monochromatic",
+        "SmallPalette.violations",
+        "SmallPalette.edge"
+      ]
+    },
+    {
+      "name": "SmallPalette.violations",
+      "file": "Example.lean",
+      "start": 21,
+      "end": 22,
+      "route": [
+        "SmallPalette.no_monochromatic",
+        "SmallPalette.violations"
+      ]
+    }
+  ]
+}

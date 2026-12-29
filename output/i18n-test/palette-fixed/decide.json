@@ -1,0 +1,6 @@
+{
+  "preferred": "C",
+  "reason": "C alone passed all 8 points. The definitions imply that internal edges of colour j separate the selected bits, while neighbours of a fixed outside vertex joined by colour j share that bit in either orientation. The grid omits other block pairs and anchors, so its success alone proves nothing beyond the sample.",
+  "rival": "B is the strongest teaching alternative. It passed 4 points but produced a colour 0 triangle on vertices 1, 4 and 6.",
+  "falsifier": "For any distinct blocks i and j, an internal edge of colour j in block i whose endpoints both connect by colour j to one vertex in block j under edge true would refute violations true = []."
+}

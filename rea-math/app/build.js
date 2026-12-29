@@ -8,12 +8,15 @@ const moduleBody=f=>'(()=>{const module={exports:{}};\n'+read('../scripts/'+f+'.
 const {locales,defaultLang}=require('../scripts/locales');
 // Keep explorer-only labels out of the catalogs embedded in archived books.
 const labels=JSON.parse(read('providers.json'));
-const extra=JSON.parse(read('workspace.json'));
-const appLocales=Object.fromEntries(Object.entries(locales).map(([code,t])=>[code,{...t,...labels[code],...extra[code]}]));
-const data='const LANG='+pack(appLocales)+',EXAMPLE='+pack(JSON.parse(read('sample.json')))+';\n'+
+const extra=JSON.parse(read('workspace.json')),brief=require('./brief.json');
+const appLocales=Object.fromEntries(Object.entries(locales).map(([code,t])=>[code,{...t,...labels[code],...extra[code],...brief[code],...require('./discovery.json')[code]}]));
+const shared="const Edition="+moduleBody('../app/language')+";\nconst Brief="+moduleBody('../app/brief').replace("require('./language')","Edition")+";\n"+
+  "const asReport=("+moduleBody('../app/records').replace("require('./brief')","Brief")+");\n"+
+  "const katexLicense="+pack(read('../assets/katex/LICENSE'))+";\n";
+const data=shared+'const LANG='+pack(appLocales)+',EXAMPLE='+pack(JSON.parse(read('sample.json')))+';\n'+
   'const strip='+moduleBody('strip')+';\nconst parser='+moduleBody('lean-parser')+'(strip,()=>null);';
-const katex=read('../assets/katex/katex.min.css').replace(/,url\([^)]+\) format\([^)]+\)/g,'').replace(/url\((?:.\/)?fonts\/([\w.-]+)\)/g,(_,name)=>'url(data:font/woff2;base64,'+fs.readFileSync(path.join(__dirname,'../assets/katex/fonts',name)).toString('base64')+')');
-const html=read('shell.html').replace('{{DEFAULT_LANG}}',defaultLang).replace('/* CSS */',()=>katex+read('style.css')).replace('<!-- MARK -->',()=>read('mark.svg').trim())
+const katex=require('./fonts')();
+const html=read('shell.html').replace('{{DEFAULT_LANG}}',defaultLang).replace('/* KATEX CSS */',()=>katex).replace('/* BRIEF CSS */',()=>read('brief.css')).replace('/* CSS */',()=>read('style.css')).replace('<!-- MARK -->',()=>read('mark.svg').trim())
   .replace('/* KATEX */',()=>read('../assets/katex/katex.min.js')).replace('/* DATA */',()=>data).replace('/* APP */',()=>['models','input','report','ui'].map(file=>read(file+'.js')).join('\n'));
 for(const [file,body] of Object.entries({'REA-math.html':html,'ledger.html':ledger})){
   if(process.argv.includes('--check'))require('node:assert/strict').equal(read('../'+file),body);

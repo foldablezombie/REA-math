@@ -1,0 +1,84 @@
+[
+  {
+    "id": "bridge_span",
+    "question": "Which intermediate comparisons can combine directly with c ≤ d to establish a ≤ d?",
+    "bridge": "Set a = 0, b = x, c = x + y and d = x + y + z for nonnegative successive gaps. Translation preserves all comparisons. Each candidate supplies a comparison from left to right. Example.bridge combines the first two hypotheses, and Example.chain applies transitivity with c ≤ d. Matching the shared endpoint and retaining the target's left endpoint are requirements of this direct application. Exact gap reconstruction is a teaching hypothesis beyond the theorem's conclusion. The finite grid omits larger gaps and does not model Lean elaboration.",
+    "refs": [
+      "Example.bridge",
+      "Example.chain"
+    ],
+    "domain": {
+      "x": [
+        0,
+        1,
+        2
+      ],
+      "y": [
+        0,
+        1,
+        2
+      ],
+      "z": [
+        0,
+        1,
+        2
+      ]
+    },
+    "candidates": [
+      {
+        "label": "Retain the first comparison",
+        "values": {
+          "left": "0",
+          "right": "x"
+        }
+      },
+      {
+        "label": "Retain the middle comparison",
+        "values": {
+          "left": "x",
+          "right": "x + y"
+        }
+      },
+      {
+        "label": "Compose the first two comparisons",
+        "values": {
+          "left": "0",
+          "right": "x + y"
+        }
+      }
+    ],
+    "metrics": {
+      "a": "0",
+      "c": "x + y",
+      "d": "c + z",
+      "span": "right - left",
+      "total": "span + (d - c)"
+    },
+    "tests": [
+      {
+        "label": "The intermediate comparison holds",
+        "lhs": "left",
+        "op": "<=",
+        "rhs": "right"
+      },
+      {
+        "label": "The intermediate comparison retains the target's left endpoint",
+        "lhs": "left",
+        "op": "==",
+        "rhs": "a"
+      },
+      {
+        "label": "The intermediate comparison ends where the final hypothesis begins",
+        "lhs": "right",
+        "op": "==",
+        "rhs": "c"
+      },
+      {
+        "label": "The two spans reconstruct the full endpoint difference",
+        "lhs": "total",
+        "op": "==",
+        "rhs": "d - a"
+      }
+    ]
+  }
+]

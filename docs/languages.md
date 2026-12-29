@@ -2,29 +2,44 @@
 
 The [English](../README.md), [Korean](../i18n/README_ko.md), [Japanese](../i18n/README_ja.md) and [Simplified Chinese](../i18n/README_zh.md) guides cover the same workflow. Download the repository or unpack the distribution before opening HTML. GitHub's file viewer shows the HTML source.
 
-## What changes when I switch languages?
+## English first
 
-| Surface | How to choose | What stays unchanged |
-|---|---|---|
-| [Proof explorer](../rea-math/REA-math.html) | English opens by default. Use the top menu or open the local file with `?lang=ja`. A menu selection is remembered where local storage is available. | The selected example, experimental settings, imported evidence, mathematical symbols and Lean identifiers |
-| New analysis | Choose the report language independently of the interface. Check the project and file paths before running the generated command in a POSIX shell. | The browser indexes individual Lean files or whole project folders locally. Select the writer and reviewer separately. Only the CLI resolves imports and calls the selected services. See the [provider guide](../rea-math/references/providers.md). |
-| CLI | `--ui-lang en` or `REA_UI_LANG=en` for help and stage messages. `--lang ja` or `REA_LANG=ja` for `prepare8`, `decompile8` and `decompile`. Flags take precedence. Both default to English. | JSON fields, command names and status codes |
-| Article and exercises | The output language is selected at creation. The reader menu switches interactive controls and keeps the selection for the current browser session if available. | The manuscript, evidence, text quoted from Lean, mathematical notation, saved answers and grades |
-| Audit and resume | A folder's `input.json` records the report language and prompt hashes. Reuse the folder with `resume8` and `audit8`. | The audit consumes no generation model. A different language requires a new output folder. |
+New reverse analyses are written once in English. Both `report.html` and `paper.html` open in English, even if the browser uses another language. The selector changes the text, headings, evidence notes and navigation. Links between the two pages preserve the language. Translations are embedded in each file and work offline. For a direct link, use `report.html?lang=ja`. English remains readable with scripting disabled.
 
-Regional forms such as `ko-KR`, `en_US`, `ja-JP` and `zh-CN` map to the supported base languages. The Chinese output is Simplified Chinese. Language choice is an instruction to the model, not a guarantee of translation quality. The bundled ISP reports, 2.0 ledger, fixed `test8` protocol, legacy commands and some technical diagnostics remain in Korean. A new model run in another language may reconstruct different strategies.
+| Choice | Published editions |
+|---|---|
+| `--lang all` (default) | English with Korean, Japanese and Simplified Chinese |
+| `--lang en` | English only |
+| `--lang ko`, `--lang ja` or `--lang zh` | English plus the selected translation |
+
+The selected writer receives additional requests for translation. This can increase generation time and cost. Set `REA_LANG` for a persistent preference. Use `--ui-lang` or `REA_UI_LANG` for CLI messages. Command flags take precedence. The Studio interface remembers its language when storage is available. Open the complete book folder to import its translations. A single evidence file contains only the original analysis. Historical commands such as `decompile8` retain their original language behavior.
+
+### Translate an existing reverse analysis
+
+```sh
+node rea-math/scripts/cli.js localize ./book ./translated --provider codex --lang all
+node rea-math/scripts/cli.js audit-reverse ./translated
+```
+
+The first command audits the source and publishes a separate copy. It reuses the original analysis, finite calculations and review. When the archive was written in another language, that edition is retained and the writer translates it to English first. Other new translations use this English edition. The new record includes the parent record digest. Resume interrupted translation with `resume-reverse ./translated`. The offline audit checks the publication against the stored passages, protected expressions and output files. It cannot certify the mathematical equivalence of translations.
 
 ## Running the interface
 
-Open `rea-math/REA-math.html` in a recent browser. Five interactive examples cover the error budget, shift, low-order cancellation, averaging, and the order of limits. They are teaching examples sourced from the 8.0 analysis. The original theorem references are embedded in [sample.json](../rea-math/app/sample.json). “Open evidence” displays an existing 8.0 `evidence.json`, including its own prose. To check integrity, run `audit8` on the full analysis folder. The separate [legacy checker](../rea-math/ledger.html) still opens 2.0 records.
+Open `rea-math/REA-math.html` to inspect a Lean project or saved analysis. The five sample models isolate choices in the source. Use `audit-reverse` for 0.2.1 or `audit8` for historical archives.
 
 The new analysis page shares its declaration parser and comment stripper with the CLI. It previews named theorems and lemmas. Review the proposed target for unusual Lean syntax. The browser cannot infer an absolute path from a selected file. It never runs uploaded source. The generation CLI sends project excerpts to the configured model. Only run `verify-lean` on a trusted project because it can execute build steps.
 
 ## Local server and reports
 
-Run `node rea-math/scripts/studio.js` and open the loopback URL printed by Node. Supply a report folder as the last argument to run `audit8` and open that book. The server accepts one active job at a time. To recover a saved book, reopen its folder with the same command. Click Resume after a failed generation in the same session or run `node rea-math/scripts/cli.js resume8 <book>` after a restart. Generated books and copies of uploaded Lean sources stay under `rea-books/` in the working directory. Keep this folder private.
+Run `node rea-math/scripts/studio.js` and open the loopback URL printed by Node. Supply a report folder as the last argument to run `audit-reverse` and open that book. The server accepts one active job at a time. To recover a saved book, reopen its folder with the same command. Click Resume after a failed generation in the same session or run `node rea-math/scripts/cli.js resume-reverse <book>` after a restart. Generated books and copies of uploaded Lean sources stay under `rea-books/` in the working directory. Keep this folder private.
 
-The offline page reads up to 500 non-hidden Lean files totaling 16 MiB. Name matching can miss external modules and ambiguous declarations. The folder picker for reports reads selected JSON artifacts only and prefers the revised text when available. Under Verify, Compare report files checks the supplied SHA-256 manifest locally, up to 2,500 entries and 64 MiB. This tests internal agreement only. Run the local app with the original report folder to recompute the audit. Saved manuscripts keep their language. Reader notes stay in memory until exported. Source checks, numerical trials and the automated review of an explanation answer different questions.
+The offline page reads up to 1,200 non-hidden Lean files totaling 16 MiB. Name matching can miss external modules and ambiguous declarations. The folder picker for reports reads selected JSON artifacts only and prefers the revised text when available. Under Verify, Compare report files checks the supplied SHA-256 manifest locally, up to 2,500 entries and 64 MiB. This tests internal agreement only. Run the local app with the original report folder to recompute the audit. Source checks, numerical trials and the automated review of an explanation answer different questions.
+
+## Short reports
+
+New analyses produce `report.html`, `paper.html`, `paper.md` and `PROOF.md`. The unsuffixed Markdown files are English. Each translation has matching files such as `paper.ko.md` and `PROOF.ko.md`. Studio can save a portable summary with the available translations.
+
+The new writing prompt asks for a short conclusion, strategy and up to four steps linked to the analysis. The reviewer receives this text with the manuscript. Older reports fall back to existing prose. The bundled example includes an editorial `overview.json` tied to its graph and theorem. That introduction and the resulting HTML are outside the archived checksums. A local source preview shows the statement and inferred paths only.
 
 ## Developer checks
 
@@ -44,8 +59,19 @@ export REA_TEST_OUT="$(mktemp -d)"
 node rea-math/tests/locales.js
 node rea-math/tests/browser.js
 node rea-math/tests/studio.js
+node rea-math/tests/discovery.js
+node rea-math/tests/report-languages.js output/i18n-test/palette-fixed
 ```
 
-The tests use a deterministic writer fixture. They check prompt language, output, localized numerical failure messages, isolation of saved projects, switching controls, exercise exports and 375/1200-pixel screens. The fixture is not a benchmark for mathematical reasoning. The old renderers remain available to verify published 6.0–8.0 analyses against their original hashes.
+The tests use a deterministic writer fixture. They check prompt language, output, localized numerical failure messages, isolation of saved projects, switching controls, multilingual exports and 375/1200-pixel screens. The fixture is not a benchmark for mathematical reasoning. The old renderers remain available to verify published 6.0–8.0 analyses against their original hashes.
 
-The design draws on [REA-video's README](https://github.com/JuneYaooo/rea-video/blob/fc2879f92e7392311aa312bbba2fe5c1a7c30362/README.md), [language handling](https://github.com/JuneYaooo/rea-video/blob/fc2879f92e7392311aa312bbba2fe5c1a7c30362/rea_video/i18n.py) and [report implementation](https://github.com/JuneYaooo/rea-video/blob/fc2879f92e7392311aa312bbba2fe5c1a7c30362/rea_video/report.py). The Lean interface and examples are implemented here.
+### Check a new English publication
+
+Run both checks on a fresh four-language analysis made with no `--lang` flag and no `REA_LANG` override. The checks run offline.
+
+```sh
+node rea-math/tests/english-publication.js ./book
+node rea-math/tests/report-languages.js ./book
+```
+
+The first checks that all three translations refer to the same English source and that each protected expression occurs exactly once per token. It also compares the Markdown editions with the stored text. The second opens both pages in a Korean browser locale at 390 and 1280 pixels, switches languages and follows links. Neither check measures translation fluency or proves mathematical equivalence.

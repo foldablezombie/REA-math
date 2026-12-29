@@ -1,0 +1,197 @@
+[
+  {
+    "id": "bridge_span",
+    "question": "Which intermediate comparisons can combine directly with c ≤ d to establish a ≤ d?",
+    "bridge": "Set a = 0, b = x, c = x + y and d = x + y + z for nonnegative successive gaps. Translation preserves all comparisons. Each candidate supplies a comparison from left to right. Example.bridge combines the first two hypotheses, and Example.chain applies transitivity with c ≤ d. Matching the shared endpoint and retaining the target's left endpoint are requirements of this direct application. Exact gap reconstruction is a teaching hypothesis beyond the theorem's conclusion. The finite grid omits larger gaps and does not model Lean elaboration.",
+    "candidates": [
+      {
+        "label": "Retain the first comparison",
+        "values": {
+          "left": "0",
+          "right": "x"
+        }
+      },
+      {
+        "label": "Retain the middle comparison",
+        "values": {
+          "left": "x",
+          "right": "x + y"
+        }
+      },
+      {
+        "label": "Compose the first two comparisons",
+        "values": {
+          "left": "0",
+          "right": "x + y"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "label": "The intermediate comparison holds",
+        "lhs": "left",
+        "op": "<=",
+        "rhs": "right"
+      },
+      {
+        "label": "The intermediate comparison retains the target's left endpoint",
+        "lhs": "left",
+        "op": "==",
+        "rhs": "a"
+      },
+      {
+        "label": "The intermediate comparison ends where the final hypothesis begins",
+        "lhs": "right",
+        "op": "==",
+        "rhs": "c"
+      },
+      {
+        "label": "The two spans reconstruct the full endpoint difference",
+        "lhs": "total",
+        "op": "==",
+        "rhs": "d - a"
+      }
+    ],
+    "metrics": {
+      "a": "0",
+      "c": "x + y",
+      "d": "c + z",
+      "span": "right - left",
+      "total": "span + (d - c)"
+    },
+    "pairs": [
+      {
+        "old": "Retain the first comparison",
+        "repair": "Retain the middle comparison",
+        "shared": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "witness": {
+          "point": {
+            "x": "0",
+            "y": "1",
+            "z": "0"
+          },
+          "common": 2,
+          "test": "The intermediate comparison ends where the final hypothesis begins",
+          "op": "==",
+          "old": [
+            "0",
+            "1",
+            false
+          ],
+          "repair": [
+            "1",
+            "1",
+            true
+          ]
+        },
+        "regression": {
+          "x": "1",
+          "y": "0",
+          "z": "0"
+        },
+        "invalid": 0
+      },
+      {
+        "old": "Retain the first comparison",
+        "repair": "Compose the first two comparisons",
+        "shared": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "witness": {
+          "point": {
+            "x": "0",
+            "y": "1",
+            "z": "0"
+          },
+          "common": 2,
+          "test": "The intermediate comparison ends where the final hypothesis begins",
+          "op": "==",
+          "old": [
+            "0",
+            "1",
+            false
+          ],
+          "repair": [
+            "1",
+            "1",
+            true
+          ]
+        },
+        "regression": null,
+        "invalid": 0
+      },
+      {
+        "old": "Retain the middle comparison",
+        "repair": "Retain the first comparison",
+        "shared": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "witness": {
+          "point": {
+            "x": "1",
+            "y": "0",
+            "z": "0"
+          },
+          "common": 2,
+          "test": "The intermediate comparison retains the target's left endpoint",
+          "op": "==",
+          "old": [
+            "1",
+            "0",
+            false
+          ],
+          "repair": [
+            "0",
+            "0",
+            true
+          ]
+        },
+        "regression": {
+          "x": "0",
+          "y": "1",
+          "z": "0"
+        },
+        "invalid": 0
+      },
+      {
+        "old": "Retain the middle comparison",
+        "repair": "Compose the first two comparisons",
+        "shared": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "witness": {
+          "point": {
+            "x": "1",
+            "y": "0",
+            "z": "0"
+          },
+          "common": 2,
+          "test": "The intermediate comparison retains the target's left endpoint",
+          "op": "==",
+          "old": [
+            "1",
+            "0",
+            false
+          ],
+          "repair": [
+            "0",
+            "0",
+            true
+          ]
+        },
+        "regression": null,
+        "invalid": 0
+      }
+    ]
+  }
+]

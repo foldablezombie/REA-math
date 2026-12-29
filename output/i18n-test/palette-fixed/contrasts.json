@@ -1,0 +1,350 @@
+{
+  "prior": [
+    {
+      "id": "blockPair",
+      "points": 8,
+      "pairs": [
+        {
+          "candidates": [
+            "Fixed endpoint colour",
+            "Uniform low bit matching"
+          ],
+          "count": 4,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "1",
+              "y": "0",
+              "a": "0",
+              "b": "0"
+            },
+            "shared": 1,
+            "pass": "Uniform low bit matching",
+            "fail": "Fixed endpoint colour",
+            "condition": "At most one colour 1 cross edge for the internal colour 1 pair in block 0",
+            "op": "<=",
+            "positive": [
+              "1",
+              "1"
+            ],
+            "negative": [
+              "2",
+              "1"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Fixed endpoint colour",
+            "Neighbour specific bit matching"
+          ],
+          "count": 8,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "1",
+              "y": "0",
+              "a": "0",
+              "b": "0"
+            },
+            "shared": 1,
+            "pass": "Neighbour specific bit matching",
+            "fail": "Fixed endpoint colour",
+            "condition": "At most one colour 1 cross edge for the internal colour 1 pair in block 0",
+            "op": "<=",
+            "positive": [
+              "1",
+              "1"
+            ],
+            "negative": [
+              "2",
+              "1"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Uniform low bit matching",
+            "Neighbour specific bit matching"
+          ],
+          "count": 4,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "1",
+              "y": "0",
+              "a": "1",
+              "b": "0"
+            },
+            "shared": 1,
+            "pass": "Neighbour specific bit matching",
+            "fail": "Uniform low bit matching",
+            "condition": "At most one colour 0 cross edge for the internal colour 0 pair in block 1",
+            "op": "<=",
+            "positive": [
+              "1",
+              "1"
+            ],
+            "negative": [
+              "2",
+              "1"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "proof": [
+    {
+      "id": "internal",
+      "points": 4,
+      "pairs": [
+        {
+          "candidates": [
+            "Separate offset zero from the other vertices",
+            "Assign colour 1 across high bit differences"
+          ],
+          "count": 1,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "1",
+              "b": "0"
+            },
+            "shared": 2,
+            "pass": "Separate offset zero from the other vertices",
+            "fail": "Assign colour 1 across high bit differences",
+            "condition": "No colour 1 edge joins equal low bits",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Separate offset zero from the other vertices",
+            "Assign colour 1 across low bit differences"
+          ],
+          "count": 3,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "0",
+              "b": "0"
+            },
+            "shared": 3,
+            "pass": "Assign colour 1 across low bit differences",
+            "fail": "Separate offset zero from the other vertices",
+            "condition": "No colour 1 edge joins equal low bits",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Assign colour 1 across high bit differences",
+            "Assign colour 1 across low bit differences"
+          ],
+          "count": 4,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "a": "0",
+              "b": "0"
+            },
+            "shared": 2,
+            "pass": "Assign colour 1 across low bit differences",
+            "fail": "Assign colour 1 across high bit differences",
+            "condition": "No colour 1 edge joins equal low bits",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1",
+              "0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "points": 8,
+      "pairs": [
+        {
+          "candidates": [
+            "Always choose the larger block colour",
+            "Match low bits in both blocks"
+          ],
+          "count": 0,
+          "undefinedPairs": 0,
+          "best": null
+        },
+        {
+          "candidates": [
+            "Always choose the larger block colour",
+            "Match bits selected by the opposite block colour"
+          ],
+          "count": 8,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "t": "0",
+              "a": "0",
+              "b": "0"
+            },
+            "shared": 1,
+            "pass": "Match bits selected by the opposite block colour",
+            "fail": "Always choose the larger block colour",
+            "condition": "The larger block colour covers half the opposite block",
+            "op": "==",
+            "positive": [
+              "2",
+              "2"
+            ],
+            "negative": [
+              "4",
+              "2"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Match low bits in both blocks",
+            "Match bits selected by the opposite block colour"
+          ],
+          "count": 8,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "t": "0",
+              "a": "0",
+              "b": "0"
+            },
+            "shared": 3,
+            "pass": "Match bits selected by the opposite block colour",
+            "fail": "Match low bits in both blocks",
+            "condition": "No internal edge in the larger block completes a monochromatic triangle",
+            "op": "<=",
+            "positive": [
+              "1",
+              "1"
+            ],
+            "negative": [
+              "2",
+              "1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "points": 24,
+      "pairs": [
+        {
+          "candidates": [
+            "Compare only the edges incident to the first vertex",
+            "Compare only the two cross edges"
+          ],
+          "count": 12,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "1",
+              "a": "0",
+              "b": "0",
+              "m": "1"
+            },
+            "shared": 1,
+            "pass": "Compare only the two cross edges",
+            "fail": "Compare only the edges incident to the first vertex",
+            "condition": "Every flagged triple has zero colour range",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Compare only the edges incident to the first vertex",
+            "Require both consecutive edge equalities"
+          ],
+          "count": 4,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "1",
+              "a": "0",
+              "b": "0",
+              "m": "1"
+            },
+            "shared": 1,
+            "pass": "Require both consecutive edge equalities",
+            "fail": "Compare only the edges incident to the first vertex",
+            "condition": "Every flagged triple has zero colour range",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Compare only the two cross edges",
+            "Require both consecutive edge equalities"
+          ],
+          "count": 8,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "2",
+              "a": "0",
+              "b": "0",
+              "m": "0"
+            },
+            "shared": 1,
+            "pass": "Require both consecutive edge equalities",
+            "fail": "Compare only the two cross edges",
+            "condition": "Every flagged triple has zero colour range",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1",
+              "0"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

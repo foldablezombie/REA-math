@@ -1,0 +1,47 @@
+{
+  "version": 8,
+  "analysis": "reverse",
+  "publication": {
+    "languages": [
+      "en",
+      "ko",
+      "ja",
+      "zh"
+    ]
+  },
+  "project": "REA-math",
+  "providers": {
+    "writer": "codex",
+    "reviewer": "codex"
+  },
+  "open": false,
+  "lang": "en",
+  "layout": 5,
+  "problem": "ef66bebea0f2bb0ff0234b7c8be9c961c37ecd1ac628d9c31c70c231275f2d52",
+  "target": "SmallPalette.no_monochromatic",
+  "entry": "Example.lean",
+  "base": "",
+  "changes": [
+    {
+      "file": "Example.lean",
+      "original": "1ce5aa911b5a40d31826add5649c1c439ff6b7b2d49269146ff116d1ecb9efe7",
+      "stripped": "f2cc2d96135b4d8ce2f3ba942a8234c2194ab6492a72eaedd4e710650b80b190",
+      "line": 0,
+      "block": 1,
+      "nested": 0
+    }
+  ],
+  "graph": "194d7178cdf70704d76316087eec4b71cded1dd1c21c3c0b91b3b6692ad7a411",
+  "sources": [
+    [
+      "Example.lean",
+      "f2cc2d96135b4d8ce2f3ba942a8234c2194ab6492a72eaedd4e710650b80b190"
+    ]
+  ],
+  "prompts": [
+    "3a3c4422aa97285564834de079f73a8621ece855aa4e7584c1e32e2fd36589ff",
+    "d3832a0f4390000979cc1447275b26129fe35c8d985c73b08b74fa7321d0b13c",
+    "cf752e7ccdcb63e36ed4f9f0d1065b5ccef9f832232cd578228aae51724c22cb",
+    "cde4d9b94e00b43382aaee0c99032a233d65f6cb24c89d85a66c8002ae28e705"
+  ]
+}

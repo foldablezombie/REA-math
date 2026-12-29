@@ -1,0 +1,232 @@
+{
+  "test": "English-first Lean 4 publications",
+  "generation": "Fresh Codex runs with no language flags or REA_LANG override. The default display and source were English.",
+  "revision": "After correcting English possessive handling, the test replayed identical translations from cache and obtained new Codex translations for the six affected English passages. The external replay adapter supplied those responses to the localize command.",
+  "scope": "Checks cover publication, source identity, protected tokens and navigation. Translation fluency and mathematical equivalence require human judgment. No Lean kernel run was requested or performed.",
+  "cases": [
+    {
+      "theorem": "Example.chain",
+      "englishSourceHash": "ea111fba7d4b19d8d9fb8377aef682c221ba1c9856dc93fe168d8a9e51af4d22",
+      "passages": 113,
+      "original": {
+        "directory": "chain",
+        "record": "e3903e899b6f87b74dacea9777dd1cdfff6bca99c29f31f5af61a5891b2a26cd",
+        "translationProviders": {
+          "ko": {
+            "from": "en",
+            "provider": "codex-exec",
+            "passages": 113,
+            "unchanged": 0
+          },
+          "ja": {
+            "from": "en",
+            "provider": "codex-exec",
+            "passages": 113,
+            "unchanged": 0
+          },
+          "zh": {
+            "from": "en",
+            "provider": "codex-exec",
+            "passages": 113,
+            "unchanged": 0
+          }
+        },
+        "verifiedProtectedExpressions": 969,
+        "browser": [
+          "1280 px · report, paper · en, ko, ja, zh OK",
+          "390 px · report, paper · en, ko, ja, zh OK"
+        ],
+        "studio": {
+          "target": "Example.chain",
+          "studio": "pass",
+          "exportWhile": "zh",
+          "exportDefault": "en",
+          "summary": {
+            "en": "For every a, b, c, d ∈ ℕ, (a ≤ b ∧ b ≤ c ∧ c ≤ d) ⇒ a ≤ d.",
+            "ko": "모든 a, b, c, d ∈ ℕ에 대해 (a ≤ b ∧ b ≤ c ∧ c ≤ d) ⇒ a ≤ d가 성립한다.",
+            "ja": "任意の a、b、c、d ∈ ℕ に対し、(a ≤ b ∧ b ≤ c ∧ c ≤ d) ⇒ a ≤ d が成り立つ。",
+            "zh": "对任意 a、b、c、d ∈ ℕ，均有 (a ≤ b ∧ b ≤ c ∧ c ≤ d) ⇒ a ≤ d。"
+          }
+        },
+        "audit": "pass",
+        "analysisStatus": "REVIEW_REQUIRED",
+        "unresolved": 1,
+        "proofVerification": "NOT_FORMALLY_VERIFIED"
+      },
+      "corrected": {
+        "directory": "chain-fixed",
+        "record": "2f4bc3eb1ff8ff0e001f71cfb7c482c7ab1b77284a3ca5e785f1bf504848876a",
+        "translationProviders": {
+          "ko": {
+            "from": "en",
+            "provider": "external",
+            "passages": 113,
+            "unchanged": 0
+          },
+          "ja": {
+            "from": "en",
+            "provider": "external",
+            "passages": 113,
+            "unchanged": 0
+          },
+          "zh": {
+            "from": "en",
+            "provider": "external",
+            "passages": 113,
+            "unchanged": 0
+          }
+        },
+        "verifiedProtectedExpressions": 965,
+        "browser": [
+          "1280 px · report, paper · en, ko, ja, zh OK",
+          "390 px · report, paper · en, ko, ja, zh OK"
+        ],
+        "studio": {
+          "target": "Example.chain",
+          "studio": "pass",
+          "exportWhile": "zh",
+          "exportDefault": "en",
+          "summary": {
+            "en": "For every a, b, c, d ∈ ℕ, (a ≤ b ∧ b ≤ c ∧ c ≤ d) ⇒ a ≤ d.",
+            "ko": "모든 a, b, c, d ∈ ℕ에 대해 (a ≤ b ∧ b ≤ c ∧ c ≤ d) ⇒ a ≤ d가 성립한다.",
+            "ja": "任意の a、b、c、d ∈ ℕ に対し、(a ≤ b ∧ b ≤ c ∧ c ≤ d) ⇒ a ≤ d が成り立つ。",
+            "zh": "对任意 a、b、c、d ∈ ℕ，均有 (a ≤ b ∧ b ≤ c ∧ c ≤ d) ⇒ a ≤ d。"
+          }
+        },
+        "audit": "pass",
+        "analysisStatus": "REVIEW_REQUIRED",
+        "unresolved": 1,
+        "proofVerification": "NOT_FORMALLY_VERIFIED"
+      },
+      "correctedPassageIndices": {
+        "ko": [
+          12,
+          45,
+          69
+        ],
+        "ja": [
+          12,
+          45,
+          69
+        ],
+        "zh": [
+          12,
+          45,
+          69
+        ]
+      }
+    },
+    {
+      "theorem": "SmallPalette.no_monochromatic",
+      "englishSourceHash": "41013bbc21cc8dfe8b4284c6ae123a89b37b0e06db565dfb27f97359d4ec5dbe",
+      "passages": 153,
+      "original": {
+        "directory": "palette",
+        "record": "5b78c9bbbc46aab986ffa25c1919c69ab2e4f8e6c0d5d98d1e6bb959ec3a36f8",
+        "translationProviders": {
+          "ko": {
+            "from": "en",
+            "provider": "codex-exec",
+            "passages": 153,
+            "unchanged": 0
+          },
+          "ja": {
+            "from": "en",
+            "provider": "codex-exec",
+            "passages": 153,
+            "unchanged": 0
+          },
+          "zh": {
+            "from": "en",
+            "provider": "codex-exec",
+            "passages": 153,
+            "unchanged": 0
+          }
+        },
+        "verifiedProtectedExpressions": 618,
+        "browser": [
+          "1280 px · report, paper · en, ko, ja, zh OK",
+          "390 px · report, paper · en, ko, ja, zh OK"
+        ],
+        "studio": {
+          "target": "SmallPalette.no_monochromatic",
+          "studio": "pass",
+          "exportWhile": "zh",
+          "exportDefault": "en",
+          "summary": {
+            "en": "violations true = []. For every 0 ≤ u < v < w < 12, the three colours edge true u v, edge true u w and edge true v w are not all equal.",
+            "ko": "violations true = []. 0 ≤ u < v < w < 12을 만족하는 모든 경우에 세 색 edge true u v, edge true u w, edge true v w이 모두 같지는 않다.",
+            "ja": "violations true = [] が成り立つ。0 ≤ u < v < w < 12 を満たす任意の三つ組について、三つの色 edge true u v、edge true u w、edge true v w がすべて等しくなることはない。",
+            "zh": "violations true = []。对于任意满足 0 ≤ u < v < w < 12 的三元组，三种边色 edge true u v、edge true u w 和 edge true v w 不全相同。"
+          }
+        },
+        "audit": "pass",
+        "analysisStatus": "REVIEW_REQUIRED",
+        "unresolved": 2,
+        "proofVerification": "NOT_FORMALLY_VERIFIED"
+      },
+      "corrected": {
+        "directory": "palette-fixed",
+        "record": "79b93ccf62b9607b6227f7d9809c7809932049bb906a5e19b4debdc04e9897b4",
+        "translationProviders": {
+          "ko": {
+            "from": "en",
+            "provider": "external",
+            "passages": 153,
+            "unchanged": 0
+          },
+          "ja": {
+            "from": "en",
+            "provider": "external",
+            "passages": 153,
+            "unchanged": 0
+          },
+          "zh": {
+            "from": "en",
+            "provider": "external",
+            "passages": 153,
+            "unchanged": 0
+          }
+        },
+        "verifiedProtectedExpressions": 615,
+        "browser": [
+          "1280 px · report, paper · en, ko, ja, zh OK",
+          "390 px · report, paper · en, ko, ja, zh OK"
+        ],
+        "studio": {
+          "target": "SmallPalette.no_monochromatic",
+          "studio": "pass",
+          "exportWhile": "zh",
+          "exportDefault": "en",
+          "summary": {
+            "en": "violations true = []. For every 0 ≤ u < v < w < 12, the three colours edge true u v, edge true u w and edge true v w are not all equal.",
+            "ko": "violations true = []. 0 ≤ u < v < w < 12을 만족하는 모든 경우에 세 색 edge true u v, edge true u w, edge true v w이 모두 같지는 않다.",
+            "ja": "violations true = [] が成り立つ。0 ≤ u < v < w < 12 を満たす任意の三つ組について、三つの色 edge true u v、edge true u w、edge true v w がすべて等しくなることはない。",
+            "zh": "violations true = []。对于任意满足 0 ≤ u < v < w < 12 的三元组，三种边色 edge true u v、edge true u w 和 edge true v w 不全相同。"
+          }
+        },
+        "audit": "pass",
+        "analysisStatus": "REVIEW_REQUIRED",
+        "unresolved": 2,
+        "proofVerification": "NOT_FORMALLY_VERIFIED"
+      },
+      "correctedPassageIndices": {
+        "ko": [
+          6,
+          34,
+          66
+        ],
+        "ja": [
+          6,
+          34,
+          66
+        ],
+        "zh": [
+          6,
+          34,
+          66
+        ]
+      }
+    }
+  ]
+}

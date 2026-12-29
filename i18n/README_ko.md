@@ -2,7 +2,7 @@
 
 # <img src="../rea-math/app/mark.svg" width="38" align="top" alt=""> REA-math
 
-**Lean 4 증명을 읽는 수학적 디컴파일러**　<sub>v0.2</sub>
+**Lean 4 증명을 읽는 수학적 디컴파일러**　<sub>v0.2.1</sub>
 
 Codex　·　Claude Code　·　Gemini CLI
 
@@ -10,9 +10,9 @@ Lean 증명에서 수학적 발상이 탄생하는 과정을 역공학합니다.
 
 [English](../README.md)　·　**한국어**　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
 
-[작업 화면 열기](../rea-math/REA-math.html) · [빠른 시작](#빠른-시작) · [사례](#사례) · [해설 논문](../output/v8/isp/paper.pdf) · [PROOF.md](../output/v8/isp/PROOF.md) · [벤치마크](#벤치마크)
+[작업 화면 열기](../rea-math/REA-math.html) · [빠른 시작](#빠른-시작) · [사례](#사례) · [해설 논문 예시](../output/i18n-test/palette-fixed/paper.ko.md) · [PROOF.md](../output/i18n-test/palette-fixed/PROOF.ko.md) · [벤치마크](#벤치마크)
 
-[전체판 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2/REA-math-v0.2.zip)　·　[에이전트 플러그인](https://github.com/foldablezombie/REA-math/releases/download/v0.2/REA-math-v0.2-plugin.zip)　·　[스킬](https://github.com/foldablezombie/REA-math/releases/download/v0.2/REA-math-v0.2-skill.zip)
+[**v0.2.1**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)　[전체판 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)　·　[에이전트 플러그인](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-plugin.zip)　·　[스킬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-skill.zip)　·　[체크섬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/SHA256SUMS.txt)
 
 </div>
 
@@ -20,9 +20,35 @@ Lean 증명에서 수학적 발상이 탄생하는 과정을 역공학합니다.
 |---|---|
 | [`set τ' : ℝ := min …`](../output/v8/isp/src/Minimal/Construction.lean#L104) | 단계의 크기를 절반으로 줄여도 오차는 **48배**로 증폭될 수 있습니다. 이 예제에서 두 값 중 작은 쪽을 택해야 앞서 확보한 하한을 지킬 수 있습니다. |
 
-[![직접 계산하기 · 하나의 발상을 선택한 채 탐색, 재도출, Lean 근거 확인, 검증을 이어갑니다.](../docs/explorer-ko.png)](../rea-math/REA-math.html)
+**증명 전략과 원문 의존 관계, 미해결 항목을 추적합니다.**
 
-**하나의 발상을 선택한 채 탐색, 재도출, Lean 근거 확인, 검증을 이어갑니다.**
+## Lean 증명 역공학
+
+REA-math는 증명의 전체 전략, 중간 제약과 단순한 대안이 실패하는 이유를 역공학합니다. 각 단계에서 근거가 되는 Lean 선언, 계산 결과와 남은 불확실성을 확인할 수 있습니다.
+
+```sh
+node rea-math/scripts/cli.js decompile examples/order Example.lean Example.chain ./analysis --provider codex
+node rea-math/scripts/cli.js audit-reverse ./analysis
+```
+
+`report.html`에서 역공학 결과를 바로 확인하세요. `paper.html`은 해설 논문이고 `PROOF.md`는 원문 색인입니다. `audit-reverse`는 저장한 근거를 오프라인에서 대조합니다. 커널 검증은 별도로 진행합니다.
+
+## 하나의 증명, 네 가지 언어
+
+REA-math는 Lean 증명을 영어로 한 번 역공학합니다. 보고서와 해설 논문은 영어로 열리며 한국어·일본어·중국어 간체 번역본을 포함합니다. 상단 메뉴에서 오프라인으로 언어를 바꿀 수 있고, 두 페이지를 오갈 때도 선택이 유지됩니다.
+
+| Lean 4 | HTML | Markdown |
+|---|---|---|
+| 자연수 부등식의 추이성 | [보고서](../output/i18n-test/chain-fixed/report.html) | [해설 논문](../output/i18n-test/chain-fixed/paper.ko.md) |
+| 삼각형의 간선 색칠 | [보고서](../output/i18n-test/palette-fixed/report.html) | [해설 논문](../output/i18n-test/palette-fixed/paper.ko.md) |
+
+번역에는 집필 서비스 호출이 추가됩니다. 영어만 필요하면 `--lang en`, 영어와 한국어만 필요하면 `--lang ko`를 사용하세요. 기존 역공학 결과를 보존하면서 새 폴더에 번역본을 만들려면 다음 명령을 실행하세요.
+
+```sh
+node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
+```
+
+Lean 증명 두 건에서 266개 구절을 대조했습니다. 영어 원문 해시와 보호한 수식·식별자, Lean 인용을 확인하고 390px와 1280px 화면에서 언어 전환과 페이지 이동을 검사했습니다. 소유격을 변수로 잘못 인식한 6개 구절을 수정했습니다. 번역의 자연스러움과 수학적 타당성은 별도 검토가 필요합니다. [검증 기록](../output/i18n-test/verification.json)
 
 ## 빠른 시작
 
@@ -32,26 +58,18 @@ Node.js 22 이상과 Python 3.9 이상을 준비하고 저장소 루트에서 �
 node rea-math/scripts/studio.js
 ```
 
-**예제로 시작하기**　**두 조건 적용**을 누르면 최대 단계 크기가 `1/16`에서 `1/3072`로 줄어듭니다. 허용 오차를 `1/128`로 바꾼 뒤 **재도출**을 여세요. 힌트를 보기 전에 첫 답을 적고 변형 문제까지 대조해 보세요. 탭을 닫기 전에 풀이를 내보낼 수 있습니다.
+**내 증명 불러오기**　**새 분석**에서 Lean 파일이나 프로젝트 폴더를 선택하고 추천 정리의 명제를 확인합니다. **로컬에서 탐색**을 누르면 이름 기반 의존 관계, 선언 위치, 원문 행 대조를 계정 없이 사용할 수 있습니다. [Example.lean](../examples/order/Example.lean)이나 `output/v8/isp/src` 폴더의 `Solution.not_ISP`로 시작하세요.
 
-**내 증명 불러오기**　**새 분석**에서 Lean 파일이나 프로젝트 폴더를 선택하고 추천 정리의 명제를 확인합니다. **로컬에서 탐색**을 누르면 이름 기반 의존 관계, 증명 복원 연습, 원문 행 대조를 계정 없이 사용할 수 있습니다. [Example.lean](../examples/order/Example.lean)이나 `output/v8/isp/src` 폴더의 `Solution.not_ISP`로 시작하세요.
+**해설 생성하기**　로그인한 집필·검토 도구와 해설 언어를 선택하고 전송에 동의한 뒤 **해설 생성**을 누릅니다. 선택한 Lean 파일은 로컬 서버에, 분석 단계에 필요한 자료는 선택한 서비스에 전송됩니다. 비용이 발생할 수 있습니다. 결과는 `rea-books/run-…/book`에 저장되고 생성 직후 `audit-reverse`이 실행됩니다.
 
-**해설 생성하기**　로그인한 집필·검토 도구와 해설 언어를 선택하고 전송에 동의한 뒤 **해설 생성**을 누릅니다. 선택한 Lean 파일은 로컬 서버에, 분석 단계에 필요한 자료는 선택한 서비스에 전송됩니다. 비용이 발생할 수 있습니다. 결과는 `rea-books/run-…/book`에 저장되고 생성 직후 `audit8`이 실행됩니다.
-
-**기존 보고서 검증하기**　아래 명령은 모델 호출 없이 저장된 한국어 분석을 대조합니다. **검증**에서 경로 11개와 미결 항목 8건을 보고 각 항목의 Lean 근거를 따라갈 수 있습니다. `REVIEW_REQUIRED`는 추가 검토가 필요하다는 뜻입니다. 자연어 해설의 타당성은 형식 검증되지 않았습니다.
-
-```sh
-node rea-math/scripts/studio.js output/v8/isp
-```
-
-**오프라인 사용**　프로젝트를 내려받은 뒤 [REA-math.html](../rea-math/REA-math.html)을 열면 모형 5개와 로컬 분석, 저장된 보고서를 볼 수 있습니다. GitHub에서는 소스가 표시됩니다. **기록 열기**로 `evidence.json`을 읽거나 **보고서 폴더 열기**로 연습 문제와 유한 실험 기록까지 불러오세요. 원고 언어는 유지됩니다. 불러온 기록은 따로 대조해야 합니다.
+**오프라인 사용**　프로젝트를 내려받은 뒤 [REA-math.html](../rea-math/REA-math.html)을 열면 모형 5개와 로컬 분석, 저장된 보고서를 볼 수 있습니다. GitHub에서는 소스가 표시됩니다. **기록 열기**로 `evidence.json`을 읽거나 **보고서 폴더 열기**로 논증 구조와 유한 실험 기록까지 불러오세요. 폴더를 열면 저장한 번역본도 함께 불러옵니다. 불러온 기록은 따로 대조해야 합니다.
 
 **검증 → 보고서 파일 대조**　제공된 SHA-256 목록과 파일을 대조합니다. 폴더 안에서 기록이 일치하는지만 확인합니다.
 
 ### 에이전트에서 바로 요청하기
 
 ```text
-이 저장소의 REA-math로 output/v8/isp/src/Solution.lean의 Solution.not_ISP를 한국어로 해설해 줘. 먼저 명제만 보고 전략을 비교하고, 실패한 대안 하나와 문제를 해결하는 Lean 코드, 직접 풀 변형 문제, 검증 결과를 보여 줘.
+이 저장소에서 증명을 역공학하고 핵심 추론마다 원문 근거를 제시해 줘. Solution.not_ISP · output/v8/isp/src/Solution.lean
 ```
 
 ### 집필과 검토에 사용할 서비스 선택
@@ -69,12 +87,12 @@ node rea-math/scripts/studio.js output/v8/isp
 <details>
 <summary>명령줄에서 예제를 준비하거나 새 해설 만들기</summary>
 
-첫 명령으로 명제를 오프라인에서 준비합니다. `preview/problem.txt`를 확인한 뒤 Gemini CLI로 이어가려면 나머지 세 줄을 실행하세요. 매번 새 폴더를 사용하세요.
+최초 전략 비교에는 문제문만 사용합니다. 대안을 기록한 뒤에 증명 분석을 진행합니다.
 
 ```sh
-node rea-math/scripts/cli.js prepare8 output/v8/isp/src Solution.lean Solution.not_ISP ./preview --provider gemini --lang ko --ui-lang ko
-node rea-math/scripts/cli.js resume8 ./preview
-node rea-math/scripts/cli.js audit8 ./preview
+node rea-math/scripts/cli.js decompile output/v8/isp/src Solution.lean Solution.not_ISP ./preview --provider gemini --lang ko --ui-lang ko --until directions
+node rea-math/scripts/cli.js resume-reverse ./preview
+node rea-math/scripts/cli.js audit-reverse ./preview
 node rea-math/scripts/studio.js ./preview
 ```
 
@@ -92,26 +110,9 @@ node rea-math/scripts/studio.js ./preview
 
 **작은 변화도 큰 오차를 낼 수 있습니다.** 첫 조건은 허용량을 절반으로 줄입니다. 그런데 [오차 추정식](../output/v8/isp/src/Minimal/Construction.lean#L91-L94)에는 단계마다 커질 수 있는 $24L$이 곱해집니다. 둘째 조건은 증폭된 오차를 제한해 앞서 얻은 양의 하한을 지킵니다.
 
-연습 삼아 현재 허용량이 $1/8$이고 증폭 계수가 $48$이라고 합시다. 증폭된 오차의 상한을 $1/64$로 유지하려면 다음 변화는 얼마나 작아야 할까요?
-
 ![절반인 1/16을 택하면 48배 한 값이 3으로 상한을 넘습니다. 1/3072를 택하면 정확히 1/64입니다.](../docs/error-budget.svg)
 
 $1/16$로 줄여도 오차 추정값은 **허용 한도의 192배**입니다. 두 조건이 각각 허용하는 최댓값 중 작은 쪽을 고르면 $1/3072$입니다. 이 선택이 [Lean 원문의 `min`](../output/v8/isp/src/Minimal/Construction.lean#L99-L108)에 나타납니다.
-
-<details>
-<summary><strong>직접 풀어보기</strong> · 앞에서 확보한 하한이 절반이 되면 어떻게 될까요?</summary>
-
-$n=1$, $L=2$, $\tau_1=1/8$은 그대로 둡니다. 두 번째 식에서 지금까지 얻은 하한의 최솟값 $m$만 $1/4$에서 $1/8$로 바꾸면 $\tau_2$의 최댓값은 얼마일까요?
-
-<details>
-<summary>계산 펼치기</summary>
-
-새 상한은 $2^{-4}/8=1/128$입니다. 첫 조건은 여전히 $1/16$까지 허용하지만, 둘째 조건은 $48\tau_2\le 1/128$을 요구합니다. 따라서 최댓값은 $1/6144$입니다. 여기서 쓴 수들은 두 부등식의 역할을 따로 살펴보기 위해 정한 가상의 연습값입니다.
-
-[Lean 구조체의 두 조건](../output/v8/isp/src/Minimal/Construction.lean#L77-L85) · [연습 문제와 검토 기록](../output/v8/isp/proof/05-budget.md)
-
-</details>
-</details>
 
 <details>
 <summary>무한히 반복해도 앞에서 얻은 하한은 어떻게 지킬까요?</summary>
@@ -135,7 +136,7 @@ $$
 | 연산자 하나로 자명하지 않은 닫힌 불변부분공간을 모두 배제하려면? | **함수해석학 · 8.0** — 유한 블록에서 얻은 하한을 극한에서도 지키는 방법을 따라갑니다. | [Lean](../output/v8/isp/src/Solution.lean) · [첫 전략](../output/v8/isp/proof/00-entry.md) · [극한](../output/v8/isp/proof/08-limit.md) |
 | 사슬의 마지막을 왜 열어 둘까? | **선형대수학 · 8.0** — 같은 증명에서 가져온 세 가지 유한 모형을 비교합니다. 고리를 닫으면 멱영성이 사라집니다. | [실험](../rea-math/REA-math.html#entry/read) · [계산](../output/v8/isp/proof/02-chain.md) |
 | 특정 색 수에서 얻은 하한을 충분히 큰 모든 색 수로 어떻게 확장할까? | **조합론 · 5.0 기록** — 에르되시 183번 문제의 재귀적 채색과 인접 단계 사이의 빈틈을 메우는 논증을 읽습니다. | [OpenAI Lean 원문](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) · [해설](../output/ramsey/rea/paper.md) |
-| 중간항은 어떻게 사라질까? | **순서 관계 · 로컬 구조 분석** — `examples/order`를 선택하고 `Example.chain`에서 보조정리까지 거슬러 올라간 뒤 증명을 가리고 복원해 보세요. | [Example.lean](../examples/order/Example.lean) · [Bridge.lean](../examples/order/Bridge.lean) |
+| 중간항은 어떻게 사라질까? | `Example.chain` → `Example.bridge` | [Example.lean](../examples/order/Example.lean) · [Bridge.lean](../examples/order/Bridge.lean) |
 
 보관된 해설과 검토 기록은 한국어이며 검산값을 보존하기 위해 당시 프로젝트 이름을 유지합니다. 첫 두 사례는 하나의 증명을 다룹니다. 세 번째는 이전 버전의 사례로 8.0 평가에서 제외했습니다.
 
@@ -149,11 +150,11 @@ $$
 \underbrace{X \longrightarrow \hat{G}}_{\text{REA를 통한 규칙 복원}}
 $$
 
-$G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다. 같은 증명을 설명하는 전략 $\hat{G}$는 여럿일 수 있습니다. 복원한 동기는 각 단계가 왜 필요한지 설명하기 위한 교육적 가설입니다. 실제 저자가 어떤 생각을 했는지는 알 수 없습니다.
+$G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다. 같은 증명을 설명하는 전략 $\hat{G}$는 여럿일 수 있습니다. 복원한 동기는 각 단계가 왜 필요한지 설명하기 위한 해석 가설입니다. 실제 저자가 어떤 생각을 했는지는 알 수 없습니다.
 
 1. **명제에서 시작합니다.** 증명을 보기 전에 여러 전략을 세우고 각 전략을 기각할 조건을 기록합니다.
 2. **근거를 추적합니다.** 각 선택이 쓰이는 위치를 찾고, 적절한 경우 유한 모형으로 대안을 비교합니다. 판별이 어려우면 미결로 남깁니다.
-3. **해설을 시험합니다.** 원문 대조와 독자 평가를 분리합니다. 독자가 이유를 재도출하고 변형 문제에 적용할 수 있는지 평가하며 초고와 수정 이력을 보존합니다.
+3. 별도 검토 단계에서 복원한 논증을 Lean 원문과 수치 기록에 대조합니다. 근거가 부족하면 더 넓은 원문과 계산 기록으로 다시 검토합니다.
 
 ### 한 가지 선택을 읽는 여섯 단계
 
@@ -166,11 +167,11 @@ $G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다.
 | L1 · 추론 | 허용 오차를 $24L$로 나누고 이전 허용량의 절반과 비교합니다. |
 | L0 · 원문 | [`Link.τ_half`와 `Link.γ_le`](../output/v8/isp/src/Minimal/Construction.lean#L81-L82) · [`min`](../output/v8/isp/src/Minimal/Construction.lean#L104) |
 
-### 독자와 에이전트를 위한 결과물
+### 결과물
 
 | 목적 | 저장된 예제 |
 |---|---|
-| 해설을 여섯 단계로 읽거나 힌트를 보기 전에 문제 풀기 | [해설 논문](../output/v8/isp/paper.html) · [워크숍](../output/v8/isp/workshop.html) |
+| 증명 구조 복원 | `report.html` · `paper.html` |
 | 발상 하나와 연결된 Lean 선언, 실패한 대안 찾기 | [PROOF.md](../output/v8/isp/PROOF.md) → [발상 순서](../output/v8/isp/proof/timeline.md) → [개별 선택](../output/v8/isp/proof/05-budget.md) |
 | 근거와 미해결 문제 살펴보기 | [evidence.json](../output/v8/isp/evidence.json) · [open.json](../output/v8/isp/open.json) |
 
@@ -185,9 +186,6 @@ $G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다.
 | 발상에서 목표 정리까지 이어지는 경로 | 11/11 추적 |
 | 독립 구현으로 유한 계산 대조 | 903/903 일치 |
 | Lean으로 확인한 구체적 수치 실패 사례 | 9개 |
-| 독해 질문 8개에 답할 근거가 충분하다는 모델 판정 | 7.0 편집본 **8/8** · 8.0 초고 **6/8** · 8.0 편집본 **8/8** · 타오 **8/8** |
-
-8.0 편집에는 타오의 해설을 참고했습니다. 평가 모델은 읽을 자료가 없어도 수치 문제 6개를 모두 풀었습니다. 이 점수로 학습 효과나 타오와 동등한 해설 능력을 입증할 수는 없습니다. **자연어 해설의 정확성은 형식 검증되지 않았습니다.**
 
 [평가 방법과 한계](../benchmarks/v8/README.md) · [저장된 비교](../output/v8/index.html) · [검산 기록](../output/v8/verification.json)
 
@@ -209,7 +207,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>언어는 어떻게 바꾸나요?</summary>
 
-기본 언어는 영어입니다. `en`, `ko`, `ja`, `zh` 중 하나를 골라 새 원고는 `--lang`으로, 명령줄 안내는 `--ui-lang`으로 지정합니다. 기본값은 `REA_LANG`과 `REA_UI_LANG`으로 설정합니다. 메뉴에서는 화면 언어가 바뀝니다. 다른 언어로 원고를 만들려면 새 폴더에 생성하세요. 일부 진단 메시지와 [2.0 검산기](../rea-math/ledger.html)는 한국어를 유지합니다. [언어 안내](../docs/languages.md)
+보고서와 해설 논문은 영어로 열립니다. 상단 메뉴에서 한국어·일본어·중국어 간체로 본문을 바꿀 수 있습니다. 기본 설정인 `--lang all`은 하나의 영어 분석을 세 언어로 번역하며 선택한 집필 서비스에 추가 요청을 보냅니다. 영어만 필요하면 `--lang en`, 영어와 한국어만 필요하면 `--lang ko`를 사용합니다. `--ui-lang`으로 명령줄 안내 언어를 정합니다. [언어 안내](../docs/languages.md)
 
 </details>
 
@@ -222,8 +220,6 @@ node benchmarks/v8/verify.js
 
 ## 프로젝트 소식
 
-**v0.2**에서 증명 탐색, 발상 재도출, 보고서 검증을 한 화면에 통합했습니다. 아래의 8.0 등은 분석 엔진과 저장된 보고서의 버전입니다.
-
-**8.0**에서는 각 선택의 근거와 교정 이력을 추적합니다. **7.0**에서는 첫 전략 재도출을, **6.0**에서는 여섯 단계 읽기를 도입했습니다. [이전 버전](../HISTORY.ko.md)
+**v0.2.1**　기본 실행은 Lean에서 증명 구조를 직접 복원합니다. 기존 분석 기록도 열 수 있습니다.
 
 [REA-video](https://github.com/JuneYaooo/rea-video)에서 사례 비교 방식과 독자용·에이전트용 결과물 구분, 단계별 검토 방식을 참고했습니다. [설계 기록](../output/rea-video-review.md) · [개발자 안내](../docs/languages.md) · [증명 라이선스](../output/v8/isp/LICENSE) · [고지](../output/v8/isp/NOTICE)

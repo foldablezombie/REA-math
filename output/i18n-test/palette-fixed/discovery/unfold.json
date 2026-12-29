@@ -1,0 +1,48 @@
+{
+  "version": "0.2.1",
+  "name": "unfold",
+  "prompt": "a88de523a128cdc8d388c0378dbd1d99bd7f8d775cfc351af627ca7124951ece",
+  "inputs": {
+    "tree.json": "c2999b6f9becce54584457a11cc28eddcab8bd8ca68ecfd570c8893afe3d18ae"
+  },
+  "provider": "codex-exec",
+  "attempt": 1,
+  "answer": {
+    "path": [
+      {
+        "name": "SmallPalette.no_monochromatic",
+        "quote": "violations true = [] := by decide +kernel",
+        "need": "Show that the enabled colouring has no monochromatic triangle.",
+        "failed": "Checking a few triangles cannot establish the universal claim.",
+        "move": "The theorem uses kernel decision to check that the violation list is empty. The increasing triples from 12 vertices number 12 × 11 × 10 / 6 = 220.",
+        "use": "SmallPalette.violations specifies exactly what the finite check rejects."
+      },
+      {
+        "name": "SmallPalette.violations",
+        "quote": "edge on u v == edge on u w && edge on u w == edge on v w",
+        "need": "Recognize monochromatic triangles among the increasing triples.",
+        "failed": "One equality accepts colours (1,1,2), although the third edge differs.",
+        "move": "Write the three colours as a, b, c. The filter requires a = b and b = c, which by transitivity gives a = b = c.",
+        "use": "SmallPalette.edge determines whether both equalities can hold simultaneously."
+      },
+      {
+        "name": "SmallPalette.edge",
+        "quote": "else if !matchBits || bit u j == bit v i then j else i",
+        "need": "Prevent triangles with two vertices in one block and a third in another from becoming monochromatic.",
+        "failed": "With matching disabled, (0,1,4) has internal colour (0+1) % 3 = 1 and both cross edges have colour 1.",
+        "move": "Partition vertices by quotient upon division by 4. Within block i, different parities give colour (i+1) % 3 and equal parities give (i+2) % 3. Between blocks i < j, matching bits give j and differing bits give i. For (0,1,4), the enabled colours are (1,1,0).",
+        "use": "SmallPalette.bit must distinguish the two internal vertices whenever their internal colour is the other block's index."
+      },
+      {
+        "name": "SmallPalette.bit",
+        "quote": "if colour = (u / 4 + 1) % 3 then u % 2 else (u / 2) % 2",
+        "need": "Select a distinguishing bit for each possible internal colour.",
+        "failed": "Using parity alone fails for (0,2,8). Both internal vertices are even, so both cross edges would match vertex 8 and receive internal colour 2.",
+        "move": "For colour (i+1) % 3, use parity, which differs by the internal edge rule. For colour (i+2) % 3, distinct equal-parity residues within a block differ by 2, so their second bits differ. For 0 and 2 these bits are 0 and 1.",
+        "use": "Against a fixed outside bit, exactly one of two differing bits matches. Thus the cross edges have different colours whenever the internal colour could complete a monochromatic triangle."
+      }
+    ],
+    "boundary": "SmallPalette.bit is a leaf. The remaining cases follow directly from the displayed definitions. Within one block, three vertices cannot have pairwise different parities or all share one parity, since each parity occurs twice. Across three blocks, the possible colour sets {0,1}, {0,2}, {1,2} have empty intersection. The reconstruction assumes standard natural-number division, remainder, list enumeration and Boolean equality. The kernel computation was not independently executed."
+  },
+  "hash": "905de6aadb46708f8b30ea2f5e5023f3ad6a84199c84eda1556a15c66db85847"
+}

@@ -16,6 +16,7 @@ Include the target itself and its direct proof, not just low-level lemmas. Scale
 const paperPrompt=instructions+`
 Second pass. Write a self-contained Korean expository paper in Markdown from the supplied Lean proof and plan. No outer code fences or commentary. Write like a teacher constructing the mathematics together with the reader. Use a single # title and an unheaded abstract, then ## headings without numbering. Each ## section ends with a standalone line starting @lean followed by space-separated exact declaration names from index.txt supporting the claims. Cite the target itself at least once and represent each planned part. Include no other citation syntax. Use paragraphs, $...$ inline math and $$...$$ display math (LaTeX valid in KaTeX). No tables, HTML, or external links. Avoid colons and semicolons in prose.
 Start with the actual problem and audience prerequisites. Motivate a natural goal before each surprising definition. Let a simple trial fail by calculation when informative, then derive the repair, its cost and how it changes the next task. Where helpful, give a small worked example. Recover connections the proof uses implicitly. Explicitly separate educational reconstructions and local models from proved steps. Before introducing a restriction, show what would break in an easier model, the precise cost of the restriction and why the original goal survives. Check that each symbol has exactly one meaning locally and remove scratch notation. Give a precise closing proof pulling the estimates and quantifiers together, and identify what technical proofs have only been outlined. Never turn the article into a ledger, a list of code names, or a claim about machine verification. For a large project aim at 8–14 substantive sections with explicit derivations. For a simple proof keep it compact and do not invent dead ends.`;
+const reverseStages=['scout','decide','hypotheses','design'];
 function prepare(root,entry,target,out,base='',options={}){
   if(base && !/^https:\/\/[A-Za-z0-9._/-]+$/.test(base))throw Error('출처 URL은 https://로 시작해야 합니다.');
   const changes=[];
@@ -23,6 +24,7 @@ function prepare(root,entry,target,out,base='',options={}){
   const extra=require('./prompts');
   const lang=options.eight?require('./locales').normalize(options.lang):undefined;
   const prompts=options.eight?require('./locales').prompts(lang):options.seven?require('./seven-prompts'):options.six?require('./six-prompts'):{hypotheses:instructions+'\n'+extra.propose,plan:planPrompt+'\n'+extra.plan,paper:paperPrompt+'\n'+extra.paper};
+  if(options.reverse)for(const key of Object.keys(prompts))if(!reverseStages.includes(key))delete prompts[key];
   const version=options.eight?8:options.seven?7:options.six?6:options.legacy?4:5,open=!!options.open;
   if(version===5){
     const next=require('./strategy-prompts');
@@ -46,7 +48,7 @@ function prepare(root,entry,target,out,base='',options={}){
   write('index.txt',brief(graph));
   write('graph.json',json(graph));
   for(const [key,value] of Object.entries(prompts))write(key+'-prompt.txt',value);
-  write('input.json',json({version,project:require('./project').name,...(options.providers?{providers:options.providers}:{}),...(options.side?{side:options.side}:{}),...(problem?{open,...(version===8?{lang,layout:4}:{layout:2}),problem:digest(problem)}:{}),target,entry,base,changes,graph:digest(json(graph)),sources:graph.modules.map(m=>[m.file,m.sha256]),prompts:Object.values(prompts).map(digest)}));
+  write('input.json',json({version,...(options.reverse?{analysis:'reverse'}:{}),...(options.publication?{publication:options.publication}:{}),project:require('./project').name,...(options.providers?{providers:options.providers}:{}),...(options.side?{side:options.side}:{}),...(problem?{open,...(version===8?{lang,layout:5}:{layout:2}),problem:digest(problem)}:{}),target,entry,base,changes,graph:digest(json(graph)),sources:graph.modules.map(m=>[m.file,m.sha256]),prompts:Object.values(prompts).map(digest)}));
   return graph;
 }
 function input(dir){
@@ -54,12 +56,14 @@ function input(dir){
   const {graph,sources}=scan(path.join(dir,'src'),meta.entry,meta.target);
   if(meta.version===8&&meta.layout>=4){
     const locale=require('./locales');
-    if(!meta.lang||locale.normalize(meta.lang)!==meta.lang||json(meta.prompts)!==json(Object.values(locale.prompts(meta.lang)).map(digest)))throw Error('input.json · lang / prompts');
+    const expected=locale.prompts(meta.lang,meta.layout);
+    if(meta.analysis==='reverse')for(const k of Object.keys(expected))if(!reverseStages.includes(k))delete expected[k];
+    if(!meta.lang||locale.normalize(meta.lang)!==meta.lang||json(meta.prompts)!==json(Object.values(expected).map(digest)))throw Error('input.json · lang / prompts');
   }
   if([5,7,8].includes(meta.version)&&(digest(get('problem.txt'))!==meta.problem||require('./question')(graph,sources,meta.open)!==get('problem.txt')))throw Error('문제 명제가 변경되었습니다.');
   if(digest(json(graph))!==meta.graph||json(graph)!==get('graph.json')||brief(graph)!==get('index.txt')||
       json(meta.sources)!==json(graph.modules.map(m=>[m.file,m.sha256]))||
-      json(meta.prompts)!==json((meta.version===8?Object.keys(require('./eight-prompts')):meta.version===7?Object.keys(require('./seven-prompts')):meta.version===6?Object.keys(require('./six-prompts')):meta.version===5?['hypotheses','plan','paper','directions','decision']:meta.version===4?['hypotheses','plan','paper']:['plan','paper']).map(k=>digest(get(k+'-prompt.txt')))))throw Error('원문, 지시문 또는 그래프가 바뀌었습니다. 새 입력을 만드세요.');
+      json(meta.prompts)!==json((meta.analysis==='reverse'?reverseStages:meta.version===8?Object.keys(require('./eight-prompts')):meta.version===7?Object.keys(require('./seven-prompts')):meta.version===6?Object.keys(require('./six-prompts')):meta.version===5?['hypotheses','plan','paper','directions','decision']:meta.version===4?['hypotheses','plan','paper']:['plan','paper']).map(k=>digest(get(k+'-prompt.txt')))))throw Error('원문, 지시문 또는 그래프가 바뀌었습니다. 새 입력을 만드세요.');
   if(meta.version>=4){
     const strip=require('./strip');
     if(meta.changes.length!==graph.modules.length||graph.modules.some((m,i)=>{

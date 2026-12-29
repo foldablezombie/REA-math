@@ -1,0 +1,167 @@
+{
+  "prior": [
+    {
+      "id": "gap_sum",
+      "points": 27,
+      "pairs": [
+        {
+          "candidates": [
+            "Disjoint outer gaps",
+            "Successive gaps"
+          ],
+          "count": 18,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "0",
+              "y": "1",
+              "z": "0"
+            },
+            "shared": 1,
+            "pass": "Successive gaps",
+            "fail": "Disjoint outer gaps",
+            "condition": "The proposed sum reconstructs the endpoint difference",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "-1",
+              "0"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Disjoint outer gaps",
+            "Overlapping spans"
+          ],
+          "count": 0,
+          "undefinedPairs": 0,
+          "best": null
+        },
+        {
+          "candidates": [
+            "Successive gaps",
+            "Overlapping spans"
+          ],
+          "count": 18,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "0",
+              "y": "1",
+              "z": "0"
+            },
+            "shared": 1,
+            "pass": "Successive gaps",
+            "fail": "Overlapping spans",
+            "condition": "The proposed sum reconstructs the endpoint difference",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1",
+              "0"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "proof": [
+    {
+      "id": "bridge_span",
+      "points": 27,
+      "pairs": [
+        {
+          "candidates": [
+            "Retain the first comparison",
+            "Retain the middle comparison"
+          ],
+          "count": 12,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "0",
+              "y": "1",
+              "z": "0"
+            },
+            "shared": 2,
+            "pass": "Retain the middle comparison",
+            "fail": "Retain the first comparison",
+            "condition": "The intermediate comparison ends where the final hypothesis begins",
+            "op": "==",
+            "positive": [
+              "1",
+              "1"
+            ],
+            "negative": [
+              "0",
+              "1"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Retain the first comparison",
+            "Compose the first two comparisons"
+          ],
+          "count": 18,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "0",
+              "y": "1",
+              "z": "0"
+            },
+            "shared": 2,
+            "pass": "Compose the first two comparisons",
+            "fail": "Retain the first comparison",
+            "condition": "The intermediate comparison ends where the final hypothesis begins",
+            "op": "==",
+            "positive": [
+              "1",
+              "1"
+            ],
+            "negative": [
+              "0",
+              "1"
+            ]
+          }
+        },
+        {
+          "candidates": [
+            "Retain the middle comparison",
+            "Compose the first two comparisons"
+          ],
+          "count": 18,
+          "undefinedPairs": 0,
+          "best": {
+            "point": {
+              "x": "1",
+              "y": "0",
+              "z": "0"
+            },
+            "shared": 2,
+            "pass": "Compose the first two comparisons",
+            "fail": "Retain the middle comparison",
+            "condition": "The intermediate comparison retains the target's left endpoint",
+            "op": "==",
+            "positive": [
+              "0",
+              "0"
+            ],
+            "negative": [
+              "1",
+              "0"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

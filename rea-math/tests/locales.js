@@ -36,13 +36,21 @@ try{
     const exe=path.join(temp,'writer-'+lang);
     fs.writeFileSync(exe,'#!/usr/bin/env node\nconst data=JSON.parse(require("fs").readFileSync(0));if(!data.prompt.includes("in '+name+'. Preserve"))throw Error("locale");console.log(JSON.stringify(('+JSON.stringify(provider(lang))+')[data.stage]));',{mode:0o700});
     const get=k=>fs.readFileSync(path.join(d,k),'utf8');
-    const report=JSON.parse(run('decompile',temp,'Demo.lean','Demo.chain',d,'--writer',exe,...(lang==='en'?[]:['--lang',tag,'--ui-lang','en']),'--until','decide'));
+    const report=JSON.parse(run('decompile8',temp,'Demo.lean','Demo.chain',d,'--writer',exe,...(lang==='en'?[]:['--lang',tag,'--ui-lang','en']),'--until','decide'));
     assert.equal(report.preferred,'p0');
     assert.throws(()=>run('resume8',d,'--lang',lang==='en'?'ja':'en','--until','scout'));
     const done=JSON.parse(run('resume8',d,'--writer',exe,'--ui-lang','ja'));
     assert.equal(done.lang,lang);assert.deepEqual(JSON.parse(run('audit8',d)),done);
     assert.equal(JSON.parse(get('input.json')).project,'REA-math');
     assert(get('PROOF.md').includes('REA-math 8.0'));
+    assert(get('report.html').includes('<html lang="'+htmlLang(lang)+'"'));
+    assert(get('report.html').includes('<h1>a ≤ b, b ≤ c  ⇒  a ≤ c</h1>'));
+    assert(get('reading.md').includes('a ≤ b, b ≤ c  ⇒  a ≤ c'));
+    const compact=JSON.parse(run('report8',d));
+    assert.equal(compact.record,done.record);
+    assert.equal(compact.report,path.join(d,'report.html'));
+    run('report8',d,path.join(d,'portable.html'));
+    assert(!get('portable.html').includes('<a href="paper.html"'));
     for(const f of ['paper.html','workshop.html']){
       const text=get(f);
       assert(text.includes('REA-math</a>'));

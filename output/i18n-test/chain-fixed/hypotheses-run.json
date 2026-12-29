@@ -1,0 +1,14 @@
+{
+  "provider": "codex-exec",
+  "attempt": 1,
+  "inputs": {
+    "prompt": "cf752e7ccdcb63e36ed4f9f0d1065b5ccef9f832232cd578228aae51724c22cb",
+    "files": {
+      "index.txt": "9ecd97f807498e09c988d4116ba7bdbe55a54c9b21fb6033c6b6472bfdef989e",
+      "src/Example.lean": "bc7b3de6a1ab8287c428c060ae9afa8bc91ea620693afe538ca03d50b8bc2e47",
+      "src/Bridge.lean": "7fe489403cc2b5ce44ec81feabc721015d766d269eb35754e23be9956e0be8b5",
+      "prior-lock.json": "197b75d3bd17fc67e8681d8462ff2f36473ff383042e44c887a0885199af05fd"
+    }
+  },
+  "output": "9ba971d0522923d90a2187d9674ede6be22ff92e9a7cf36a8b6292564d021b35"
+}

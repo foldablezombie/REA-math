@@ -43,7 +43,10 @@ function make(api,draft,o){
     ...s.routes.map(v=>v.label+' · '+v.construction+' '+v.obstacle),
     ...(s.experiment.skip?[s.experiment.skip]:[observation({h:s.experiment,t:observations.trials[0]},esc,t).md]),
     s.reason,s.rival,s.falsifier,s.uncertainty,'## '+(t?.afterProof||'증명에서 다시 찾은 출발점'),o.prior,o.question,body].join('\n\n');
-  const reading=[draft.title,draft.abstract,pre,...draft.units.map(t=>t.md)].join('\n\n')+'\n';
+  // Include any short overview in the material passed to the source reviewer.
+  const summary=draft.overview;
+  const introduction=summary?[summary.result,summary.method,...summary.steps.map(s=>s.title+' — '+s.detail)]:[];
+  const reading=[draft.title,draft.abstract,...introduction,pre,...draft.units.map(t=>t.md)].join('\n\n')+'\n';
   put('reading.md',reading);
   put('teaching.json',json(rows));put('pivots.json',json(pivots));
   put('questions.json',json(rows.map(({id,exercise:x})=>({id,prompt:x.prompt}))));

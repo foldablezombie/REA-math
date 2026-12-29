@@ -1,0 +1,106 @@
+{
+  "problem": "For natural numbers a, b, c, d satisfying a ≤ b, b ≤ c and c ≤ d, establish a ≤ d.",
+  "reduction": "Let x, y, z be the successive differences b − a, c − b, d − c. The hypotheses make them nonnegative and give d = a + x + y + z.",
+  "criterion": "It suffices to express the endpoint difference as a sum of known nonnegative quantities. For an exact linear certificate in the three gaps, each gap must have total coefficient one.",
+  "observable": "Measure the proposed sum and its signed discrepancy from the endpoint difference.",
+  "reject": "Reject an exact certificate if its sum is negative or its discrepancy is nonzero at any admissible point.",
+  "uncertainty": "Exact reconstruction is a teaching hypothesis about how to organize a proof. The conclusion requires only a nonnegative endpoint difference. A construction that agrees whenever the middle gap vanishes can still omit or duplicate that gap in general.",
+  "routes": [
+    {
+      "id": "A",
+      "label": "Disjoint outer gaps",
+      "construction": "Add the differences b − a and d − c.",
+      "obstacle": "The comparison between b and c must be accounted for when reconstructing the endpoint difference."
+    },
+    {
+      "id": "B",
+      "label": "Successive gaps",
+      "construction": "Add b − a, c − b and d − c in chain order.",
+      "obstacle": "Justify cancellation in natural number subtraction using the stated inequalities."
+    },
+    {
+      "id": "C",
+      "label": "Overlapping spans",
+      "construction": "Add the longer differences c − a and d − b.",
+      "obstacle": "The two spans share the interval from b to c. Its multiplicity matters for exact reconstruction."
+    }
+  ],
+  "experiment": {
+    "id": "gap_sum",
+    "question": "Which proposed sums are nonnegative and reconstruct the endpoint difference exactly?",
+    "bridge": "Take a = 0, b = x, c = x + y and d = x + y + z. Every grid point satisfies the hypotheses. Translation preserves the differences. The grid includes equalities and strict inequalities but omits larger gaps and does not verify Lean proof steps.",
+    "refs": [
+      "problem"
+    ],
+    "domain": {
+      "x": [
+        0,
+        1,
+        2
+      ],
+      "y": [
+        0,
+        1,
+        2
+      ],
+      "z": [
+        0,
+        1,
+        2
+      ]
+    },
+    "candidates": [
+      {
+        "label": "Disjoint outer gaps",
+        "values": {
+          "total": "x + z"
+        }
+      },
+      {
+        "label": "Successive gaps",
+        "values": {
+          "total": "x + y + z"
+        }
+      },
+      {
+        "label": "Overlapping spans",
+        "values": {
+          "total": "(x + y) + (y + z)"
+        }
+      }
+    ],
+    "metrics": {
+      "endpoint": "x + y + z",
+      "discrepancy": "total - endpoint"
+    },
+    "tests": [
+      {
+        "label": "The proposed sum is nonnegative",
+        "lhs": "total",
+        "op": ">=",
+        "rhs": "0"
+      },
+      {
+        "label": "The proposed sum reconstructs the endpoint difference",
+        "lhs": "discrepancy",
+        "op": "==",
+        "rhs": "0"
+      }
+    ]
+  },
+  "preferred": "B",
+  "reason": "B alone passed all 27 points and counts each gap once. Exact reconstruction is a teaching hypothesis. The conclusion requires only a nonnegative endpoint difference. The grid omits larger gaps and cannot prove cancellation in Nat.",
+  "rival": "A and C tie with 9 passes each. A omits y and C counts y twice. Both fail exact reconstruction whenever y > 0.",
+  "falsifier": "Any natural numbers satisfying a ≤ b ≤ c ≤ d for which B has a negative sum or nonzero signed discrepancy would refute its universal exact certificate.",
+  "statement": "b5d98e28737303b641f893a262f1a367eadd137ab4a00de694f85da2f4da7aeb",
+  "scope": "statement-and-definitions",
+  "inputs": {
+    "scout": "049a261fe4b0ac1a5a022b7e433db568ce2f384125560c73be079e66eba0f866",
+    "results": "6c0aaf71857b345ae8504870fcae63583573d2bc30184a9508e335fc45d53d97",
+    "decision": "e81a778febcfd5999bc3aade9123f2f259f99abe28b3dee457b22c192a81f364"
+  },
+  "origin": [
+    "codex-exec",
+    "codex-exec"
+  ]
+}

@@ -2,7 +2,7 @@
 
 # <img src="../rea-math/app/mark.svg" width="38" align="top" alt=""> REA-math
 
-**Lean 4 の証明を読み解く数学デコンパイラ**　<sub>v0.2</sub>
+**Lean 4 の証明を読み解く数学デコンパイラ**　<sub>v0.2.1</sub>
 
 Codex　·　Claude Code　·　Gemini CLI
 
@@ -10,9 +10,9 @@ Lean の証明から数学的な着想をたどります。
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　**日本語**　·　[简体中文](README_zh.md)
 
-[作業画面を開く](../rea-math/REA-math.html) · [クイックスタート](#クイックスタート) · [事例](#事例) · [解説論文・韓国語](../output/v8/isp/paper.pdf) · [PROOF.md](../output/v8/isp/PROOF.md) · [ベンチマーク](#ベンチマーク)
+[作業画面を開く](../rea-math/REA-math.html) · [クイックスタート](#クイックスタート) · [事例](#事例) · [解説論文の例](../output/i18n-test/palette-fixed/paper.ja.md) · [PROOF.md](../output/i18n-test/palette-fixed/PROOF.ja.md) · [ベンチマーク](#ベンチマーク)
 
-[全体版をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2/REA-math-v0.2.zip)　·　[エージェントプラグイン](https://github.com/foldablezombie/REA-math/releases/download/v0.2/REA-math-v0.2-plugin.zip)　·　[スキル](https://github.com/foldablezombie/REA-math/releases/download/v0.2/REA-math-v0.2-skill.zip)
+[**v0.2.1**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1)　[全体版をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1.zip)　·　[エージェントプラグイン](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-plugin.zip)　·　[スキル](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/REA-math-v0.2.1-skill.zip)　·　[チェックサム](https://github.com/foldablezombie/REA-math/releases/download/v0.2.1/SHA256SUMS.txt)
 
 </div>
 
@@ -20,9 +20,35 @@ Lean の証明から数学的な着想をたどります。
 |---|---|
 | [`set τ' : ℝ := min …`](../output/v8/isp/src/Minimal/Construction.lean#L104) | 刻み幅を半分にしても、誤差は **48 倍**に増幅されることがあります。二つの上限の小さい方を取ることで、それまでに得た下限を守ります。 |
 
-[![計算を試す · 同じ着想を選んだまま、解説、再発見、Lean の根拠、検証を行き来できます。](../docs/explorer-ja.png)](../rea-math/REA-math.html)
+**証明戦略、原文の依存関係、未解決の主張を追跡します。**
 
-**同じ着想を選んだまま、解説、再発見、Lean の根拠、検証を行き来できます。**
+## Lean 証明のリバースエンジニアリング
+
+REA-math は証明全体の戦略、中間の制約、単純な代案が失敗する理由を復元します。各段階で Lean の宣言、計算結果、未解決の点を示します。
+
+```sh
+node rea-math/scripts/cli.js decompile examples/order Example.lean Example.chain ./analysis --provider codex
+node rea-math/scripts/cli.js audit-reverse ./analysis
+```
+
+`report.html` に復元結果、`paper.html` に解説、`PROOF.md` に原文索引があります。`audit-reverse` は保存した根拠をオフラインで照合します。カーネル検証は別に行います。
+
+## 一つの証明を四つの言語で読む
+
+Lean 証明から一度だけ英語で論証を復元します。報告書と解説論文は英語で開き、韓国語、日本語、簡体字中国語の翻訳を収録しています。オフラインでもメニューから言語を切り替えられ、ページ間の移動でも選択が維持されます。
+
+| Lean 4 | HTML | Markdown |
+|---|---|---|
+| 自然数の不等式の推移律 | [報告書](../output/i18n-test/chain-fixed/report.html) | [解説論文](../output/i18n-test/chain-fixed/paper.ja.md) |
+| 三角形の辺彩色 | [報告書](../output/i18n-test/palette-fixed/report.html) | [解説論文](../output/i18n-test/palette-fixed/paper.ja.md) |
+
+翻訳には執筆サービスへの追加リクエストが必要です。英語のみなら `--lang en`、英語と日本語なら `--lang ja` を使います。既存の分析を残し、別のフォルダに翻訳を作成するには次のコマンドを実行します。
+
+```sh
+node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex
+```
+
+二つの Lean 証明から得た計266箇所について、英語の原文のハッシュ、保護対象の数式や識別子、Lean の引用を照合し、幅390pxと1280pxで言語切り替えとページ移動を確認しました。英語の所有格を変数と誤認した6箇所を修正しました。訳文の自然さと数学的な妥当性は別途確認が必要です。 [検証記録](../output/i18n-test/verification.json)
 
 ## クイックスタート
 
@@ -32,26 +58,18 @@ Node.js 22 以上と Python 3.9 以上を用意し、リポジトリのルート
 node rea-math/scripts/studio.js
 ```
 
-**例を試す**　**両条件を適用**を選ぶと、最大の刻み幅が `1/16` から `1/3072` に変わります。上限を `1/128` に変えて **再発見** を開きます。ヒントの前に答えを書き、応用問題まで比較します。タブを閉じる前に記録を書き出してください。
+**自分の証明を読む**　**新しい解析**で Lean ファイルかプロジェクトフォルダを選び、候補の命題を確認します。**ローカルで読む**では名前から推定した依存関係、宣言の位置、原文の行の照合をログインなしで使えます。[Example.lean](../examples/order/Example.lean) や `output/v8/isp/src` の `Solution.not_ISP` で試せます。
 
-**自分の証明を読む**　**新しい解析**で Lean ファイルかプロジェクトフォルダを選び、候補の命題を確認します。**ローカルで読む**では名前から推定した依存関係、証明の復元練習、原文の行の照合をログインなしで使えます。[Example.lean](../examples/order/Example.lean) や `output/v8/isp/src` の `Solution.not_ISP` で試せます。
+**解説を作る**　ログイン済みの執筆・検討用サービスと言語を選び、送信に同意して **解説を生成** を押します。選択した Lean ファイルはローカルサーバーへ、各段階に必要な入力は各サービスへ送られます。料金が生じる場合があります。結果は `rea-books/run-…/book` に保存され、自動で `audit-reverse` が実行されます。
 
-**解説を作る**　ログイン済みの執筆・検討用サービスと言語を選び、送信に同意して **解説を生成** を押します。選択した Lean ファイルはローカルサーバーへ、各段階に必要な入力は各サービスへ送られます。料金が生じる場合があります。結果は `rea-books/run-…/book` に保存され、自動で `audit8` が実行されます。
-
-**既存の報告を検証する**　以下のコマンドでモデルを呼び出さずに保存済みの韓国語の解析を照合できます。**検証**で経路 11 件と未解決 8 件を確認し、Lean の根拠をたどります。`REVIEW_REQUIRED` は追加の検討が必要なことを示します。自然言語の説明は形式検証されていません。
-
-```sh
-node rea-math/scripts/studio.js output/v8/isp
-```
-
-**オフライン**　ダウンロードした [REA-math.html](../rea-math/REA-math.html) で五つの模型、ローカル解析、既存の報告を開けます。GitHub ではソースが表示されます。**記録を開く**で `evidence.json` を読み、**レポートフォルダを開く**で演習や有限実験も読み込めます。原稿の言語は保持されます。照合は別途行ってください。
+**オフライン**　ダウンロードした [REA-math.html](../rea-math/REA-math.html) で五つの模型、ローカル解析、既存の報告を開けます。GitHub ではソースが表示されます。**記録を開く**で `evidence.json` を読み、**レポートフォルダを開く**で論証と有限実験も読み込めます。フォルダを開くと保存済みの翻訳も読み込めます。照合は別途行ってください。
 
 **検証 → レポートファイルを照合**　同梱の SHA-256 一覧とファイルを比較します。フォルダ内の整合性だけを確認します。
 
 ### エージェントへの依頼例
 
 ```text
-このリポジトリの REA-math で output/v8/isp/src/Solution.lean の Solution.not_ISP を日本語で解説してください。まず命題だけで戦略を比べ、失敗する別案、解決する Lean の行、応用問題と照合結果を示してください。
+このリポジトリの証明を逆解析し、主要な推論ごとに原文の根拠を示してください。 Solution.not_ISP · output/v8/isp/src/Solution.lean
 ```
 
 ### 執筆と検討を担当するサービスを選ぶ
@@ -69,12 +87,12 @@ node rea-math/scripts/studio.js output/v8/isp
 <details>
 <summary>コマンドラインで例を準備する、または新しい解説を生成する</summary>
 
-最初の行で命題をローカルで準備します。`preview/problem.txt` を確認し、Gemini CLI で続ける場合は残りの 3 行を実行します。毎回新しいフォルダを使います。
+最初の戦略比較には問題文だけを使います。候補を記録した後に証明の分析を進めます。
 
 ```sh
-node rea-math/scripts/cli.js prepare8 output/v8/isp/src Solution.lean Solution.not_ISP ./preview --provider gemini --lang ja --ui-lang ja
-node rea-math/scripts/cli.js resume8 ./preview
-node rea-math/scripts/cli.js audit8 ./preview
+node rea-math/scripts/cli.js decompile output/v8/isp/src Solution.lean Solution.not_ISP ./preview --provider gemini --lang ja --ui-lang ja --until directions
+node rea-math/scripts/cli.js resume-reverse ./preview
+node rea-math/scripts/cli.js audit-reverse ./preview
 node rea-math/scripts/studio.js ./preview
 ```
 
@@ -92,26 +110,9 @@ node rea-math/scripts/studio.js ./preview
 
 **わずかな変化でも、誤差の評価では大きく増幅されます。** 最初の条件は許容幅を半分にします。二つ目の条件はそれまでに得た正の下界を守ります。[誤差の評価式](../output/v8/isp/src/Minimal/Construction.lean#L91-L94)では変化の大きさに $24L$ が掛かり、$L$ は段階を追うごとに大きくなる可能性があります。
 
-練習として、現在の許容幅を $1/8$、増幅率を $48$ とします。増幅後の誤差を $1/64$ 以下に抑えるには、次の変化をどこまで小さくすればよいでしょうか。
-
 ![半分の 1/16 を 48 倍すると 3 になり、上限を超えます。1/3072 なら 48 倍してちょうど 1/64 です。](../docs/error-budget.svg)
 
 $1/16$ に半減しても誤差の評価値が**上限の 192 倍**になります。二つの条件がそれぞれ許す最大値のうち、小さい方を選ぶと $1/3072$ です。[Lean の `min`](../output/v8/isp/src/Minimal/Construction.lean#L99-L108) がこの選択に対応します。
-
-<details>
-<summary><strong>自分で解いてみる</strong> · それまでの下界が半分になったら？</summary>
-
-$n=1$、$L=2$、$\tau_1=1/8$ のまま、二つ目の条件にある下界の最小値 $m$ だけを $1/4$ から $1/8$ に変えます。$\tau_2$ の最大値はいくつでしょうか。
-
-<details>
-<summary>計算を表示</summary>
-
-新しい上限は $2^{-4}/8=1/128$ です。最初の条件は引き続き $1/16$ まで許しますが、もう一つの条件は $48\tau_2\le 1/128$ を要求します。したがって最大値は $1/6144$ です。ここでは二つの不等式の役割を切り分けるため、証明中の実際の数列とは別に練習用の値を設定しました。
-
-[Lean の構造体のフィールド](../output/v8/isp/src/Minimal/Construction.lean#L77-L85) · [練習問題と検討記録・韓国語](../output/v8/isp/proof/05-budget.md)
-
-</details>
-</details>
 
 <details>
 <summary>無限に繰り返しても下界が保たれるのはなぜ？</summary>
@@ -135,7 +136,7 @@ $$
 | 一つの作用素で非自明な閉不変部分空間をすべて排除するには？ | **関数解析・8.0** — 有限次元のブロックで得た下界を極限まで保つ方法を追います。 | [Lean](../output/v8/isp/src/Solution.lean) · [最初の方針](../output/v8/isp/proof/00-entry.md) · [極限](../output/v8/isp/proof/08-limit.md) |
 | なぜ鎖の末端を開いたままにするのか？ | **線形代数・8.0** — 同じ証明に基づく有限モデルで三つの構成を比べます。輪にするとべき零性が失われます。 | [実験](../rea-math/REA-math.html#entry/read) · [計算](../output/v8/isp/proof/02-chain.md) |
 | 特定の色数での下界を、十分大きなすべての色数に広げるには？ | **組合せ論・5.0 の記録** — エルデシュの問題 183 の再帰的な彩色と、隣り合う段階の間を埋める論証を読みます。 | [OpenAI の Lean 原文](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean#L3035-L3040) · [解説](../output/ramsey/rea/paper.md) |
-| 中間項はどう消えるのか？ | **順序・ローカル解析** — `examples/order` を選び、`Example.chain` から補題までたどり、証明を隠して復元します。 | [Example.lean](../examples/order/Example.lean) · [Bridge.lean](../examples/order/Bridge.lean) |
+| 中間項はどう消えるのか？ | `Example.chain` → `Example.bridge` | [Example.lean](../examples/order/Example.lean) · [Bridge.lean](../examples/order/Bridge.lean) |
 
 保存済みの解説と検討記録は韓国語です。検算結果を維持するため、当時のプロジェクト名を残しています。最初の二例は同じ証明を扱います。三つ目は旧版の事例で、8.0 の評価には含まれません。
 
@@ -153,7 +154,7 @@ $G$ は定義と補題を組み合わせて証明 $X$ を作る規則です。�
 
 1. **命題から始める。** 証明を読む前に方針を比較し、それぞれを棄却する条件を記録します。
 2. **根拠をたどる。** 選択が使われる箇所を探し、適切な場合は有限モデルで別案を試します。判別できない点は保留します。
-3. **解説を試す。** 原文との照合と読者による評価を分けます。読者が理由を再構成して類題に応用できるかを調べ、初稿と改訂履歴を残します。
+3. 別の検討段階で Lean の原文と数値記録を照合します。疑義のある箇所は範囲を広げて再検討します。
 
 ### 一つの選択を六つの深さで読む
 
@@ -166,11 +167,11 @@ $G$ は定義と補題を組み合わせて証明 $X$ を作る規則です。�
 | L1・推論 | 許される誤差を $24L$ で割り、直前の許容幅の半分と比較します。 |
 | L0・原文 | [`Link.τ_half` と `Link.γ_le`](../output/v8/isp/src/Minimal/Construction.lean#L81-L82) · [`min`](../output/v8/isp/src/Minimal/Construction.lean#L104) |
 
-### 読者とエージェントのための出力
+### 出力
 
 | 目的 | 保存済みの例 |
 |---|---|
-| 六つの深さで読む、ヒントを開く前に問題を解く | [論文](../output/v8/isp/paper.html) · [演習](../output/v8/isp/workshop.html) |
+| 証明構造の復元 | `report.html` · `paper.html` |
 | 一つの着想に関係する Lean の宣言や失敗する別案を探す | [PROOF.md](../output/v8/isp/PROOF.md) → [着想の順序](../output/v8/isp/proof/timeline.md) → [個別の選択](../output/v8/isp/proof/05-budget.md) |
 | 根拠と未解決の問いを調べる | [evidence.json](../output/v8/isp/evidence.json) · [open.json](../output/v8/isp/open.json) |
 
@@ -185,9 +186,6 @@ $G$ は定義と補題を組み合わせて証明 $X$ を作る規則です。�
 | 着想から目標の定理までの経路 | 11/11 件を追跡 |
 | 独立した実装での有限計算の照合 | 903/903 件が一致 |
 | Lean で確認した具体的な数値上の失敗例 | 9 件 |
-| 読解 8 問に答える根拠が十分だとモデルが判定した数 | 7.0 改訂版 **8/8** · 8.0 初稿 **6/8** · 8.0 改訂版 **8/8** · タオ **8/8** |
-
-8.0 の改訂ではタオの解説を参照しました。評価モデルは資料を読まなくても数値問題 6 問をすべて解けました。この得点から学習効果やタオと同等の解説力を結論づけることはできません。**自然言語の解説は形式検証されていません。**
 
 [評価方法と限界・韓国語](../benchmarks/v8/README.md) · [比較結果](../output/v8/index.html) · [検算記録](../output/v8/verification.json)
 
@@ -209,7 +207,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>言語はどう切り替えますか？</summary>
 
-既定は英語です。`en`、`ko`、`ja`、`zh` から選び、新しい原稿には `--lang`、CLI の表示には `--ui-lang` を指定します。既定値は `REA_LANG` と `REA_UI_LANG` で設定できます。メニューで変わるのは操作画面の言語です。別の言語の原稿は新しいフォルダに生成してください。一部の診断メッセージと [2.0 の検算ツール](../rea-math/ledger.html)は韓国語です。[言語ガイド](../docs/languages.md)
+報告書と解説論文は英語で開きます。上部のメニューで本文を韓国語、日本語、簡体字中国語に切り替えられます。既定の `--lang all` は同じ英語の分析から翻訳を作成し、執筆サービスに追加のリクエストを送ります。英語のみなら `--lang en`、英語と日本語なら `--lang ja` を使います。CLI の表示には `--ui-lang` を指定します。[言語ガイド](../docs/languages.md)
 
 </details>
 
@@ -222,8 +220,6 @@ node benchmarks/v8/verify.js
 
 ## プロジェクト情報
 
-**v0.2** では証明の探索、着想の再発見、報告の検証を一つの画面にまとめました。以下の 8.0 などは解析エンジンと保存済みレポートのバージョンです。
-
-**8.0** では各選択の根拠と改訂履歴を追跡できます。**7.0** では最初の方針を導き直す演習を、**6.0** では六つの深さでの読み方を導入しました。[過去のバージョン・韓国語](../HISTORY.ko.md)
+**v0.2.1**　標準の処理は Lean から証明構造を直接復元します。以前の記録も読み込めます。
 
 [REA-video](https://github.com/JuneYaooo/rea-video) の事例比較、読者とエージェント向けの出力の区別、段階的な検討方法を参考にしました。[設計メモ](../output/rea-video-review.md) · [開発者ガイド](../docs/languages.md) · [証明のライセンス](../output/v8/isp/LICENSE) · [告知](../output/v8/isp/NOTICE)

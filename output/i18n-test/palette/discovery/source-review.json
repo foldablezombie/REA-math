@@ -1,0 +1,45 @@
+{
+  "version": "0.2.1",
+  "name": "source-review",
+  "prompt": "ecaca25c95bd8c54582fdbe5973b81a322d22f646eed7b17a2e885b2f401e8ce",
+  "inputs": {
+    "reconstruction.json": "e2a3f9636486f0d1d7953d3ac248174c0ee5977aabf726e7d5fa901066219d66",
+    "plan.json": "2f5f850b8349140eae50dbbcaa5e0209dff7c2010ab1deb5b1aa38bad598e9d0",
+    "sources.json": "da6771779ad7b5a087b156e9751686a9058e13e5372b6bd7cf4a5167db03274f"
+  },
+  "provider": "codex-exec",
+  "attempt": 1,
+  "answer": [
+    {
+      "id": "entry",
+      "status": "supported",
+      "note": "Each block contains two vertices of each parity, forcing both internal colours in every internal triangle. Three distinct blocks have no common available colour. In a two-block triangle, the internal edge cannot have its own block colour, leaving only the outside block colour. Both proposed alternative rules fail on the stated examples.",
+      "gap": null
+    },
+    {
+      "id": "edges",
+      "status": "supported",
+      "note": "For x = 4i+2h+ℓ, the extracted bits are ℓ and h. Distinct equal-parity offsets differ in h. Thus every internal edge of colour j separates bⱼ. With matching enabled and increasing endpoints, colour j requires agreement when i < j and disagreement when i > j. Either fixes bⱼ(x) uniformly for fixed w, excluding simultaneous receipt by both endpoints.",
+      "gap": null
+    },
+    {
+      "id": "triples",
+      "status": "supported",
+      "note": "The three ranges contain each natural number below 12 once. The successive filters impose u < v < w, and flatMap and map preserve each admissible choice exactly once. Unique increasing ordering gives 12 × 11 × 10 ÷ 6 = 220 triangles. Division by four preserves weak order, hence distinct blocks occur in increasing order. The count alone would not establish coverage.",
+      "gap": null
+    },
+    {
+      "id": "detect",
+      "status": "supported",
+      "note": "Natural-number Boolean equality and conjunction implement a = b ∧ b = c, equivalent to all three colours agreeing for either switch setting. The enabled example gives (1,1,0), while the disabled example gives (2,1,1). They independently refute retaining only the first or only the second comparison. Filtering therefore characterizes monochromaticity on the enumerated triples.",
+      "gap": null
+    },
+    {
+      "id": "empty",
+      "status": "supported",
+      "note": "The complete theorem excerpt invokes decide +kernel directly on violations true = []. Empty filtering means every enumerated triple fails the conjunction. Coverage and detection therefore yield universal exclusion for increasing triples. The disabled count of 40 concerns a different colouring. Neither count theorem appears in the quoted proof. The sampled grids are unnecessary for this implication.",
+      "gap": "The Lean excerpts provide no independent execution record or probe results. Treat the reported sample counts and grid coverage as separate empirical claims, not consequences of the quoted theorem."
+    }
+  ],
+  "hash": "5132bec85f6d447b8feeb82d84e1a8ffc4cbafb73aa4c5dec8bd433cafc696f5"
+}

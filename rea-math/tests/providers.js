@@ -44,18 +44,18 @@ try{
   }
   const input=['.','Demo.lean','Demo.chain'];
   fs.writeFileSync(path.join(root,'Demo.lean'),'namespace Demo\ntheorem chain (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := Nat.le_trans hab hbc\nend Demo\n');
-  assert.throws(()=>exec('decompile',...input,'bad','--provider','typo'),/--provider/);
-  assert.throws(()=>exec('decompile',...input,'bad','--provider','claude','--writer','gemini'));
+  assert.throws(()=>exec('decompile8',...input,'bad','--provider','typo'),/--provider/);
+  assert.throws(()=>exec('decompile8',...input,'bad','--provider','claude','--writer','gemini'));
   assert(!fs.existsSync(path.join(root,'bad')));
   run(install,'all');
   assert(run(install,'all').includes('existing skill kept'));
   for(const name of ['codex','claude','gemini']){
     const local=path.join(root,'.'+name,'skills/rea-math/scripts/cli.js');
-    run(local,'decompile',...input,'run-'+name,'--until','scout');
+    run(local,'decompile8',...input,'run-'+name,'--until','scout');
     assert.equal(read('run-'+name+'/input.json').providers.writer,name);
     assert.equal(read('run-'+name+'/scout-run.json').provider,{codex:'codex-exec',claude:'claude-code',gemini:'gemini-cli'}[name]);
   }
-  exec('decompile',...input,'book','--provider=claude','--reviewer','gemini','--until','decide');
+  exec('decompile8',...input,'book','--provider=claude','--reviewer','gemini','--until','decide');
   env.REA_PROVIDER='codex';
   const report=exec('resume8','book');
   assert.deepEqual(read('book/input.json').providers,{writer:'claude',reviewer:'gemini'});
@@ -66,7 +66,7 @@ try{
   }
   for(const fail of ['exit','json','provider']){
     env.FAIL=fail;
-    assert.throws(()=>exec('decompile',...input,'bad-'+fail,'--provider','gemini','--until','scout'),/gemini/);
+    assert.throws(()=>exec('decompile8',...input,'bad-'+fail,'--provider','gemini','--until','scout'),/gemini/);
     assert(!fs.existsSync(path.join(root,'bad-'+fail,'scout-run.json')));
   }
   env.REA_PROVIDER='claude';
@@ -81,6 +81,6 @@ try{
   fs.symlinkSync(cp.execFileSync('python3',['-c','import sys;print(sys.executable)'],{encoding:'utf8'}).trim(),path.join(offline,'python3'));
   env.PATH=offline;
   assert.deepEqual(exec('audit8','book'),report);
-  assert.throws(()=>exec('decompile',...input,'missing','--provider','claude'),/executable not found: claude/);
+  assert.throws(()=>exec('decompile8',...input,'missing','--provider','claude'),/executable not found: claude/);
   console.log('OK · host installs, three CLI transports, stage isolation, cross-review, resume, failure paths and offline audit');
 }finally{fs.rmSync(root,{recursive:true,force:true})}

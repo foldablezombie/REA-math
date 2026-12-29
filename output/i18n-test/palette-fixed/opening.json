@@ -1,0 +1,36 @@
+{
+  "question": "Colour every edge between vertices 0 through 11 with one of three colours so that no triangle has all three edges the same colour. Divide the vertices into consecutive blocks of four numbered 0, 1 and 2. Within block i, give pairs of different parity colour (i+1) % 3 and the remaining pairs colour (i+2) % 3. How can each edge between blocks receive one of its two block colours without completing a monochromatic triangle?",
+  "criterion": "Three vertices in one block cannot have three distinct parities or all the same parity. Three distinct blocks have no colour common to all three pairs of blocks. Thus for every pair of distinct blocks i and j and every vertex w in j, the vertices in i joined to w by colour j must contain no internal edge of colour j. This condition is necessary and sufficient.",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Always take the larger block colour",
+      "mechanism": "Use the larger block index on every edge between blocks, as in the disabled branch.",
+      "comparison": "Vertices 0 and 1 have internal colour 1. Both receive colour 1 from vertex 4, so the triangle fails the criterion.",
+      "obstacle": "A single outside vertex can cover an entire block with its own colour."
+    },
+    {
+      "id": "B",
+      "label": "Match the low bits everywhere",
+      "mechanism": "As a teaching hypothesis, choose the larger block colour when endpoint parities agree and the smaller colour otherwise.",
+      "comparison": "Vertices 4 and 6 have internal colour 0. Both have parity opposite to vertex 1, so both cross edges also have colour 0.",
+      "obstacle": "Splitting each block evenly can still place both endpoints of a dangerous internal edge in the same half."
+    },
+    {
+      "id": "C",
+      "label": "Select a bit for each neighbouring block",
+      "mechanism": "In block i use the low bit for neighbour (i+1) % 3 and the high bit of the offset for the other neighbour. Choose the larger block colour on agreement and the smaller on disagreement.",
+      "comparison": "Against vertex 1, vertices 4 and 6 supply different high bits. Their cross edges have colours 0 and 1 respectively. Against vertex 4, vertices 0 and 1 supply different low bits and receive colours 1 and 0.",
+      "obstacle": "The selected bit depends on the opposite block. Both agreement and disagreement must exclude the dangerous internal pairs."
+    }
+  ],
+  "selected": "C",
+  "decision": "The extra dependence on the neighbouring block makes every internal edge of colour j separate the bits selected for j. For fixed w in j, receiving colour j requires a single bit value throughout the other block, whether the rule requires agreement or disagreement.",
+  "limit": "The cross grid checks blocks 0 and 1 and blocks 0 and 2. Its eight successful points cannot establish the omitted block pair or the full list equality.",
+  "bridge": "Check how the internal rule separates the selected bits, then enumerate every increasing triple and retain exactly those with three equal edge colours.",
+  "prior": "The early prediction identified the same criterion and selected C. Its narrower grid gave uniform low bit matching 4 passes out of 8. The later cross grid checks every dangerous internal pair in both orientations for each sampled outside offset and gives that rule 0 passes out of 8. The Lean proof decides the full list equality directly.",
+  "anchor": "SmallPalette.bit",
+  "consumer": "SmallPalette.edge",
+  "quote": "if colour = (u / 4 + 1) % 3 then u % 2 else (u / 2) % 2",
+  "lab": "grid"
+}

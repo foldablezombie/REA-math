@@ -1,7 +1,7 @@
 // The local pass uses names, never Lean evaluation or a provider.
 const session=document.querySelector('meta[name=rea-session]')?.content;
 let loaded=null, job=null, pollTimer, serverReport=null;
-const form={root:'./project',file:'Solution.lean',target:'Solution.main',dir:'./book',lang:null,provider:'codex',reviewer:'same'};
+const form={root:'./project',file:'Solution.lean',target:'Solution.main',dir:'./book',lang:'all',provider:'codex',reviewer:'same'};
 const relative=f=>f.webkitRelativePath?.split('/').slice(1).join('/')||f.name;
 const leaf=s=>s.split('.').at(-1);
 function references(index,n){
@@ -16,7 +16,7 @@ async function loadLean(files){
   try{
     const input=files.filter(f=>f.name.endsWith('.lean')&&!relative(f).split('/').some(x=>x.startsWith('.')));
     if(!input.length)throw Error();
-    if(input.length>500||input.reduce((s,f)=>s+f.size,0)>16777216)return warn(t.limitFile);
+    if(input.length>1200||input.reduce((s,f)=>s+f.size,0)>16777216)return warn(t.limitFile);
     const index={files:[],nodes:[],full:new Map(),short:new Map(),reachable:new Map(),comments:0};
     const modules=new Map();
     for(const f of input){
@@ -81,8 +81,8 @@ function jobs(){
   if(job.state==='error'){
     if(work===serverReport&&work.audit){work.audit=null;work.kind='savedLabel';render();return}
     $('jobs').innerHTML='<strong>'+t.error+'</strong> '+esc(job.error)+' '+esc(job.dir)+
-      (job.generation||job.stage==='audit8'?'<button id="resume">'+(job.stage==='audit8'?t.audit:t.resume)+'</button>':'');
-    if($('resume'))$('resume').onclick=()=>runJob(job.stage==='audit8'?'audit':'resume');
+      (job.generation||job.stage?.startsWith('audit')?'<button id="resume">'+(job.stage?.startsWith('audit')?t.audit:t.resume)+'</button>':'');
+    if($('resume'))$('resume').onclick=()=>runJob(job.stage?.startsWith('audit')?'audit':'resume');
   }
   if(job.state==='ready'&&serverReport&&serverReport!==work){
     $('jobs').innerHTML='<button id="current">'+t.showReport+' · '+esc(serverReport.target)+'</button>';
@@ -99,9 +99,8 @@ async function runJob(action,body){
     job=await api('status');
     if(job.state==='running')pollTimer=setTimeout(()=>runJob('status'),900);
     if(job.state==='ready'){
-      const next=asReport(job.data,job.audit,job.dir);
+      const next=asReport(job.data,job.audit,job.dir,lang);
       if(work.dir===job.dir&&work.audit?.record===job.audit.record){
-        next.notes=work.notes;
         serverReport=work=next;render();
       }else{serverReport=next;openReport(next)}
     }
@@ -126,7 +125,9 @@ function configure(){
     '<div class="slab"><h2>'+t.generate+'</h2><div class="fields">'+
     '<label>'+t.writerLabel+'<select id="provider">'+options+'</select></label>'+
     '<label>'+t.reviewerLabel+'<select id="reviewer"><option value="same">'+t.sameProvider+'</option>'+options+'</select></label>'+
-    '<label class="wide">'+t.outputLanguage+'<select id="lang">'+choices()+'</select></label></div>'+
+    '<label class="wide">'+t.editionsLabel+'<select id="lang"><option value="all">'+t.allLanguages+'</option>'+
+    ['en','ko','ja','zh'].map(k=>'<option value="'+k+'">'+(k==='en'?'English':'English + '+esc(LANG[k].locale))+'</option>').join('')+
+    '</select><small>'+t.translationNote+'</small></label></div>'+
     (session?'<label class="consent"><input type="checkbox" id="consent">'+t.consent+'</label><button class="primary" id="generate" disabled>'+t.generate+' →</button>':
       '<p>'+t.startServer+'</p><pre>node rea-math/scripts/studio.js</pre>')+'</div>'+
     '<details class="source" '+(session?'':'open')+'><summary>'+t.runCommand+'</summary><div class="fields">'+['root','file','dir'].map(field).join('')+

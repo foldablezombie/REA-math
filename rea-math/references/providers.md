@@ -1,6 +1,6 @@
 # Codex, Claude Code and Gemini CLI
 
-The proof explorer and `audit8` work offline. For a new analysis, install Node.js 22+, Python 3.9+ and the CLI you intend to use. Sign in to that CLI in a terminal first. You only need a second account or CLI if you choose a second service. REA-math uses each client's own model settings and authentication.
+The proof explorer and `audit-reverse` work offline. For a new analysis, install Node.js 22+, Python 3.9+ and the CLI you intend to use. Sign in to that CLI in a terminal first. You only need a second account or CLI if you choose a second service. REA-math uses each client's own model settings and authentication.
 
 | Service | CLI check | User skill directory | Invoke in a new session |
 |---|---|---|---|
@@ -47,14 +47,14 @@ The following commands use an example project, file and theorem. Replace those a
 ```sh
 cli=rea-math/scripts/cli.js
 node "$cli" decompile ./project Solution.lean Solution.main ./book --provider claude --reviewer gemini --until decide
-node "$cli" resume8 ./book
-node "$cli" audit8 ./book
+node "$cli" resume-reverse ./book
+node "$cli" audit-reverse ./book
 ```
 
 - `--provider codex|claude|gemini` sets both roles. Omit `--reviewer` for a single provider. The repository default is Codex. Standalone skills in the standard Claude and Gemini directories default to their own CLI. `REA_PROVIDER` overrides that default. Explicit arguments have priority.
 - `--writer` can substitute for `--provider`. Both `--writer` and `--reviewer` accept a built-in name or an executable path. Custom executables receive `{stage,prompt,files}` on standard input and return the raw artifact on standard output. Use `./claude` to select a custom executable named `claude`. For 6.0 and 7.0 generation use `--writer` and `--reviewer`.
-- New 8.0 jobs record the initial role selections in `input.json`. A plain `resume8` uses those selections. A new `--provider` selects both roles for that invocation. Repeat explicit overrides on subsequent resumes. Custom executable paths are never loaded from a job. Pass those paths again when needed.
-- The reviewer handles `source`, `zoom`, `reader`, `rebuild` and `grade`. The writer handles the other generation stages. Look in `evidence.json` under `runs` and in each `*-run.json` for `codex-exec`, `claude-code`, `gemini-cli`, `external` or a supplied entry. These identify the route used, not an attested model version. Two clients can still use related models.
+- New jobs record the initial role selections in `input.json`. A plain `resume-reverse` uses those selections. A new `--provider` selects both roles for that invocation. Repeat explicit overrides on subsequent resumes. Custom executable paths are never loaded from a job. Pass those paths again when needed.
+- The reviewer compares the reconstruction against the Lean excerpts, inspects the constraints and checks disputed claims with additional evidence.
 - `replay8` uses the saved reviewer when present. `test8` accepts `--provider` or `--reviewer`. Audits use stored answers and do not invoke a model.
 
 ## Data and troubleshooting
@@ -63,4 +63,4 @@ Generation can incur charges. Each workflow stage sends its prompt and selected 
 
 Codex runs with read-only access to a temporary directory. [Claude print mode](https://code.claude.com/docs/en/cli-reference) and [Gemini headless mode](https://geminicli.com/docs/cli/headless/) receive the stage files on standard input. Claude uses an empty built-in tool list and strict MCP configuration. Gemini uses a [deny-all tool policy](https://geminicli.com/docs/reference/policy-engine/) with extensions disabled. The [Gemini automation trust flag](https://geminicli.com/docs/cli/trusted-folders/#headless-and-automated-environments) applies only to an empty temporary directory created for that call. No project trust setting is changed. Neither CLI is a security boundary against locally configured extensions or hooks.
 
-If generation stops, check the reported CLI and login, update the CLI if an option is unavailable, then run `resume8`. There is no automatic fallback to another service. Gemini input above 8 MiB is rejected before invocation. Model context limits may be lower. For a smaller analysis choose a narrower entry file or theorem.
+If generation stops, check the reported CLI and login, update the CLI if an option is unavailable, then run `resume-reverse`. There is no automatic fallback to another service. Gemini input above 8 MiB is rejected before invocation. Model context limits may be lower. For a smaller analysis choose a narrower entry file or theorem.

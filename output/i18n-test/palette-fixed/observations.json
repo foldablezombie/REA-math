@@ -1,0 +1,88 @@
+{
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "blockPair",
+      "points": 8,
+      "results": [
+        {
+          "label": "Fixed endpoint colour",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 8,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "At most one colour 1 cross edge for the internal colour 1 pair in block 0",
+              "failures": 8,
+              "witness": {
+                "point": {
+                  "x": "1",
+                  "y": "0",
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "2",
+                "op": "<=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "At most one colour 0 cross edge for the internal colour 0 pair in block 1",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "Uniform low bit matching",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 4,
+          "failed": 4,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "At most one colour 1 cross edge for the internal colour 1 pair in block 0",
+              "failures": 0
+            },
+            {
+              "label": "At most one colour 0 cross edge for the internal colour 0 pair in block 1",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "x": "1",
+                  "y": "0",
+                  "a": "1",
+                  "b": "0"
+                },
+                "lhs": "2",
+                "op": "<=",
+                "rhs": "1"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Neighbour specific bit matching",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 8,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "At most one colour 1 cross edge for the internal colour 1 pair in block 0",
+              "failures": 0
+            },
+            {
+              "label": "At most one colour 0 cross edge for the internal colour 0 pair in block 1",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "f54c12292668528962646835504ebcf4886282f8fec570a01c56850e1e3fe314"
+    }
+  ]
+}

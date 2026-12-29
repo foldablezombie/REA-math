@@ -1,0 +1,190 @@
+{
+  "title": "Finding the comparison that closes the chain",
+  "need": "Preserve the target’s left endpoint while reaching the starting point of the final comparison.",
+  "comparison": "The preferred strategy in prior.json was structural transitivity, and it appears in the proof. The earlier arithmetic prediction recorded in design.json was absent. Cancellation and explicit gaps both work, but they introduce arithmetic obligations that transitivity avoids.",
+  "problem": "For natural numbers a, b, c, d, derive a ≤ d from a ≤ b, b ≤ c and c ≤ d.",
+  "derivation": "Adding gives a + b + c ≤ b + c + d. Rearranging gives a + (b + c) ≤ d + (b + c), so cancellation proves a ≤ d. Alternatively, write b = a + x, c = b + y and d = c + z. Then d = a + (x + y + z). Both routes establish more arithmetic structure than needed. Working backwards from the final application of transitivity identifies a ≤ c as the missing comparison.",
+  "root": "Example.bridge",
+  "rootQuote": "Nat.le_trans hab hbc",
+  "caseStudy": {
+    "pair": "bridge_span/1",
+    "attempt": "Retain a ≤ b unchanged and try to compose it directly with c ≤ d.",
+    "step1": "Normalize a = 0, b = x, c = x + y and d = x + y + z. At (x,y,z) = (0,0,0), both candidates supply 0 ≤ 0 and compose successfully.",
+    "step2": "At (0,1,0), the quadruple is (0,0,1,1). The retained comparison is 0 ≤ 0 and the final comparison is 1 ≤ 1. The test that the intermediate comparison ends where the final hypothesis begins requires 0 = 1, which fails.",
+    "salvage": "Direct composition works when b = c, equivalently x = x + y or y = 0. Keeping b ≤ c instead gives b ≤ d, from which a ≤ b still recovers a ≤ d by another application of transitivity.",
+    "breaks": "The hypotheses permit positive y. Retaining only the first comparison loses the entire gap c − b = y needed to reach c.",
+    "oldDefinition": "The intermediate comparison is a ≤ b, with normalized span x.",
+    "newDefinition": "Define the intermediate comparison as a ≤ c, obtained by composing a ≤ b and b ≤ c. Its normalized span is x + y.",
+    "repair": "At (0,1,0), extend the right endpoint by y = 1. The repaired comparison is 0 ≤ 1 and the endpoint test becomes 1 = 1. On the supplied grid, success rises from 9/27 to 27/27 with no recorded regression.",
+    "price": "Example.bridge consumes both initial hypotheses and one application of transitivity. Its conclusion alone gives no comparison with d.",
+    "use": "Example.chain names the result hac and combines it with hcd. The shared c disappears, leaving a ≤ d.",
+    "anchor": "Example.bridge",
+    "quote": "lemma bridge (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c :="
+  },
+  "inverse": {
+    "anchor": "Example.bridge",
+    "unknown": "u = b − a, the first gap in a decomposition of the required bridge.",
+    "scope": "Local reconstruction model. Fix a = 0, c = 2 and d = 3 as in the supplied example. Fix the bridge span at 2 and the final gap at 1. Allow the internal endpoint b to vary. The real interval is [0,2], with natural solutions 0, 1, 2.",
+    "derivation": "The goal 0 ≤ 3 and final comparison 2 ≤ 3 require the bridge 0 ≤ 2. Splitting its span at b = u leaves a second gap 2 − u. Both gaps must be nonnegative. The downstream comparison b ≤ d also requires u ≤ 3, already implied by u ≤ 2. No perturbation cost occurs, so every e coefficient is zero.",
+    "rows": [
+      {
+        "a": "1",
+        "b": "0",
+        "c": "0",
+        "op": ">=",
+        "why": "The first comparison requires 0 ≤ u."
+      },
+      {
+        "a": "-1",
+        "b": "2",
+        "c": "0",
+        "op": ">=",
+        "why": "The remaining bridge gap requires 2 − u ≥ 0."
+      },
+      {
+        "a": "-1",
+        "b": "3",
+        "c": "0",
+        "op": ">=",
+        "why": "Composing the last two comparisons requires 3 − u ≥ 0, dominated by 2 − u ≥ 0."
+      }
+    ],
+    "probes": [
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "simplify": {
+    "anchor": "Example.chain",
+    "quote": "exact Nat.le_trans hac hcd",
+    "old": "The theorem specializes the chain to natural numbers and invokes a separate bridge lemma.",
+    "proposal": "Generalize to any transitive binary relation R and compose the three proofs in one expression.",
+    "proof": "Given T taking p R q and q R r to p R r, the expression T (T hab hbc) hcd proves a R d. Neither reflexivity nor arithmetic is needed.",
+    "scope": "Every transitive relation qualifies. The successor relation fails because 0 R 1, 1 R 2 and 2 R 3 hold while 0 R 3 fails.",
+    "obligation": "The mathematical derivation is complete. Lean elaboration of the generalized statement and its specialization to natural-number order remain unverified."
+  },
+  "affine": {
+    "set": {
+      "lo": {
+        "value": "0",
+        "closed": true
+      },
+      "hi": {
+        "value": "2",
+        "closed": true
+      }
+    },
+    "label": "[0, 2]",
+    "steps": [
+      {
+        "alone": "[0, ∞)",
+        "joint": "[0, ∞)"
+      },
+      {
+        "alone": "(−∞, 2]",
+        "joint": "[0, 2]"
+      },
+      {
+        "alone": "(−∞, 3]",
+        "joint": "[0, 2]"
+      }
+    ],
+    "keep": [
+      0,
+      1
+    ],
+    "removed": [
+      2
+    ],
+    "necessary": [
+      {
+        "index": 0,
+        "without": "(−∞, 2]"
+      },
+      {
+        "index": 1,
+        "without": "[0, ∞)"
+      }
+    ],
+    "examples": [
+      {
+        "value": "-1",
+        "fail": 0
+      },
+      {
+        "value": "0",
+        "fail": -1
+      },
+      {
+        "value": "1",
+        "fail": -1
+      },
+      {
+        "value": "2",
+        "fail": -1
+      },
+      {
+        "value": "3",
+        "fail": 1
+      }
+    ]
+  },
+  "contrast": {
+    "key": "bridge_span/1",
+    "question": "Which intermediate comparisons can combine directly with c ≤ d to establish a ≤ d?",
+    "bridge": "Set a = 0, b = x, c = x + y and d = x + y + z for nonnegative successive gaps. Translation preserves all comparisons. Each candidate supplies a comparison from left to right. Example.bridge combines the first two hypotheses, and Example.chain applies transitivity with c ≤ d. Matching the shared endpoint and retaining the target's left endpoint are requirements of this direct application. Exact gap reconstruction is a teaching hypothesis beyond the theorem's conclusion. The finite grid omits larger gaps and does not model Lean elaboration.",
+    "old": "Retain the first comparison",
+    "repair": "Compose the first two comparisons",
+    "shared": {
+      "x": "0",
+      "y": "0",
+      "z": "0"
+    },
+    "witness": {
+      "point": {
+        "x": "0",
+        "y": "1",
+        "z": "0"
+      },
+      "common": 2,
+      "test": "The intermediate comparison ends where the final hypothesis begins",
+      "op": "==",
+      "old": [
+        "0",
+        "1",
+        false
+      ],
+      "repair": [
+        "1",
+        "1",
+        true
+      ]
+    },
+    "regression": null,
+    "invalid": 0
+  },
+  "references": [
+    {
+      "name": "Example.bridge",
+      "file": "Bridge.lean",
+      "start": 3,
+      "end": 4,
+      "route": [
+        "Example.chain",
+        "Example.bridge"
+      ]
+    },
+    {
+      "name": "Example.chain",
+      "file": "Example.lean",
+      "start": 5,
+      "end": 7,
+      "route": [
+        "Example.chain"
+      ]
+    }
+  ]
+}

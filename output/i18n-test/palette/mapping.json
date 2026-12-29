@@ -1,0 +1,68 @@
+[
+  {
+    "id": "edges",
+    "title": "Make the two colouring rules fit together",
+    "anchor": "SmallPalette.edge",
+    "quote": "else if !matchBits || bit u j == bit v i then j else i",
+    "consumer": "SmallPalette.violations",
+    "refs": [
+      "SmallPalette.bit",
+      "SmallPalette.naive_count"
+    ],
+    "trials": [
+      "internal",
+      "cross"
+    ],
+    "key": "Different low bits give the next cyclic colour. Distinct offsets with equal low bits must differ in their high bits, giving the other colour. For increasing endpoints in different blocks, agreement selects the larger index and disagreement the smaller. Either condition fixes the relevant bit of every neighbour receiving the outside vertex's colour.",
+    "risk": "representation",
+    "demand": "Show why each internal colour separates its designated bit and why fixing an outside vertex excludes both endpoints of every internal edge of that colour in either block orientation."
+  },
+  {
+    "id": "triples",
+    "title": "Visit every triangle exactly once",
+    "anchor": "SmallPalette.triples",
+    "quote": "((List.range 12).filter (v < ·)).map fun w => (u,v,w)",
+    "consumer": "SmallPalette.violations",
+    "refs": [
+      "SmallPalette.count_all"
+    ],
+    "trials": [],
+    "key": "The nested ranges impose 0 ≤ u < v < w < 12. Every three distinct vertices have exactly one such ordering, which also puts the smaller block first on each cross edge. The count of 220 alone would not exclude omissions balanced by duplicates.",
+    "risk": "quantifier",
+    "demand": "Account for every unordered triangle exactly once and preserve the argument order required by the edge rule."
+  },
+  {
+    "id": "detect",
+    "title": "Recognize a monochromatic triangle",
+    "anchor": "SmallPalette.violations",
+    "quote": "edge on u v == edge on u w && edge on u w == edge on v w",
+    "consumer": "SmallPalette.no_monochromatic",
+    "refs": [
+      "SmallPalette.edge",
+      "SmallPalette.triples",
+      "SmallPalette.naive_count"
+    ],
+    "trials": [
+      "filter"
+    ],
+    "key": "The shared edge u w links the two equalities, so both hold exactly when all three colours agree. With matching enabled, triangle 0, 1, 4 has colours 1, 1, 0 in filter order. With matching disabled, triangle 0, 2, 4 has colours 2, 1, 1. Each teaching hypothesis using only one equality accepts a mixed triangle.",
+    "risk": "definition",
+    "demand": "Establish that the filter retains every monochromatic triple and rejects every mixed triple for either setting of the switch."
+  },
+  {
+    "id": "empty",
+    "title": "Close the full finite check",
+    "anchor": "SmallPalette.no_monochromatic",
+    "quote": "violations true = [] := by decide +kernel",
+    "consumer": "SmallPalette.no_monochromatic",
+    "refs": [
+      "SmallPalette.violations",
+      "SmallPalette.count_all",
+      "SmallPalette.naive_count"
+    ],
+    "trials": [],
+    "key": "Kernel decision establishes that the enabled filter returns the empty list over the complete enumeration. Together with coverage and the filter equivalence, this excludes every monochromatic triangle on the twelve vertices. The separate disabled count of 40 concerns a different colouring.",
+    "risk": "scope",
+    "demand": "Connect the decided list equality to all 220 increasing triples and distinguish its scope from the sampled grids and the disabled branch."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "provider": "codex-exec",
+  "attempt": 1,
+  "inputs": {
+    "prompt": "cde4d9b94e00b43382aaee0c99032a233d65f6cb24c89d85a66c8002ae28e705",
+    "files": {
+      "index.txt": "9ecd97f807498e09c988d4116ba7bdbe55a54c9b21fb6033c6b6472bfdef989e",
+      "src/Example.lean": "bc7b3de6a1ab8287c428c060ae9afa8bc91ea620693afe538ca03d50b8bc2e47",
+      "src/Bridge.lean": "7fe489403cc2b5ce44ec81feabc721015d766d269eb35754e23be9956e0be8b5",
+      "prior-lock.json": "197b75d3bd17fc67e8681d8462ff2f36473ff383042e44c887a0885199af05fd",
+      "hypotheses.json": "9ba971d0522923d90a2187d9674ede6be22ff92e9a7cf36a8b6292564d021b35",
+      "results.json": "f99fe485f4be91490073181fa1217c884a4eb4f2d879aae597a0bc73fa374ca3",
+      "contrasts.json": "a7c0b939826e660154a66a4cc9bcbc380a5b5d7b3d3dd918f8e95422ca96cda8",
+      "routes.json": "e779a3d6c4d193975a90a727c5a235b164bd6f81cfa932dca005cb1bfc3bf5f6"
+    }
+  },
+  "output": "d2ab00f97d2fec25026f48c46fbc282c982189d16c33d685dca84bcf9f37719f"
+}

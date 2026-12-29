@@ -1,0 +1,4 @@
+# Archived audit digests depend on the exact bytes, including line endings.
+output/i18n-test/** -text
+# The comment stripper preserves Lean source positions with spaces.
+output/i18n-test/palette*/src/Example.lean whitespace=-blank-at-eol

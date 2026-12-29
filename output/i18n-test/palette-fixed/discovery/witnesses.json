@@ -1,0 +1,483 @@
+[
+  {
+    "id": "internal",
+    "question": "Which internal colourings exclude monochromatic triangles while remaining compatible with the fixed cross edge rule?",
+    "bridge": "Work in block 0. The anchor has low bit a and high bit b. Obtain two further vertices by flipping its low bit and its high bit separately. These triangles exhaust the four internal triples. Outputs p, q and r indicate colour 1 on the low flip, high flip and opposite edge respectively. Zero denotes colour 2. With the supplied cross rule fixed, colour 1 edges must separate low bits and colour 2 edges must separate high bits. The alternative internal partitions are teaching hypotheses. The model omits the other blocks and checks compatibility through bit separation.",
+    "candidates": [
+      {
+        "label": "Separate offset zero from the other vertices",
+        "values": {
+          "p": "1-b",
+          "q": "1-a",
+          "r": "abs(a-b)"
+        }
+      },
+      {
+        "label": "Assign colour 1 across high bit differences",
+        "values": {
+          "p": "0",
+          "q": "1",
+          "r": "1"
+        }
+      },
+      {
+        "label": "Assign colour 1 across low bit differences",
+        "values": {
+          "p": "1",
+          "q": "0",
+          "r": "1"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "label": "Every internal triangle contains colour 1",
+        "lhs": "ones",
+        "op": ">=",
+        "rhs": "1"
+      },
+      {
+        "label": "Every internal triangle contains colour 2",
+        "lhs": "twos",
+        "op": ">=",
+        "rhs": "1"
+      },
+      {
+        "label": "No colour 1 edge joins equal low bits",
+        "lhs": "unsafeOne",
+        "op": "==",
+        "rhs": "0"
+      },
+      {
+        "label": "No colour 2 edge joins equal high bits",
+        "lhs": "unsafeTwo",
+        "op": "==",
+        "rhs": "0"
+      }
+    ],
+    "metrics": {
+      "ones": "p+q+r",
+      "twos": "3-ones",
+      "unsafeOne": "q",
+      "unsafeTwo": "1-p"
+    },
+    "pairs": [
+      {
+        "old": "Separate offset zero from the other vertices",
+        "repair": "Assign colour 1 across low bit differences",
+        "shared": {
+          "a": "1",
+          "b": "0"
+        },
+        "witness": {
+          "point": {
+            "a": "0",
+            "b": "0"
+          },
+          "common": 3,
+          "test": "No colour 1 edge joins equal low bits",
+          "op": "==",
+          "old": [
+            "1",
+            "0",
+            false
+          ],
+          "repair": [
+            "0",
+            "0",
+            true
+          ]
+        },
+        "regression": null,
+        "invalid": 0
+      },
+      {
+        "old": "Assign colour 1 across high bit differences",
+        "repair": "Separate offset zero from the other vertices",
+        "shared": null,
+        "witness": {
+          "point": {
+            "a": "1",
+            "b": "0"
+          },
+          "common": 2,
+          "test": "No colour 1 edge joins equal low bits",
+          "op": "==",
+          "old": [
+            "1",
+            "0",
+            false
+          ],
+          "repair": [
+            "0",
+            "0",
+            true
+          ]
+        },
+        "regression": null,
+        "invalid": 0
+      },
+      {
+        "old": "Assign colour 1 across high bit differences",
+        "repair": "Assign colour 1 across low bit differences",
+        "shared": null,
+        "witness": {
+          "point": {
+            "a": "0",
+            "b": "0"
+          },
+          "common": 2,
+          "test": "No colour 1 edge joins equal low bits",
+          "op": "==",
+          "old": [
+            "1",
+            "0",
+            false
+          ],
+          "repair": [
+            "0",
+            "0",
+            true
+          ]
+        },
+        "regression": null,
+        "invalid": 0
+      }
+    ]
+  },
+  {
+    "id": "cross",
+    "question": "Does balancing cross edge colours suffice to prevent monochromatic triangles in both block orientations?",
+    "bridge": "Keep the supplied internal colouring. Use blocks 0 and 1+t with outside offset a+2*b. Outputs p0 through p3 indicate the larger block colour from the outside vertex in the larger block to offsets 0 through 3 in block 0. Outputs q0 through q3 indicate the smaller block colour with the outside vertex in block 0. A dangerous internal colour associated with the low bit joins every pair of opposite low bits. One associated with the high bit joins offsets 0 and 2 or 1 and 3. The maxima count dangerous cross edges on an internal edge of that colour. Balance is a weaker diagnostic. The fixed larger colour is the supplied disabled branch and uniform low bit matching is a teaching hypothesis. The grid omits blocks 1 and 2 paired together and triangles meeting one or three blocks.",
+    "candidates": [
+      {
+        "label": "Always choose the larger block colour",
+        "values": {
+          "p0": "1",
+          "p1": "1",
+          "p2": "1",
+          "p3": "1",
+          "q0": "0",
+          "q1": "0",
+          "q2": "0",
+          "q3": "0"
+        }
+      },
+      {
+        "label": "Match low bits in both blocks",
+        "values": {
+          "p0": "1-a",
+          "p1": "a",
+          "p2": "1-a",
+          "p3": "a",
+          "q0": "a",
+          "q1": "1-a",
+          "q2": "a",
+          "q3": "1-a"
+        }
+      },
+      {
+        "label": "Match bits selected by the opposite block colour",
+        "values": {
+          "p0": "1-((1-t)*b+t*a)",
+          "p1": "(1-t)*(1-p0)+t*p0",
+          "p2": "(1-t)*p0+t*(1-p0)",
+          "p3": "1-p0",
+          "q0": "(1-t)*a+t*b",
+          "q1": "(1-t)*q0+t*(1-q0)",
+          "q2": "(1-t)*(1-q0)+t*q0",
+          "q3": "1-q0"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "label": "The larger block colour covers half the opposite block",
+        "lhs": "p0+p1+p2+p3",
+        "op": "==",
+        "rhs": "2"
+      },
+      {
+        "label": "The smaller block colour covers half the opposite block",
+        "lhs": "q0+q1+q2+q3",
+        "op": "==",
+        "rhs": "2"
+      },
+      {
+        "label": "No internal edge in block 0 completes a monochromatic triangle",
+        "lhs": "pDanger",
+        "op": "<=",
+        "rhs": "1"
+      },
+      {
+        "label": "No internal edge in the larger block completes a monochromatic triangle",
+        "lhs": "qDanger",
+        "op": "<=",
+        "rhs": "1"
+      }
+    ],
+    "metrics": {
+      "pLow": "max(p0,p2)+max(p1,p3)",
+      "pHigh": "max(p0+p2,p1+p3)",
+      "qLow": "max(q0,q2)+max(q1,q3)",
+      "qHigh": "max(q0+q2,q1+q3)",
+      "pDanger": "(1-t)*pLow+t*pHigh",
+      "qDanger": "(1-t)*qHigh+t*qLow"
+    },
+    "pairs": [
+      {
+        "old": "Always choose the larger block colour",
+        "repair": "Match bits selected by the opposite block colour",
+        "shared": null,
+        "witness": {
+          "point": {
+            "t": "0",
+            "a": "0",
+            "b": "0"
+          },
+          "common": 1,
+          "test": "The larger block colour covers half the opposite block",
+          "op": "==",
+          "old": [
+            "4",
+            "2",
+            false
+          ],
+          "repair": [
+            "2",
+            "2",
+            true
+          ]
+        },
+        "regression": null,
+        "invalid": 0
+      },
+      {
+        "old": "Match low bits in both blocks",
+        "repair": "Match bits selected by the opposite block colour",
+        "shared": null,
+        "witness": {
+          "point": {
+            "t": "0",
+            "a": "0",
+            "b": "0"
+          },
+          "common": 3,
+          "test": "No internal edge in the larger block completes a monochromatic triangle",
+          "op": "<=",
+          "old": [
+            "2",
+            "1",
+            false
+          ],
+          "repair": [
+            "1",
+            "1",
+            true
+          ]
+        },
+        "regression": null,
+        "invalid": 0
+      }
+    ]
+  },
+  {
+    "id": "filter",
+    "question": "Which equality checks identify exactly the monochromatic triples when the edge colouring is held fixed?",
+    "bridge": "Use increasing triples with vertices 0, x and 4+a+2*b. Let m select the supplied disabled or enabled matching branch. Outputs internal, first and second are the three edge colours in the order used by the filter. The polynomial d indicates whether x has odd low bit on the chosen domain. The rival filters are teaching hypotheses that check only one pair of edges. A zero colour range characterizes monochromaticity independently of the filter. Both branches are included to exercise detection as well as exclusion. The grid omits other anchors and block placements and cannot establish the full list counts.",
+    "candidates": [
+      {
+        "label": "Compare only the edges incident to the first vertex",
+        "values": {
+          "d": "(x-2)**2",
+          "internal": "2-d",
+          "first": "1-m*b",
+          "second": "1-m*abs(d-b)",
+          "flag": "1-min(1,abs(internal-first))"
+        }
+      },
+      {
+        "label": "Compare only the two cross edges",
+        "values": {
+          "d": "(x-2)**2",
+          "internal": "2-d",
+          "first": "1-m*b",
+          "second": "1-m*abs(d-b)",
+          "flag": "1-abs(first-second)"
+        }
+      },
+      {
+        "label": "Require both consecutive edge equalities",
+        "values": {
+          "d": "(x-2)**2",
+          "internal": "2-d",
+          "first": "1-m*b",
+          "second": "1-m*abs(d-b)",
+          "flag": "(1-min(1,abs(internal-first)))*(1-abs(first-second))"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "label": "Every flagged triple has zero colour range",
+        "lhs": "flag*spread",
+        "op": "==",
+        "rhs": "0"
+      },
+      {
+        "label": "Every unflagged triple contains distinct colours",
+        "lhs": "1-flag",
+        "op": "<=",
+        "rhs": "mixed"
+      }
+    ],
+    "metrics": {
+      "spread": "max(internal,max(first,second))-min(internal,min(first,second))",
+      "mixed": "min(1,spread)"
+    },
+    "pairs": [
+      {
+        "old": "Compare only the edges incident to the first vertex",
+        "repair": "Compare only the two cross edges",
+        "shared": {
+          "x": "1",
+          "a": "0",
+          "b": "0",
+          "m": "0"
+        },
+        "witness": {
+          "point": {
+            "x": "1",
+            "a": "0",
+            "b": "0",
+            "m": "1"
+          },
+          "common": 1,
+          "test": "Every flagged triple has zero colour range",
+          "op": "==",
+          "old": [
+            "1",
+            "0",
+            false
+          ],
+          "repair": [
+            "0",
+            "0",
+            true
+          ]
+        },
+        "regression": {
+          "x": "2",
+          "a": "0",
+          "b": "0",
+          "m": "0"
+        },
+        "invalid": 0
+      },
+      {
+        "old": "Compare only the edges incident to the first vertex",
+        "repair": "Require both consecutive edge equalities",
+        "shared": {
+          "x": "1",
+          "a": "0",
+          "b": "0",
+          "m": "0"
+        },
+        "witness": {
+          "point": {
+            "x": "1",
+            "a": "0",
+            "b": "0",
+            "m": "1"
+          },
+          "common": 1,
+          "test": "Every flagged triple has zero colour range",
+          "op": "==",
+          "old": [
+            "1",
+            "0",
+            false
+          ],
+          "repair": [
+            "0",
+            "0",
+            true
+          ]
+        },
+        "regression": null,
+        "invalid": 0
+      },
+      {
+        "old": "Compare only the two cross edges",
+        "repair": "Compare only the edges incident to the first vertex",
+        "shared": {
+          "x": "1",
+          "a": "0",
+          "b": "0",
+          "m": "0"
+        },
+        "witness": {
+          "point": {
+            "x": "2",
+            "a": "0",
+            "b": "0",
+            "m": "0"
+          },
+          "common": 1,
+          "test": "Every flagged triple has zero colour range",
+          "op": "==",
+          "old": [
+            "1",
+            "0",
+            false
+          ],
+          "repair": [
+            "0",
+            "0",
+            true
+          ]
+        },
+        "regression": {
+          "x": "1",
+          "a": "0",
+          "b": "0",
+          "m": "1"
+        },
+        "invalid": 0
+      },
+      {
+        "old": "Compare only the two cross edges",
+        "repair": "Require both consecutive edge equalities",
+        "shared": {
+          "x": "1",
+          "a": "0",
+          "b": "0",
+          "m": "0"
+        },
+        "witness": {
+          "point": {
+            "x": "2",
+            "a": "0",
+            "b": "0",
+            "m": "0"
+          },
+          "common": 1,
+          "test": "Every flagged triple has zero colour range",
+          "op": "==",
+          "old": [
+            "1",
+            "0",
+            false
+          ],
+          "repair": [
+            "0",
+            "0",
+            true
+          ]
+        },
+        "regression": null,
+        "invalid": 0
+      }
+    ]
+  }
+]

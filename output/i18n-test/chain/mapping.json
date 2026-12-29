@@ -1,0 +1,30 @@
+[
+  {
+    "id": "span",
+    "title": "Which endpoints must survive?",
+    "anchor": "Example.bridge",
+    "quote": "Nat.le_trans hab hbc",
+    "consumer": "Example.chain",
+    "refs": [],
+    "trials": [
+      "bridge_span"
+    ],
+    "key": "Explain why the shared b permits transitivity to produce a ≤ c and why either unchanged hypothesis can be true while missing a required endpoint.",
+    "risk": "quantifier",
+    "demand": "Construct a ≤ c for every natural a, b, c satisfying a ≤ b and b ≤ c, without assuming either adjacent pair is equal."
+  },
+  {
+    "id": "finish",
+    "title": "Close the chain at the shared endpoint",
+    "anchor": "Example.chain",
+    "quote": "exact Nat.le_trans hac hcd",
+    "consumer": "Example.chain",
+    "refs": [
+      "Example.bridge"
+    ],
+    "trials": [],
+    "key": "Recover the type a ≤ c of hac from the bridge application and explain why matching its right endpoint with the left endpoint of hcd yields exactly a ≤ d.",
+    "risk": "direct",
+    "demand": "Combine hac and hcd in the order required by Nat.le_trans to prove a ≤ d under the three stated hypotheses."
+  }
+]

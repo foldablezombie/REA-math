@@ -1,0 +1,76 @@
+[
+  {
+    "name": "SmallPalette.no_monochromatic",
+    "file": "Example.lean",
+    "start": 30,
+    "end": 30,
+    "code": "theorem no_monochromatic : violations true = [] := by decide +kernel",
+    "clipped": false,
+    "depth": 0,
+    "children": [
+      {
+        "key": "SmallPalette.violations",
+        "basis": "name"
+      }
+    ],
+    "omitted": 0
+  },
+  {
+    "name": "SmallPalette.violations",
+    "file": "Example.lean",
+    "start": 21,
+    "end": 22,
+    "code": "def violations (on : Bool) := triples.filter fun (u,v,w) =>\n  edge on u v == edge on u w && edge on u w == edge on v w",
+    "clipped": false,
+    "depth": 1,
+    "children": [
+      {
+        "key": "SmallPalette.edge",
+        "basis": "name"
+      },
+      {
+        "key": "SmallPalette.triples",
+        "basis": "name"
+      }
+    ],
+    "omitted": 0
+  },
+  {
+    "name": "SmallPalette.edge",
+    "file": "Example.lean",
+    "start": 10,
+    "end": 15,
+    "code": "def edge (matchBits : Bool) (u v : Nat) : Nat :=\n  let i := u / 4\n  let j := v / 4\n  if i = j then\n    if u % 2 != v % 2 then (i+1) % 3 else (i+2) % 3\n  else if !matchBits || bit u j == bit v i then j else i",
+    "clipped": false,
+    "depth": 2,
+    "children": [
+      {
+        "key": "SmallPalette.bit",
+        "basis": "name"
+      }
+    ],
+    "omitted": 0
+  },
+  {
+    "name": "SmallPalette.triples",
+    "file": "Example.lean",
+    "start": 17,
+    "end": 19,
+    "code": "def triples := (List.range 12).flatMap fun u =>\n  ((List.range 12).filter (u < ·)).flatMap fun v =>\n    ((List.range 12).filter (v < ·)).map fun w => (u,v,w)",
+    "clipped": false,
+    "depth": 2,
+    "children": [],
+    "omitted": 0
+  },
+  {
+    "name": "SmallPalette.bit",
+    "file": "Example.lean",
+    "start": 7,
+    "end": 8,
+    "code": "def bit (u colour : Nat) : Nat :=\n  if colour = (u / 4 + 1) % 3 then u % 2 else (u / 2) % 2",
+    "clipped": false,
+    "depth": 3,
+    "children": [],
+    "omitted": 0
+  }
+]

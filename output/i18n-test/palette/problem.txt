@@ -1,0 +1,22 @@
+Problem to establish (Lean binders and proposition)
+
+violations true = []
+
+Definitions used by the question
+
+def bit (u colour : Nat) : Nat :=
+  if colour = (u / 4 + 1) % 3 then u % 2 else (u / 2) % 2
+
+def edge (matchBits : Bool) (u v : Nat) : Nat :=
+  let i := u / 4
+  let j := v / 4
+  if i = j then
+    if u % 2 != v % 2 then (i+1) % 3 else (i+2) % 3
+  else if !matchBits || bit u j == bit v i then j else i
+
+def triples := (List.range 12).flatMap fun u =>
+  ((List.range 12).filter (u < ·)).flatMap fun v =>
+    ((List.range 12).filter (v < ·)).map fun w => (u,v,w)
+
+def violations (on : Bool) := triples.filter fun (u,v,w) =>
+  edge on u v == edge on u w && edge on u w == edge on v w

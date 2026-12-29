@@ -1,0 +1,93 @@
+{
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "gap_sum",
+      "points": 27,
+      "results": [
+        {
+          "label": "Disjoint outer gaps",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 9,
+          "failed": 18,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The proposed sum is nonnegative",
+              "failures": 0
+            },
+            {
+              "label": "The proposed sum reconstructs the endpoint difference",
+              "failures": 18,
+              "witness": {
+                "point": {
+                  "x": "0",
+                  "y": "1",
+                  "z": "0"
+                },
+                "lhs": "-1",
+                "op": "==",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Successive gaps",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 27,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The proposed sum is nonnegative",
+              "failures": 0
+            },
+            {
+              "label": "The proposed sum reconstructs the endpoint difference",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "Overlapping spans",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 9,
+          "failed": 18,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The proposed sum is nonnegative",
+              "failures": 0
+            },
+            {
+              "label": "The proposed sum reconstructs the endpoint difference",
+              "failures": 18,
+              "witness": {
+                "point": {
+                  "x": "0",
+                  "y": "1",
+                  "z": "0"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "ties": [
+        [
+          "Disjoint outer gaps",
+          "Overlapping spans"
+        ]
+      ],
+      "unresolved": [
+        "같은 조건에서 통과와 실패 양상이 같은 후보들이 있습니다."
+      ],
+      "trace": "f62c1f79e999c55a32d07f6787c8f1d32b16b52771fbe56742a02c01d25f86e2"
+    }
+  ]
+}

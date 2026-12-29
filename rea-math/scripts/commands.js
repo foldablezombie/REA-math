@@ -3,7 +3,10 @@ const path=require('node:path');
 const {prepare,generate}=require('./writer');
 const {publish,audit}=require('./publish');
 function commands([cmd,...args]){
-  if(['decompile','decompile8','prepare8','resume8','publish8','audit8','diff8','remember8','replay8','audit-replay8','test8','audit-test8'].includes(cmd)){
+  if(['decompile','reverse','resume-reverse','audit-reverse','localize'].includes(cmd)){
+    console.log(JSON.stringify(require('./discovery').cli(cmd,args),null,2));return true;
+  }
+  if(['decompile8','prepare8','resume8','publish8','report8','audit8','diff8','remember8','replay8','audit-replay8','test8','audit-test8'].includes(cmd)){
     console.log(JSON.stringify(require('./eight-cli')(cmd,args),null,2));return true;
   }
   if(['decompile7','prepare7','resume7','publish7','audit7','diff7'].includes(cmd)){

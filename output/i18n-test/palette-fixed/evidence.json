@@ -1,0 +1,293 @@
+{
+  "version": "8.0",
+  "analysis": "reverse",
+  "release": "0.2.1",
+  "target": "SmallPalette.no_monochromatic",
+  "graph": "194d7178cdf70704d76316087eec4b71cded1dd1c21c3c0b91b3b6692ad7a411",
+  "lang": "en",
+  "origin": "source-lexical",
+  "semantics": "NOT_FORMALLY_VERIFIED",
+  "state": "REVIEW_REQUIRED",
+  "runs": {
+    "scout": "codex-exec",
+    "decide": "codex-exec",
+    "hypotheses": "codex-exec",
+    "design": "codex-exec",
+    "directions-blind": "codex-exec",
+    "reconstruction": "codex-exec",
+    "source-review": "codex-exec",
+    "discovery-case": "codex-exec",
+    "unfold": "codex-exec",
+    "critique": "codex-exec"
+  },
+  "entry": {
+    "id": "entry",
+    "anchor": {
+      "name": "SmallPalette.bit",
+      "file": "Example.lean",
+      "start": 7,
+      "end": 8,
+      "sha256": "27187e72a27252a8bdc69d085661507cb0d5155b68d6d8e843804341f3365d92"
+    },
+    "pivot": {
+      "id": "entry",
+      "before": "The twelve vertices form blocks Bᵢ = {4i, 4i+1, 4i+2, 4i+3} for i ∈ {0,1,2}.",
+      "temptation": "Always give cross edges the larger block colour, or compare parity everywhere.",
+      "failure": "The first rule makes (0,1,4) monochromatic in colour 1. Uniform parity matching makes (1,4,6) monochromatic in colour 0.",
+      "repair": "Choose the comparison bit separately for each opposite block.",
+      "after": "This reduces the construction to excluding dangerous internal pairs.",
+      "derivation": "Within one block, each parity occurs twice, so any three vertices contain both an equal-parity pair and a different-parity pair. Across three blocks, {0,1} ∩ {0,2} ∩ {1,2} = ∅. For distinct blocks i,j, a triangle with two vertices in Bᵢ and one in Bⱼ can therefore be monochromatic exactly when both cross edges and the internal edge have colour j.",
+      "anchor": "SmallPalette.bit",
+      "consumer": "SmallPalette.edge",
+      "quote": "if colour = (u / 4 + 1) % 3 then u % 2 else (u / 2) % 2",
+      "claim": "This reduces the construction to excluding dangerous internal pairs.",
+      "demand": "Three vertices in one block cannot have three distinct parities or all the same parity. Three distinct blocks have no colour common to all three pairs of blocks. Thus for every pair of distinct blocks i and j and every vertex w in j, the vertices in i joined to w by colour j must contain no internal edge of colour j. This condition is necessary and sufficient.",
+      "use": "This reduces the construction to excluding dangerous internal pairs."
+    },
+    "usePath": [
+      "SmallPalette.edge",
+      "SmallPalette.bit"
+    ],
+    "targetPath": [
+      "SmallPalette.no_monochromatic",
+      "SmallPalette.violations",
+      "SmallPalette.edge"
+    ],
+    "trials": [],
+    "review": {
+      "issues": [],
+      "referee": {
+        "source": "supported",
+        "note": "Each block contains two vertices of each parity, forcing both internal colours in every internal triangle. Three distinct blocks have no common available colour. In a two-block triangle, the internal edge cannot have its own block colour, leaving only the outside block colour. Both proposed alternative rules fail on the stated examples."
+      }
+    }
+  },
+  "units": [
+    {
+      "id": "edges",
+      "anchor": {
+        "name": "SmallPalette.edge",
+        "file": "Example.lean",
+        "start": 10,
+        "end": 15,
+        "sha256": "679d3f6f0ab13a2aa0c871064a8f870a1f6002b80dddbc62ede680bb65cece3f"
+      },
+      "pivot": {
+        "id": "edges",
+        "before": "Every internal edge of colour j in Bᵢ must separate the bits selected for j.",
+        "temptation": "An even split into two classes might suffice.",
+        "failure": "Offsets 0 and 2 share parity, so a parity class can contain both endpoints of a dangerous edge.",
+        "repair": "Select the low bit for the next cyclic block and the high bit for the other.",
+        "after": "Neither orientation of a cross edge permits a monochromatic two-block triangle.",
+        "derivation": "Write x = 4i+2h+ℓ with h,ℓ ∈ {0,1}. Define bⱼ(x) = bit x j. Different ℓ give colour (i+1) mod 3. Equal ℓ at distinct offsets force different h and give colour (i+2) mod 3. Thus colour j implies unequal bⱼ. Fix w ∈ Bⱼ. For x ∈ Bᵢ, cross colour j requires bⱼ(x) = bᵢ(w) if i < j, and bⱼ(x) = 1−bᵢ(w) if i > j. Either fixes one value, excluding both endpoints.",
+        "anchor": "SmallPalette.edge",
+        "consumer": "SmallPalette.violations",
+        "quote": "else if !matchBits || bit u j == bit v i then j else i",
+        "claim": "Neither orientation of a cross edge permits a monochromatic two-block triangle.",
+        "demand": "Show why each internal colour separates its designated bit and why fixing an outside vertex excludes both endpoints of every internal edge of that colour in either block orientation.",
+        "use": "Neither orientation of a cross edge permits a monochromatic two-block triangle."
+      },
+      "usePath": [
+        "SmallPalette.violations",
+        "SmallPalette.edge"
+      ],
+      "targetPath": [
+        "SmallPalette.no_monochromatic",
+        "SmallPalette.violations"
+      ],
+      "trials": [
+        "internal",
+        "cross"
+      ],
+      "review": {
+        "issues": [],
+        "referee": {
+          "source": "supported",
+          "note": "For x = 4i+2h+ℓ, the extracted bits are ℓ and h. Distinct equal-parity offsets differ in h. Thus every internal edge of colour j separates bⱼ. With matching enabled and increasing endpoints, colour j requires agreement when i < j and disagreement when i > j. Either fixes bⱼ(x) uniformly for fixed w, excluding simultaneous receipt by both endpoints."
+        }
+      }
+    },
+    {
+      "id": "triples",
+      "anchor": {
+        "name": "SmallPalette.triples",
+        "file": "Example.lean",
+        "start": 17,
+        "end": 19,
+        "sha256": "86fe2e390403f4948fdbaa12e0ede68f17ba5494639c7e6add252d02449a79de"
+      },
+      "pivot": {
+        "id": "triples",
+        "before": "The colouring must be tested on every unordered set of three distinct vertices.",
+        "temptation": "Use the reported list length alone as evidence of coverage.",
+        "failure": "A list of length 220 could omit one triangle and repeat another.",
+        "repair": "The nested ranges enforce u < v and v < w.",
+        "after": "The filter receives every triangle once, with each edge evaluated in increasing endpoint order.",
+        "derivation": "Each range contains every integer from 0 through 11 exactly once. For fixed u, the second range retains precisely v > u. For fixed u,v, the third retains precisely w > v. Every three-element subset has a unique increasing ordering u < v < w, hence contributes exactly once. The resulting count is 12 × 11 × 10 ÷ 6 = 220. Increasing endpoints also imply increasing block indices whenever the blocks differ.",
+        "anchor": "SmallPalette.triples",
+        "consumer": "SmallPalette.violations",
+        "quote": "((List.range 12).filter (v < ·)).map fun w => (u,v,w)",
+        "claim": "The filter receives every triangle once, with each edge evaluated in increasing endpoint order.",
+        "demand": "Account for every unordered triangle exactly once and preserve the argument order required by the edge rule.",
+        "use": "The filter receives every triangle once, with each edge evaluated in increasing endpoint order."
+      },
+      "usePath": [
+        "SmallPalette.violations",
+        "SmallPalette.triples"
+      ],
+      "targetPath": [
+        "SmallPalette.no_monochromatic",
+        "SmallPalette.violations"
+      ],
+      "trials": [],
+      "review": {
+        "issues": [],
+        "referee": {
+          "source": "supported",
+          "note": "The three ranges contain each natural number below 12 once. The successive filters impose u < v < w, and flatMap and map preserve each admissible choice exactly once. Unique increasing ordering gives 12 × 11 × 10 ÷ 6 = 220 triangles. Division by four preserves weak order, hence distinct blocks occur in increasing order. The count alone would not establish coverage."
+        }
+      }
+    },
+    {
+      "id": "detect",
+      "anchor": {
+        "name": "SmallPalette.violations",
+        "file": "Example.lean",
+        "start": 21,
+        "end": 22,
+        "sha256": "3a5635c4c0de0a5ac61dda90baf76219270dc8b8de3d9486425de2d4e275d86d"
+      },
+      "pivot": {
+        "id": "detect",
+        "before": "Each increasing triple supplies three edge colours for either Boolean setting.",
+        "temptation": "Retain a triple after checking just one equality.",
+        "failure": "With matching enabled, (0,1,4) gives (1,1,0). With matching disabled, (0,2,4) gives (2,1,1). Each single comparison accepts a mixed triangle.",
+        "repair": "Require both comparisons, sharing the colour of edge uw.",
+        "after": "Membership in the filtered list is equivalent to monochromaticity for every enumerated triple.",
+        "derivation": "For a fixed switch s and triple u < v < w, let a = edge s u v, b = edge s u w and c = edge s v w. Boolean equality on natural numbers detects ordinary equality. The conjunction succeeds exactly when a = b ∧ b = c. Transitivity then gives a = c. Conversely, three equal colours satisfy both comparisons. Every mixed triple consequently fails at least one comparison.",
+        "anchor": "SmallPalette.violations",
+        "consumer": "SmallPalette.no_monochromatic",
+        "quote": "edge on u v == edge on u w && edge on u w == edge on v w",
+        "claim": "Membership in the filtered list is equivalent to monochromaticity for every enumerated triple.",
+        "demand": "Establish that the filter retains every monochromatic triple and rejects every mixed triple for either setting of the switch.",
+        "use": "Membership in the filtered list is equivalent to monochromaticity for every enumerated triple."
+      },
+      "usePath": [
+        "SmallPalette.no_monochromatic",
+        "SmallPalette.violations"
+      ],
+      "targetPath": [
+        "SmallPalette.no_monochromatic"
+      ],
+      "trials": [
+        "filter"
+      ],
+      "review": {
+        "issues": [],
+        "referee": {
+          "source": "supported",
+          "note": "Natural-number Boolean equality and conjunction implement a = b ∧ b = c, equivalent to all three colours agreeing for either switch setting. The enabled example gives (1,1,0), while the disabled example gives (2,1,1). They independently refute retaining only the first or only the second comparison. Filtering therefore characterizes monochromaticity on the enumerated triples."
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "anchor": {
+        "name": "SmallPalette.no_monochromatic",
+        "file": "Example.lean",
+        "start": 30,
+        "end": 30,
+        "sha256": "51a2168279baeb376a938fddec2e975352ebe35419d77705bf799bb26cc94f7c"
+      },
+      "pivot": {
+        "id": "empty",
+        "before": "The enabled filter represents all monochromatic triangles among the 220 increasing triples.",
+        "temptation": "Successful sampled comparisons might appear sufficient to establish emptiness.",
+        "failure": "The eight cross-grid points omit the block pair {1,2}. The separate disabled count of 40 concerns another colouring.",
+        "repair": "The theorem excerpt invokes decide +kernel on violations true = [].",
+        "after": "The stated equality excludes every monochromatic triangle for the specified enabled colouring.",
+        "derivation": "Let T denote the list triples and P(t) the enabled conjunction for a triple t. Then violations true = filter P T. A filtered list is empty exactly when every entry of its input fails the predicate. Thus violations true = [] implies ∀ t ∈ T, P(t) = false. Coverage and the comparison equivalence translate this into the claimed universal exclusion. The quoted theorem body decides the closed equality directly, without invoking either separate count theorem.",
+        "anchor": "SmallPalette.no_monochromatic",
+        "consumer": "SmallPalette.no_monochromatic",
+        "quote": "violations true = [] := by decide +kernel",
+        "claim": "The stated equality excludes every monochromatic triangle for the specified enabled colouring.",
+        "demand": "Connect the decided list equality to all 220 increasing triples and distinguish its scope from the sampled grids and the disabled branch.",
+        "use": "The stated equality excludes every monochromatic triangle for the specified enabled colouring."
+      },
+      "usePath": [
+        "SmallPalette.no_monochromatic"
+      ],
+      "targetPath": [
+        "SmallPalette.no_monochromatic"
+      ],
+      "trials": [],
+      "review": {
+        "issues": [
+          "The Lean excerpts provide no independent execution record or probe results. Treat the reported sample counts and grid coverage as separate empirical claims, not consequences of the quoted theorem."
+        ],
+        "referee": {
+          "source": "supported",
+          "note": "The complete theorem excerpt invokes decide +kernel directly on violations true = []. Empty filtering means every enumerated triple fails the conjunction. Coverage and detection therefore yield universal exclusion for increasing triples. The disabled count of 40 concerns a different colouring. Neither count theorem appears in the quoted proof. The sampled grids are unnecessary for this implication."
+        }
+      }
+    }
+  ],
+  "hashes": {
+    "input.json": "80883e971539c2c416eb0545b5e20444e1c04782a6be1a9b9ac78e02aee1badd",
+    "graph.json": "194d7178cdf70704d76316087eec4b71cded1dd1c21c3c0b91b3b6692ad7a411",
+    "problem.txt": "ef66bebea0f2bb0ff0234b7c8be9c961c37ecd1ac628d9c31c70c231275f2d52",
+    "index.txt": "71022adc4df5f8464727c169ea9661599844a91627c6c3e6ff214f4e7644b053",
+    "prior-lock.json": "cc83296d595a619a019343f4fa996185aaf19e4f19a5f5c5d90df57dd6236d86",
+    "observations.json": "98e810bea06e39f5c051d6be279772bf265bb8e315af6015ae62829d822c1b72",
+    "contrasts.json": "57fbe083f8b04447fbc80ccf8eaaaa0bcaf9d65959d87bbde8b74941ed77638a",
+    "mapping.json": "afa903055d7cf34a2de65e960c1ea740fef1bed4efa5f5f672588b00662035d0",
+    "opening.json": "b8e4b802452997d872970bcba1bb7b685989d53d6c6ed932134dd25cc4b8070e",
+    "routes.json": "42694046c3d0e5e087a979675da051c3a5f284627e84e6249b19fd2be2aca13d",
+    "results.json": "074fd9880c494840b4de5fba9e5fed8efbfe3132e1e204f5aceb2161e5c3ad29",
+    "scout-prompt.txt": "3a3c4422aa97285564834de079f73a8621ece855aa4e7584c1e32e2fd36589ff",
+    "scout.json": "812ab1c5956bc30f3c840ecd2cc4f101cef2b9184391bf675a1093204ed095f8",
+    "scout-run.json": "53bf2a862e8fb2a6d25b9f68a9a08b46c2f92fa331610e25d325795a5af7a528",
+    "decide-prompt.txt": "d3832a0f4390000979cc1447275b26129fe35c8d985c73b08b74fa7321d0b13c",
+    "decide.json": "9e2472d868de35be995ac5e8f3e1cdab5076d00d371bb41923b9c97bd0ac6570",
+    "decide-run.json": "5f4ba73a2e54778889072859d246eb55367b26ec285c0d25c4731e5421d9858b",
+    "hypotheses-prompt.txt": "cf752e7ccdcb63e36ed4f9f0d1065b5ccef9f832232cd578228aae51724c22cb",
+    "hypotheses.json": "01cad993dcdc334dd76bde4a8296d9db286e7e5e4e324e699fa2b8e646b4f40f",
+    "hypotheses-run.json": "fba18c2b1dfd03c64b0ee05dd673793acc3ff7e44198db5f15270a8d7e077b2e",
+    "design-prompt.txt": "cde4d9b94e00b43382aaee0c99032a233d65f6cb24c89d85a66c8002ae28e705",
+    "design.json": "2f5f850b8349140eae50dbbcaa5e0209dff7c2010ab1deb5b1aa38bad598e9d0",
+    "design-run.json": "90ef312287a8b574de79a5cadfddb6322d44b6ec321334a239cbae7cffb83ffd",
+    "discovery/directions-blind-prompt.txt": "d0f9b5f86d3194b1990f5d715c1c42ea220d08ad1ee39eddf1608e5d46473ce5",
+    "discovery/directions-blind.json": "850364c5dbe2a899233f56df216834311c405effb78b22c8358fe0ab4a15e079",
+    "discovery/directions-lock.json": "e8deadf1d9b85eb8ffbdb4627b265ac6efb115b16871d494d0eb9a443fb5b456",
+    "discovery/reconstruction-prompt.txt": "dbc5f0237f76bb333fbca1648f9643aee4b1062898e49b900b0b078658ef94cf",
+    "discovery/reconstruction.json": "5a8d8eb4f0befc4e99ed571800187478899fb51db7211e984702897c4bb5d9fd",
+    "discovery/source-review-prompt.txt": "ecaca25c95bd8c54582fdbe5973b81a322d22f646eed7b17a2e885b2f401e8ce",
+    "discovery/source-review.json": "3bd2153c94d2774fc4795ae03f5670b9b7a4c70bc8c5feceaa4995cb00a50f12",
+    "discovery/witnesses.json": "9297912f69126e8e84f186810d8e3baca2e4a073ef3ee3fe028bab671a6a2ca1",
+    "discovery/discovery-case-prompt.txt": "d0496355590c6bb6cdadc519e72e655fda868ff27a849ff540bb6485a5b64d99",
+    "discovery/discovery-case.json": "a64b48c3065e06155e9eb255e0924e261ac3fba55440fcdd0a0aca30cec53bba",
+    "discovery/lesson.json": "52ef5f4f8e2acdf56a1de47ae3e3cf6e7641900abeebd38da5704d7baf64d749",
+    "discovery/dependencies.json": "c2999b6f9becce54584457a11cc28eddcab8bd8ca68ecfd570c8893afe3d18ae",
+    "discovery/unfold-prompt.txt": "a88de523a128cdc8d388c0378dbd1d99bd7f8d775cfc351af627ca7124951ece",
+    "discovery/unfold.json": "7b784bbaceb35981cea98400aacf32df506f8ac12751199c0870122506a273b1",
+    "discovery/critique-prompt.txt": "64c80aa354ac42fdcc49a238b9815b86618b2ee1e0ae6830a19d77ce40a36bd3",
+    "discovery/critique.json": "83de7365dee73e98bd2a4fcdae9487626ed913a2f84704c67d3573c5ad41598e",
+    "discovery/summary.json": "658924ca7448ba29a433a81df7e685001dc7850842054d2961b97ef934d51c3d",
+    "exposition.json": "84f3f84db0b9c2ad557f38472d1b840f851fb59e3e26124409faaa51acc37fad",
+    "open.json": "b3a64488a58b0d4f68ff54c5a34ba56281224c119118c1e155c613c4bb735d47",
+    "translations/ko.json": "eccf1dfcbeb6a8e0a06a80dd777e1c6ecee65f452309c4b8f59e108a33aae97e",
+    "translations/ja.json": "e2612a94fe44b511c4c5236dc620a6c81b5851a5faadc95d892ce330683e6aea",
+    "translations/zh.json": "434836498b552742b58f7a57e488f1e303cf5cb7eba6b64db6ab85c811438c53",
+    "editions.json": "b84a2e3ba3c391b6a8fbac4db94d3c4d9748267dde5556b9af6aa02b74997b68",
+    "PROOF.md": "87ce8374fcda14f049dcff68e552b6172732c7df95a6da52df78d53f1ef49b8c",
+    "paper.md": "e6ef608e8189ab3ad6a5d7d89d0d9a9a9e445adc438300cb6047ca6efa955c77",
+    "PROOF.ko.md": "21d3e3068eeadf7f984a685dcb8cd579d1092a90c5265ff9df605442535840d4",
+    "paper.ko.md": "c93993b423ffbdd92d9dfb5b10a5acfacc478e9b90defd0d77730f5caf06549c",
+    "PROOF.ja.md": "0f0efc80831f0329ac01095027578535d0e9d8ece824d90d01083554a077911e",
+    "paper.ja.md": "d6efcc288d09cb6168153a5a9ce56a953d72ec8ae2fc7d6859f4eab5aaf10a51",
+    "PROOF.zh.md": "08f3cc1261a4274de95275e94af6a57e442168f0438402e1040b1b7f2df0dd07",
+    "paper.zh.md": "2055c165a8ab1b9cd084090e1c66e2ae1f717c7897431edbe34bd79f7d876e36",
+    "report.html": "2e6ebdeef6c302aca3604504d9c1545760e8205b22d56074cb0bc0c8395b5b10",
+    "paper.html": "80b9a21de0809ee28b4213b75955c7c92c8761dd34b4b44dfa6bd4b935334d9c"
+  }
+}

@@ -1,0 +1,12 @@
+Target Example.chain
+theorem chain (a b c d : Nat) (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) : a ≤ d
+Candidate dependencies from source, not a Lean kernel trace. Read the actual .lean files. Shortest backward routes:
+Example.chain  [Example.lean:5]
+Example.chain → Example.bridge  [Bridge.lean:3]
+Index with file positions. * indicates reachability inferred from names. ? means not resolved.
+
+Example.lean
+*5-7 Example.chain  theorem
+
+Bridge.lean
+*3-4 Example.bridge  lemma

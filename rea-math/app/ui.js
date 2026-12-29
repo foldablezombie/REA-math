@@ -9,6 +9,15 @@ const demo=sample(),mode=[0,0,0,0],lab={L:2,bound:64,both:false};
 let work=demo,position=0,tab='read',depth=0,t;
 function warn(message){$('notice').textContent=message;scrollTo(0,0)}
 function setLanguage(k){
+  function translate(report){
+    if(!report?.inLanguage)return report;
+    const copy=report.inLanguage(k);
+    for(const field of ['checkFiles','fileStatus','kind','audit'])copy[field]=report[field];
+    return copy;
+  }
+  const current=work===serverReport;
+  serverReport=translate(serverReport);
+  work=current?serverReport:translate(work);
   lang=k;t=LANG[k];document.documentElement.lang=k==='zh'?'zh-Hans':k;
   document.title=t.explorer+' · REA-math';
   $('language').innerHTML=choices();$('language').value=k;$('language').ariaLabel=t.language;
@@ -24,12 +33,12 @@ function navigate(i,view=tab){
   if(i<0||i>=work.items.length)return;
   if(position!==i)depth=0;
   position=i;tab=view;
-  history.replaceState(null,'',location.pathname+location.search+(work===demo?'#'+work.items[i].id+'/'+tab:'#proof'));
+  history.replaceState(null,'',location.pathname+location.search+(work===demo?'#'+work.items[i].id+'/'+tab:tab==='summary'?'#summary':'#proof'));
   render();scrollTo(0,0);
 }
 function openReport(report){
-  work=report;depth=0;work.notes??=new Map();
-  navigate(0,'read');
+  work=report;depth=0;
+  navigate(0,work===demo?'read':'summary');
 }
 function isBudget(r){
   return work===demo?position===0:work.target===EXAMPLE.target&&r.anchor===EXAMPLE.steps[0].anchor&&r.quote.includes('24 * Lconst a.T');
@@ -81,16 +90,57 @@ function readView(r,l){
   return switcher+view+comparison+
     (work===demo&&position&&depth!==5?'<details class="source"><summary>'+t.source+'</summary>'+source(r)+'</details>':'')+
     (work===demo&&depth!==5&&position===0?'<div class="pair">'+source(r)+textBlock(t.reconstruction,t.idea)+'</div>':'')+
-    '<div class="row continue"><button data-tab="trace">'+t.trace+' →</button><button class="primary" data-tab="practice">'+t.practice+' →</button></div>';
+    '<div class="row continue"><button data-tab="trace">'+t.trace+' →</button><button class="primary" data-tab="verify">'+t.verify+' →</button></div>';
 }
+// Keep the compact reader separate from the detailed source controls.
+function showOverview(){
+  $('page').innerHTML=Brief.content(work,t,katex,'app');
+  const tools=document.querySelector('.br-tools');
+  const restore=document.createElement('button');
+  restore.id='restore';
+  restore.textContent=t.restore;
+  restore.onclick=()=>openReport(demo);
+  tools.append(restore);
+  if(session&&work===serverReport&&work.audit?.page){
+    const link=document.createElement('a');
+    link.href='/report.html?lang='+lang;link.textContent=t.reconstructMode+' →';link.id='reconstruction';
+    tools.prepend(link);
+  }
+  document.querySelectorAll('[data-jump]').forEach(el=>{
+    el.onclick=()=>navigate(+el.dataset.jump,el.dataset.view);
+  });
+  $('save-report').onclick=()=>{
+    const css=$('mathStyles').textContent+$('briefStyles').textContent;
+    const html=Brief.page(work,t,document.documentElement.lang,katex,css,katexLicense,false,LANG);
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+    a.download='report.html';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  };
+  document.querySelectorAll('a[href^="#br-"]').forEach(a=>{
+    a.onclick=e=>{
+      e.preventDefault();
+      const block=$(a.hash.slice(1));
+      if(block.tagName==='DETAILS')block.open=true;
+      block.scrollIntoView({block:'start'});
+    };
+  });
+}
+
 function render(){
   $('notice').textContent='';
   const setup=location.hash==='#new';
-  $('nav').innerHTML=['proof','new'].map((v,i)=>'<a href="#'+v+'"'+(Number(setup)===i?' aria-current="page"':'')+'>'+[t.explorer,'+ '+t.analyze][i]+'</a>').join('');
+  const summary=!setup&&work!==demo&&tab==='summary';
+  document.body.classList.toggle('br-mode',summary);
+  const pages=work===demo?[]:[['summary',t.shortTitle]];
+  pages.push(['proof',t.explorer],['new','+ '+t.analyze]);
+  const active=setup?'new':summary?'summary':'proof';
+  $('nav').innerHTML=pages.map(([v,s])=>'<a href="#'+v+'"'+(v===active?' aria-current="page"':'')+'>'+s+'</a>').join('');
   jobs();
   if(setup)return configure();
+  if(summary)return showOverview();
   const {items,target,issues}=work,r=items[position],l=lesson(r),num=i=>String(i+1).padStart(2,'0');
-  const n=work.notes.get(r.id)||{};
   const stat=work===demo?t.exampleNote:work.kind==='offline'?t.localHelp:work.audit?t.unverified:t.localNote;
   const report=work!==demo;
   const count=items.filter(x=>x.route?.length).length;
@@ -99,16 +149,15 @@ function render(){
     '<div class="tools"><button id="open" title="'+t.loadEvidence+'">'+t.open+'</button><button id="book">'+t.reports+'</button>'+(report?'<button id="restore">↩ '+t.restore+'</button>':'')+'</div><p>'+stat+'</p></div></aside>'+
     '<article class="article"><div class="row"><div class="progress">'+t.step+'　'+num(position)+' / '+num(items.length-1)+'</div><div class="arrows">'+
     '<button aria-label="'+t.back+'" data-i="'+(position-1)+'" '+(!position?'disabled':'')+'>←</button><button aria-label="'+t.next+'" data-i="'+(position+1)+'" '+(position===items.length-1?'disabled':'')+'>→</button></div></div>'+
-    '<h1>'+mathText(tab==='practice'&&report?r.anchor:l.title)+'</h1>'+
+    '<h1>'+mathText(l.title)+'</h1>'+
     (report?'<button data-tab="verify" class="stats">'+items.length+' '+(work.kind==='offline'?t.declarations:t.ideas)+'　·　'+count+'/'+items.length+' '+(work.kind==='offline'?t.inferred:t.paths)+'　·　'+issues.length+' '+(work.kind==='offline'?t.gaps:t.issues)+' ↗</button>':'')+
-    '<div class="views">'+['read','practice','trace','verify'].map(k=>'<button data-tab="'+k+'" aria-pressed="'+(k===tab)+'">'+t[k]+'</button>').join('')+'</div>'+
-    (tab==='practice'?exercise(l.exercise,n):tab==='verify'?verification(r):tab==='trace'?trace(r):readView(r,l))+
+    '<div class="views">'+['read','trace','verify'].map(k=>'<button data-tab="'+k+'" aria-pressed="'+(k===tab)+'">'+t[k]+'</button>').join('')+'</div>'+
+    (tab==='verify'?verification(r):tab==='trace'?trace(r):readView(r,l))+
     (work.abstract&&tab==='read'?'<details class="source"><summary>'+t.paperLabel+'</summary>'+textBlock(work.title,work.abstract)+items.filter(x=>x.essay).map(x=>textBlock(x.anchor,[x.essay.why,x.essay.strategy,x.essay.concept,x.essay.given,x.essay.claim,x.essay.derivation,x.essay.use].join('\n\n'))).join('')+'</details>':'')+
     '</article></div>';
   if(tab==='read'&&work===demo&&position)draw();
   if(tab==='read'&&isBudget(r))paint();
   document.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{r.choice=+b.dataset.option;render();document.querySelector('.choices [aria-pressed=true]').focus({preventScroll:true})});
-  if(tab==='practice'){work.notes.set(r.id,n);practiceEvents(r,l.exercise,n)}
   if(tab==='verify'){auditEvents();jobs()}
   $('open').onclick=()=>$('pick').click();$('book').onclick=()=>$('reports').click();
   if($('restore'))$('restore').onclick=()=>openReport(demo);
@@ -124,8 +173,10 @@ for(const k of ['lean','folder','pick','reports'])$(k).onchange=()=>{
 };
 function routeHash(){
   const [id,view]=location.hash.slice(1).split('/');
+  if(work!==demo&&id==='summary')tab='summary';
+  if(id==='proof'&&tab==='summary')tab='read';
   const i=demo.items.findIndex(r=>r.id===id);
-  if(i>=0){work=demo;position=i;tab=['read','trace','practice','verify'].includes(view)?view:'read';depth=0}
+  if(i>=0){work=demo;position=i;tab=['read','trace','verify'].includes(view)?view:'read';depth=0}
 }
 addEventListener('hashchange',()=>{routeHash();render();scrollTo(0,0)});
 routeHash();setLanguage(lang);

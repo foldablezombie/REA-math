@@ -39,6 +39,10 @@ function design(ctx,d,api){
 }
 function compose(ctx,doc,api){
   const draft=seven.compose(ctx,doc,api);
+  if(api.meta.layout>=5&&doc.overview!=null){
+    check(require('../app/brief').valid(doc.overview,['entry',...doc.units.map(u=>u.id)]),'Invalid overview or step order');
+    draft.overview=doc.overview;
+  }
   for(const {u} of draft.units){
     api.required(u.pivot,'before temptation failure repair after');
     const values=['before','temptation','failure','repair','after'].map(k=>u.pivot[k].trim());

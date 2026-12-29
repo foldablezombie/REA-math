@@ -1,0 +1,82 @@
+{
+  "version": "0.2.1",
+  "name": "discovery-case",
+  "prompt": "d0496355590c6bb6cdadc519e72e655fda868ff27a849ff540bb6485a5b64d99",
+  "inputs": {
+    "sources.json": "9df96b8c8951ea2da3ae7febe9f397b37428437ceb4f9614211cacde318fc9fa",
+    "forks.json": "e51e939161c141903eecc0a0823de8520fae1f54093b51f0be3d54db3108c1a8",
+    "prior.json": "20ccdef3929d4103e16e0c468b8c3f2a37eb67792f097011a6295aedd6a77a06",
+    "design.json": "2f5f850b8349140eae50dbbcaa5e0209dff7c2010ab1deb5b1aa38bad598e9d0"
+  },
+  "provider": "codex-exec",
+  "attempt": 1,
+  "answer": {
+    "title": "Matching bits to eliminate monochromatic triangles",
+    "need": "Colour the edges on twelve vertices with three colours so that every triangle contains at least two colours.",
+    "comparison": "The preferred pre-proof route was structural bit incompatibility. It explains the construction but requires coordinate lemmas and both block orientations. That route was absent from the Lean proof. The actual proof uses kernel decision because the entire finite proposition is computable.",
+    "problem": "Keep the internal colouring of three consecutive blocks of four. Choose between the two block colours on each cross edge and certify that no monochromatic triangle survives.",
+    "derivation": "With matching enabled, each vertex has colour degrees 4,4,3 in some order. The same-colour wedge count is 12(6+6+3)=180. For M monochromatic and R rainbow triangles, 180=220−R+2M, so R=40+2M. Even M=1,R=42 satisfies this equation. Counting therefore needs an independent rainbow count. Instead, observe that an internal edge of colour j separates the bits designated for j. Both endpoints receiving colour j from one outside vertex would force those bits equal. Within one block, parity-changing edges are bipartite and the remaining edges form a matching. Across three blocks, the three available colour pairs have empty intersection. The actual certificate enumerates 12+144+64=220 increasing triples and decides that the enabled filter is empty.",
+    "root": "SmallPalette.no_monochromatic",
+    "rootQuote": "theorem no_monochromatic : violations true = [] := by decide +kernel",
+    "caseStudy": {
+      "pair": "internal/0",
+      "attempt": "In block 0, isolate offset 0 by colouring its incident edges 1 and all other edges 2. Keep the supplied cross rule fixed.",
+      "step1": "Write an offset as a+2b. At the shared input a=1,b=0, the anchor and its low and high flips are 1,0,3. The old colours are (1,2,1). The repaired colours are also (1,2,1). Both pass.",
+      "step2": "At a=0,b=0, the vertices are 0,1,2. The old colours are (1,1,2). This triangle is mixed, but edge (0,2) has colour 1 despite equal low bits 0=0.",
+      "salvage": "The old partition prevents all-colour-1 triangles because its colour-1 graph is a star. It also handles every internal triangle containing offset 0 in isolation.",
+      "breaks": "The failed test is 'No colour 1 edge joins equal low bits'. The high-flip indicator gives 1=0, false. Indeed bit(0,1)=bit(2,1)=bit(4,0)=0, so the old triangle (0,2,4) has colours (1,1,1). The remaining internal triangle (1,2,3) is also monochromatic.",
+      "oldDefinition": "Give an internal pair colour 1 exactly when one endpoint is offset 0.",
+      "newDefinition": "In block i, give unequal low bits colour (i+1) mod 3 and equal low bits colour (i+2) mod 3.",
+      "repair": "At (0,0), the repaired colours are (1,2,1). The offending indicator falls from 1 to 0, giving 0=0. The cross triangle becomes (2,1,1). No regression occurs on the supplied internal grid.",
+      "price": "Colour 1 now occupies four edges instead of three in block 0. Compatibility requires selecting the correct coordinate for each neighbouring block.",
+      "use": "SmallPalette.edge combines the repaired partition with bit matching. SmallPalette.violations then compares all three edge colours. The enabled list is empty, while disabling matching produces 40 violations.",
+      "anchor": "SmallPalette.edge",
+      "quote": "if u % 2 != v % 2 then (i+1) % 3 else (i+2) % 3"
+    },
+    "inverse": {
+      "anchor": "SmallPalette.violations",
+      "unknown": "A real acceptance threshold u for the number of successful equality checks.",
+      "scope": "Unverified local reformulation of the filter. Fix both equality weights at 1, the edge colours and the enumeration. Allow additive score error of magnitude at most e. Accept when the observed score is at least u.",
+      "derivation": "A monochromatic triple scores 2. A mixed triple scores at most 1, attained by enabled (0,1,4) with colours (1,1,0). Disabled (0,1,4) attains 2. Rejecting the largest perturbed mixed score requires 1+e<u. Accepting the smallest perturbed monochromatic score requires u≤2−e. Thus fixed u works for all sufficiently small positive e exactly when 1<u<2.",
+      "rows": [
+        {
+          "a": "1",
+          "b": "-1",
+          "c": "-1",
+          "op": ">",
+          "why": "Reject mixed triples with one successful equality."
+        },
+        {
+          "a": "1",
+          "b": "-2",
+          "c": "1",
+          "op": "<=",
+          "why": "Accept monochromatic triples despite downward error."
+        },
+        {
+          "a": "1",
+          "b": "0",
+          "c": "-1",
+          "op": ">",
+          "why": "Reject score-zero triples. This follows from the stronger score-one bound."
+        }
+      ],
+      "probes": [
+        "1",
+        "5/4",
+        "3/2",
+        "2"
+      ]
+    },
+    "simplify": {
+      "anchor": "SmallPalette.edge",
+      "quote": "else if !matchBits || bit u j == bit v i then j else i",
+      "old": "Agreement always selects the larger block colour.",
+      "proposal": "Allow an independent Boolean choice for each unordered block pair determining whether agreement selects the larger or smaller colour.",
+      "proof": "Fix an outside vertex of block j. For either choice, receiving colour j forces every neighbour in block i to have one fixed designated bit, either the outside bit or its complement. An internal colour-j edge separates those bits, so its endpoints cannot both qualify. The one-block and three-block arguments remain unchanged.",
+      "scope": "Unverified generalization covering 2³=8 agreement conventions on these three blocks with the supplied internal colouring.",
+      "obligation": "Formalize the coordinate-separation lemma, prove the fixed-bit implication for both endpoint orders, and connect the generalized colouring to the increasing-triple filter."
+    }
+  },
+  "hash": "69917c31858dc2eb54157827699b9eda4c16ae47c51b7151c9408a23f26d5f3c"
+}

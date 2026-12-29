@@ -1,0 +1,17 @@
+{
+  "provider": "codex-exec",
+  "attempt": 1,
+  "inputs": {
+    "prompt": "cde4d9b94e00b43382aaee0c99032a233d65f6cb24c89d85a66c8002ae28e705",
+    "files": {
+      "index.txt": "71022adc4df5f8464727c169ea9661599844a91627c6c3e6ff214f4e7644b053",
+      "src/Example.lean": "f2cc2d96135b4d8ce2f3ba942a8234c2194ab6492a72eaedd4e710650b80b190",
+      "prior-lock.json": "cc83296d595a619a019343f4fa996185aaf19e4f19a5f5c5d90df57dd6236d86",
+      "hypotheses.json": "01cad993dcdc334dd76bde4a8296d9db286e7e5e4e324e699fa2b8e646b4f40f",
+      "results.json": "074fd9880c494840b4de5fba9e5fed8efbfe3132e1e204f5aceb2161e5c3ad29",
+      "contrasts.json": "57fbe083f8b04447fbc80ccf8eaaaa0bcaf9d65959d87bbde8b74941ed77638a",
+      "routes.json": "42694046c3d0e5e087a979675da051c3a5f284627e84e6249b19fd2be2aca13d"
+    }
+  },
+  "output": "2f5f850b8349140eae50dbbcaa5e0209dff7c2010ab1deb5b1aa38bad598e9d0"
+}

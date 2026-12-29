@@ -1,0 +1,65 @@
+{
+  "version": 3,
+  "mode": "source-lexical",
+  "entry": "Example.lean",
+  "target": "Example.chain",
+  "modules": [
+    {
+      "file": "Example.lean",
+      "imports": [
+        "Bridge"
+      ],
+      "lines": 9,
+      "sha256": "bc7b3de6a1ab8287c428c060ae9afa8bc91ea620693afe538ca03d50b8bc2e47",
+      "local": [
+        "Bridge.lean"
+      ],
+      "count": 1
+    },
+    {
+      "file": "Bridge.lean",
+      "imports": [],
+      "lines": 6,
+      "sha256": "7fe489403cc2b5ce44ec81feabc721015d766d269eb35754e23be9956e0be8b5",
+      "local": [],
+      "count": 1
+    }
+  ],
+  "external": [],
+  "warnings": [],
+  "nodes": [
+    {
+      "name": "Example.bridge",
+      "kind": "lemma",
+      "file": "Bridge.lean",
+      "start": 3,
+      "private": false,
+      "end": 4,
+      "statement": "lemma bridge (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c",
+      "gaps": [],
+      "deps": []
+    },
+    {
+      "name": "Example.chain",
+      "kind": "theorem",
+      "file": "Example.lean",
+      "start": 5,
+      "private": false,
+      "end": 7,
+      "statement": "theorem chain (a b c d : Nat) (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) : a ≤ d",
+      "gaps": [],
+      "deps": [
+        "Example.bridge"
+      ]
+    }
+  ],
+  "routes": {
+    "Example.chain": [
+      "Example.chain"
+    ],
+    "Example.bridge": [
+      "Example.chain",
+      "Example.bridge"
+    ]
+  }
+}

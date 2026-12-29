@@ -1,0 +1,12 @@
+[
+  {
+    "id": "empty",
+    "kind": "source",
+    "reason": "The Lean excerpts provide no independent execution record or probe results. Treat the reported sample counts and grid coverage as separate empirical claims, not consequences of the quoted theorem."
+  },
+  {
+    "trial": "path",
+    "kind": "check",
+    "reason": "The displayed dependency chain is genuine. no_monochromatic invokes violations true, violations calls edge, and edge calls bit. However, violations also directly uses triples, whose definition is missing. Four path entries are displayed despite the reported five nodes. The excerpts cannot establish enumeration coverage, ordering or the reported violation counts independently. Supply the triples definition and reconcile the node count. Verify that every increasing triple below 12 occurs exactly once. Keep the structural reconstruction separate from the displayed kernel decision."
+  }
+]

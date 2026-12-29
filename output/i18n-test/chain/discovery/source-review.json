@@ -1,0 +1,33 @@
+{
+  "version": "0.2.1",
+  "name": "source-review",
+  "prompt": "ecaca25c95bd8c54582fdbe5973b81a322d22f646eed7b17a2e885b2f401e8ce",
+  "inputs": {
+    "reconstruction.json": "d2a2ad2f8dce334694147da23ee36597d41b6810328904a0ce9c89d88e730fa2",
+    "plan.json": "d2ab00f97d2fec25026f48c46fbc282c982189d16c33d685dca84bcf9f37719f",
+    "sources.json": "36e994e73737bb6de59f98d6014274ee07df773d78cd0cf5a7625faa9547e398"
+  },
+  "provider": "codex-exec",
+  "attempt": 1,
+  "answer": [
+    {
+      "id": "entry",
+      "status": "uncertain",
+      "note": "The final application of Nat.le_trans with second premise c ≤ d and conclusion a ≤ d requires first premise a ≤ c. Neither unchanged hypothesis universally supplies both endpoints. The plan reports 9 of 27 passes for each alternative, but the excerpts establish no grid counts.",
+      "gap": "Supply the grid inputs and acceptance criteria to verify the counts, or explicitly attribute them to the plan. The endpoint argument is independently supported."
+    },
+    {
+      "id": "span",
+      "status": "supported",
+      "note": "Example.bridge explicitly applies Nat.le_trans hab hbc, composing a ≤ b and b ≤ c into a ≤ c for arbitrary natural numbers satisfying both hypotheses. Directly retaining hab requires b = c for the intended composition, while retaining hbc requires a = b for the intended conclusion. Neither equality is guaranteed. The numerical example illustrates the universal argument correctly.",
+      "gap": null
+    },
+    {
+      "id": "finish",
+      "status": "supported",
+      "note": "Example.chain binds hac to bridge a b c hab hbc, whose declared result is a ≤ c. Nat.le_trans hac hcd then combines a ≤ c with c ≤ d to yield exactly a ≤ d. The counterexample a = b = c = 1, d = 0 correctly demonstrates that the first two hypotheses alone are insufficient. Both relevant excerpts are unclipped.",
+      "gap": null
+    }
+  ],
+  "hash": "8e3276ae790286f4906706781884a594bed0836fc6dc3617d3b6f4ae13c4a6d0"
+}

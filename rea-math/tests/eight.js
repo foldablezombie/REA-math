@@ -36,7 +36,7 @@ try{
     'const obj=('+JSON.stringify(data)+')[stage];',
     'if(stage==="zoom"&&JSON.parse(files["focus.json"]).length===1)obj.splice(1);',
     'console.log(JSON.stringify(obj))'].join('\n'),{mode:0o700});
-  const begin=['decompile',tmp,'Demo.lean','Demo.target',d,'--writer',exe];
+  const begin=['decompile8',tmp,'Demo.lean','Demo.target',d,'--writer',exe];
   assert.equal(run(...begin,'--until','decide').preferred,null);
   assert(!fs.existsSync(path.join(d,'design.json')));
   assert.equal(run('resume8',d,'--writer',exe,'--until','seal').sealed,2);

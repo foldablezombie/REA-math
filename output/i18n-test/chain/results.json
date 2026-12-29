@@ -1,0 +1,131 @@
+{
+  "hypotheses": "9ba971d0522923d90a2187d9674ede6be22ff92e9a7cf36a8b6292564d021b35",
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "bridge_span",
+      "points": 27,
+      "results": [
+        {
+          "label": "Retain the first comparison",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 9,
+          "failed": 18,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The intermediate comparison holds",
+              "failures": 0
+            },
+            {
+              "label": "The intermediate comparison retains the target's left endpoint",
+              "failures": 0
+            },
+            {
+              "label": "The intermediate comparison ends where the final hypothesis begins",
+              "failures": 18,
+              "witness": {
+                "point": {
+                  "x": "0",
+                  "y": "1",
+                  "z": "0"
+                },
+                "lhs": "0",
+                "op": "==",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "The two spans reconstruct the full endpoint difference",
+              "failures": 18,
+              "witness": {
+                "point": {
+                  "x": "0",
+                  "y": "1",
+                  "z": "0"
+                },
+                "lhs": "0",
+                "op": "==",
+                "rhs": "1"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Retain the middle comparison",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 9,
+          "failed": 18,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The intermediate comparison holds",
+              "failures": 0
+            },
+            {
+              "label": "The intermediate comparison retains the target's left endpoint",
+              "failures": 18,
+              "witness": {
+                "point": {
+                  "x": "1",
+                  "y": "0",
+                  "z": "0"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "The intermediate comparison ends where the final hypothesis begins",
+              "failures": 0
+            },
+            {
+              "label": "The two spans reconstruct the full endpoint difference",
+              "failures": 18,
+              "witness": {
+                "point": {
+                  "x": "1",
+                  "y": "0",
+                  "z": "0"
+                },
+                "lhs": "0",
+                "op": "==",
+                "rhs": "1"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Compose the first two comparisons",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 27,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The intermediate comparison holds",
+              "failures": 0
+            },
+            {
+              "label": "The intermediate comparison retains the target's left endpoint",
+              "failures": 0
+            },
+            {
+              "label": "The intermediate comparison ends where the final hypothesis begins",
+              "failures": 0
+            },
+            {
+              "label": "The two spans reconstruct the full endpoint difference",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "2e563b6655ea99b117a8ffb4afb4dcf83d0beb6e93ad0f9010531ad3f4d2f03f"
+    }
+  ]
+}

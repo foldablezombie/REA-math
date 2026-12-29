@@ -1,0 +1,38 @@
+{
+  "version": "0.2.1",
+  "analysis": "reverse",
+  "target": "SmallPalette.no_monochromatic",
+  "lang": "en",
+  "graph": "194d7178cdf70704d76316087eec4b71cded1dd1c21c3c0b91b3b6692ad7a411",
+  "basis": "source-lexical",
+  "pivots": 5,
+  "paths": 5,
+  "levels": 6,
+  "modules": 1,
+  "decls": 7,
+  "routes": 3,
+  "preferred": "S",
+  "trials": 4,
+  "points": 44,
+  "witness": "internal/0",
+  "interval": "(1, 2)",
+  "depth": 3,
+  "reviews": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+  ],
+  "issues": 2,
+  "status": "REVIEW_REQUIRED",
+  "semanticCheck": "NOT_FORMALLY_VERIFIED",
+  "sourceLang": "en",
+  "languages": [
+    "en",
+    "ko",
+    "ja",
+    "zh"
+  ],
+  "parent": "5b78c9bbbc46aab986ffa25c1919c69ab2e4f8e6c0d5d98d1e6bb959ec3a36f8"
+}

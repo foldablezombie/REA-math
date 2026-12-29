@@ -7,6 +7,15 @@ const run=(...args)=>spawnSync(process.execPath,[path.resolve(__dirname,'../scri
 const put=(p,s)=>fs.writeFileSync(path.join(dir,p),s);
 const read=p=>fs.readFileSync(path.join(dir,p),'utf8');
 try{
+  put('Names.lean',[
+    'class abbrev One := A, B', 'class abbrev Two := A, C',
+    'class inductive Side | full | cut', 'class inductive Sign | neg | pos',
+    'lemma analyticAt_℘ : True := trivial', "lemma analyticAt_℘' : True := analyticAt_℘",
+    "theorem finish : True := analyticAt_℘'"
+  ].join('\n'));
+  const names=scan(dir,'Names.lean','finish').graph;
+  assert.deepEqual(names.nodes.slice(0,4).map(n=>n.name),['One','Two','Side','Sign']);
+  assert.deepEqual(names.routes.analyticAt_℘,['finish',"analyticAt_℘'",'analyticAt_℘']);
   put('Helpers.lean','namespace H\n/- /- nested -/\ntheorem ghost : False := sorry\n-/\n@[simp] theorem base (x : Nat) : x = x := rfl\nend H\n');
   put('Entry.lean','import Helpers\nnamespace M\nsection Foo\ndef msg := "theorem bogus : True := sorry"\nlemma middle (x : Nat) : x = x := by\n  exact H.base x -- sorry\ntheorem finish : 1 = 1 := middle 1\nend Foo\nend M\n');
   put('Unrelated.lean','theorem hidden : False := sorry');

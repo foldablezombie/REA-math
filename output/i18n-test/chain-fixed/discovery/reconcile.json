@@ -1,0 +1,33 @@
+{
+  "version": "0.2.1",
+  "name": "reconcile",
+  "prompt": "00414d6c8d7ff7e9d9a41f8640cbc09285660e7eed9eb882edbaccfa65d2a8ee",
+  "inputs": {
+    "disputes.json": "c53780dd1f3f3c0632c7c8a9606ef71094ee1e539f9116700f5a7fef75a9c8bc",
+    "original.json": "496e1edb77d25208bb98b5523cffb70f346c867b5fa9d7c274730d7490352136",
+    "sources.json": "b647525cee0a0fc7b34b606b65148281bc3bc056a5c375806a6bb77759a40d7d",
+    "hypotheses.json": "9ba971d0522923d90a2187d9674ede6be22ff92e9a7cf36a8b6292564d021b35",
+    "results.json": "f99fe485f4be91490073181fa1217c884a4eb4f2d879aae597a0bc73fa374ca3",
+    "observations.json": "6c0aaf71857b345ae8504870fcae63583573d2bc30184a9508e335fc45d53d97"
+  },
+  "provider": "codex-exec",
+  "attempt": 1,
+  "answer": [
+    {
+      "id": "entry",
+      "status": "supported",
+      "note": "Example.bridge and Example.chain establish the endpoint argument. The bridge_span records confirm that each unchanged comparison passed 9 of 27 points and failed 18. Composition passed all 27 and failed 0. No candidate had undefined points. The separate gap_sum trial tests different candidates. Neither finite trial establishes a universal or limiting claim.",
+      "gap": null,
+      "unit": {
+        "id": "entry",
+        "before": "Let a, b, c, d ∈ ℕ with hab : a ≤ b, hbc : b ≤ c and hcd : c ≤ d.",
+        "temptation": "Use hab or hbc unchanged as the first premise of the final transitivity step with hcd.",
+        "failure": "Neither universally supplies both required endpoints. On the 27-point grid a = 0, b = x, c = x + y, d = x + y + z, with x, y, z ∈ {0, 1, 2}, hab passes exactly when y = 0 and hbc exactly when x = 0. Each passes 9 points and fails 18.",
+        "repair": "Construct hac : a ≤ c using Nat.le_trans hab hbc.",
+        "after": "Nat.le_trans hac hcd proves a ≤ d. The composed comparison passes all 27 grid points.",
+        "derivation": "Transitivity takes u ≤ v and v ≤ w to u ≤ w. Fixing the second premise c ≤ d and conclusion a ≤ d requires u = a, v = c and w = d. The grid checks L ≤ R, L = a, R = c and (R − L) + (d − c) = d − a. The last equality is an additional numerical check, not a Lean premise."
+      }
+    }
+  ],
+  "hash": "65671cf7b5cf7c692342b18a156365bc8f7e4674286708c727ed8ebf1ea60329"
+}

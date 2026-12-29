@@ -4,20 +4,10 @@
 const fs=require('node:fs'), path=require('node:path'), http=require('node:http');
 const {randomBytes}=require('node:crypto'), {spawn}=require('node:child_process');
 const cli=path.join(__dirname,'cli.js');
-const names=['evidence','exposition','teaching','open','results','observations','design'];
-function book(dir){
-  const data={};
-  for(const name of names){
-    const prefix=['teaching','exposition'].includes(name)&&data.evidence.edited?'revision-':'';
-    const f=path.join(dir,prefix+name+'.json');
-    if(fs.existsSync(f))data[name]=JSON.parse(fs.readFileSync(f,'utf8'));
-  }
-  if(!data.evidence)throw Error('Missing evidence.json');
-  return data;
-}
+const {book}=require('./brief');
 function validate(body){
   const {files,entry,target,lang,writer,reviewer}=body;
-  if(!Array.isArray(files)||!files.length||files.length>500||!['en','ko','ja','zh'].includes(lang)||
+  if(!Array.isArray(files)||!files.length||files.length>1200||!['en','ko','ja','zh','all'].includes(lang)||
     ![writer,reviewer].every(v=>['codex','claude','gemini'].includes(v)))throw Error('Invalid project or provider');
   const seen=new Set();
   for(const f of files){
@@ -56,7 +46,15 @@ function studio({archive,root=path.resolve('rea-books')}={}){
   }
   function audit(job){
     job.audit=null;
-    execute(job,['audit8',job.dir],result=>{
+    job.discovery=job.discovery||fs.existsSync(path.join(job.dir,'discovery'));
+    execute(job,[job.discovery?'audit-reverse':'audit8',job.dir],result=>{
+      if(job.discovery){
+        const page=fs.readFileSync(path.join(job.dir,'report.html'),'utf8');
+        if(require('./lean').digest(page)!==result.page)throw Error('Report changed');
+        const paper=fs.readFileSync(path.join(job.dir,'paper.html'),'utf8');
+        if(require('./lean').digest(paper)!==result.paper)throw Error('Article changed');
+        Object.defineProperty(job,'pages',{value:{'/report.html':page,'/paper.html':paper},configurable:true});
+      }
       job.data=book(job.dir);job.audit=result;job.state='ready';
     });
   }
@@ -69,7 +67,7 @@ function studio({archive,root=path.resolve('rea-books')}={}){
       fs.mkdirSync(path.dirname(dest),{recursive:true});
       fs.writeFileSync(dest,file.text,{mode:0o600,flag:'wx'});
     }
-    const job=current={dir:path.join(run,'book'),generation:true};
+    const job=current={dir:path.join(run,'book'),generation:true,discovery:true};
     execute(job,['decompile',src,body.entry,body.target,job.dir,'--lang',body.lang,'--provider',body.writer,'--reviewer',body.reviewer],()=>audit(job));
   }
   const server=http.createServer(async(req,res)=>{
@@ -83,6 +81,11 @@ function studio({archive,root=path.resolve('rea-books')}={}){
     if(req.method==='GET'){
       const pathname=req.url.split('?')[0];
       if(pathname==='/')return send(200,html,'text/html');
+      if(['/report.html','/paper.html'].includes(pathname)&&current?.state==='ready'&&current.audit?.page&&current.pages){
+        // The verified page's own CSP pins the static language switch by hash.
+        res.setHeader('Content-Security-Policy',current.audit.languages?.length>1?'sandbox allow-scripts':'sandbox');
+        return send(200,current.pages[pathname],'text/html');
+      }
       if(pathname==='/ledger.html')return send(200,fs.readFileSync(path.join(__dirname,'../ledger.html')),'text/html');
     }
     if(req.method!=='POST'||req.headers.origin!==origin||req.headers['x-rea-session']!==key||
@@ -98,9 +101,9 @@ function studio({archive,root=path.resolve('rea-books')}={}){
       if(current?.state==='running')return send(409,{error:'Busy'});
       if(req.url==='/generate')generate(JSON.parse(Buffer.concat(chunks).toString()));
       else if(req.url==='/audit'&&current)audit(current);
-      else if(req.url==='/resume'&&current?.generation&&current.state==='error'&&current.stage!=='audit8'){
+      else if(req.url==='/resume'&&current?.generation&&current.state==='error'&&!current.stage.startsWith('audit')){
         const job=current;
-        execute(job,['resume8',job.dir],()=>audit(job));
+        execute(job,['resume-reverse',job.dir],()=>audit(job));
       }else return send(400,{error:'Invalid action'});
       send(202,{state:'running'});
     }catch(e){send(400,{error:e.message})}

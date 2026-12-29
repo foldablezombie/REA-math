@@ -1,0 +1,6 @@
+{
+  "preferred": "B",
+  "reason": "B alone passed all 27 points and counts each gap once. Exact reconstruction is a teaching hypothesis. The conclusion requires only a nonnegative endpoint difference. The grid omits larger gaps and cannot prove cancellation in Nat.",
+  "rival": "A and C tie with 9 passes each. A omits y and C counts y twice. Both fail exact reconstruction whenever y > 0.",
+  "falsifier": "Any natural numbers satisfying a ≤ b ≤ c ≤ d for which B has a negative sum or nonzero signed discrepancy would refute its universal exact certificate."
+}

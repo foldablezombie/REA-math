@@ -1,0 +1,207 @@
+{
+  "version": "8.0",
+  "analysis": "reverse",
+  "release": "0.2.1",
+  "target": "Example.chain",
+  "graph": "8f75b0c74d8d3e0f1fccae1491dd994e7daa1d5c9ffe265c62398303b646265f",
+  "lang": "en",
+  "origin": "source-lexical",
+  "semantics": "NOT_FORMALLY_VERIFIED",
+  "state": "REVIEW_REQUIRED",
+  "runs": {
+    "scout": "codex-exec",
+    "decide": "codex-exec",
+    "hypotheses": "codex-exec",
+    "design": "codex-exec",
+    "directions-blind": "codex-exec",
+    "reconstruction": "codex-exec",
+    "source-review": "codex-exec",
+    "reconcile": "codex-exec",
+    "discovery-case": "codex-exec",
+    "unfold": "codex-exec",
+    "critique": "codex-exec"
+  },
+  "entry": {
+    "id": "entry",
+    "anchor": {
+      "name": "Example.bridge",
+      "file": "Bridge.lean",
+      "start": 3,
+      "end": 4,
+      "sha256": "bf4c560a5578e9386b1bfed574152b616e39b134dc1b7cc7a08655e86df92c30"
+    },
+    "pivot": {
+      "id": "entry",
+      "before": "Let a, b, c, d ∈ ℕ with hab : a ≤ b, hbc : b ≤ c and hcd : c ≤ d.",
+      "temptation": "Use hab or hbc unchanged as the first premise of the final transitivity step with hcd.",
+      "failure": "Neither universally supplies both required endpoints. On the 27-point grid a = 0, b = x, c = x + y, d = x + y + z, with x, y, z ∈ {0, 1, 2}, hab passes exactly when y = 0 and hbc exactly when x = 0. Each passes 9 points and fails 18.",
+      "repair": "Construct hac : a ≤ c using Nat.le_trans hab hbc.",
+      "after": "Nat.le_trans hac hcd proves a ≤ d. The composed comparison passes all 27 grid points.",
+      "derivation": "Transitivity takes u ≤ v and v ≤ w to u ≤ w. Fixing the second premise c ≤ d and conclusion a ≤ d requires u = a, v = c and w = d. The grid checks L ≤ R, L = a, R = c and (R − L) + (d − c) = d − a. The last equality is an additional numerical check, not a Lean premise.",
+      "anchor": "Example.bridge",
+      "consumer": "Example.chain",
+      "quote": "lemma bridge (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c :=",
+      "claim": "Nat.le_trans hac hcd proves a ≤ d. The composed comparison passes all 27 grid points.",
+      "demand": "Transitivity preserves the outer endpoints and requires a shared middle endpoint. The intermediate comparison must therefore start at a and end at c for every admissible input.",
+      "use": "Nat.le_trans hac hcd proves a ≤ d. The composed comparison passes all 27 grid points."
+    },
+    "usePath": [
+      "Example.chain",
+      "Example.bridge"
+    ],
+    "targetPath": [
+      "Example.chain"
+    ],
+    "trials": [],
+    "review": {
+      "issues": [],
+      "referee": {
+        "source": "supported",
+        "note": "Example.bridge and Example.chain establish the endpoint argument. The bridge_span records confirm that each unchanged comparison passed 9 of 27 points and failed 18. Composition passed all 27 and failed 0. No candidate had undefined points. The separate gap_sum trial tests different candidates. Neither finite trial establishes a universal or limiting claim."
+      }
+    }
+  },
+  "units": [
+    {
+      "id": "span",
+      "anchor": {
+        "name": "Example.bridge",
+        "file": "Bridge.lean",
+        "start": 3,
+        "end": 4,
+        "sha256": "bf4c560a5578e9386b1bfed574152b616e39b134dc1b7cc7a08655e86df92c30"
+      },
+      "pivot": {
+        "id": "span",
+        "before": "Let hab establish a ≤ b and hbc establish b ≤ c.",
+        "temptation": "Use hab alone or use hbc alone.",
+        "failure": "The first choice requires b = c to match the next premise directly. The second requires a = b to retain the desired left endpoint directly. Neither equality is assumed.",
+        "repair": "The excerpt for bridge gives Nat.le_trans hab hbc.",
+        "after": "The lemma supplies a proof of a ≤ c to chain.",
+        "derivation": "For every a, b, c ∈ ℕ satisfying the two hypotheses, the right endpoint of a ≤ b equals the left endpoint of b ≤ c. Transitivity therefore yields (a ≤ b ∧ b ≤ c) ⇒ a ≤ c. For example, 0 ≤ 1 and 1 ≤ 2 yield 0 ≤ 2. The universal implication follows from transitivity independently of this example or the finite grid.",
+        "anchor": "Example.bridge",
+        "consumer": "Example.chain",
+        "quote": "Nat.le_trans hab hbc",
+        "claim": "The lemma supplies a proof of a ≤ c to chain.",
+        "demand": "Construct a ≤ c for every natural a, b, c satisfying a ≤ b and b ≤ c, without assuming either adjacent pair is equal.",
+        "use": "The lemma supplies a proof of a ≤ c to chain."
+      },
+      "usePath": [
+        "Example.chain",
+        "Example.bridge"
+      ],
+      "targetPath": [
+        "Example.chain"
+      ],
+      "trials": [
+        "bridge_span"
+      ],
+      "review": {
+        "issues": [],
+        "referee": {
+          "source": "supported",
+          "note": "Example.bridge explicitly applies Nat.le_trans hab hbc, composing a ≤ b and b ≤ c into a ≤ c for arbitrary natural numbers satisfying both hypotheses. Directly retaining hab requires b = c for the intended composition, while retaining hbc requires a = b for the intended conclusion. Neither equality is guaranteed. The numerical example illustrates the universal argument correctly."
+        }
+      }
+    },
+    {
+      "id": "finish",
+      "anchor": {
+        "name": "Example.chain",
+        "file": "Example.lean",
+        "start": 5,
+        "end": 7,
+        "sha256": "9fd93ce92131d6f0abbe4eaa8bbd84a71292634b19a9266bfd8ff898ba6e3fb2"
+      },
+      "pivot": {
+        "id": "finish",
+        "before": "The theorem has all three hypotheses and the lemma bridge.",
+        "temptation": "Stop after deriving a ≤ c.",
+        "failure": "The first two hypotheses alone impose no restriction on d. For a = b = c = 1 and d = 0, they hold while a ≤ d fails.",
+        "repair": "Bind hac to bridge a b c hab hbc and apply Nat.le_trans hac hcd.",
+        "after": "The resulting comparison is precisely the stated conclusion a ≤ d.",
+        "derivation": "The declared conclusion of bridge determines the type of hac as a ≤ c. The hypothesis hcd establishes c ≤ d. Instantiating transitivity with the ordered triple (a, c, d) gives (a ≤ c ∧ c ≤ d) ⇒ a ≤ d. The shared endpoint c disappears, leaving the required outer endpoints a and d. The final exact expression supplies this proof directly.",
+        "anchor": "Example.chain",
+        "consumer": "Example.chain",
+        "quote": "exact Nat.le_trans hac hcd",
+        "claim": "The resulting comparison is precisely the stated conclusion a ≤ d.",
+        "demand": "Combine hac and hcd in the order required by Nat.le_trans to prove a ≤ d under the three stated hypotheses.",
+        "use": "The resulting comparison is precisely the stated conclusion a ≤ d."
+      },
+      "usePath": [
+        "Example.chain"
+      ],
+      "targetPath": [
+        "Example.chain"
+      ],
+      "trials": [],
+      "review": {
+        "issues": [],
+        "referee": {
+          "source": "supported",
+          "note": "Example.chain binds hac to bridge a b c hab hbc, whose declared result is a ≤ c. Nat.le_trans hac hcd then combines a ≤ c with c ≤ d to yield exactly a ≤ d. The counterexample a = b = c = 1, d = 0 correctly demonstrates that the first two hypotheses alone are insufficient. Both relevant excerpts are unclipped."
+        }
+      }
+    }
+  ],
+  "hashes": {
+    "input.json": "75ddb20207f30344432c0cce43994f808a86487afc541218c76fa55cbb9a0f6f",
+    "graph.json": "8f75b0c74d8d3e0f1fccae1491dd994e7daa1d5c9ffe265c62398303b646265f",
+    "problem.txt": "b5d98e28737303b641f893a262f1a367eadd137ab4a00de694f85da2f4da7aeb",
+    "index.txt": "9ecd97f807498e09c988d4116ba7bdbe55a54c9b21fb6033c6b6472bfdef989e",
+    "prior-lock.json": "197b75d3bd17fc67e8681d8462ff2f36473ff383042e44c887a0885199af05fd",
+    "observations.json": "6c0aaf71857b345ae8504870fcae63583573d2bc30184a9508e335fc45d53d97",
+    "contrasts.json": "a7c0b939826e660154a66a4cc9bcbc380a5b5d7b3d3dd918f8e95422ca96cda8",
+    "mapping.json": "d1b83c21dd6c393aba40948a82b33e02d4e77e2dbe707aebf223d56f9a3fa938",
+    "opening.json": "ac48a4aeb3756dc58aa10f8b68a24cc5d09ba445198a8db1e40fbf1df88fa402",
+    "routes.json": "e779a3d6c4d193975a90a727c5a235b164bd6f81cfa932dca005cb1bfc3bf5f6",
+    "results.json": "f99fe485f4be91490073181fa1217c884a4eb4f2d879aae597a0bc73fa374ca3",
+    "scout-prompt.txt": "3a3c4422aa97285564834de079f73a8621ece855aa4e7584c1e32e2fd36589ff",
+    "scout.json": "049a261fe4b0ac1a5a022b7e433db568ce2f384125560c73be079e66eba0f866",
+    "scout-run.json": "85ef4e6c975ebf2bffb88635d8b09596ccb885ba3d1ee182f5c734ed876b80b3",
+    "decide-prompt.txt": "d3832a0f4390000979cc1447275b26129fe35c8d985c73b08b74fa7321d0b13c",
+    "decide.json": "e81a778febcfd5999bc3aade9123f2f259f99abe28b3dee457b22c192a81f364",
+    "decide-run.json": "ef3d6b7e89d873a1c88b9c9c9c88917e88ff746985889128930538f5bc77a89c",
+    "hypotheses-prompt.txt": "cf752e7ccdcb63e36ed4f9f0d1065b5ccef9f832232cd578228aae51724c22cb",
+    "hypotheses.json": "9ba971d0522923d90a2187d9674ede6be22ff92e9a7cf36a8b6292564d021b35",
+    "hypotheses-run.json": "aa7c0fa6c14f60b6ba6ed471b0aba2bbdcf848ae5ac515d66ca7c8e2102bff67",
+    "design-prompt.txt": "cde4d9b94e00b43382aaee0c99032a233d65f6cb24c89d85a66c8002ae28e705",
+    "design.json": "d2ab00f97d2fec25026f48c46fbc282c982189d16c33d685dca84bcf9f37719f",
+    "design-run.json": "85f0a3eeb35db635b0c9488712539d1976104e134e0ad11b58e0f7682e3caf2e",
+    "discovery/directions-blind-prompt.txt": "d0f9b5f86d3194b1990f5d715c1c42ea220d08ad1ee39eddf1608e5d46473ce5",
+    "discovery/directions-blind.json": "edbc54a42708eb4e3741facc4ef641970043ac0fb96b9f0f7e37138aa9f5966d",
+    "discovery/directions-lock.json": "abe2137a2da5a08798e7542b25f7d7bbd457342b76f0f73aeef93aaa8fa5dfef",
+    "discovery/reconstruction-prompt.txt": "dbc5f0237f76bb333fbca1648f9643aee4b1062898e49b900b0b078658ef94cf",
+    "discovery/reconstruction.json": "51230c9c8edad9a0116a734e1c40e58c1505f9ef78c6db0093893495c360eb52",
+    "discovery/source-review-prompt.txt": "ecaca25c95bd8c54582fdbe5973b81a322d22f646eed7b17a2e885b2f401e8ce",
+    "discovery/source-review.json": "bba851990391c40a2a793707d4367f6f4bb3bc7288bc037fa3cb5348e6848685",
+    "discovery/reconcile-prompt.txt": "00414d6c8d7ff7e9d9a41f8640cbc09285660e7eed9eb882edbaccfa65d2a8ee",
+    "discovery/reconcile.json": "7d6b4f97f449b51c0a26cb590edfab3856e8e29c9147d14d3105be1466b3cc47",
+    "discovery/witnesses.json": "610c44336abac1ca6b353ac17b37c46c15c2a34be02777e2991aa02408ea459e",
+    "discovery/discovery-case-prompt.txt": "d0496355590c6bb6cdadc519e72e655fda868ff27a849ff540bb6485a5b64d99",
+    "discovery/discovery-case.json": "c298c12cb5e5074f68f7a74bbfaa66f4ef6619f93bd839976e189b1b9528f131",
+    "discovery/lesson.json": "ea3eb7c117a5932c90306be5c4c4535cb695fff6fd7f96d76f827dc8f7f75f9d",
+    "discovery/dependencies.json": "7b7a0cf92a96cf5022bd6f1d97e998ef0c94cb74d89ea4284bfddf5a3bfea727",
+    "discovery/unfold-prompt.txt": "a88de523a128cdc8d388c0378dbd1d99bd7f8d775cfc351af627ca7124951ece",
+    "discovery/unfold.json": "e9b084afd5cb59d150c4bd13d707043bc0391b419cc0de6a8af9bc06fa0b8778",
+    "discovery/critique-prompt.txt": "64c80aa354ac42fdcc49a238b9815b86618b2ee1e0ae6830a19d77ce40a36bd3",
+    "discovery/critique.json": "ebc7e09a608d4b915dd6985cd2430d8fdce96fc9610e77a5857819b677866725",
+    "discovery/summary.json": "91decfebb374e1c7416b87a2c9eb7c58385151e2ffdf53ea4369a74d0c520373",
+    "exposition.json": "b22449877fdd3565e203988ee146687d1f2b5a5b3a1cce4d2402f8adddd3aa9f",
+    "open.json": "97b904185e36714347559e269fcd86db148f2da7234ba8fdf807b1f2ecc19c6c",
+    "translations/ko.json": "7ccbb0b48105a266b6d84b9798d32df153637b8064a0e476a805554a24711c6a",
+    "translations/ja.json": "d912b45f3417a9bcf50686f9c4a02822e55e2f80449ceae00529f632e9858d1f",
+    "translations/zh.json": "1cd67a9a85e9be08491226d979f91e8180e2fe509702146fe9c245baaeadaed3",
+    "editions.json": "29bda4035ed804581f1092bad45e64c9902a4cd8f9d17887f6dc8c00c2922294",
+    "PROOF.md": "65e483e6482e9bb49806c882f75c44fc52dd291d9f2ab47d63ba4c04f01d299b",
+    "paper.md": "be604e13aba3eb60530e27b3c4fe376e749f914ebee7ae95fad347c0f69d0232",
+    "PROOF.ko.md": "c3d38a58d171b96b60baf52eda73b7887e16f26c3e7fc2af382c9d80a6e039b3",
+    "paper.ko.md": "04d24012b28063e45fe765e3dd8e6d2d5bf2e2625d0fbb793ed887bac3131984",
+    "PROOF.ja.md": "6fc441451e6df3e255af686788429a646957552f116e87d517ba9a579738bff2",
+    "paper.ja.md": "d349b4c9e8b2428c6eac189538b69abc5343ecbba3a93b16347252e8f31100c8",
+    "PROOF.zh.md": "2857b517a0c9c1c59db6b9c783e017130889cc09de662ac9196b4045164cf279",
+    "paper.zh.md": "ca7fd08a2f3abd25d059e3b40221f1d0a5159b9a7e831162ac50a435fc27ff84",
+    "report.html": "843df756f2bedace49305c55815b6180dcf7131b148b5a874a94998ecee69f14",
+    "paper.html": "fc69c3158a8762032bf0ee61775be0fa32cf5614ba7d632df04536fd633e6c23"
+  }
+}

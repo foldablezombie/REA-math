@@ -1,0 +1,352 @@
+{
+  "hypotheses": "01cad993dcdc334dd76bde4a8296d9db286e7e5e4e324e699fa2b8e646b4f40f",
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "internal",
+      "points": 4,
+      "results": [
+        {
+          "label": "Separate offset zero from the other vertices",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 1,
+          "failed": 3,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "Every internal triangle contains colour 1",
+              "failures": 1,
+              "witness": {
+                "point": {
+                  "a": "1",
+                  "b": "1"
+                },
+                "lhs": "0",
+                "op": ">=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "Every internal triangle contains colour 2",
+              "failures": 0
+            },
+            {
+              "label": "No colour 1 edge joins equal low bits",
+              "failures": 2,
+              "witness": {
+                "point": {
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "No colour 2 edge joins equal high bits",
+              "failures": 2,
+              "witness": {
+                "point": {
+                  "a": "0",
+                  "b": "1"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Assign colour 1 across high bit differences",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 4,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "Every internal triangle contains colour 1",
+              "failures": 0
+            },
+            {
+              "label": "Every internal triangle contains colour 2",
+              "failures": 0
+            },
+            {
+              "label": "No colour 1 edge joins equal low bits",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "No colour 2 edge joins equal high bits",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Assign colour 1 across low bit differences",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 4,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "Every internal triangle contains colour 1",
+              "failures": 0
+            },
+            {
+              "label": "Every internal triangle contains colour 2",
+              "failures": 0
+            },
+            {
+              "label": "No colour 1 edge joins equal low bits",
+              "failures": 0
+            },
+            {
+              "label": "No colour 2 edge joins equal high bits",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "d23cf0f8a9f76f35797b3312a26a5ecb9739047d2f2d95f9d5e369b08a24088b"
+    },
+    {
+      "id": "cross",
+      "points": 8,
+      "results": [
+        {
+          "label": "Always choose the larger block colour",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 8,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The larger block colour covers half the opposite block",
+              "failures": 8,
+              "witness": {
+                "point": {
+                  "t": "0",
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "4",
+                "op": "==",
+                "rhs": "2"
+              }
+            },
+            {
+              "label": "The smaller block colour covers half the opposite block",
+              "failures": 8,
+              "witness": {
+                "point": {
+                  "t": "0",
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "0",
+                "op": "==",
+                "rhs": "2"
+              }
+            },
+            {
+              "label": "No internal edge in block 0 completes a monochromatic triangle",
+              "failures": 8,
+              "witness": {
+                "point": {
+                  "t": "0",
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "2",
+                "op": "<=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "No internal edge in the larger block completes a monochromatic triangle",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "Match low bits in both blocks",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 0,
+          "failed": 8,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The larger block colour covers half the opposite block",
+              "failures": 0
+            },
+            {
+              "label": "The smaller block colour covers half the opposite block",
+              "failures": 0
+            },
+            {
+              "label": "No internal edge in block 0 completes a monochromatic triangle",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "t": "1",
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "2",
+                "op": "<=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "No internal edge in the larger block completes a monochromatic triangle",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "t": "0",
+                  "a": "0",
+                  "b": "0"
+                },
+                "lhs": "2",
+                "op": "<=",
+                "rhs": "1"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Match bits selected by the opposite block colour",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 8,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The larger block colour covers half the opposite block",
+              "failures": 0
+            },
+            {
+              "label": "The smaller block colour covers half the opposite block",
+              "failures": 0
+            },
+            {
+              "label": "No internal edge in block 0 completes a monochromatic triangle",
+              "failures": 0
+            },
+            {
+              "label": "No internal edge in the larger block completes a monochromatic triangle",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "1a7db8a6919d9531283fb425b33cbb449210fecd0a1ee684d31611d0233a915a"
+    },
+    {
+      "id": "filter",
+      "points": 24,
+      "results": [
+        {
+          "label": "Compare only the edges incident to the first vertex",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 20,
+          "failed": 4,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "Every flagged triple has zero colour range",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "x": "1",
+                  "a": "0",
+                  "b": "0",
+                  "m": "1"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "Every unflagged triple contains distinct colours",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "Compare only the two cross edges",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 16,
+          "failed": 8,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "Every flagged triple has zero colour range",
+              "failures": 8,
+              "witness": {
+                "point": {
+                  "x": "2",
+                  "a": "0",
+                  "b": "0",
+                  "m": "0"
+                },
+                "lhs": "1",
+                "op": "==",
+                "rhs": "0"
+              }
+            },
+            {
+              "label": "Every unflagged triple contains distinct colours",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "Require both consecutive edge equalities",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 24,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "Every flagged triple has zero colour range",
+              "failures": 0
+            },
+            {
+              "label": "Every unflagged triple contains distinct colours",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "1cd09cd98a3dbb03d0e7c2ed9a0749397fe16d91e0048cdb23dbef01e8d15523"
+    }
+  ]
+}

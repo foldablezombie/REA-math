@@ -1,0 +1,17 @@
+Target SmallPalette.no_monochromatic
+theorem no_monochromatic : violations true = []
+Candidate dependencies from source, not a Lean kernel trace. Read the actual .lean files. Shortest backward routes:
+SmallPalette.no_monochromatic  [Example.lean:30]
+SmallPalette.no_monochromatic → SmallPalette.violations  [Example.lean:21]
+SmallPalette.no_monochromatic → SmallPalette.violations → SmallPalette.edge  [Example.lean:10]
+SmallPalette.no_monochromatic → SmallPalette.violations → SmallPalette.triples  [Example.lean:17]
+Index with file positions. * indicates reachability inferred from names. ? means not resolved.
+
+Example.lean
+*7-8 SmallPalette.bit  def
+*10-15 SmallPalette.edge  def
+*17-19 SmallPalette.triples  def
+*21-22 SmallPalette.violations  def
+?29-29 SmallPalette.count_all  theorem
+*30-30 SmallPalette.no_monochromatic  theorem
+?31-31 SmallPalette.naive_count  theorem

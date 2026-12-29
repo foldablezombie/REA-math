@@ -1,0 +1,137 @@
+{
+  "version": 3,
+  "mode": "source-lexical",
+  "entry": "Example.lean",
+  "target": "SmallPalette.no_monochromatic",
+  "modules": [
+    {
+      "file": "Example.lean",
+      "imports": [
+        "Std"
+      ],
+      "lines": 35,
+      "sha256": "f2cc2d96135b4d8ce2f3ba942a8234c2194ab6492a72eaedd4e710650b80b190",
+      "local": [],
+      "count": 7
+    }
+  ],
+  "external": [
+    "Std"
+  ],
+  "warnings": [],
+  "nodes": [
+    {
+      "name": "SmallPalette.bit",
+      "kind": "def",
+      "file": "Example.lean",
+      "start": 7,
+      "private": false,
+      "end": 8,
+      "statement": "def bit (u colour : Nat) : Nat",
+      "gaps": [],
+      "deps": []
+    },
+    {
+      "name": "SmallPalette.edge",
+      "kind": "def",
+      "file": "Example.lean",
+      "start": 10,
+      "private": false,
+      "end": 15,
+      "statement": "def edge (matchBits : Bool) (u v : Nat) : Nat",
+      "gaps": [],
+      "deps": [
+        "SmallPalette.bit"
+      ]
+    },
+    {
+      "name": "SmallPalette.triples",
+      "kind": "def",
+      "file": "Example.lean",
+      "start": 17,
+      "private": false,
+      "end": 19,
+      "statement": "def triples",
+      "gaps": [],
+      "deps": []
+    },
+    {
+      "name": "SmallPalette.violations",
+      "kind": "def",
+      "file": "Example.lean",
+      "start": 21,
+      "private": false,
+      "end": 22,
+      "statement": "def violations (on : Bool)",
+      "gaps": [],
+      "deps": [
+        "SmallPalette.edge",
+        "SmallPalette.triples"
+      ]
+    },
+    {
+      "name": "SmallPalette.count_all",
+      "kind": "theorem",
+      "file": "Example.lean",
+      "start": 29,
+      "private": false,
+      "end": 29,
+      "statement": "theorem count_all : triples.length = 220",
+      "gaps": [],
+      "deps": [
+        "SmallPalette.triples"
+      ]
+    },
+    {
+      "name": "SmallPalette.no_monochromatic",
+      "kind": "theorem",
+      "file": "Example.lean",
+      "start": 30,
+      "private": false,
+      "end": 30,
+      "statement": "theorem no_monochromatic : violations true = []",
+      "gaps": [],
+      "deps": [
+        "SmallPalette.violations"
+      ]
+    },
+    {
+      "name": "SmallPalette.naive_count",
+      "kind": "theorem",
+      "file": "Example.lean",
+      "start": 31,
+      "private": false,
+      "end": 31,
+      "statement": "theorem naive_count : (violations false).length = 40",
+      "gaps": [],
+      "deps": [
+        "SmallPalette.violations"
+      ]
+    }
+  ],
+  "routes": {
+    "SmallPalette.no_monochromatic": [
+      "SmallPalette.no_monochromatic"
+    ],
+    "SmallPalette.violations": [
+      "SmallPalette.no_monochromatic",
+      "SmallPalette.violations"
+    ],
+    "SmallPalette.edge": [
+      "SmallPalette.no_monochromatic",
+      "SmallPalette.violations",
+      "SmallPalette.edge"
+    ],
+    "SmallPalette.triples": [
+      "SmallPalette.no_monochromatic",
+      "SmallPalette.violations",
+      "SmallPalette.triples"
+    ],
+    "SmallPalette.bit": [
+      "SmallPalette.no_monochromatic",
+      "SmallPalette.violations",
+      "SmallPalette.edge",
+      "SmallPalette.bit"
+    ]
+  }
+}

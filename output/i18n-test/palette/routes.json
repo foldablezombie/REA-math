@@ -1,0 +1,15 @@
+{
+  "SmallPalette.no_monochromatic": [],
+  "SmallPalette.violations": [
+    "SmallPalette.no_monochromatic"
+  ],
+  "SmallPalette.edge": [
+    "SmallPalette.violations"
+  ],
+  "SmallPalette.triples": [
+    "SmallPalette.violations"
+  ],
+  "SmallPalette.bit": [
+    "SmallPalette.edge"
+  ]
+}

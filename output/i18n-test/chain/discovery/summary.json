@@ -1,0 +1,35 @@
+{
+  "version": "0.2.1",
+  "analysis": "reverse",
+  "target": "Example.chain",
+  "lang": "en",
+  "graph": "8f75b0c74d8d3e0f1fccae1491dd994e7daa1d5c9ffe265c62398303b646265f",
+  "basis": "source-lexical",
+  "pivots": 3,
+  "paths": 3,
+  "levels": 6,
+  "modules": 2,
+  "decls": 2,
+  "routes": 3,
+  "preferred": "S",
+  "trials": 2,
+  "points": 54,
+  "witness": "bridge_span/1",
+  "interval": "[0, 2]",
+  "depth": 0,
+  "reviews": [
+    "supported",
+    "supported",
+    "supported"
+  ],
+  "issues": 1,
+  "status": "REVIEW_REQUIRED",
+  "semanticCheck": "NOT_FORMALLY_VERIFIED",
+  "sourceLang": "en",
+  "languages": [
+    "en",
+    "ko",
+    "ja",
+    "zh"
+  ]
+}

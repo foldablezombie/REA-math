@@ -1,7 +1,8 @@
 'use strict';
 // Shared by the browser import preview and CLI dependency scanner.
 module.exports=function parser(strip,digest){
-const ident = /(?:«[^»\n]+»|[\p{L}_][\p{L}\p{M}\p{N}_'!?₀-₉]*)(?:\.(?:«[^»\n]+»|[\p{L}_][\p{L}\p{M}\p{N}_'!?₀-₉]*))*/gu;
+// Lean allows the Weierstrass symbol ℘ (Unicode category Sm) in names.
+const ident = /(?:«[^»\n]+»|[\p{L}℘_][\p{L}\p{M}\p{N}℘_'!?₀-₉]*)(?:\.(?:«[^»\n]+»|[\p{L}℘_][\p{L}\p{M}\p{N}℘_'!?₀-₉]*))*/gu;
 const plain = name => name.replace(/[«»]/g,'');
 function mask(s){return strip(s,true).text}
 function parse(file,raw){
@@ -35,8 +36,10 @@ function parse(file,raw){
     if(type==='namespace'||type==='section'){scopes.push(type==='namespace'?plain(rawName||''):'');continue}
     if(type==='end'){scopes.pop();continue}
     if(!/^(theorem|lemma|def|abbrev|axiom|opaque|class|structure|inductive|instance)$/.test(type))continue;
-    const name=l.slice(type.length).trim().match(ident)?.[0];
-    if(!name||!l.slice(type.length).trim().startsWith(name))continue;
+    let head=l.slice(type.length).trim();
+    if(type==='class')head=head.replace(/^(?:abbrev|inductive)\s+/,'');
+    const name=head.match(ident)?.[0];
+    if(!name||!head.startsWith(name))continue;
     const ns=scopes.filter(Boolean).join('.');
     const full=name.startsWith('_root_.')?name.slice(7):[ns,name].filter(Boolean).join('.');
     current={name:plain(full),rawName:name,kind:type,file,start:i+1,indent:line.search(/\S/),private:/\bprivate\b/.test(line)};

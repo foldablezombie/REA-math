@@ -1,0 +1,6 @@
+{
+  "Example.chain": [],
+  "Example.bridge": [
+    "Example.chain"
+  ]
+}

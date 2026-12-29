@@ -17,7 +17,7 @@ function provider(lang){
     scout:{problem:ask,reduction:tip,criterion:law,observable:tip,reject:obstacle,uncertainty:ask,routes,experiment},
     decide:{preferred:'p0',reason:law,rival:invert,falsifier:obstacle},hypotheses:{skip:tip},
     design:{opening:{question:ask,criterion:tip,choices:routes,selected:'p0',decision:law,limit:obstacle,bridge:law,prior:tip,anchor,consumer:anchor,quote,lab:'none'},units:[m]},
-    exposition:{title,abstract:law,units:[{...m,why:tip,strategy:law,concept:tip,given:'$a ≤ b ≤ c$',claim:'$a ≤ c$',derivation:law,use:conclusion,alternative:{kind:'loss',text:obstacle},exercise,pivot:{before:tip,temptation:invert,failure:obstacle,repair:law,after:conclusion}}]},
+    exposition:{title,abstract:law,overview:{result:'a ≤ b, b ≤ c  ⇒  a ≤ c',method:law,steps:[{id:'step',title,detail:tip}]},units:[{...m,why:tip,strategy:law,concept:tip,given:'$a ≤ b ≤ c$',claim:'$a ≤ c$',derivation:law,use:conclusion,alternative:{kind:'loss',text:obstacle},exercise,pivot:{before:tip,temptation:invert,failure:obstacle,repair:law,after:conclusion}}]},
     reader:rows,rebuild:rows,source:rows.map(({id})=>({id,source:'supported',gap:null,note:law})),
     zoom:rows.map(({id})=>({id,anchor,quote,status:'supported',check:tip,lesson:law})),
     grade:rows.map(({id})=>({id,first:'yes',rebuilt:'yes',transfer:'yes',note:law}))

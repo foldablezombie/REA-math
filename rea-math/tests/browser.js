@@ -22,12 +22,12 @@ async function run(){
     assert.equal(await page.inputValue('#language'),'en');
     assert.equal(await page.textContent('h1'),words.en.budgetQ);
     await page.click('a[href="#new"]');
-    assert.equal(await page.inputValue('#lang'),'en');
+    assert.equal(await page.inputValue('#lang'),'all');
     assert.equal(await page.inputValue('#provider'),'codex');
     assert.equal(await page.inputValue('#reviewer'),'same');
     assert(!(await page.textContent('#command')).includes('--reviewer'));
     assert((await page.textContent('#command')).startsWith('node rea-math/scripts/cli.js decompile '));
-    assert((await page.textContent('#command')).includes('--lang en --ui-lang en'));
+    assert((await page.textContent('#command')).includes('--lang all --ui-lang en'));
     await page.evaluate(()=>localStorage.setItem('rea-lean4.locale','ja'));
     await page.reload();
     assert.equal(await page.inputValue('#language'),'ja');
@@ -81,7 +81,7 @@ async function run(){
         await page.selectOption('#provider','gemini');
         await page.selectOption('#reviewer','same');
         assert((await page.textContent('#command')).includes('--provider gemini --lang'));
-        assert(cmd.includes('Demo.second')&&cmd.includes("--lang "+lang)&&cmd.includes("'folder'\\''s name'"));
+        assert(cmd.includes('Demo.second')&&cmd.includes("--lang all --ui-lang "+lang)&&cmd.includes("'folder'\\''s name'"));
         await fit();
         await page.reload();await page.waitForSelector('#choose');
         assert.equal(await page.inputValue('#language'),lang);
@@ -120,31 +120,32 @@ async function run(){
       await page.goto(home+'?lang=ko');
       if(fs.existsSync(evidence)){
         await page.setInputFiles('#pick',evidence);await page.waitForSelector('#restore');
+        assert.equal(await page.locator('.br-item').count(),11);
+        await page.click('.br-tools [data-view=read]');
         assert.equal(await page.locator('.steps button').count(),11);
         await page.click('.steps [data-i="4"]');await fit();
       }
       await page.click('#old');await page.waitForSelector('#nav button');
     }
     await page.goto(home+'?lang=en#budget/practice');
-    await page.fill('#draft','1/3072');await page.click('#reveal');
-    await page.fill('#attempt','1/4096');await page.click('#solve');
-    assert((await page.textContent('.feedback')).includes(' = '));
-    assert((await page.locator('.feedback').last().textContent()).includes(' ≠ '));
+    assert.equal(await page.locator('textarea,[data-tab=practice],#draft').count(),0);
     const sample=path.resolve(__dirname,'../../output/v8/isp');
     if(fs.existsSync(sample)){
       await page.setInputFiles('#reports',sample);await page.waitForSelector('#restore');
+      assert((await page.innerText('.br-metrics')).includes('11/11'));
+      await page.click('.br-tools [data-view=read]');
       assert((await page.innerText('.stats')).includes('11/11'));
       await page.click('[data-option="2"]');
       await page.waitForSelector('.picked');
       await page.click('.steps [data-i="5"]');await page.waitForSelector('#factor');
       await page.click('.views [data-tab=verify]');
-      assert.equal(await page.locator('.issue').count(),8);
+      assert.equal(await page.locator('.issue').count(),1);
       await page.click('#hashes');await page.waitForFunction(()=>document.querySelector('#fileStatus').textContent.includes('87 / 87'));
-      await page.click('[data-issue="5"]');assert((await page.innerText('.codebox')).includes('L107'));await fit();
+      await page.click('.views [data-tab=trace]');assert((await page.innerText('.codebox')).includes('L107'));await fit();
       await page.click('a[href="#new"]');await page.setInputFiles('#folder',path.join(sample,'src'));
       await page.waitForSelector('#preview:enabled');
       assert.equal(await page.inputValue('#target'),'Solution.not_ISP');
-      await page.click('#preview');await page.click('.views [data-tab=verify]');await page.click('#check');
+      await page.click('#preview');await page.click('.br-section [data-view=verify]');await page.click('#check');
       const [m,total]=(await page.innerText('#checks')).match(/\d+/g);
       assert(+m>1&&m===total);await fit();
     }
@@ -152,6 +153,8 @@ async function run(){
     if(fs.existsSync(order)){
       await page.goto(home+'?lang=en#new');await page.setInputFiles('#folder',order);
       await page.waitForSelector('#preview:enabled');await page.click('#preview');
+      assert.equal(await page.locator('.br-item').count(),2);
+      await page.click('.br-tools [data-view=read]');
       assert.equal(await page.locator('.steps button').count(),2);
       await page.click('.route [data-i="1"]');assert.equal(await page.textContent('h1'),'Example.bridge');
     }
