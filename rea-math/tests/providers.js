@@ -49,6 +49,15 @@ try{
   assert(!fs.existsSync(path.join(root,'bad')));
   run(install,'all');
   assert(run(install,'all').includes('existing skill kept'));
+  const installed=path.join(root,'.codex/skills/rea-math/SKILL.md');
+  run(install,'codex','--check');
+  fs.writeFileSync(installed,'# REA-math v0.2.1\nlocal edits');
+  assert.throws(()=>run(install,'codex','--check'));
+  assert(run(install,'codex').includes('existing skill kept'));
+  run(install,'codex','--update');
+  const backup=fs.readdirSync(path.join(root,'.codex')).find(f=>f.startsWith('rea-math-backup-'));
+  assert(fs.readFileSync(path.join(root,'.codex',backup,'rea-math/SKILL.md'),'utf8').includes('local edits'));
+  run(install,'codex','--check');
   for(const name of ['codex','claude','gemini']){
     const local=path.join(root,'.'+name,'skills/rea-math/scripts/cli.js');
     run(local,'decompile8',...input,'run-'+name,'--until','scout');

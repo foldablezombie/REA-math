@@ -11,7 +11,7 @@
 
 [思路还原与审阅](../rea-math/references/motivated.md) · [英文论文](../output/rh-0.2.3-auto/paper.md)
 
-[`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 源码 **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
 [**体验交互演示**](https://foldablezombie.github.io/REA-math/zh/) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 

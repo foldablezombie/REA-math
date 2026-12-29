@@ -11,7 +11,7 @@ REA-math is a Lean 4 proof explainer and mathematical decompiler. Explore a poss
 
 [Motivated reconstruction](rea-math/references/motivated.md) · [English paper](output/rh-0.2.3-auto/paper.md)
 
-[`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · Source **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
 [**Try the live demo**](https://foldablezombie.github.io/REA-math/) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
 

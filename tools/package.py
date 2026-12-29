@@ -19,7 +19,7 @@ def git(*args):
 def build(dest, tag):
     if not re.fullmatch(r'v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)', tag):
         raise SystemExit('Expected a stable vMAJOR.MINOR.PATCH tag')
-    version = json.loads(git('show', 'HEAD:.codex-plugin/plugin.json'))['version']
+    version = json.loads(git('show', 'HEAD:rea-math/versions.json'))[-1]
     if tag != 'v' + version:
         raise SystemExit('Tag does not match the committed package')
     if dest.exists() and any(dest.iterdir()):
@@ -36,7 +36,7 @@ def build(dest, tag):
                     or name.startswith(('.work/', '.git/', 'node_modules/')) or name.endswith('.DS_Store')):
                 raise ValueError(name)
             files[name] = (entry.mode & 0o111, source.extractfile(entry).read())
-    required = {'rea-math/SKILL.md', 'rea-math/LICENSE', 'rea-math/scripts/cli.js',
+    required = {'rea-math/versions.json', 'rea-math/SKILL.md', 'rea-math/LICENSE', 'rea-math/scripts/cli.js',
                 'rea-math/REA-math.html', 'rea-math/scripts/release.js'}
     if not required <= files.keys():
         raise ValueError(required - files.keys())

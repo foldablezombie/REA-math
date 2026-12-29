@@ -3,6 +3,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const base='https://foldablezombie.github.io/REA-math/';
 const root=process.argv[2]||base;
+const {stable}=require('../../rea-math/scripts/release');
 
 async function check(){
   const browser=await chromium.launch();
@@ -28,6 +29,8 @@ async function check(){
       assert.equal(await value('meta[property="og:image"]','content'),base+(url.endsWith('riemann-hypothesis/demo/')?'landau.png':'social.png'));
       assert.equal(await page.locator('h1').count(),1);
       const [software,metadata]=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+      assert.equal(software.version,stable,url);
+      assert.equal(await page.locator('.brand small').textContent(),stable,url);
       assert.equal(software.license,base+'license.txt');
       assert.equal(await page.locator('a[rel=license]').evaluate(a=>a.href),root+'license.txt');
       assert.equal(metadata.url,url);

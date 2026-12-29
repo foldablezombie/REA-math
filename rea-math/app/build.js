@@ -11,7 +11,7 @@ const labels=JSON.parse(read('providers.json'));
 const extra=JSON.parse(read('workspace.json')),brief=require('./brief.json');
 const appLocales=Object.fromEntries(Object.entries(locales).map(([code,t])=>[code,{...t,...labels[code],...extra[code],...brief[code],...require('./discovery.json')[code]}]));
 const shared="const Edition="+moduleBody('../app/language')+";\nconst Brief="+moduleBody('../app/brief').replace("require('./language')","Edition")+";\n"+
-  "const asReport=("+moduleBody('../app/records').replace("require('./brief')","Brief")+");\n"+
+  "const asReport=("+moduleBody('../app/records').replace("require('./brief')","Brief").replace("require('../versions.json')",()=>pack(require('../versions.json')))+");\n"+
   "const katexLicense="+pack(read('../assets/katex/LICENSE'))+";\n";
 const data=shared+'const LANG='+pack(appLocales)+',EXAMPLE='+pack(JSON.parse(read('sample.json')))+';\n'+
   'const strip='+moduleBody('strip')+';\nconst parser='+moduleBody('lean-parser')+'(strip,()=>null);';

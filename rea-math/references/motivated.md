@@ -1,4 +1,4 @@
-# REA-math 0.2.5 · From mathematical constraints to a readable proof
+# REA-math 0.2.6-dev · From mathematical constraints to a readable proof
 
 ## Generate and check
 

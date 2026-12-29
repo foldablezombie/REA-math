@@ -51,7 +51,7 @@ The recorder drives the built pages in Chromium at 1060 × 640 and captures fram
 
 ## Publish
 
-GitHub Pages serves the root of the `gh-pages` branch. Publication is manual. Copy only the built site, including `.nojekyll`, to that branch. Keep the development checkout and local input folders out of the deployment. After the Pages build finishes, run the public check from the source checkout.
+GitHub Pages serves the root of the `gh-pages` branch. The [release workflow](../../.github/workflows/release.yml) publishes the tested build for stable tags. For a manual recovery, start from the corresponding release tag. Copy only the built site, including `.nojekyll`, to that branch. Keep the development checkout and local input folders out of the deployment. After the Pages build finishes, run the public check from the source checkout.
 
 ```sh
 node docs/preview/test.js

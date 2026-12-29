@@ -1,5 +1,5 @@
 'use strict';
-const {version}=require('../../rea-math/scripts/release');
+const {stable:version}=require('../../rea-math/scripts/release');
 const entries=[
   ['Blocks.lean#L42-L44','IsBlock','47-L55','10','§8 · pp. 10–11'],
   ['Lemma2Setup.lean#L427-L430','exists_S','51-L57','9','§7 · pp. 9–10'],

@@ -3,6 +3,9 @@
   "private": true,
   "engines": { "node": ">=22" },
   "scripts": {
+    "versions:check": "node tools/versions.js check",
+    "versions:sync": "node tools/versions.js sync",
+    "pretypecheck": "node tools/versions.js check && node tools/test-versions.js && python3 tools/test-publish.py",
     "test": "node rea-math/tests/run.js",
     "test:browser": "node rea-math/tests/run.js browser",
     "test:all": "npm run typecheck && node rea-math/tests/run.js all",

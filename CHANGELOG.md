@@ -1,6 +1,12 @@
 # REA-math changelog
 
-[Published packages](https://github.com/foldablezombie/REA-math/releases) · [Research and earlier experiments](HISTORY.ko.md)
+[Release guide](docs/releases.md) · [Published packages](https://github.com/foldablezombie/REA-math/releases) · [Research and earlier experiments](HISTORY.ko.md)
+
+## Unreleased · 0.2.6-dev
+
+- Distinguish source and stable versions across the CLI, plugins, documentation and citation metadata.
+- Check installed skills with `--check` and keep a backup on explicit `--update`.
+- Validate release metadata in CI and build packages, checksums and the site from stable tags.
 
 ## [0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) — 2026-12-29
 

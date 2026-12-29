@@ -1,7 +1,7 @@
 'use strict';
 const landau=require('./landau');
 const {books,topics}=require('../../output/rh-0.2.3-comparison/comparison.json');
-const {version}=require('../../rea-math/scripts/release');
+const {stable:version}=require('../../rea-math/scripts/release');
 const release='https://github.com/foldablezombie/REA-math/releases/tag/v'+version;
 const prefix='riemann-hypothesis/';
 const copy={

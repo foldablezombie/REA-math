@@ -1,4 +1,4 @@
-# REA-math 0.2.5 증명 역공학
+# REA-math 0.2.6-dev 증명 역공학
 
 [컴파일 참조와 명제 검토](proof-map.md)에서 `--proof-map`, `rebuild-reverse`, `--until spine`과 증거 형식을 확인한다.
 
