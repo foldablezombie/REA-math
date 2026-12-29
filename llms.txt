@@ -15,7 +15,7 @@ A Lean proof records how to derive a theorem. REA-math works backwards to propos
 - [Releases](https://github.com/foldablezombie/REA-math/releases): Studio, agent plugins and skills.
 - [Proof index format](https://github.com/foldablezombie/REA-math/blob/main/docs/proof-index.md): How to follow evidence back to Lean.
 
-## REA-math 0.2.5
+## REA-math 0.2.6
 
 On fresh runs the system compares predictions from the statement with the Lean proof. New reports are in English. Translations require an explicit language selection. The 0.2.3 Riemann hypothesis case study has three open review items. The scores measure model readings of explanations. No independent kernel check was run.
 
@@ -23,7 +23,7 @@ On fresh runs the system compares predictions from the statement with the Lean p
 - [Riemann hypothesis report](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html)
 - [English article](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html)
 - [Three editions and six reading tasks](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
-- [Version 0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5)
+- [Version 0.2.6](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6)
 
 ## Examples and evidence
 
