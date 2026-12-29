@@ -9,7 +9,7 @@
 
 **Lean proves it. REA-math explains why.**
 
-A typical AI summary starts with the proof.<br>**REA-math predicts a strategy before seeing the proof.**
+Recover the strategy. Test the alternatives. Trace the evidence.
 
 </div>
 
@@ -23,113 +23,22 @@ $$
 
 <div align="center">
 
-**Predict → Reconstruct → Trace → Review**<br>[6174 · See the prediction of 7641 − 1467 ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+**Why do two shortcuts fail on the same Lean proof?**<br>Erdős–Szekeres theorem
 
-**Why look at the last digit?**<br>`111x + 10y = 686`
-
-In the 6174 puzzle, the two digit gaps x and y range from 0 to 9.
-
-| AI · direct answer | REA-math · why this step |
-| :--- | :--- |
-| Compare the last digits. That gives x = 6. | How can we eliminate y? Since 10y ends in 0, only 111x affects the last digit. It ends in x, so the 6 in 686 gives x = 6. |
-
-<details>
-<summary>Same model, two instructions</summary>
-
-We asked the same AI to explain one Lean proof in two ways, with five calls per explanation. All six answers were correct. All three runs with a request for motivation explained why the last digit helps. The three direct explanations went straight to the calculation. The examples above summarize the results.
-
-[Compare six excerpts](../docs/preview/6174-comparison.md)
-
-</details>
-
-[**How to analyze your own proof →**](https://foldablezombie.github.io/REA-math/guide/#setup) · [Read the explanation](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Trace it to Lean](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
-
-**One Lean proof. A rule that explains 384 inputs.**
-
-**Lean 4 proof**　`kaprekar 10 6174 = 6174 := by decide`
-
-Sort the digits of 6174 in descending order and subtract the reverse. **7641 − 1467 = 6174**
-
-<a href="https://foldablezombie.github.io/REA-math/#kaprekar">
+<a href="../docs/erdos-szekeres/README.md">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-en.svg">
-    <img src="../docs/kaprekar-384-en.gif" width="580" alt="Working backwards from 6174 = 999x + 90y gives an outer gap of 6 and an inner gap of 2. A separate check found 384 matching inputs from 0000 to 9999.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/erdos-szekeres/en.svg">
+    <img src="../docs/erdos-szekeres/en.gif" width="680" alt="In 4, 2, 6, counting smaller terms and adding one gives 3 instead of 2. In 1, 5, 3, requiring adjacent terms gives 1 instead of 2. Skipping the middle term works in both.">
   </picture>
 </a>
 
-REA-math works backwards from **6174**. The outer digits must differ by **6** and the inner digits by **2** after sorting.
+REA-math tested **3 rules on 27 triples**. One shortcut overcounts. The other misses a valid step.
 
-To get 6174, the outer gap x and inner gap y must satisfy 999x + 90y = 6174. Divide by 9 to get 111x + 10y = 686.
-
-A separate check of 0000–9999 found 384 matches, including 27 with a leading zero.
-
-[See all 384 inputs](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**Try another number →**](https://foldablezombie.github.io/REA-math/#k-try)
+[**Analyze a proof →**](https://foldablezombie.github.io/REA-math/guide/#setup) · [Inspect the tests](../docs/erdos-szekeres/README.md) · [Trace to Lean](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
 [`v0.2.6`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[Triangle puzzle](https://foldablezombie.github.io/REA-math/#colour) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
-
-[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
-
 </div>
-
-## How a reconstruction is built
-
-REA-math is a Lean 4 proof explainer and mathematical decompiler. It asks three questions about a key step.
-
-**What problem did this step solve? What suggested the move? How far would a simpler approach get?**
-
-1. **Predict**　Use only the statement and definitions.
-2. **Reconstruct**　Find the clues behind each proof step.
-3. **Trace**　Link the explanation to Lean source lines.
-4. **Review**　Judge logic and motivation separately.
-
-[Motivated reconstruction](../rea-math/references/motivated.md) · [Riemann hypothesis paper](../output/rh-0.2.3-auto/paper.md)
-
-In his [blog](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/) and [expository paper](https://arxiv.org/abs/2612.21477v2) on the invariant subspace problem, Terence Tao asks how someone might have found the construction in the first place. REA-math applies that question to Lean proofs. It uses [REA](https://github.com/morluto/rea) to work backwards from a finished proof to the choices that make it work.
-
-A strategy $G$ combines definitions and lemmas into a proof $X$. Starting from $X$, REA-math reconstructs a possible strategy $\hat{G}$ that explains why each step matters. Several strategies can explain the same proof. The author’s actual thought process remains unknown.
-
-## What’s new in 0.2.6
-
-On a fresh run, REA-math records a prediction from the statement alone. It then compares that prediction with the Lean proof. Follow the result from the source to the article in `discovery-path.json`. Use `--until question` to inspect the statement before any model call.
-
-Why choose this parameter? REA-math explains which constraints make the choice useful. It compares simpler approaches when they clarify the choice and describes a failed attempt only when the evidence supports it. The review checks whether the explanation works backwards from a known answer or derives it independently.
-
-One reader now assesses reasoning and motivation in a single call per round, recording a separate verdict for each. Source checks and the final reading remain separate. The writer can revise a passage twice. A revision must improve at least one judgment without weakening any other.
-
-**English only by default.** Add `--lang ko`, `--lang ja` or `--lang zh` to request one translation. A run without a language flag makes no translation calls.
-
-**Riemann hypothesis case study.** On six reading tasks, the automatic 0.2.3 article scored **9/12**, compared with 6/12 for the automatic 0.2.2 article and 8/12 for the edited one. The new article received no manual edits. Three review items remain open. These are model judgments on texts of different lengths and languages. This run did not independently verify the Lean proof.
-
-[**Read the report**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**English paper**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**Compare three editions**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
-
-[Report ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [Three editions ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [Evaluation](../benchmarks/v023/README.md)
-
-## How does this work on a small proof?
-
-Divide 12 vertices into three blocks of four. Can we colour every edge with one of three colours so that no triangle has all three edges the same colour? Lean checks all 220 triangles. **Why does the proof choose a different bit to compare depending on the opposite block?** We simplify the rule and see which triangles turn a single colour.
-
-[![Switch the bit comparison on, inspect the Lean evidence, then open the article and change languages](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/#colour)
-
-**40 → 12 → 0** monochromatic triangles out of 220. Comparing the low bit fixes some failures but leaves (0, 2, 8). Choosing the bit by the opposite block eliminates the remaining twelve.
-
-| For readers | For agents |
-|---|---|
-| [Open the report](https://foldablezombie.github.io/REA-math/palette/report.html) · [Read the article](https://foldablezombie.github.io/REA-math/palette/paper.html) | [PROOF.md](../output/i18n-test/palette-fixed/PROOF.md) · [Index format](../docs/proof-index.md) |
-
-## One proof, four readings
-
-Returning to the invariant subspace problem, **why start with a shift instead of a diagonal matrix?** The table compares Anthropic’s comment-stripped Lean proof with the REA 8 draft and Tao’s exposition. The draft predates the revision that drew on Tao.
-
-| Invariant subspaces | Inference |
-|---|---|
-| [Lean source](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
-| Literal reading | One vector generates the block under polynomials. Its annihilator is generated by Xᵈ. |
-| [REA draft](../output/v8/isp/reading.md#L47-L55) | The three-coordinate model rejects cyclic feedback. A one-way chain preserves nilpotence and transmits a signal. |
-| [Tao’s explanation](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | A diagonal matrix with distinct entries needs overlapping supports. A right shift can reach a later coordinate. In dimension d the examples have 2ᵈ versus d+1 invariant subspaces. |
-
-**Partial · The draft tests the chain but misses this comparison.** [Compare with Tao →](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/)
 
 ## Quick start
 
@@ -190,6 +99,67 @@ Choose a signed-in CLI. For a single service, omit `--reviewer`. You can also mi
 
 </details>
 
+## What does REA-math add to an AI explanation?
+
+We gave the same model the same theorem. With two prompts, it predicted the proof’s strategy and found a counterexample. REA-math also ran the alternatives through the same five checks and recorded which requirement each one broke.
+
+The Lean proof pairs the longest increasing and decreasing lengths ending at each position. The animation shows the increasing half. Each length must describe a real subsequence that we can extend when the next suitable number appears.
+
+| Rule for the length at a position | Failures | What the test reveals |
+| :--- | :---: | :--- |
+| Count smaller predecessors and add one | 8/27 | In `4, 2, 6`, both 4 and 2 are smaller than 6, but 4 comes before 2. They cannot both belong to an increasing subsequence. |
+| Require adjacent terms | 8/27 | In `1, 5, 3`, the rising run ends at 5. Skip it and `1 → 3` still works. |
+| Longest increasing subsequence ending here | 0/27 | The length is attainable, and a later, larger value can extend it. |
+
+The tests also cover decreasing sequences. Passing this finite sample does not prove the theorem. In this run REA-math used 14 model calls versus 2 for the comparison.
+
+[See the predictions, prompts and costs](../docs/erdos-szekeres/README.md#same-model-two-workflows)
+
+## How a reconstruction is built
+
+REA-math is a Lean 4 proof explainer and mathematical decompiler. It asks three questions about a key step.
+
+**What problem did this step solve? What suggested the move? How far would a simpler approach get?**
+
+1. **Predict**　Use only the statement and definitions.
+2. **Reconstruct**　Find the clues behind each proof step.
+3. **Test alternatives**　When useful, check simpler rules on the same inputs and keep the counterexamples.
+4. **Trace**　Link the explanation to Lean source lines.
+5. **Review**　Judge logic and motivation separately.
+
+[Motivated reconstruction](../rea-math/references/motivated.md) · [Riemann hypothesis paper](../output/rh-0.2.3-auto/paper.md)
+
+## 6174 • Recovering a hidden rule
+
+<div align="center">
+
+**One Lean proof. A rule that explains 384 inputs.**
+
+**Lean 4 proof**　`kaprekar 10 6174 = 6174 := by decide`
+
+Sort the digits of 6174 in descending order and subtract the reverse. **7641 − 1467 = 6174**
+
+<a href="https://foldablezombie.github.io/REA-math/#kaprekar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-en.svg">
+    <img src="../docs/kaprekar-384-en.gif" width="580" alt="Working backwards from 6174 = 999x + 90y gives an outer gap of 6 and an inner gap of 2. A separate check found 384 matching inputs from 0000 to 9999.">
+  </picture>
+</a>
+
+REA-math works backwards from **6174**. The outer digits must differ by **6** and the inner digits by **2** after sorting.
+
+To get 6174, the outer gap x and inner gap y must satisfy 999x + 90y = 6174. Divide by 9 to get 111x + 10y = 686.
+
+A separate check of 0000–9999 found 384 matches, including 27 with a leading zero.
+
+[See all 384 inputs](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**Try another number →**](https://foldablezombie.github.io/REA-math/#k-try)
+
+</div>
+
+[6174 · See the prediction of 7641 − 1467 ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path) · [Compare six excerpts](../docs/preview/6174-comparison.md)
+
+[**How to analyze your own proof →**](https://foldablezombie.github.io/REA-math/guide/#setup) · [Read the explanation](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Trace it to Lean](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
+
 ## Proof gallery
 
 | Proof and input | What the analysis recovers | Open |
@@ -214,6 +184,43 @@ theorem no_monochromatic : violations true = [] := by decide +kernel
 | By block · (0, 2, 8) | 0 | Against block 2, compare the next bit. It separates 0 from 2 and changes edge 2–8 to colour 0. |
 
 [Lean source](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [Recovered argument](../output/i18n-test/palette-fixed/paper.md) → [Open review items](../output/i18n-test/palette-fixed/open.json)
+
+**Riemann hypothesis case study.** On six reading tasks, the automatic 0.2.3 article scored **9/12**, compared with 6/12 for the automatic 0.2.2 article and 8/12 for the edited one. The new article received no manual edits. Three review items remain open. These are model judgments on texts of different lengths and languages. This run did not independently verify the Lean proof.
+
+[**Read the report**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**English paper**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**Compare three editions**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
+[Report ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [Three editions ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [Evaluation](../benchmarks/v023/README.md)
+
+## How does this work on a small proof?
+
+Divide 12 vertices into three blocks of four. Can we colour every edge with one of three colours so that no triangle has all three edges the same colour? Lean checks all 220 triangles. **Why does the proof choose a different bit to compare depending on the opposite block?** We simplify the rule and see which triangles turn a single colour.
+
+[![Switch the bit comparison on, inspect the Lean evidence, then open the article and change languages](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/#colour)
+
+**40 → 12 → 0** monochromatic triangles out of 220. Comparing the low bit fixes some failures but leaves (0, 2, 8). Choosing the bit by the opposite block eliminates the remaining twelve.
+
+| For readers | For agents |
+|---|---|
+| [Open the report](https://foldablezombie.github.io/REA-math/palette/report.html) · [Read the article](https://foldablezombie.github.io/REA-math/palette/paper.html) | [PROOF.md](../output/i18n-test/palette-fixed/PROOF.md) · [Index format](../docs/proof-index.md) |
+
+## The question behind REA-math
+
+In his [blog](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/) and [expository paper](https://arxiv.org/abs/2612.21477v2) on the invariant subspace problem, Terence Tao asks how someone might have found the construction in the first place. REA-math applies that question to Lean proofs. It uses [REA](https://github.com/morluto/rea) to work backwards from a finished proof to the choices that make it work.
+
+A strategy $G$ combines definitions and lemmas into a proof $X$. Starting from $X$, REA-math reconstructs a possible strategy $\hat{G}$ that explains why each step matters. Several strategies can explain the same proof. The author’s actual thought process remains unknown.
+
+## One proof, four readings
+
+Returning to the invariant subspace problem, **why start with a shift instead of a diagonal matrix?** The table compares Anthropic’s comment-stripped Lean proof with the REA 8 draft and Tao’s exposition. The draft predates the revision that drew on Tao.
+
+| Invariant subspaces | Inference |
+|---|---|
+| [Lean source](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
+| Literal reading | One vector generates the block under polynomials. Its annihilator is generated by Xᵈ. |
+| [REA draft](../output/v8/isp/reading.md#L47-L55) | The three-coordinate model rejects cyclic feedback. A one-way chain preserves nilpotence and transmits a signal. |
+| [Tao’s explanation](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | A diagonal matrix with distinct entries needs overlapping supports. A right shift can reach a later coordinate. In dimension d the examples have 2ᵈ versus d+1 invariant subspaces. |
+
+**Partial · The draft tests the chain but misses this comparison.** [Compare with Tao →](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/)
 
 ## Tracing a choice through six levels
 
@@ -364,6 +371,16 @@ Find the step in the evidence index, follow its Lean location and review the ope
 
 </details>
 
+## What’s new in 0.2.6
+
+On a fresh run, REA-math records a prediction from the statement alone. It then compares that prediction with the Lean proof. Follow the result from the source to the article in `discovery-path.json`. Use `--until question` to inspect the statement before any model call.
+
+Why choose this parameter? REA-math explains which constraints make the choice useful. It compares simpler approaches when they clarify the choice and describes a failed attempt only when the evidence supports it. The review checks whether the explanation works backwards from a known answer or derives it independently.
+
+One reader now assesses reasoning and motivation in a single call per round, recording a separate verdict for each. Source checks and the final reading remain separate. The writer can revise a passage twice. A revision must improve at least one judgment without weakening any other.
+
+**English only by default.** Add `--lang ko`, `--lang ja` or `--lang zh` to request one translation. A run without a language flag makes no translation calls.
+
 ## Releases and contributions
 
 [Development and tests](../docs/development.md) · [Repository guide for agents](../AGENTS.md)
@@ -379,6 +396,10 @@ Suggest a public proof or report a mismatch with the theorem, Lean lines and the
 [Submit a proof](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [Report a mismatch](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [Workflow](../docs/workflow.md) · [Build the gallery](../docs/preview/README.md)
 
 [REA-video](https://github.com/JuneYaooo/rea-video) inspired the side-by-side examples, separate reader and agent outputs, and staged review. [Design notes](../output/rea-video-review.md) · [Developer guide](../docs/languages.md) · [Proof license](../output/v8/isp/LICENSE) · [Notice](../output/v8/isp/NOTICE)
+
+[Triangle puzzle](https://foldablezombie.github.io/REA-math/#colour) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+
+[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 ## License
 

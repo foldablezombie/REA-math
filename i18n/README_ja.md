@@ -9,7 +9,7 @@
 
 **Lean が証明し、REA-math が理由を解説します。**
 
-AI に証明の要約を頼むと、まず証明を読みます。<br>**REA-math は証明を読む前に方針を予想します。**
+証明の方針を復元し、別の方法を試し、根拠をたどります。
 
 </div>
 
@@ -23,111 +23,22 @@ $$
 
 <div align="center">
 
-**予想 → 着想の復元 → 根拠の対応 → 検討**<br>[6174 · 7641 − 1467 と予想した記録を見る (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+**この Lean 証明で、二つの近道がうまくいかないのはなぜ？**<br>エルデシュ–セケレシュの定理
 
-**なぜ一の位を見るのでしょう？**<br>`111x + 10y = 686`
-
-6174 の問題では、二つの桁の差 x と y はそれぞれ 0 から 9 までの整数です。
-
-| AI · 解き方の説明 | REA-math · 着想の復元 |
-| :--- | :--- |
-| 一の位を比べると x = 6 です。 | y を消すにはどこを見ればよいでしょうか。10y の末尾は 0、111x の末尾は x。だから 686 の末尾の 6 が x です。 |
-
-<details>
-<summary>同じ AI に二通りの依頼</summary>
-
-一つの Lean 証明を使った REA-math の実験の要約です。解説ごとに同じモデルを 5 回呼び出し、6 編とも正解しました。着想を尋ねた 3 編はすべて一の位を見る理由を述べ、解き方を尋ねた 3 編はそのまま計算に進みました。
-
-[6 編の抜粋を比較 (EN)](../docs/preview/6174-comparison.md)
-
-</details>
-
-[**自分の証明を分析する方法 →**](https://foldablezombie.github.io/REA-math/ja/guide/#setup) · [解説を読む (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Lean の根拠を見る (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
-
-**一つの Lean 証明から得た規則で、384 通りの入力を説明できます。**
-
-**Lean 4 の証明**　`kaprekar 10 6174 = 6174 := by decide`
-
-6174 の各桁を降順に並べ、逆順の数を引きます。 **7641 − 1467 = 6174**
-
-<a href="https://foldablezombie.github.io/REA-math/ja/#kaprekar">
+<a href="../docs/erdos-szekeres/README.md">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-ja.svg">
-    <img src="../docs/kaprekar-384-ja.gif" width="580" alt="6174 = 999x + 90y から逆算すると両端の差は 6、中央の差は 2。0000 から 9999 までの別の検算で 384 通りが該当しました。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/erdos-szekeres/ja.svg">
+    <img src="../docs/erdos-szekeres/ja.gif" width="680" alt="4, 2, 6 で前の小さい数の個数に 1 を足すと長さは 3、1, 5, 3 で連続する数だけを選ぶと 1 になります。途中の数を飛ばすと、どちらも最長の長さは 2 です。">
   </picture>
 </a>
 
-REA-math は **6174** から逆算します。数字を降順に並べると、両端の差は **6**、中央の差は **2** に決まります。
+REA-math は **27 組の数列で 3 つの規則**を試しました。一つは長さを過大に見積もり、もう一つは途中を飛ばせる場合を見落とします。
 
-両端の差を x、中央の差を y とすると 999x + 90y = 6174。両辺を 9 で割ると 111x + 10y = 686 です。
-
-0000 から 9999 まで別途調べると、先頭が 0 の 27 通りを含む 384 通りが該当しました。
-
-[全 384 通りを見る](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**別の数で試す →**](https://foldablezombie.github.io/REA-math/ja/#k-try)
+[**自分の証明を分析する →**](https://foldablezombie.github.io/REA-math/ja/guide/#setup) · [実験記録（英語）](../docs/erdos-szekeres/README.md) · [Lean の原文](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
 [`v0.2.6`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[三角形の塗り分け](https://foldablezombie.github.io/REA-math/ja/#colour) · [**タオと比較**](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/) · [使い方とよくある質問](https://foldablezombie.github.io/REA-math/ja/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ja/benchmarks/) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
-
-[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
-
 </div>
-
-## 数学的な着想を復元する仕組み
-
-**この段階で何を解決したかったのか。何が次の一手のヒントになるのか。もっと簡単な方法でどこまで進めるのか。**
-
-1. **予想**　命題と定義だけを見て方針を記録します。
-2. **着想の復元**　証明を読み、各手の手がかりを探ります。
-3. **根拠の対応**　解説を Lean の該当行に結び付けます。
-4. **検討**　論理と着想の動機を別々に評価します。
-
-[着想の復元と検討](../rea-math/references/motivated.md) · [リーマン予想に関する解説（英語）](../output/rh-0.2.3-auto/paper.md)
-
-不変部分空間問題を扱った[テレンス・タオのブログ](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)と[解説論文](https://arxiv.org/abs/2612.21477v2)では、最初から問題に取り組んだとき、どうすればこの構成を思いつけるかを問います。REA-math はこの問いを Lean の証明に当てはめ、[REA](https://github.com/morluto/rea) の方法で完成した証明から構成の規則をたどります。
-
-規則 $G$ に従って定義と補題を組み合わせると、証明 $X$ ができます。REA-math は $X$ から各段階の必要性を説明する方針 $\hat{G}$ を復元します。同じ証明を説明できる方針は複数あり得ます。復元した方針は一つの仮説であり、著者の実際の思考過程は分かりません。
-
-## 0.2.6 の変更点
-
-新しい解析では命題だけから予想を立て、実際の Lean 証明と照合します。`discovery-path.json` で予想から Lean の根拠、解説の段落までをたどれます。`--until question` でモデルを呼び出す前に命題を確認できます。
-
-なぜこのパラメータを選ぶのでしょうか。REA-math はどの条件のもとでその選択が役立つかを説明します。単純な方法との比較は選択の理由が明確になる場合に限り、失敗した試みは根拠がある場合にだけ再構成します。既知の答えから逆算した説明と、答えを独自に導いた説明を区別して検討します。
-
-各回のレビューではモデルを一度呼び出し、論理と動機を別々に評価します。出典の確認と最終レビューは引き続き個別に行います。該当箇所は最大 2 回書き直し、他の判定を下げずに少なくとも一つが改善した場合だけ採用します。
-
-**既定では英語版のみを生成します。** 翻訳が必要な場合だけ `--lang ja`、`--lang ko`、`--lang zh` を指定してください。
-
-**リーマン予想の事例**では、6 問の読解評価で 0.2.2 自動版が 6/12、編集版が 8/12、手作業で編集していない 0.2.3 自動版が **9/12** でした。未解決の指摘は 3 件です。言語や分量の異なる文章をモデルが評価したもので、Lean 証明の独立検証は行っていません。
-
-[**報告書を開く**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**英語の論文**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**3 版を比較**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
-
-[レポート ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [3 版の比較 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [評価方法](../benchmarks/v023/README.md)
-
-## 小さな証明からどう着想を復元するか
-
-12 個の頂点を 4 個ずつ 3 組に分けます。すべての頂点対を辺で結び、3 辺が同じ色の三角形が一つもできないように 3 色で塗れるでしょうか。Lean は 220 個の三角形をすべて調べます。**なぜ相手の組に応じて比較するビットを変えるのでしょうか。** 規則を単純にすると、どの三角形で失敗するかが見えてきます。
-
-[![ビット比較を有効にし、Lean の根拠を展開して解説論文の言語を切り替える画面](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ja/#colour)
-
-220 個の三角形のうち単色は **40 → 12 → 0 個**。最下位ビットだけでは (0, 2, 8) が残ります。相手のブロックによってビットを選ぶと残りの 12 個も消えます。
-
-| 読者向け解説 | エージェント用索引 |
-|---|---|
-| [報告書を開く](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ja) · [解説論文を読む](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ja) | [PROOF.ja.md](../output/i18n-test/palette-fixed/PROOF.ja.md) · [索引の形式](../docs/proof-index.md) |
-
-## 一つの証明を読む四つの視点
-
-タオが扱った不変部分空間問題に戻ります。**なぜ対角行列ではなくシフトから出発するのでしょうか。** コメントを除いた Anthropic の Lean 証明、REA 8 の初稿、タオの解説を比較します。初稿はタオを参照して改訂する前のものです。
-
-| 不変部分空間問題 | 判定 |
-|---|---|
-| [Lean 原文](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
-| 逐語訳 | 一つのベクトルが多項式の作用でブロックを生成し、その零化イデアルは Xᵈ で生成される。 |
-| [REA 初稿](../output/v8/isp/reading.md#L47-L55) | 3 座標のモデルで循環を棄却する。一方向の鎖なら冪零性を保って信号を伝えられる。 |
-| [タオの解説](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 固有値が相異なる対角行列では台の重なりが必要だが、右シフトなら後方の座標に届く。d 次元で両例の不変部分空間はそれぞれ 2ᵈ 個と d+1 個。 |
-
-**部分的 · 鎖の検査はあるが、この比較が欠けている。** [タオと比較 →](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/)
 
 ## クイックスタート
 
@@ -188,6 +99,65 @@ node rea-math/scripts/cli.js audit-reverse ./analysis
 
 </details>
 
+## AI に直接質問した場合とどう違うのか
+
+同じモデルに同じ定理を示し、2 回に分けて質問しました。AI も証明の方針を当て、反例を示しました。REA-math はさらに、3 つの規則を同じ 5 条件で調べ、どの条件が破れるかを記録しました。
+
+Lean の証明では、各位置で終わる最長の増加部分列と減少部分列の長さを組にします。動画は増加する場合を示しています。記録した長さの部分列を実際に作れて、後から大きな数が現れたときに延ばせることが必要です。
+
+| 各位置で長さを求める規則 | 失敗 | 実験で分かったこと |
+| :--- | :---: | :--- |
+| 前にある小さい数の個数に 1 を足す | 8/27 | `4, 2, 6` の 4 と 2 はどちらも 6 より小さくても、4 の次に 2 が来るため両方は使えません。 |
+| 連続する数に限る | 8/27 | `1, 5, 3` では 5 の後で値が下がります。5 を飛ばせば `1 → 3` と続けられます。 |
+| その位置で終わる最長増加部分列を求める | 0/27 | その長さの部分列を実際に作れます。後により大きい数があれば末尾に追加できます。 |
+
+減少する場合も調べました。有限個の例だけでは定理の証明にはなりません。今回のモデル呼び出しは REA-math が 14 回、比較対象が 2 回でした。
+
+[両方の予想、プロンプト、コストを比較する（英語）](../docs/erdos-szekeres/README.md#same-model-two-workflows)
+
+## 数学的な着想を復元する仕組み
+
+**この段階で何を解決したかったのか。何が次の一手のヒントになるのか。もっと簡単な方法でどこまで進めるのか。**
+
+1. **予想**　命題と定義だけを見て方針を記録します。
+2. **着想の復元**　証明を読み、各手の手がかりを探ります。
+3. **別の方法を試す**　比較が役立つときは、同じ入力でより単純な規則を試し、反例を記録します。
+4. **根拠の対応**　解説を Lean の該当行に結び付けます。
+5. **検討**　論理と着想の動機を別々に評価します。
+
+[着想の復元と検討](../rea-math/references/motivated.md) · [リーマン予想に関する解説（英語）](../output/rh-0.2.3-auto/paper.md)
+
+## 6174 • 隠れた規則をたどる
+
+<div align="center">
+
+**一つの Lean 証明から得た規則で、384 通りの入力を説明できます。**
+
+**Lean 4 の証明**　`kaprekar 10 6174 = 6174 := by decide`
+
+6174 の各桁を降順に並べ、逆順の数を引きます。 **7641 − 1467 = 6174**
+
+<a href="https://foldablezombie.github.io/REA-math/ja/#kaprekar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-ja.svg">
+    <img src="../docs/kaprekar-384-ja.gif" width="580" alt="6174 = 999x + 90y から逆算すると両端の差は 6、中央の差は 2。0000 から 9999 までの別の検算で 384 通りが該当しました。">
+  </picture>
+</a>
+
+REA-math は **6174** から逆算します。数字を降順に並べると、両端の差は **6**、中央の差は **2** に決まります。
+
+両端の差を x、中央の差を y とすると 999x + 90y = 6174。両辺を 9 で割ると 111x + 10y = 686 です。
+
+0000 から 9999 まで別途調べると、先頭が 0 の 27 通りを含む 384 通りが該当しました。
+
+[全 384 通りを見る](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**別の数で試す →**](https://foldablezombie.github.io/REA-math/ja/#k-try)
+
+</div>
+
+[6174 · 7641 − 1467 と予想した記録を見る (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path) · [6 編の抜粋を比較 (EN)](../docs/preview/6174-comparison.md)
+
+[**自分の証明を分析する方法 →**](https://foldablezombie.github.io/REA-math/ja/guide/#setup) · [解説を読む (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Lean の根拠を見る (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
+
 ## 証明ギャラリー
 
 | 証明と原文 | 復元する内容 | 結果 |
@@ -212,6 +182,43 @@ theorem no_monochromatic : violations true = [] := by decide +kernel
 | ブロック別 · (0, 2, 8) | 0 | 相手がブロック 2 のときは次のビットを使います。0 と 2 が区別でき、辺 2–8 は色 0 になります。 |
 
 [Lean 原文](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [復元した論証](../output/i18n-test/palette-fixed/paper.ja.md) → [未解決項目](../output/i18n-test/palette-fixed/open.json)
+
+**リーマン予想の事例**では、6 問の読解評価で 0.2.2 自動版が 6/12、編集版が 8/12、手作業で編集していない 0.2.3 自動版が **9/12** でした。未解決の指摘は 3 件です。言語や分量の異なる文章をモデルが評価したもので、Lean 証明の独立検証は行っていません。
+
+[**報告書を開く**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**英語の論文**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**3 版を比較**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
+[レポート ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [3 版の比較 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [評価方法](../benchmarks/v023/README.md)
+
+## 小さな証明からどう着想を復元するか
+
+12 個の頂点を 4 個ずつ 3 組に分けます。すべての頂点対を辺で結び、3 辺が同じ色の三角形が一つもできないように 3 色で塗れるでしょうか。Lean は 220 個の三角形をすべて調べます。**なぜ相手の組に応じて比較するビットを変えるのでしょうか。** 規則を単純にすると、どの三角形で失敗するかが見えてきます。
+
+[![ビット比較を有効にし、Lean の根拠を展開して解説論文の言語を切り替える画面](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ja/#colour)
+
+220 個の三角形のうち単色は **40 → 12 → 0 個**。最下位ビットだけでは (0, 2, 8) が残ります。相手のブロックによってビットを選ぶと残りの 12 個も消えます。
+
+| 読者向け解説 | エージェント用索引 |
+|---|---|
+| [報告書を開く](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ja) · [解説論文を読む](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ja) | [PROOF.ja.md](../output/i18n-test/palette-fixed/PROOF.ja.md) · [索引の形式](../docs/proof-index.md) |
+
+## REA-math の出発点となった問い
+
+不変部分空間問題を扱った[テレンス・タオのブログ](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)と[解説論文](https://arxiv.org/abs/2612.21477v2)では、最初から問題に取り組んだとき、どうすればこの構成を思いつけるかを問います。REA-math はこの問いを Lean の証明に当てはめ、[REA](https://github.com/morluto/rea) の方法で完成した証明から構成の規則をたどります。
+
+規則 $G$ に従って定義と補題を組み合わせると、証明 $X$ ができます。REA-math は $X$ から各段階の必要性を説明する方針 $\hat{G}$ を復元します。同じ証明を説明できる方針は複数あり得ます。復元した方針は一つの仮説であり、著者の実際の思考過程は分かりません。
+
+## 一つの証明を読む四つの視点
+
+タオが扱った不変部分空間問題に戻ります。**なぜ対角行列ではなくシフトから出発するのでしょうか。** コメントを除いた Anthropic の Lean 証明、REA 8 の初稿、タオの解説を比較します。初稿はタオを参照して改訂する前のものです。
+
+| 不変部分空間問題 | 判定 |
+|---|---|
+| [Lean 原文](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
+| 逐語訳 | 一つのベクトルが多項式の作用でブロックを生成し、その零化イデアルは Xᵈ で生成される。 |
+| [REA 初稿](../output/v8/isp/reading.md#L47-L55) | 3 座標のモデルで循環を棄却する。一方向の鎖なら冪零性を保って信号を伝えられる。 |
+| [タオの解説](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 固有値が相異なる対角行列では台の重なりが必要だが、右シフトなら後方の座標に届く。d 次元で両例の不変部分空間はそれぞれ 2ᵈ 個と d+1 個。 |
+
+**部分的 · 鎖の検査はあるが、この比較が欠けている。** [タオと比較 →](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/)
 
 ## Lean の原文から動機までの六つの段階
 
@@ -362,6 +369,16 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 </details>
 
+## 0.2.6 の変更点
+
+新しい解析では命題だけから予想を立て、実際の Lean 証明と照合します。`discovery-path.json` で予想から Lean の根拠、解説の段落までをたどれます。`--until question` でモデルを呼び出す前に命題を確認できます。
+
+なぜこのパラメータを選ぶのでしょうか。REA-math はどの条件のもとでその選択が役立つかを説明します。単純な方法との比較は選択の理由が明確になる場合に限り、失敗した試みは根拠がある場合にだけ再構成します。既知の答えから逆算した説明と、答えを独自に導いた説明を区別して検討します。
+
+各回のレビューではモデルを一度呼び出し、論理と動機を別々に評価します。出典の確認と最終レビューは引き続き個別に行います。該当箇所は最大 2 回書き直し、他の判定を下げずに少なくとも一つが改善した場合だけ採用します。
+
+**既定では英語版のみを生成します。** 翻訳が必要な場合だけ `--lang ja`、`--lang ko`、`--lang zh` を指定してください。
+
 ## リリースと貢献
 
 [開発とテスト](../docs/development.md) · [エージェント向けリポジトリガイド](../AGENTS.md)
@@ -377,6 +394,10 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 [証明を提案](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [不一致を報告](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [使い方](../docs/workflow.md) · [ギャラリーのビルド方法](../docs/preview/README.md)
 
 [REA-video](https://github.com/JuneYaooo/rea-video) の事例比較、読者とエージェント向けの出力の区別、段階的な検討方法を参考にしました。[設計メモ](../output/rea-video-review.md) · [開発者ガイド](../docs/languages.md) · [証明のライセンス](../output/v8/isp/LICENSE) · [告知](../output/v8/isp/NOTICE)
+
+[三角形の塗り分け](https://foldablezombie.github.io/REA-math/ja/#colour) · [**タオと比較**](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/) · [使い方とよくある質問](https://foldablezombie.github.io/REA-math/ja/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ja/benchmarks/) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+
+[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 ## ライセンス
 

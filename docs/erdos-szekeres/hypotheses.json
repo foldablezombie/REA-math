@@ -1,0 +1,111 @@
+[
+  {
+    "id": "endpoint_ranks",
+    "question": "Which endpoint statistics distinguish positions while reporting attainable monotone subset sizes?",
+    "bridge": "Let a, b and c be the distinct integer values of an injective map at three successive positions. Each output pair records proposed increasing and decreasing sizes ending at its position. For integer differences, clipping to the interval from zero to one detects strict increase. The source uses maximum subset sizes. The rivals count eligible predecessors or measure consecutive runs. Extension and attainability are mathematical requirements of the source argument. Their usefulness for comparing statistics is a teaching hypothesis. This model omits longer sequences and the final counting argument.",
+    "refs": [
+      "Theorems100.incSequencesTo",
+      "Theorems100.decSequencesTo",
+      "Theorems100.maxIncSequencesTo",
+      "Theorems100.maxDecSequencesTo",
+      "Theorems100.maxIncSequencesTo_mem",
+      "Theorems100.maxDecSequencesTo_mem",
+      "Theorems100.maxIncSequencesTo_lt",
+      "Theorems100.maxDecSequencesTo_gt",
+      "Theorems100.paired_injective"
+    ],
+    "domain": {
+      "a": [
+        1,
+        4,
+        7
+      ],
+      "b": [
+        2,
+        5,
+        8
+      ],
+      "c": [
+        3,
+        6,
+        9
+      ]
+    },
+    "candidates": [
+      {
+        "label": "Counts of eligible predecessors",
+        "values": {
+          "iA": "1",
+          "dA": "1",
+          "iB": "1+min(1,max(0,b-a))",
+          "dB": "1+min(1,max(0,a-b))",
+          "iC": "1+min(1,max(0,c-a))+min(1,max(0,c-b))",
+          "dC": "1+min(1,max(0,a-c))+min(1,max(0,b-c))"
+        }
+      },
+      {
+        "label": "Consecutive monotone run lengths",
+        "values": {
+          "iA": "1",
+          "dA": "1",
+          "iB": "1+min(1,max(0,b-a))",
+          "dB": "1+min(1,max(0,a-b))",
+          "iC": "1+iB*min(1,max(0,c-b))",
+          "dC": "1+dB*min(1,max(0,b-c))"
+        }
+      },
+      {
+        "label": "Maximum monotone subset sizes ending at each position",
+        "values": {
+          "iA": "1",
+          "dA": "1",
+          "iB": "1+min(1,max(0,b-a))",
+          "dB": "1+min(1,max(0,a-b))",
+          "iC": "1+max(min(1,max(0,c-a)),iB*min(1,max(0,c-b)))",
+          "dC": "1+max(min(1,max(0,a-c)),dB*min(1,max(0,b-c)))"
+        }
+      }
+    ],
+    "metrics": {
+      "ab": "min(1,max(0,b-a))",
+      "ac": "min(1,max(0,c-a))",
+      "bc": "min(1,max(0,c-b))",
+      "growthAC": "ac*(iC-iA)+(1-ac)*(dC-dA)",
+      "growthBC": "bc*(iC-iB)+(1-bc)*(dC-dB)",
+      "distanceAC": "(iC-iA)**2+(dC-dA)**2",
+      "distanceBC": "(iC-iB)**2+(dC-dB)**2"
+    },
+    "tests": [
+      {
+        "label": "The first position extends to the third in the direction of their value comparison",
+        "lhs": "growthAC",
+        "op": ">=",
+        "rhs": "1"
+      },
+      {
+        "label": "The second position extends to the third in the direction of their value comparison",
+        "lhs": "growthBC",
+        "op": ">=",
+        "rhs": "1"
+      },
+      {
+        "label": "The final pair differs from both earlier pairs",
+        "lhs": "min(distanceAC,distanceBC)",
+        "op": ">",
+        "rhs": "0"
+      },
+      {
+        "label": "An increasing size of three requires both successive comparisons to increase",
+        "lhs": "iC",
+        "op": "<=",
+        "rhs": "2+ab*bc"
+      },
+      {
+        "label": "A decreasing size of three requires both successive comparisons to decrease",
+        "lhs": "dC",
+        "op": "<=",
+        "rhs": "2+(1-ab)*(1-bc)"
+      }
+    ]
+  }
+]

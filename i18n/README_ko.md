@@ -9,7 +9,7 @@
 
 **Lean이 증명합니다.<br>REA-math가 이유를 설명합니다.**
 
-보통 AI에는 완성된 증명을 보여 줍니다.<br>**REA-math는 증명을 가린 채 풀이부터 예상합니다.**
+수학적 발상을 복원하고, 대안을 실험하고, 근거를 추적합니다.
 
 </div>
 
@@ -23,115 +23,22 @@ $$
 
 <div align="center">
 
-**예측 → 발상 복원 → 근거 연결 → 검토**<br>[6174 · 7641 − 1467을 예상한 기록 보기 (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+**이 Lean 증명에서 더 간단한 두 방법은 왜 실패할까요?**<br>에르되시–세케레시 정리
 
-**왜 하필 일의 자리를 볼까요?**<br>`111x + 10y = 686`
-
-6174 문제의 두 차이 x와 y는 각각 0부터 9 사이입니다.
-
-| AI · 풀이 설명 | REA-math · 발상 복원 |
-| :--- | :--- |
-| 일의 자리를 보면 x = 6입니다. | y를 없애려면 어디를 볼까요? 10y는 항상 0으로 끝나므로 일의 자리에는 111x의 끝자리 x만 남습니다. 그래서 686의 끝자리 6이 곧 x입니다. |
-
-<details>
-<summary>같은 AI에 두 방식으로 물어봤습니다</summary>
-
-같은 Lean 증명을 같은 AI에 두 방식으로 설명해 달라고 요청했습니다. 해설 한 편당 5회 호출했고 여섯 편 모두 정답을 구했습니다. 발상까지 설명하도록 요청한 세 편은 모두 일의 자리를 택한 이유를 밝혔고, 풀이만 요청한 세 편은 바로 계산했습니다. 위 두 문장은 실험 결과를 요약한 예입니다.
-
-[해설 6편의 해당 대목 비교 (EN)](../docs/preview/6174-comparison.md)
-
-</details>
-
-[**내 증명 분석하는 법 →**](https://foldablezombie.github.io/REA-math/ko/guide/#setup) · [자동 해설 읽기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Lean 근거 보기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
-
-**Lean 증명 하나에서 찾은 규칙이 384개 입력을 설명합니다.**
-
-**Lean 4 증명**　`kaprekar 10 6174 = 6174 := by decide`
-
-6174의 숫자를 큰 순서로 놓고 거꾸로 쓴 수를 뺍니다. **7641 − 1467 = 6174**
-
-<a href="https://foldablezombie.github.io/REA-math/ko/#kaprekar">
+<a href="../docs/erdos-szekeres/README.md">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-ko.svg">
-    <img src="../docs/kaprekar-384-ko.gif" width="580" alt="6174 = 999x + 90y에서 거꾸로 찾은 조건은 양 끝 차이 6, 가운데 차이 2입니다. 0000부터 9999까지 별도로 검사해 384개 입력을 확인했습니다.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/erdos-szekeres/ko.svg">
+    <img src="../docs/erdos-szekeres/ko.gif" width="680" alt="4, 2, 6에서 앞의 작은 수 개수에 1을 더하면 길이가 3으로, 1, 5, 3에서 연속된 수만 고르면 1로 나옵니다. 중간 수를 건너뛰면 두 경우 모두 최장 증가 부분수열의 길이는 2입니다.">
   </picture>
 </a>
 
-REA-math는 **6174**에서 거꾸로 출발합니다. 숫자를 큰 순서로 놓았을 때 양 끝의 차이는 **6**, 가운데 차이는 **2**여야 합니다.
+REA-math가 **수열 27개에 세 가지 규칙**을 적용했습니다. 한 방법은 길이를 부풀리고, 다른 방법은 건너뛸 수 있는 경우를 놓칩니다.
 
-결과가 6174가 되려면 양 끝의 차이 x와 가운데 차이 y가 999x + 90y = 6174를 만족해야 합니다. 양변을 9로 나누면 111x + 10y = 686이 됩니다.
-
-0000부터 9999까지 별도로 검사해 보니 384개가 이 조건을 만족했습니다. 그중 27개는 0으로 시작합니다.
-
-[384개 입력 모두 보기](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**다른 수로 확인하기 →**](https://foldablezombie.github.io/REA-math/ko/#k-try)
+[**내 증명 분석하기 →**](https://foldablezombie.github.io/REA-math/ko/guide/#setup) · [실험 기록 (EN)](../docs/erdos-szekeres/README.md) · [Lean 원문](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
 [`v0.2.6`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[삼각형 색칠 문제](https://foldablezombie.github.io/REA-math/ko/#colour) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
-
-[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
-
 </div>
-
-## 수학적 발상을 복원하는 과정
-
-**이 단계에서 무엇을 해결해야 했을까요? 어떤 단서로 이 방법을 떠올릴 수 있을까요? 더 쉬운 방법으로는 어디까지 풀릴까요?**
-
-1. **예측**　명제와 정의만 보고 풀이를 기록합니다.
-2. **발상 복원**　증명을 읽고 각 선택의 단서를 찾습니다.
-3. **근거 연결**　해설을 Lean 원문의 해당 줄과 연결합니다.
-4. **검토**　논리와 발상의 동기를 따로 평가합니다.
-
-[발상 복원과 검토](../rea-math/references/motivated.md) · [리만 가설 관련 영문 해설](../output/rh-0.2.3-auto/paper.md)
-
-테렌스 타오는 불변부분공간 문제를 다룬 [블로그](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)와 [해설 논문](https://arxiv.org/abs/2612.21477v2)에서 한 가지 질문을 던집니다. **완성된 증명을 보기 전이라면 어떻게 이런 구성을 떠올릴 수 있었을까요?**
-
-REA-math는 Lean 증명에 같은 질문을 던집니다. 완성된 결과물에서 그 안에 담긴 규칙을 거꾸로 추적하는 [REA](https://github.com/morluto/rea)의 방법을 씁니다.
-
-$G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다. REA-math는 $X$에서 출발해 각 단계가 왜 필요한지 설명하는 전략 $\hat{G}$를 복원합니다. 같은 증명을 설명하는 전략은 여럿일 수 있습니다. 복원한 전략은 하나의 가설이며, 저자가 실제로 어떤 생각을 했는지는 알 수 없습니다.
-
-## 0.2.6의 변화
-
-새 분석에서는 명제만 보고 풀이를 예상한 뒤 실제 Lean 증명과 대조합니다. `discovery-path.json`에서 예상과 Lean 근거, 해설 문단을 함께 확인할 수 있습니다. `--until question`을 쓰면 모델 호출 전에 명제를 확인할 수 있습니다.
-
-왜 이 매개변수를 선택했을까요? REA-math는 어떤 조건 때문에 이 선택이 유용한지 설명합니다. 단순한 방법과의 비교는 선택을 이해하는 데 도움이 될 때만 제시하고, 근거가 있는 경우에만 실패 과정을 재구성합니다. 이미 주어진 답에서 거슬러 올라간 설명과 답을 독립적으로 도출한 설명을 구분해 검토합니다.
-
-검토 단계마다 모델을 한 번 호출해 해설의 논리와 발상의 동기를 각각 평가합니다. 출처 대조와 최종 검토는 별도로 진행합니다. 필요한 단원은 최대 두 번 다시 쓰고 다른 평가가 나빠지지 않으면서 하나 이상 개선된 수정안만 채택합니다.
-
-**기본 결과물은 영어판 하나입니다.** 번역이 필요할 때만 `--lang ko`, `--lang ja`, `--lang zh`를 지정하세요. 기본 실행에서는 번역 모델을 호출하지 않습니다.
-
-**리만가설 사례**에서 여섯 독해 과제의 점수는 0.2.2 자동판 6/12점, 편집판 8/12점, 수동 편집 없이 생성한 0.2.3 자동판 **9/12점**이었습니다. 미해결 검토 항목은 세 건입니다. 언어와 분량이 다른 글을 모델이 평가한 결과이며, 이번 실행에서 Lean 증명을 독립 검증하지 않았습니다.
-
-[**보고서 보기**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**영문 해설 논문**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**세 판 비교 보기**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
-
-[보고서 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [세 판 비교 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [평가 방법](../benchmarks/v023/README.md)
-
-## 작은 예로 보는 증명 역공학
-
-꼭짓점 12개를 네 개씩 세 묶음으로 나누고 모든 꼭짓점 쌍을 선으로 잇습니다. 목표는 세 가지 색으로 선을 칠해 세 변의 색이 같은 삼각형이 하나도 생기지 않게 하는 것입니다. Lean은 주어진 색칠 규칙으로 삼각형 220개를 모두 검사합니다.
-
-**그런데 왜 선의 반대쪽 꼭짓점이 어느 묶음에 속하는지에 따라 비교할 비트를 바꿨을까요?** 규칙을 하나씩 단순화해 보면 어떤 삼각형에서 문제가 생기는지 드러납니다.
-
-[![비트 비교를 켜고 Lean 근거를 펼친 뒤 해설 논문에서 언어를 바꾸는 실제 화면](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ko/#colour)
-
-삼각형 220개 중 단색 삼각형이 **40 → 12 → 0개**로 줄어듭니다. 최하위 비트만 비교하면 (0, 2, 8)이 남습니다. 상대 블록에 따라 비트를 선택하면 나머지 12개까지 사라집니다.
-
-| 사람을 위한 해설 | 에이전트용 색인 |
-|---|---|
-| [보고서 열기](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ko) · [해설 논문 읽기](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ko) | [PROOF.ko.md](../output/i18n-test/palette-fixed/PROOF.ko.md) · [색인 형식](../docs/proof-index.md) |
-
-## 같은 증명을 읽는 네 가지 방식
-
-이제 타오가 다룬 불변부분공간 문제로 돌아가 보겠습니다. **왜 대각행렬 대신 이동 연산자에서 출발했을까요?** 주석을 제거한 Anthropic의 Lean 증명과 REA 8 초고, 타오의 해설을 비교했습니다. 초고는 타오의 해설을 참고해 수정하기 전의 원고입니다.
-
-| 불변부분공간 문제 | 판단 |
-|---|---|
-| [Lean 원문](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
-| 직역 | 한 벡터에 다항식을 작용시켜 블록 전체를 생성한다. 이 벡터를 소멸시키는 다항식은 Xᵈ의 배수다. |
-| [REA 초고](../output/v8/isp/reading.md#L47-L55) | 세 좌표 모형에서 순환 되먹임을 배제한다. 한 방향 사슬은 멱영성을 유지하면서 신호를 전달한다. |
-| [타오의 해설](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 고윳값이 서로 다른 대각행렬은 두 벡터의 지지가 겹쳐야 한다. 오른쪽 이동은 더 뒤의 좌표에 도달할 수 있다. d차원에서 두 예의 불변부분공간은 각각 2ᵈ개와 d+1개다. |
-
-**부분 복원 · 사슬을 검사했지만 두 후보를 비교하는 이유가 빠졌다.** [타오와 비교 →](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/)
 
 ## 빠른 시작
 
@@ -192,6 +99,65 @@ node rea-math/scripts/cli.js audit-reverse ./analysis
 
 </details>
 
+## 일반 AI에 설명을 요청하면 어디까지 알 수 있을까요?
+
+같은 모델에 같은 정리를 두 번에 나눠 물었습니다. 일반 AI도 증명 전략을 맞히고 반례를 찾았습니다. REA-math는 여기에 더해 세 규칙을 같은 다섯 가지 조건으로 검사하고, 각각 어떤 조건에서 실패했는지 기록했습니다.
+
+Lean 증명은 각 위치에서 끝나는 최장 증가 부분수열과 최장 감소 부분수열의 길이를 한 쌍으로 묶습니다. 애니메이션은 증가하는 쪽을 보여 줍니다. 기록한 길이만큼 실제로 수를 고를 수 있어야 하고, 뒤에 더 큰 수가 나오면 이어 붙일 수 있어야 합니다.
+
+| 각 위치에서 길이를 구하는 규칙 | 실패 | 실험으로 확인한 점 |
+| :--- | :---: | :--- |
+| 앞에 있는 작은 수의 개수에 1 더하기 | 8/27 | `4, 2, 6`에서 4와 2는 모두 6보다 작지만, 4 다음에 2가 오므로 둘 다 쓸 수 없습니다. |
+| 연속된 수만 고르기 | 8/27 | `1, 5, 3`에서는 5 다음에 값이 작아집니다. 5를 건너뛰면 `1 → 3`으로 이어집니다. |
+| 그 위치에서 끝나는 가장 긴 증가 부분수열 찾기 | 0/27 | 그 길이의 부분수열을 실제로 만들 수 있고, 뒤에 더 큰 수가 오면 이어 붙일 수 있습니다. |
+
+감소하는 경우도 함께 검사했습니다. 유한한 사례만으로 정리 전체가 증명되지는 않습니다. 이번 실험에서 REA-math는 모델을 14회, 비교 대상은 2회 호출했습니다.
+
+[두 예측과 프롬프트, 비용 비교 (EN)](../docs/erdos-szekeres/README.md#same-model-two-workflows)
+
+## 수학적 발상을 복원하는 과정
+
+**이 단계에서 무엇을 해결해야 했을까요? 어떤 단서로 이 방법을 떠올릴 수 있을까요? 더 쉬운 방법으로는 어디까지 풀릴까요?**
+
+1. **예측**　명제와 정의만 보고 풀이를 기록합니다.
+2. **발상 복원**　증명을 읽고 각 선택의 단서를 찾습니다.
+3. **대안 실험**　더 단순한 규칙과 비교할 필요가 있으면 같은 입력으로 검사하고 반례를 기록합니다.
+4. **근거 연결**　해설을 Lean 원문의 해당 줄과 연결합니다.
+5. **검토**　논리와 발상의 동기를 따로 평가합니다.
+
+[발상 복원과 검토](../rea-math/references/motivated.md) · [리만 가설 관련 영문 해설](../output/rh-0.2.3-auto/paper.md)
+
+## 6174 • 숨겨진 규칙을 거꾸로 찾기
+
+<div align="center">
+
+**Lean 증명 하나에서 찾은 규칙이 384개 입력을 설명합니다.**
+
+**Lean 4 증명**　`kaprekar 10 6174 = 6174 := by decide`
+
+6174의 숫자를 큰 순서로 놓고 거꾸로 쓴 수를 뺍니다. **7641 − 1467 = 6174**
+
+<a href="https://foldablezombie.github.io/REA-math/ko/#kaprekar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-ko.svg">
+    <img src="../docs/kaprekar-384-ko.gif" width="580" alt="6174 = 999x + 90y에서 거꾸로 찾은 조건은 양 끝 차이 6, 가운데 차이 2입니다. 0000부터 9999까지 별도로 검사해 384개 입력을 확인했습니다.">
+  </picture>
+</a>
+
+REA-math는 **6174**에서 거꾸로 출발합니다. 숫자를 큰 순서로 놓았을 때 양 끝의 차이는 **6**, 가운데 차이는 **2**여야 합니다.
+
+결과가 6174가 되려면 양 끝의 차이 x와 가운데 차이 y가 999x + 90y = 6174를 만족해야 합니다. 양변을 9로 나누면 111x + 10y = 686이 됩니다.
+
+0000부터 9999까지 별도로 검사해 보니 384개가 이 조건을 만족했습니다. 그중 27개는 0으로 시작합니다.
+
+[384개 입력 모두 보기](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**다른 수로 확인하기 →**](https://foldablezombie.github.io/REA-math/ko/#k-try)
+
+</div>
+
+[6174 · 7641 − 1467을 예상한 기록 보기 (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path) · [해설 6편의 해당 대목 비교 (EN)](../docs/preview/6174-comparison.md)
+
+[**내 증명 분석하는 법 →**](https://foldablezombie.github.io/REA-math/ko/guide/#setup) · [자동 해설 읽기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [Lean 근거 보기 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
+
 ## 증명 갤러리
 
 | 증명과 원문 | 역공학으로 밝히는 내용 | 결과 |
@@ -216,6 +182,47 @@ theorem no_monochromatic : violations true = [] := by decide +kernel
 | 블록별 선택 · (0, 2, 8) | 0 | 블록 2를 상대할 때는 두 번째 비트를 씁니다. 0과 2가 구분되면서 변 2–8의 색이 0으로 바뀝니다. |
 
 [Lean 원문](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [복원된 논증](../output/i18n-test/palette-fixed/paper.ko.md) → [미해결 항목](../output/i18n-test/palette-fixed/open.json)
+
+**리만가설 사례**에서 여섯 독해 과제의 점수는 0.2.2 자동판 6/12점, 편집판 8/12점, 수동 편집 없이 생성한 0.2.3 자동판 **9/12점**이었습니다. 미해결 검토 항목은 세 건입니다. 언어와 분량이 다른 글을 모델이 평가한 결과이며, 이번 실행에서 Lean 증명을 독립 검증하지 않았습니다.
+
+[**보고서 보기**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**영문 해설 논문**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**세 판 비교 보기**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
+[보고서 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [세 판 비교 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [평가 방법](../benchmarks/v023/README.md)
+
+## 작은 예로 보는 증명 역공학
+
+꼭짓점 12개를 네 개씩 세 묶음으로 나누고 모든 꼭짓점 쌍을 선으로 잇습니다. 목표는 세 가지 색으로 선을 칠해 세 변의 색이 같은 삼각형이 하나도 생기지 않게 하는 것입니다. Lean은 주어진 색칠 규칙으로 삼각형 220개를 모두 검사합니다.
+
+**그런데 왜 선의 반대쪽 꼭짓점이 어느 묶음에 속하는지에 따라 비교할 비트를 바꿨을까요?** 규칙을 하나씩 단순화해 보면 어떤 삼각형에서 문제가 생기는지 드러납니다.
+
+[![비트 비교를 켜고 Lean 근거를 펼친 뒤 해설 논문에서 언어를 바꾸는 실제 화면](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/ko/#colour)
+
+삼각형 220개 중 단색 삼각형이 **40 → 12 → 0개**로 줄어듭니다. 최하위 비트만 비교하면 (0, 2, 8)이 남습니다. 상대 블록에 따라 비트를 선택하면 나머지 12개까지 사라집니다.
+
+| 사람을 위한 해설 | 에이전트용 색인 |
+|---|---|
+| [보고서 열기](https://foldablezombie.github.io/REA-math/palette/report.html?lang=ko) · [해설 논문 읽기](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=ko) | [PROOF.ko.md](../output/i18n-test/palette-fixed/PROOF.ko.md) · [색인 형식](../docs/proof-index.md) |
+
+## REA-math의 출발점이 된 질문
+
+테렌스 타오는 불변부분공간 문제를 다룬 [블로그](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)와 [해설 논문](https://arxiv.org/abs/2612.21477v2)에서 한 가지 질문을 던집니다. **완성된 증명을 보기 전이라면 어떻게 이런 구성을 떠올릴 수 있었을까요?**
+
+REA-math는 Lean 증명에 같은 질문을 던집니다. 완성된 결과물에서 그 안에 담긴 규칙을 거꾸로 추적하는 [REA](https://github.com/morluto/rea)의 방법을 씁니다.
+
+$G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다. REA-math는 $X$에서 출발해 각 단계가 왜 필요한지 설명하는 전략 $\hat{G}$를 복원합니다. 같은 증명을 설명하는 전략은 여럿일 수 있습니다. 복원한 전략은 하나의 가설이며, 저자가 실제로 어떤 생각을 했는지는 알 수 없습니다.
+
+## 같은 증명을 읽는 네 가지 방식
+
+이제 타오가 다룬 불변부분공간 문제로 돌아가 보겠습니다. **왜 대각행렬 대신 이동 연산자에서 출발했을까요?** 주석을 제거한 Anthropic의 Lean 증명과 REA 8 초고, 타오의 해설을 비교했습니다. 초고는 타오의 해설을 참고해 수정하기 전의 원고입니다.
+
+| 불변부분공간 문제 | 판단 |
+|---|---|
+| [Lean 원문](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
+| 직역 | 한 벡터에 다항식을 작용시켜 블록 전체를 생성한다. 이 벡터를 소멸시키는 다항식은 Xᵈ의 배수다. |
+| [REA 초고](../output/v8/isp/reading.md#L47-L55) | 세 좌표 모형에서 순환 되먹임을 배제한다. 한 방향 사슬은 멱영성을 유지하면서 신호를 전달한다. |
+| [타오의 해설](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 고윳값이 서로 다른 대각행렬은 두 벡터의 지지가 겹쳐야 한다. 오른쪽 이동은 더 뒤의 좌표에 도달할 수 있다. d차원에서 두 예의 불변부분공간은 각각 2ᵈ개와 d+1개다. |
+
+**부분 복원 · 사슬을 검사했지만 두 후보를 비교하는 이유가 빠졌다.** [타오와 비교 →](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/)
 
 ## Lean 원문에서 증명의 동기까지 여섯 단계
 
@@ -366,6 +373,16 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 </details>
 
+## 0.2.6의 변화
+
+새 분석에서는 명제만 보고 풀이를 예상한 뒤 실제 Lean 증명과 대조합니다. `discovery-path.json`에서 예상과 Lean 근거, 해설 문단을 함께 확인할 수 있습니다. `--until question`을 쓰면 모델 호출 전에 명제를 확인할 수 있습니다.
+
+왜 이 매개변수를 선택했을까요? REA-math는 어떤 조건 때문에 이 선택이 유용한지 설명합니다. 단순한 방법과의 비교는 선택을 이해하는 데 도움이 될 때만 제시하고, 근거가 있는 경우에만 실패 과정을 재구성합니다. 이미 주어진 답에서 거슬러 올라간 설명과 답을 독립적으로 도출한 설명을 구분해 검토합니다.
+
+검토 단계마다 모델을 한 번 호출해 해설의 논리와 발상의 동기를 각각 평가합니다. 출처 대조와 최종 검토는 별도로 진행합니다. 필요한 단원은 최대 두 번 다시 쓰고 다른 평가가 나빠지지 않으면서 하나 이상 개선된 수정안만 채택합니다.
+
+**기본 결과물은 영어판 하나입니다.** 번역이 필요할 때만 `--lang ko`, `--lang ja`, `--lang zh`를 지정하세요. 기본 실행에서는 번역 모델을 호출하지 않습니다.
+
 ## 릴리스와 기여
 
 [개발 구조와 테스트](../docs/development.md) · [에이전트용 저장소 안내](../AGENTS.md)
@@ -381,6 +398,10 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 [증명 제안](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [오류 신고](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [사용 흐름](../docs/workflow.md) · [갤러리 빌드 방법](../docs/preview/README.md)
 
 [REA-video](https://github.com/JuneYaooo/rea-video)에서 사례 비교 방식과 독자용·에이전트용 결과물 구분, 단계별 검토 방식을 참고했습니다. [설계 기록](../output/rea-video-review.md) · [개발자 안내](../docs/languages.md) · [증명 라이선스](../output/v8/isp/LICENSE) · [고지](../output/v8/isp/NOTICE)
+
+[삼각형 색칠 문제](https://foldablezombie.github.io/REA-math/ko/#colour) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+
+[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 ## 라이선스
 

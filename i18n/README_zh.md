@@ -9,7 +9,7 @@
 
 **Lean 给出证明，REA-math 解释原因。**
 
-让 AI 总结证明时，它会先阅读证明。<br>**REA-math 在看到证明之前就先预测解题思路。**
+还原证明思路，检验其他方法，追溯每一步的依据。
 
 </div>
 
@@ -23,111 +23,22 @@ $$
 
 <div align="center">
 
-**预测 → 还原思路 → 追溯依据 → 评审**<br>[6174 · 查看预测 7641 − 1467 的记录 (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path)
+**在这个 Lean 证明中，两种简化方法为什么都会失效？**<br>埃尔德什–塞凯赖什定理
 
-**为什么要看个位？**<br>`111x + 10y = 686`
-
-在 6174 问题中，两个数位差 x 和 y 都是 0 到 9 之间的整数。
-
-| AI · 直接讲解 | REA-math · 还原思路 |
-| :--- | :--- |
-| 比较个位，得到 x = 6。 | 想消去 y，应该看哪一位？10y 的个位总是 0，所以和的个位只取决于 111x 的个位，也就是 x 本身。因此 x = 6。 |
-
-<details>
-<summary>同一个 AI，两种提问方式</summary>
-
-以上是 REA-math 针对同一份 Lean 证明所做实验的摘要。每篇解说调用同一模型 5 次，6 篇都算对了。要求还原思路的 3 篇都解释了为什么要看个位，只要求讲解步骤的 3 篇则直接进行了计算。
-
-[对比 6 篇解说的原文摘录 (EN)](../docs/preview/6174-comparison.md)
-
-</details>
-
-[**如何分析自己的证明 →**](https://foldablezombie.github.io/REA-math/zh/guide/#setup) · [阅读自动解析 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [查看 Lean 依据 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
-
-**从一份 Lean 证明中反推出的规律，可以解释 384 组输入。**
-
-**Lean 4 证明**　`kaprekar 10 6174 = 6174 := by decide`
-
-把 6174 的四个数字从大到小排列，再减去倒序排列的数。 **7641 − 1467 = 6174**
-
-<a href="https://foldablezombie.github.io/REA-math/zh/#kaprekar">
+<a href="../docs/erdos-szekeres/README.md">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-zh.svg">
-    <img src="../docs/kaprekar-384-zh.gif" width="580" alt="从 6174 = 999x + 90y 反推出首尾相差 6、中间相差 2。单独枚举 0000 到 9999 得到 384 组符合条件的输入。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/erdos-szekeres/zh.svg">
+    <img src="../docs/erdos-szekeres/zh.gif" width="680" alt="对于 4, 2, 6，数出前面较小的数再加一，得到 3。对于 1, 5, 3，只选连续的数，得到 1。允许跳过中间的数，两例的最长递增子序列长度都是 2。">
   </picture>
 </a>
 
-REA-math 从 **6174** 反推。按降序排列后，首尾必须相差 **6**，中间必须相差 **2**。
+REA-math 用 **27 个三元组检验了 3 种规则**。一种高估了长度，另一种漏掉了可以跳过中间数的情况。
 
-设首尾之差为 x，中间两位之差为 y，则 999x + 90y = 6174。两边同除以 9，得到 111x + 10y = 686。
-
-单独检验 0000 到 9999，符合条件的共有 384 组，其中 27 组以 0 开头。
-
-[查看全部 384 组输入](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**换个数字试试 →**](https://foldablezombie.github.io/REA-math/zh/#k-try)
+[**分析自己的证明 →**](https://foldablezombie.github.io/REA-math/zh/guide/#setup) · [查看实验记录（英文）](../docs/erdos-szekeres/README.md) · [查看 Lean 源码](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
 [`v0.2.6`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[三角形染色](https://foldablezombie.github.io/REA-math/zh/#colour) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
-
-[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
-
 </div>
-
-## 如何还原数学思路
-
-**这一步要解决什么问题？什么线索能让人想到这一步？更简单的方法能走多远？**
-
-1. **预测**　只看命题和定义，记录解题思路。
-2. **还原思路**　阅读证明，找出启发每一步的线索。
-3. **追溯依据**　将解释与 Lean 源码的对应行关联起来。
-4. **评审**　分别评估推理和每一步的动机。
-
-[思路还原与审阅](../rea-math/references/motivated.md) · [黎曼猜想相关解读（英文）](../output/rh-0.2.3-auto/paper.md)
-
-[陶哲轩的博客](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)和[解说论文](https://arxiv.org/abs/2612.21477v2)围绕不变子空间问题提出了一个问题。**如果从头开始，怎样才能想到这样的构造？** REA-math 把这个问题带到 Lean 证明中，运用 [REA](https://github.com/morluto/rea) 的方法，从完成的证明反推构造背后的规则。
-
-按照规则 $G$ 组合定义和引理，就能得到证明 $X$。REA-math 从 $X$ 出发，还原能够解释每一步为何必要的策略 $\hat{G}$。同一个证明可以有多种合理的解释。还原出的策略是一种假设，作者实际的思考过程仍然未知。
-
-## 0.2.6 的变化
-
-新分析先仅根据命题作出预测，再与实际的 Lean 证明对照。可在 `discovery-path.json` 中追踪预测、Lean 依据和讲解段落。使用 `--until question` 可在调用模型前检查命题。
-
-为什么要这样选择参数？REA-math 会解释哪些约束使这个选择有效。只有在有助于理解选择时才比较更简单的方法，也只有在有依据时才还原失败的尝试。审阅时会区分从已知答案倒推的讲解和独立推导出答案的讲解。
-
-每轮审阅只需调用一次模型，就能分别评估推理和动机。来源核查和最终审阅仍单独进行。相关章节最多重写两次，只有至少一项评价改善且其余评价没有下降时才采用改稿。
-
-**默认只生成英文版。** 需要翻译时再指定 `--lang zh`、`--lang ko` 或 `--lang ja`。默认运行不会调用翻译模型。
-
-**黎曼猜想案例**中，六项阅读任务的得分分别为 0.2.2 自动版 6/12、编辑版 8/12、未经人工编辑的 0.2.3 自动版 **9/12**。仍有三项待审阅。评分由模型给出，各版的语言和篇幅不同。本次运行没有独立验证 Lean 证明。
-
-[**查看报告**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**英文论文**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**三版对比**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
-
-[报告 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [三版对比 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [评估方法](../benchmarks/v023/README.md)
-
-## 如何从一个小证明还原思路？
-
-把 12 个顶点分成 3 组，每组 4 个。将每对顶点相连，能否用三种颜色给所有边着色，使每个三角形的三条边都不完全同色？Lean 会检查全部 220 个三角形。**为什么要根据另一端所在的组来选择比较的比特？** 把规则简化，就能看到哪些三角形会再次变成单色。
-
-[![开启比特比较、查看 Lean 证据、打开论文并切换语言的实际操作](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/zh/#colour)
-
-220 个三角形中的单色三角形从 **40 个减至 12 个，最后归零**。只比较最低位时仍有 (0, 2, 8)。按对方所在块选择比特，余下 12 个也消失了。
-
-| 读者解说 | 智能体索引 |
-|---|---|
-| [打开报告](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) · [阅读解说论文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) | [PROOF.zh.md](../output/i18n-test/palette-fixed/PROOF.zh.md) · [索引格式](../docs/proof-index.md) |
-
-## 同一证明的四种读法
-
-回到陶哲轩讨论的不变子空间问题。**为什么从移位算子而非对角矩阵出发？** 下表对照了去掉注释的 Anthropic Lean 证明、REA 8 初稿和陶哲轩的解说。这里使用的是参考陶哲轩的解说修订之前的初稿。
-
-| 不变子空间问题 | 判断 |
-|---|---|
-| [Lean 源码](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
-| 直译 | 一个向量在多项式作用下生成整个块，其零化理想由 Xᵈ 生成。 |
-| [REA 初稿](../output/v8/isp/reading.md#L47-L55) | 三坐标模型排除了循环反馈。单向链保留幂零性并传递信号。 |
-| [陶哲轩的解说](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 特征值互异的对角矩阵要求支集重叠，右移却能到达后面的坐标。在 d 维中，两例分别有 2ᵈ 和 d+1 个不变子空间。 |
-
-**部分还原 · 检验了链，但遗漏了这组比较。** [对照陶哲轩 →](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/)
 
 ## 快速开始
 
@@ -188,6 +99,65 @@ node rea-math/scripts/cli.js audit-reverse ./analysis
 
 </details>
 
+## 直接问 AI，能得到哪些结果？
+
+我们用同一个模型，围绕同一定理分两次提问。AI 也猜中了证明策略，并给出了反例。REA-math 还用相同的五个条件检验了三种规则，记录了每种规则违反的条件。
+
+Lean 证明把以每个位置结尾的最长递增和最长递减子序列的长度配成一对。动画展示了递增的情形。记录的长度必须能由实际的子序列达到，并且遇到更大的数时还能延长。
+
+| 计算各位置长度的规则 | 失败次数 | 实验发现 |
+| :--- | :---: | :--- |
+| 数出前面较小的数，再加一 | 8/27 | 在 `4, 2, 6` 中，4 和 2 都小于 6，但 4 在 2 前面，不能同时选入递增子序列。 |
+| 只选连续的数 | 8/27 | 在 `1, 5, 3` 中，5 后面的数更小。跳过 5，就能从 1 递增到 3。 |
+| 找出以当前位置结尾的最长递增子序列 | 0/27 | 这个长度对应真实的子序列，后面出现更大的数时还能继续延长。 |
+
+实验也检查了递减的情况。有限个例子无法证明一般定理。本次运行中，REA-math 调用了 14 次模型，对照组调用了 2 次。
+
+[查看双方的预测、提示词和开销（英文）](../docs/erdos-szekeres/README.md#same-model-two-workflows)
+
+## 如何还原数学思路
+
+**这一步要解决什么问题？什么线索能让人想到这一步？更简单的方法能走多远？**
+
+1. **预测**　只看命题和定义，记录解题思路。
+2. **还原思路**　阅读证明，找出启发每一步的线索。
+3. **检验其他方法**　当比较有助于理解时，用相同的输入测试更简单的规则并记录反例。
+4. **追溯依据**　将解释与 Lean 源码的对应行关联起来。
+5. **评审**　分别评估推理和每一步的动机。
+
+[思路还原与审阅](../rea-math/references/motivated.md) · [黎曼猜想相关解读（英文）](../output/rh-0.2.3-auto/paper.md)
+
+## 6174 • 反推隐藏的规律
+
+<div align="center">
+
+**从一份 Lean 证明中反推出的规律，可以解释 384 组输入。**
+
+**Lean 4 证明**　`kaprekar 10 6174 = 6174 := by decide`
+
+把 6174 的四个数字从大到小排列，再减去倒序排列的数。 **7641 − 1467 = 6174**
+
+<a href="https://foldablezombie.github.io/REA-math/zh/#kaprekar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/kaprekar-384-zh.svg">
+    <img src="../docs/kaprekar-384-zh.gif" width="580" alt="从 6174 = 999x + 90y 反推出首尾相差 6、中间相差 2。单独枚举 0000 到 9999 得到 384 组符合条件的输入。">
+  </picture>
+</a>
+
+REA-math 从 **6174** 反推。按降序排列后，首尾必须相差 **6**，中间必须相差 **2**。
+
+设首尾之差为 x，中间两位之差为 y，则 999x + 90y = 6174。两边同除以 9，得到 111x + 10y = 686。
+
+单独检验 0000 到 9999，符合条件的共有 384 组，其中 27 组以 0 开头。
+
+[查看全部 384 组输入](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**换个数字试试 →**](https://foldablezombie.github.io/REA-math/zh/#k-try)
+
+</div>
+
+[6174 · 查看预测 7641 − 1467 的记录 (EN) ↗](https://foldablezombie.github.io/REA-math/kaprekar/report.html#discovery-path) · [对比 6 篇解说的原文摘录 (EN)](../docs/preview/6174-comparison.md)
+
+[**如何分析自己的证明 →**](https://foldablezombie.github.io/REA-math/zh/guide/#setup) · [阅读自动解析 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/paper.html) · [查看 Lean 依据 (EN)](https://foldablezombie.github.io/REA-math/kaprekar/report.html)
+
 ## 证明示例
 
 | 证明与源码 | 还原的内容 | 结果 |
@@ -212,6 +182,43 @@ theorem no_monochromatic : violations true = [] := by decide +kernel
 | 按块选择 · (0, 2, 8) | 0 | 对方为块 2 时使用次低位。这样能区分 0 和 2，边 2–8 变为颜色 0。 |
 
 [Lean 源码](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [还原的论证](../output/i18n-test/palette-fixed/paper.zh.md) → [待审查项目](../output/i18n-test/palette-fixed/open.json)
+
+**黎曼猜想案例**中，六项阅读任务的得分分别为 0.2.2 自动版 6/12、编辑版 8/12、未经人工编辑的 0.2.3 自动版 **9/12**。仍有三项待审阅。评分由模型给出，各版的语言和篇幅不同。本次运行没有独立验证 Lean 证明。
+
+[**查看报告**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/report.html) · [**英文论文**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/paper.html) · [**三版对比**](https://foldablezombie.github.io/REA-math/riemann-hypothesis/comparison.html)
+
+[报告 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-en.zip) · [三版对比 ZIP](https://github.com/foldablezombie/REA-math/releases/download/v0.2.3/REA-math-RH-0.2.3-comparison.zip) · [评估方法](../benchmarks/v023/README.md)
+
+## 如何从一个小证明还原思路？
+
+把 12 个顶点分成 3 组，每组 4 个。将每对顶点相连，能否用三种颜色给所有边着色，使每个三角形的三条边都不完全同色？Lean 会检查全部 220 个三角形。**为什么要根据另一端所在的组来选择比较的比特？** 把规则简化，就能看到哪些三角形会再次变成单色。
+
+[![开启比特比较、查看 Lean 证据、打开论文并切换语言的实际操作](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/zh/#colour)
+
+220 个三角形中的单色三角形从 **40 个减至 12 个，最后归零**。只比较最低位时仍有 (0, 2, 8)。按对方所在块选择比特，余下 12 个也消失了。
+
+| 读者解说 | 智能体索引 |
+|---|---|
+| [打开报告](https://foldablezombie.github.io/REA-math/palette/report.html?lang=zh) · [阅读解说论文](https://foldablezombie.github.io/REA-math/palette/paper.html?lang=zh) | [PROOF.zh.md](../output/i18n-test/palette-fixed/PROOF.zh.md) · [索引格式](../docs/proof-index.md) |
+
+## 启发 REA-math 的问题
+
+[陶哲轩的博客](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)和[解说论文](https://arxiv.org/abs/2612.21477v2)围绕不变子空间问题提出了一个问题。**如果从头开始，怎样才能想到这样的构造？** REA-math 把这个问题带到 Lean 证明中，运用 [REA](https://github.com/morluto/rea) 的方法，从完成的证明反推构造背后的规则。
+
+按照规则 $G$ 组合定义和引理，就能得到证明 $X$。REA-math 从 $X$ 出发，还原能够解释每一步为何必要的策略 $\hat{G}$。同一个证明可以有多种合理的解释。还原出的策略是一种假设，作者实际的思考过程仍然未知。
+
+## 同一证明的四种读法
+
+回到陶哲轩讨论的不变子空间问题。**为什么从移位算子而非对角矩阵出发？** 下表对照了去掉注释的 Anthropic Lean 证明、REA 8 初稿和陶哲轩的解说。这里使用的是参考陶哲轩的解说修订之前的初稿。
+
+| 不变子空间问题 | 判断 |
+|---|---|
+| [Lean 源码](../output/v8/isp/src/Minimal/Blocks.lean#L42-L44) | `IsBlock t d` · `∀ f : ℂ[X], aeval t f x0 = 0 ↔ X ^ d ∣ f` |
+| 直译 | 一个向量在多项式作用下生成整个块，其零化理想由 Xᵈ 生成。 |
+| [REA 初稿](../output/v8/isp/reading.md#L47-L55) | 三坐标模型排除了循环反馈。单向链保留幂零性并传递信号。 |
+| [陶哲轩的解说](https://arxiv.org/pdf/2612.21477v2#page=10) · §8 | 特征值互异的对角矩阵要求支集重叠，右移却能到达后面的坐标。在 d 维中，两例分别有 2ᵈ 和 d+1 个不变子空间。 |
+
+**部分还原 · 检验了链，但遗漏了这组比较。** [对照陶哲轩 →](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/)
 
 ## 从 Lean 源码到证明动机的六个层次
 
@@ -362,6 +369,16 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 </details>
 
+## 0.2.6 的变化
+
+新分析先仅根据命题作出预测，再与实际的 Lean 证明对照。可在 `discovery-path.json` 中追踪预测、Lean 依据和讲解段落。使用 `--until question` 可在调用模型前检查命题。
+
+为什么要这样选择参数？REA-math 会解释哪些约束使这个选择有效。只有在有助于理解选择时才比较更简单的方法，也只有在有依据时才还原失败的尝试。审阅时会区分从已知答案倒推的讲解和独立推导出答案的讲解。
+
+每轮审阅只需调用一次模型，就能分别评估推理和动机。来源核查和最终审阅仍单独进行。相关章节最多重写两次，只有至少一项评价改善且其余评价没有下降时才采用改稿。
+
+**默认只生成英文版。** 需要翻译时再指定 `--lang zh`、`--lang ko` 或 `--lang ja`。默认运行不会调用翻译模型。
+
 ## 版本与贡献
 
 [开发与测试](../docs/development.md) · [智能体仓库指南](../AGENTS.md)
@@ -377,6 +394,10 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 [提交证明](https://github.com/foldablezombie/REA-math/issues/new?template=proof.md) · [报告不一致](https://github.com/foldablezombie/REA-math/issues/new?template=mismatch.md) · [使用流程](../docs/workflow.md) · [构建示例页面](../docs/preview/README.md)
 
 案例对比、读者与智能体分别使用的输出，以及分阶段审查都借鉴了 [REA-video](https://github.com/JuneYaooo/rea-video)。[设计笔记](../output/rea-video-review.md) · [开发者指南](../docs/languages.md) · [证明许可证](../output/v8/isp/LICENSE) · [声明](../output/v8/isp/NOTICE)
+
+[三角形染色](https://foldablezombie.github.io/REA-math/zh/#colour) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+
+[![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 
 ## 许可证
 

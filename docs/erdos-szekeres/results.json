@@ -1,0 +1,133 @@
+{
+  "hypotheses": "bc3a479deb1512cd5afded73cc91779ddd5defba3605586663b02ef133b30587",
+  "scope": "FINITE_GRID_ONLY",
+  "replay": "BigInt + Fraction",
+  "trials": [
+    {
+      "id": "endpoint_ranks",
+      "points": 27,
+      "results": [
+        {
+          "label": "Counts of eligible predecessors",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 19,
+          "failed": 8,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The first position extends to the third in the direction of their value comparison",
+              "failures": 0
+            },
+            {
+              "label": "The second position extends to the third in the direction of their value comparison",
+              "failures": 0
+            },
+            {
+              "label": "The final pair differs from both earlier pairs",
+              "failures": 0
+            },
+            {
+              "label": "An increasing size of three requires both successive comparisons to increase",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "a": "4",
+                  "b": "2",
+                  "c": "6"
+                },
+                "lhs": "3",
+                "op": "<=",
+                "rhs": "2"
+              }
+            },
+            {
+              "label": "A decreasing size of three requires both successive comparisons to decrease",
+              "failures": 4,
+              "witness": {
+                "point": {
+                  "a": "4",
+                  "b": "5",
+                  "c": "3"
+                },
+                "lhs": "3",
+                "op": "<=",
+                "rhs": "2"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Consecutive monotone run lengths",
+          "verdict": "COUNTEREXAMPLE",
+          "passed": 19,
+          "failed": 8,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The first position extends to the third in the direction of their value comparison",
+              "failures": 8,
+              "witness": {
+                "point": {
+                  "a": "1",
+                  "b": "5",
+                  "c": "3"
+                },
+                "lhs": "0",
+                "op": ">=",
+                "rhs": "1"
+              }
+            },
+            {
+              "label": "The second position extends to the third in the direction of their value comparison",
+              "failures": 0
+            },
+            {
+              "label": "The final pair differs from both earlier pairs",
+              "failures": 0
+            },
+            {
+              "label": "An increasing size of three requires both successive comparisons to increase",
+              "failures": 0
+            },
+            {
+              "label": "A decreasing size of three requires both successive comparisons to decrease",
+              "failures": 0
+            }
+          ]
+        },
+        {
+          "label": "Maximum monotone subset sizes ending at each position",
+          "verdict": "NO_COUNTEREXAMPLE_IN_GRID",
+          "passed": 27,
+          "failed": 0,
+          "undefinedPoints": 0,
+          "conditions": [
+            {
+              "label": "The first position extends to the third in the direction of their value comparison",
+              "failures": 0
+            },
+            {
+              "label": "The second position extends to the third in the direction of their value comparison",
+              "failures": 0
+            },
+            {
+              "label": "The final pair differs from both earlier pairs",
+              "failures": 0
+            },
+            {
+              "label": "An increasing size of three requires both successive comparisons to increase",
+              "failures": 0
+            },
+            {
+              "label": "A decreasing size of three requires both successive comparisons to decrease",
+              "failures": 0
+            }
+          ]
+        }
+      ],
+      "ties": [],
+      "unresolved": [],
+      "trace": "46b044059929dbb5f0f6db3e10c5a39d8dc6f4c5c97b327b50aad5ac8af9f56c"
+    }
+  ]
+}
