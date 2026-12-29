@@ -15,9 +15,27 @@
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　**简体中文**
 
-[![开启比特比较、查看 Lean 证据、打开论文并切换语言的实际操作](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=zh)
-
 </div>
+
+## 如何还原数学思路
+
+[陶哲轩的博客](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)和[解说论文](https://arxiv.org/abs/2612.21477v2)围绕不变子空间问题提出了一个问题。**如果从头开始，怎样才能想到这样的构造？** REA-math 把这个问题带到 Lean 证明中，运用 [REA](https://github.com/morluto/rea) 的方法，从完成的证明反推构造背后的规则。
+
+$$
+\underbrace{G \longrightarrow X}_{\text{用 Lean 4 构造并验证}}
+$$
+
+$$
+\underbrace{X \longrightarrow \hat{G}}_{\text{用 REA 还原策略}}
+$$
+
+按照规则 $G$ 组合定义和引理，就能得到证明 $X$。REA-math 从 $X$ 出发，还原能够解释每一步为何必要的策略 $\hat{G}$。同一个证明可以有多种合理的解释。还原出的策略是一种假设，作者实际的思考过程仍然未知。
+
+## 如何从一个小证明还原思路？
+
+把 12 个顶点分成 3 组，每组 4 个。将每对顶点相连，能否用三种颜色给所有边着色，使每个三角形的三条边都不完全同色？Lean 会检查全部 220 个三角形。**为什么要根据另一端所在的组来选择比较的比特？** 把规则简化，就能看到哪些三角形会再次变成单色。
+
+[![开启比特比较、查看 Lean 证据、打开论文并切换语言的实际操作](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=zh)
 
 220 个三角形中的单色三角形从 **40 个减至 12 个，最后归零**。只比较最低位时仍有 (0, 2, 8)。按对方所在块选择比特，余下 12 个也消失了。
 
@@ -27,7 +45,7 @@
 
 ## 同一证明的四种读法
 
-**为何选择移位？** 这里对照并概述去掉注释的 Anthropic Lean 证明与陶哲轩的解说。比较使用参考陶哲轩修改之前的 REA 8 初稿。
+回到陶哲轩讨论的不变子空间问题。**为什么从移位算子而非对角矩阵出发？** 下表对照了去掉注释的 Anthropic Lean 证明、REA 8 初稿和陶哲轩的解说。这里使用的是参考陶哲轩的解说修订之前的初稿。
 
 | 不变子空间问题 | 判断 |
 |---|---|
@@ -122,17 +140,7 @@ theorem no_monochromatic : violations true = [] := by decide +kernel
 
 [Lean 源码](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [还原的论证](../output/i18n-test/palette-fixed/paper.zh.md) → [待审查项目](../output/i18n-test/palette-fixed/open.json)
 
-## 如何还原数学思路
-
-[陶哲轩的博客](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)和[解说论文](https://arxiv.org/abs/2612.21477v2)都在探讨读者如何自己想到这个构造。REA-math 把这个问题与 [REA](https://github.com/morluto/rea) 从成品反推构造规则的方法结合起来。
-
-$$
-\underbrace{G \longrightarrow X}_{\text{用 Lean 4 构造并验证}}
-\qquad
-\underbrace{X \longrightarrow \hat{G}}_{\text{用 REA 还原策略}}
-$$
-
-$G$ 表示将定义和引理组织成证明 $X$ 的规则。同一个证明可能有多种合理的解释 $\hat{G}$。还原出的动机是一种教学假设，用来说明各个步骤为何能够衔接。作者实际的思考过程仍然未知。
+## 从 Lean 源码到证明动机的六个层次
 
 ```mermaid
 flowchart LR

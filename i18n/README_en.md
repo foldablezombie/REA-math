@@ -15,9 +15,27 @@ Recover the strategy, see why simpler choices fail and trace each step back to L
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
 
-[![Switch the bit comparison on, inspect the Lean evidence, then open the article and change languages](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/)
-
 </div>
+
+## How a reconstruction is built
+
+In his [blog](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/) and [expository paper](https://arxiv.org/abs/2612.21477v2) on the invariant subspace problem, Terence Tao asks how someone might have found the construction in the first place. REA-math applies that question to Lean proofs. It uses [REA](https://github.com/morluto/rea) to work backwards from a finished proof to the choices that make it work.
+
+$$
+\underbrace{G \longrightarrow X}_{\text{Build and check in Lean 4}}
+$$
+
+$$
+\underbrace{X \longrightarrow \hat{G}}_{\text{Recover a strategy with REA}}
+$$
+
+A strategy $G$ combines definitions and lemmas into a proof $X$. Starting from $X$, REA-math reconstructs a possible strategy $\hat{G}$ that explains why each step matters. Several strategies can explain the same proof. The author’s actual thought process remains unknown.
+
+## How does this work on a small proof?
+
+Divide 12 vertices into three blocks of four. Can we colour every edge with one of three colours so that no triangle has all three edges the same colour? Lean checks all 220 triangles. **Why does the proof choose a different bit to compare depending on the opposite block?** We simplify the rule and see which triangles turn a single colour.
+
+[![Switch the bit comparison on, inspect the Lean evidence, then open the article and change languages](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/)
 
 **40 → 12 → 0** monochromatic triangles out of 220. Comparing the low bit fixes some failures but leaves (0, 2, 8). Choosing the bit by the opposite block eliminates the remaining twelve.
 
@@ -27,7 +45,7 @@ Recover the strategy, see why simpler choices fail and trace each step back to L
 
 ## One proof, four readings
 
-**Why a shift?** Anthropic’s Lean proof, stripped of comments, and Terence Tao’s exposition address the same construction. These are editorial summaries. The archived REA 8 draft predates the Tao-informed revision.
+Returning to the invariant subspace problem, **why start with a shift instead of a diagonal matrix?** The table compares Anthropic’s comment-stripped Lean proof with the REA 8 draft and Tao’s exposition. The draft predates the revision that drew on Tao.
 
 | Invariant subspaces | Inference |
 |---|---|
@@ -122,17 +140,7 @@ theorem no_monochromatic : violations true = [] := by decide +kernel
 
 [Lean source](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [Recovered argument](../output/i18n-test/palette-fixed/paper.md) → [Open review items](../output/i18n-test/palette-fixed/open.json)
 
-## How a reconstruction is built
-
-[Terence Tao’s blog](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/) and [expository paper](https://arxiv.org/abs/2612.21477v2) ask how a reader could have arrived at the construction. REA-math pairs that question with [REA](https://github.com/morluto/rea), which works backwards from a finished artifact.
-
-$$
-\underbrace{G \longrightarrow X}_{\text{Build and check in Lean 4}}
-\qquad
-\underbrace{X \longrightarrow \hat{G}}_{\text{Recover a strategy with REA}}
-$$
-
-$G$ organizes definitions and lemmas into a proof $X$. Several strategies $\hat{G}$ can explain the same proof. A reconstruction explains why the steps fit together. The author’s actual thought process remains unknown.
+## Tracing a choice through six levels
 
 ```mermaid
 flowchart LR

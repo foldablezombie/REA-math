@@ -15,9 +15,31 @@
 
 [English](../README.md)　·　**한국어**　·　[日本語](README_ja.md)　·　[简体中文](README_zh.md)
 
-[![비트 비교를 켜고 Lean 근거를 펼친 뒤 해설 논문에서 언어를 바꾸는 실제 화면](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=ko)
-
 </div>
+
+## 수학적 발상을 복원하는 과정
+
+테렌스 타오는 불변부분공간 문제를 다룬 [블로그](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)와 [해설 논문](https://arxiv.org/abs/2612.21477v2)에서 한 가지 질문을 던집니다. **완성된 증명을 보기 전이라면 어떻게 이런 구성을 떠올릴 수 있었을까요?**
+
+REA-math는 Lean 증명에 같은 질문을 던집니다. 완성된 결과물에서 그 안에 담긴 규칙을 거꾸로 추적하는 [REA](https://github.com/morluto/rea)의 방법을 씁니다.
+
+$$
+\underbrace{G \longrightarrow X}_{\text{Lean 4를 통한 구성과 검증}}
+$$
+
+$$
+\underbrace{X \longrightarrow \hat{G}}_{\text{REA를 통한 규칙 복원}}
+$$
+
+$G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다. REA-math는 $X$에서 출발해 각 단계가 왜 필요한지 설명하는 전략 $\hat{G}$를 복원합니다. 같은 증명을 설명하는 전략은 여럿일 수 있습니다. 복원한 전략은 하나의 가설이며, 저자가 실제로 어떤 생각을 했는지는 알 수 없습니다.
+
+## 작은 예로 보는 증명 역공학
+
+꼭짓점 12개를 네 개씩 세 묶음으로 나누고 모든 꼭짓점 쌍을 선으로 잇습니다. 목표는 세 가지 색으로 선을 칠해 세 변의 색이 같은 삼각형이 하나도 생기지 않게 하는 것입니다. Lean은 주어진 색칠 규칙으로 삼각형 220개를 모두 검사합니다.
+
+**그런데 왜 선의 반대쪽 꼭짓점이 어느 묶음에 속하는지에 따라 비교할 비트를 바꿨을까요?** 규칙을 하나씩 단순화해 보면 어떤 삼각형에서 문제가 생기는지 드러납니다.
+
+[![비트 비교를 켜고 Lean 근거를 펼친 뒤 해설 논문에서 언어를 바꾸는 실제 화면](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=ko)
 
 삼각형 220개 중 단색 삼각형이 **40 → 12 → 0개**로 줄어듭니다. 최하위 비트만 비교하면 (0, 2, 8)이 남습니다. 상대 블록에 따라 비트를 선택하면 나머지 12개까지 사라집니다.
 
@@ -27,7 +49,7 @@
 
 ## 같은 증명을 읽는 네 가지 방식
 
-**왜 이동 연산자인가?** 주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.
+이제 타오가 다룬 불변부분공간 문제로 돌아가 보겠습니다. **왜 대각행렬 대신 이동 연산자에서 출발했을까요?** 주석을 제거한 Anthropic의 Lean 증명과 REA 8 초고, 타오의 해설을 비교했습니다. 초고는 타오의 해설을 참고해 수정하기 전의 원고입니다.
 
 | 불변부분공간 문제 | 판단 |
 |---|---|
@@ -122,17 +144,7 @@ theorem no_monochromatic : violations true = [] := by decide +kernel
 
 [Lean 원문](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [복원된 논증](../output/i18n-test/palette-fixed/paper.ko.md) → [미해결 항목](../output/i18n-test/palette-fixed/open.json)
 
-## 수학적 발상을 복원하는 과정
-
-[테렌스 타오의 블로그](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)와 [해설 논문](https://arxiv.org/abs/2612.21477v2)은 독자가 어떻게 이 구성을 스스로 떠올릴 수 있을지 묻습니다. REA-math는 이 질문에 완성된 결과물에서 구성 규칙을 복원하는 [REA](https://github.com/morluto/rea)의 방법을 적용합니다.
-
-$$
-\underbrace{G \longrightarrow X}_{\text{Lean 4를 통한 구성과 검증}}
-\qquad
-\underbrace{X \longrightarrow \hat{G}}_{\text{REA를 통한 규칙 복원}}
-$$
-
-$G$는 정의와 보조정리를 엮어 증명 $X$를 만드는 규칙입니다. 같은 증명을 설명하는 전략 $\hat{G}$는 여럿일 수 있습니다. 복원한 동기는 각 단계가 왜 필요한지 설명하기 위한 해석 가설입니다. 실제 저자가 어떤 생각을 했는지는 알 수 없습니다.
+## Lean 원문에서 증명의 동기까지 여섯 단계
 
 ```mermaid
 flowchart LR

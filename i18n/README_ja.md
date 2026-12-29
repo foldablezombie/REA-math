@@ -15,9 +15,27 @@
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　**日本語**　·　[简体中文](README_zh.md)
 
-[![ビット比較を有効にし、Lean の根拠を展開して解説論文の言語を切り替える画面](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=ja)
-
 </div>
+
+## 数学的な着想を復元する仕組み
+
+不変部分空間問題を扱った[テレンス・タオのブログ](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)と[解説論文](https://arxiv.org/abs/2612.21477v2)では、最初から問題に取り組んだとき、どうすればこの構成を思いつけるかを問います。REA-math はこの問いを Lean の証明に当てはめ、[REA](https://github.com/morluto/rea) の方法で完成した証明から構成の規則をたどります。
+
+$$
+\underbrace{G \longrightarrow X}_{\text{Lean 4 による構成と検証}}
+$$
+
+$$
+\underbrace{X \longrightarrow \hat{G}}_{\text{REA による方針の復元}}
+$$
+
+規則 $G$ に従って定義と補題を組み合わせると、証明 $X$ ができます。REA-math は $X$ から各段階の必要性を説明する方針 $\hat{G}$ を復元します。同じ証明を説明できる方針は複数あり得ます。復元した方針は一つの仮説であり、著者の実際の思考過程は分かりません。
+
+## 小さな証明からどう着想を復元するか
+
+12 個の頂点を 4 個ずつ 3 組に分けます。すべての頂点対を辺で結び、3 辺が同じ色の三角形が一つもできないように 3 色で塗れるでしょうか。Lean は 220 個の三角形をすべて調べます。**なぜ相手の組に応じて比較するビットを変えるのでしょうか。** 規則を単純にすると、どの三角形で失敗するかが見えてきます。
+
+[![ビット比較を有効にし、Lean の根拠を展開して解説論文の言語を切り替える画面](../docs/rea-math-demo.gif)](https://foldablezombie.github.io/REA-math/?lang=ja)
 
 220 個の三角形のうち単色は **40 → 12 → 0 個**。最下位ビットだけでは (0, 2, 8) が残ります。相手のブロックによってビットを選ぶと残りの 12 個も消えます。
 
@@ -27,7 +45,7 @@
 
 ## 一つの証明を読む四つの視点
 
-**なぜシフトか？** コメントを除いた Anthropic の Lean 証明とテレンス・タオの解説を比較した要約です。REA 8 の初稿はタオを参照した改訂より前のものです。
+タオが扱った不変部分空間問題に戻ります。**なぜ対角行列ではなくシフトから出発するのでしょうか。** コメントを除いた Anthropic の Lean 証明、REA 8 の初稿、タオの解説を比較します。初稿はタオを参照して改訂する前のものです。
 
 | 不変部分空間問題 | 判定 |
 |---|---|
@@ -122,17 +140,7 @@ theorem no_monochromatic : violations true = [] := by decide +kernel
 
 [Lean 原文](../output/i18n-test/palette-fixed/src/Example.lean#L7-L31) → [復元した論証](../output/i18n-test/palette-fixed/paper.ja.md) → [未解決項目](../output/i18n-test/palette-fixed/open.json)
 
-## 数学的な着想を復元する仕組み
-
-[テレンス・タオのブログ](https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/)と[解説論文](https://arxiv.org/abs/2612.21477v2)は、読者が自力でその構成を思いつくにはどんな道筋をたどればよいかを問いかけます。REA-math はこの問いに、完成した成果物から規則を復元する [REA](https://github.com/morluto/rea) の手法を適用します。
-
-$$
-\underbrace{G \longrightarrow X}_{\text{Lean 4 による構成と検証}}
-\qquad
-\underbrace{X \longrightarrow \hat{G}}_{\text{REA による方針の復元}}
-$$
-
-$G$ は定義と補題を組み合わせて証明 $X$ を作る規則です。同じ証明を説明できる方針 $\hat{G}$ は複数あり得ます。復元した動機は、各段階の必要性を理解するための仮説です。著者が実際にどう考えたかは分かりません。
+## Lean の原文から動機までの六つの段階
 
 ```mermaid
 flowchart LR
