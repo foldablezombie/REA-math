@@ -11,6 +11,10 @@ function visit(data,change){
   edit(v,'problem need comparison derivation');
   edit(s,'assumption criterion reason');
   for(const x of s.routes)edit(x,'title construction partial obstruction next');
+  if(data.forecast){
+    for(const x of s.routes)edit(x,'prediction');
+    edit(v.turn,'constraint retained obstacle idea cost');
+  }
   edit(v.caseStudy,'attempt step1 step2 salvage breaks oldDefinition newDefinition repair price use');
   edit(v.contrast,'old repair bridge');edit(v.contrast?.witness,'test');
   edit(v.inverse,'unknown scope derivation');edit(v.affine,'skip');

@@ -1,5 +1,5 @@
 'use strict';
-module.exports=function reverseProvider(legacy=false){
+module.exports=function reverseProvider(legacy=false,release='0.2.5'){
   const anchor='Demo.chain',quote='(hab : a ≤ b)';
   const inverse={anchor,unknown:'u',scope:'example',derivation:'algebra',rows:[{a:1,b:0,c:-8,op:'>',why:'lo'},{a:1,b:-1,c:4,op:'<',why:'hi'}],probes:['0','1/2','1']};
   const mock=require('./sample-provider')('en');
@@ -26,6 +26,15 @@ module.exports=function reverseProvider(legacy=false){
   if(!legacy){
     Object.assign(mock.reconstruction.units[0],{temptation:'',failure:''});
     mock['explanation-plan'].units[1].alternative={attempt:'b',partial:'partial',breaks:'c',salvage:'d',price:'cost'};
+  }
+  if(!legacy && release==='0.2.5'){
+    for(const route of routes)Object.assign(route,{basis:'a ≤ b',prediction:'Combine the two bounds to eliminate b'});
+    mock['discovery-case'].turn={route:'A',clause:'step.1',status:'aligned',
+      constraint:'Link the bounds at b',retained:'Both inequalities have the same orientation',
+      obstacle:null,idea:'Transitivity removes the intermediate term b',cost:null,
+      action:{source:anchor,quote:'Nat.le_trans hab hbc'}};
+    mock.critique.turn={status:'supported',reason:'The same b occurs in both bounds',next:'Check the endpoint'};
+    mock['source-review'][1].motivation=[1,2];
   }
   return mock;
 }

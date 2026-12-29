@@ -29,9 +29,11 @@ module.exports=function render(data,summary,meta,t){
   const overview=section('overview',t.dSummary,P(model.overview.result)+
     '<div class="strip">'+[[summary.modules,t.dFiles],[summary.paths+'/'+summary.pivots,t.dLogic],[summary.points,t.dPoints],[open.length,t.dOpen]].map(([n,k])=>'<b>'+E(k)+'　'+n+'</b>').join('')+'</div>'+
     model.overview.steps.map(x=>'<article><a href="#unit-'+E(x.id)+'">'+E(x.title)+'</a>'+P(x.detail)+'</article>').join(''));
+  const discovery=summary.discovery?require('./discovery-path-render')(data,meta.lang,t,
+    {E,P,H,label,source,inspect,section}):{html:'',md:[]};
   const road=section('strategy',t.dRoad,P(v.problem)+P(v.need)+(v.comparison?P(v.comparison):'')+
     label(t.dDecision,s.preferred||t.dUnpicked)+P(s.reason)+fold(t.dAssumption,P(s.assumption)+P(s.criterion)+s.routes.map(r=>
-      H(r.id+' · '+r.title)+P(r.construction)+(r.partial?label(t.dPartial,r.partial):'')+(r.obstruction?label(t.dBarrier,r.obstruction):'')+label(t.dNext,r.next)).join(''))+
+      H(r.id+' · '+r.title)+P(r.construction)+(summary.discovery?P(r.basis)+P(r.prediction):'')+(r.partial?label(t.dPartial,r.partial):'')+(r.obstruction?label(t.dBarrier,r.obstruction):'')+label(t.dNext,r.next)).join(''))+
     label(t.dSource,v.derivation));
   const point=x=>Object.entries(x).map(([k,v])=>k+' = '+v).join(', ');
   function finite(){
@@ -67,7 +69,7 @@ module.exports=function render(data,summary,meta,t){
   function page(paper){
     const nav=paper?'<a href="report.html">'+E(t.reconstructMode)+' ↗</a>':
       '<a href="#structure">'+E(t.dProof)+'</a><a href="#evidence">'+E(t.dCheck)+'</a><a href="paper.html">'+E(t.dPaper)+' ↗</a>';
-    const body=hybrid?(paper?hybrid.head+proof+limits:overview+hybrid.head+road+failure+repair+inverse+tree+simple+proof+hybrid.index+limits):
+    const body=hybrid?(paper?hybrid.head+proof+limits:overview+hybrid.head+road+discovery.html+failure+repair+inverse+tree+simple+proof+hybrid.index+limits):
       (paper?proof+limits:overview+road+failure+repair+inverse+tree+simple+proof+limits);
     const css=hybrid?fs.readFileSync(path.join(__dirname,'hybrid.css'),'utf8'):'';
     const extra=hybrid&&!paper?'<a href="#declarations">'+E(hybrid.label)+'</a>':'';
@@ -80,6 +82,6 @@ module.exports=function render(data,summary,meta,t){
 <footer>${E(t.dStatus)}<br>REA-math · ${E(summary.graph)}</footer></body></html>\n`;
   }
   const article=['# '+model.title,model.abstract,...(hybrid?.paper||rows.flatMap((r,k)=>['## '+title(k),r.pivot.before,r.pivot.derivation,r.pivot.after,...(review[k].gap?[t.dCorrection+' · '+review[k].gap]:[])])),'## '+t.dBoundary,model.limits,t.dStatus];
-  const index=['# '+meta.target,t.dStatus,...(hybrid?.references||rows.flatMap((r,k)=>['## '+title(k),r.pivot.repair,r.anchor.file+' · '+r.anchor.start+'–'+r.anchor.end,trail(r),verdict(review[k].status)+' · '+review[k].note])),'## '+t.dOpen,...open.map(x=>x.reason)];
+  const index=['# '+meta.target,t.dStatus,...discovery.md,...(hybrid?.references||rows.flatMap((r,k)=>['## '+title(k),r.pivot.repair,r.anchor.file+' · '+r.anchor.start+'–'+r.anchor.end,trail(r),verdict(review[k].status)+' · '+review[k].note])),'## '+t.dOpen,...open.map(x=>x.reason)];
   return {'report.html':page(false),'paper.html':page(true),'paper.md':article.join('\n\n')+'\n','PROOF.md':index.join('\n\n')+'\n'};
 };

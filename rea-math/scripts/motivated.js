@@ -27,6 +27,11 @@ function manuscript(model, ids, modes) {
 const hash = (v) => digest(json(v));
 function report(run, prefix, model, inputs, ids, adaptive, previous) {
   const compare = adaptive && !!previous;
+  const focus = inputs['prior.json'] && JSON.parse(inputs['study.json']).lesson.turn.claimId;
+  function verifyEvidence(rows) {
+    verifySource(rows, model.units, counts, compare);
+    if (focus) require('./discovery-path').review(rows, model, focus);
+  }
   const sourceFiles = { 'article.json': json(model), ...inputs };
   if (compare) sourceFiles['previous.json'] = json(visible(previous));
   const blind = { 'article.json': json(visible(model)) };
@@ -37,14 +42,17 @@ function report(run, prefix, model, inputs, ids, adaptive, previous) {
     const source = kind === 'source';
     return [
       prefix + kind + '-review',
-      articlePrompts.review(kind, ids, labels, adaptive, compare),
+      articlePrompts.review(kind, ids, labels, adaptive, compare) +
+        (source && focus ? require('./prompts/forecast').review(focus) : ''),
       source ? sourceFiles : blind,
-      source ? (rows) => verifySource(rows, model.units, counts, compare) : (rows) => verify(rows, ids),
+      source ? verifyEvidence : (rows) => verify(rows, ids),
     ];
   });
   const results = run.batch(tasks);
   const reviewed = Object.fromEntries(tags.map((k, i) => [k, results[i]]));
   reviewed.source = reviewed.source.map(flagMissingSupport);
+  if (focus) reviewed.source = reviewed.source.map(row =>
+    row.id === focus ? require('./discovery-path').flagGap(row) : row);
   return reviewed;
 }
 function trace(model, ordered, plan, review) {
@@ -75,12 +83,14 @@ function reconstruct(run, ctx, study, opts) {
   const ids = plan.order,
     { lock, clauses } = ordered;
   const adaptive = require('./release').adaptive(ctx.meta.release);
+  const focus = require('./release').freshForecast(ctx.meta) ? study.lesson.turn.claimId : null;
+  const guidance = focus ? require('./prompts/forecast').exposition : '';
   const modes = new Map();
   if (adaptive) {
     const { mode } = require('./explanation-plan');
     for (const u of plan.units) modes.set(u.id, mode(u.alternative));
   }
-  const draft = run.request('reconstruction', articlePrompts.reconstruction(ids, adaptive), inputs, (m) =>
+  const draft = run.request('reconstruction', articlePrompts.reconstruction(ids, adaptive) + guidance, inputs, (m) =>
     manuscript(m, ids, modes),
   );
   if (opts.until === 'draft') return { model: draft, list };
@@ -102,7 +112,7 @@ function reconstruct(run, ctx, study, opts) {
     extra.push(...more);
     const enriched = { ...inputs, 'additional.json': json(compact(extra)) };
     run.store(prefix + 'retrieval.json', json({ issues, more, scope: subset }));
-    const prompt = articlePrompts.rewrite(subset, adaptive);
+    const prompt = articlePrompts.rewrite(subset, adaptive) + guidance;
     const edits = run.request(
       prefix + 'rewrite',
       prompt,
@@ -132,7 +142,7 @@ function reconstruct(run, ctx, study, opts) {
       before,
       after,
       remaining: issuesOf(proposed),
-      ...choose(reviews, proposed, adaptive),
+      ...choose(reviews, proposed, adaptive, focus),
     };
     run.store(prefix + 'result.json', json(decision));
     decisions.push(decision);

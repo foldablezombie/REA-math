@@ -41,7 +41,9 @@ function prepare(root,entry,target,out,base='',options={}){
     }
     for(const k of ['hypotheses','plan','paper'])prompts[k]=prompts[k].replace('Read only index.txt','Also read the four strategy files specified below. Read index.txt')+(k==='hypotheses'?next.source:next[k]);
   }
-  const problem=[5,7,8].includes(version)?require('./question')(graph,sources,open):null;
+  const enriched=require('./release').forecast(release)
+    ? require('./statement-context').build(graph,sources,open,options) : null;
+  const problem=enriched ? enriched.problem : [5,7,8].includes(version)?require('./question')(graph,sources,open):null;
   fs.mkdirSync(out);
   const write=(name,s)=>save(path.join(out,name),s);
   for(const [name,s] of Object.entries(sources)){
@@ -52,6 +54,11 @@ function prepare(root,entry,target,out,base='',options={}){
   write('graph.json',json(graph));
   for(const [key,value] of Object.entries(prompts))write(key+'-prompt.txt',value);
   const metadata={version,...(options.reverse?{analysis:'reverse',release}:{}),...(options.publication?{publication:options.publication}:{}),project:require('./project').name,...(options.providers?{providers:options.providers}:{}),...(options.side?{side:options.side}:{}),...(problem?{open,...(version===8?{lang,layout:5}:{layout:2}),problem:digest(problem)}:{}),target,entry,base,changes,graph:digest(json(graph)),sources:graph.modules.map(m=>[m.file,m.sha256]),prompts:Object.values(prompts).map(digest)};
+  if(enriched){
+    const context=json(enriched.context);
+    write('question-context.json',context);
+    metadata.questionContext=digest(context);
+  }
   if(options.proofMap)require('./proof-index').attach(out,metadata,graph,options.proofMap);
   write('input.json',json(metadata));
   return graph;
@@ -67,7 +74,12 @@ function input(dir){
     if(meta.analysis==='reverse')for(const k of Object.keys(expected))if(!reverseStages.includes(k))delete expected[k];
     if(!meta.lang||locale.normalize(meta.lang)!==meta.lang||json(meta.prompts)!==json(Object.values(expected).map(digest)))throw Error('input.json · lang / prompts');
   }
-  if([5,7,8].includes(meta.version)&&(digest(get('problem.txt'))!==meta.problem||require('./question')(graph,sources,meta.open)!==get('problem.txt')))throw Error('문제 명제가 변경되었습니다.');
+  if([5,7,8].includes(meta.version)){
+    const expected=require('./release').freshForecast(meta)
+      ? require('./statement-context').replay(graph,sources,meta,get('question-context.json'),json)
+      : require('./question')(graph,sources,meta.open);
+    if(digest(get('problem.txt'))!==meta.problem||expected!==get('problem.txt'))throw Error('문제 명제가 변경되었습니다.');
+  }
   if(digest(json(graph))!==meta.graph||json(graph)!==get('graph.json')||brief(graph)!==get('index.txt')||
       json(meta.sources)!==json(graph.modules.map(m=>[m.file,m.sha256]))||
       json(meta.prompts)!==json((meta.analysis==='reverse'?reverseStages:meta.version===8?Object.keys(require('./eight-prompts')):meta.version===7?Object.keys(require('./seven-prompts')):meta.version===6?Object.keys(require('./six-prompts')):meta.version===5?['hypotheses','plan','paper','directions','decision']:meta.version===4?['hypotheses','plan','paper']:['plan','paper']).map(k=>digest(get(k+'-prompt.txt')))))throw Error('원문, 지시문 또는 그래프가 바뀌었습니다. 새 입력을 만드세요.');

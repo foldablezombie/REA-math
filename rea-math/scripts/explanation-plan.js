@@ -27,7 +27,13 @@ function plan(run,ctx,study){
     'library.json':json(compact(aux)),'study.json':json(study),'results.json':ctx.get('results.json'),
     'observations.json':ctx.get('observations.json')};
   const adaptive=require('./release').adaptive(ctx.meta.release);
-  const prompt=require('./prompts/research').explanationPlan(ids,adaptive);
+  const forecast=require('./release').freshForecast(ctx.meta);
+  if(forecast) {
+    inputs['problem.txt']=ctx.get('problem.txt');
+    inputs['prior.json']=ctx.get('discovery/directions-blind.json');
+  }
+  const prompt=require('./prompts/research').explanationPlan(ids,adaptive)
+    +(forecast?require('./prompts/forecast').exposition:'');
   const v=run.request('explanation-plan',prompt,inputs,v=>{
     requireText(v,'reason');
     if(adaptive)check(!['order','designOrder','sourceLock','checks'].some(k=>Object.hasOwn(v,k)),

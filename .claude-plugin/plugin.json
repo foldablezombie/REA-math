@@ -1,6 +1,6 @@
 {
   "name": "rea-math",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Explain Lean 4 proofs by reconstructing strategies, testing alternatives and tracing the evidence for each step.",
   "author": {
     "name": "foldablezombie"

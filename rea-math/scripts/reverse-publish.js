@@ -9,6 +9,7 @@ module.exports=function publish(run,ctx,data,opts){
   const edges=Object.fromEntries(g.nodes.map(n=>[n.name,n.deps]));
   const hashes={},runs={},open=[];
   function include(k){hashes[k]=digest(get(k))}
+  if(meta.questionContext)include('question-context.json');
   if(meta.proofMap)include('proof-map.json');
   if(ctx.resources)include('resources.json');
   if(meta.proofMap&&!meta.reuse)include('proof-index.txt');
@@ -72,12 +73,20 @@ module.exports=function publish(run,ctx,data,opts){
     write('paragraph-map.json',json(book.links));
     write('rounds.json',json(book.rounds));
   }
+  const pathRecord=require('./release').freshForecast(meta)?require('./discovery-path').record(ctx,data):null;
+  if(pathRecord){
+    write('discovery-path.json',json(pathRecord));
+    const {claimId,status,obstacle}=pathRecord.turn;
+    if(status==='unresolved')open.push({id:claimId,kind:'discovery',reason:obstacle});
+  }
   const status=open.length?'REVIEW_REQUIRED':'REVIEWED';
   const summary={version,analysis:'reverse',target:g.target,lang:meta.lang,graph:meta.graph,basis:g.mode,
     pivots:rows.length,paths:rows.filter(x=>x.usePath&&x.targetPath).length,levels:6,modules:g.modules.length,decls:g.nodes.length,
     routes:strategy.routes.length,preferred:strategy.preferred,trials:all.length,points:all.reduce((n,v)=>n+v.points,0),
     witness:lesson.caseStudy?.pair??null,interval:lesson.affine.label||null,depth:chain.path.length-1,
     reviews:review.map(x=>x.status),issues:open.length,status,semanticCheck:'NOT_FORMALLY_VERIFIED'};
+  if(pathRecord)summary.discovery={status:lesson.turn.status,claimId:lesson.turn.claimId,
+    selectedBeforeProof:lesson.turn.selectedBeforeProof,review:critique.turn.status};
   if(data.supplement){
     const s=data.supplement,units=require('./proof-units').units(ctx,s);
     if(meta.editorial){
@@ -105,7 +114,7 @@ module.exports=function publish(run,ctx,data,opts){
   run.store('summary.json',json(summary));include('discovery/summary.json');
   const article={...model,units:model.units.map((x,i)=>({...x,anchor:list[i].anchor,why:x.before,strategy:x.repair,concept:x.failure,claim:x.after}))};
   write('exposition.json',json(article));write('open.json',json(open));
-  const payload={...data,rows,open,all},render=require('./discovery-render');
+  const payload={...data,rows,open,all,...(pathRecord?{forecast:true}:{})},render=require('./discovery-render');
   if(publication&&summary.languages.length>1){
     const editions=require('./report-language').editions(dir,payload,meta,opts,write);
     const report={},paper={};

@@ -56,7 +56,7 @@ function prepare(run,ctx){
   const problem=ctx.get('problem.txt').trim().split('\n').slice(1).join('\n').trim();
   const directions=JSON.parse(ctx.get('discovery/directions-blind.json')).answer;
   const prior=JSON.parse(ctx.get('prior-lock.json'));
-  const choices={definitionMissing:/^[\p{L}_][\p{L}\p{N}_.']*$/u.test(problem),
+  const choices={definitionMissing:ctx.meta.questionContext?JSON.parse(ctx.get('question-context.json')).definitionMissing:/^[\p{L}_][\p{L}\p{N}_.']*$/u.test(problem),
     research:directions.routes.map(x=>'research.'+x.id),model:prior.routes.map(x=>'model.'+x.id),
     opening:design.opening.choices.map(x=>'opening.'+x.id)};
   const scopeInfo={basis:ctx.g.mode,proofMap:ctx.meta.proofMap||null,choices,units};

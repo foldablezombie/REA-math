@@ -185,8 +185,8 @@ function supportOf(row) {
   return /** @type {number[]} */ (row.support);
 }
 
-/** @param {Reviews} prior @param {Reviews} candidate @param {boolean} [guard] */
-function choose(prior, candidate, guard = true) {
+/** @param {Reviews} prior @param {Reviews} candidate @param {boolean} [guard] @param {string|null} [focus] */
+function choose(prior, candidate, guard = true, focus = null) {
   if (guard) {
     if (prior.source.length !== candidate.source.length) throw Error('Review count changed · source');
     /** @type {string[]} */
@@ -200,6 +200,14 @@ function choose(prior, candidate, guard = true) {
       if ('regressions' in next && Array.isArray(next.regressions))
         regressions.push(...next.regressions);
       if (before.length !== after.length) throw Error('Clause count changed · ' + row.id);
+      if (row.id === focus) {
+        if (!('motivation' in row && Array.isArray(row.motivation) &&
+          'motivation' in next && Array.isArray(next.motivation))) throw Error('Missing motivation review');
+        const pair = next.motivation;
+        row.motivation.forEach((p, j) => {
+          if (p > 0 && pair[j] === 0) lostSupport.push(row.id + (j ? '.idea' : '.need'));
+        });
+      }
       before.forEach((p, j) => {
         if (p > 0 && after[j] === 0) lostSupport.push(row.id + '.' + (j + 1));
       });

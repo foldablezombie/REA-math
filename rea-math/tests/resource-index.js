@@ -3,7 +3,7 @@
 // All Git operations are confined to a fresh local fixture. No Lean build.
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {execFileSync}=require('node:child_process'),{gzipSync}=require('node:zlib');
-const {build}=require('../scripts/resource-index');
+const {build,load}=require('../scripts/resource-index');
 const {digest}=require('../scripts/lean');
 async function test(){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rea-resources-'));
@@ -32,6 +32,15 @@ async function test(){
     assert.deepEqual(r.paths,[{ids:[0,1,2],roles:['V','TV'],path:['Example.done','Example.done._proof_1','Other.imported_fact']}]);
     assert.deepEqual(r.external.entries.map(x=>x.name),['Other.imported_fact']);
     assert(!r.external.entries[0].code.includes('no prose'));
+    const ctx={dir,meta:{questionContext:'test'},proof:{stats:{archive:r.archive}},
+      get:k=>fs.readFileSync(file(k),'utf8')};
+    const snapshot=revision=>fs.writeFileSync(file('question-context.json'),
+      JSON.stringify({library:{revision,manifest:r.lock}}));
+    snapshot('stale');
+    assert.throws(()=>load({store(){}},ctx,{audit:true}),/different library snapshots/);
+    snapshot(rev);
+    load({store(){}},ctx,{audit:true});
+    assert.equal(ctx.resources.external.revision,rev);
     fs.appendFileSync(dep,'-- modified\n');
     await assert.rejects(collect(),/Dirty library source/);
     console.log('Archive binding, pinned imports, unresolved names, generated paths and dirty source rejection passed.');

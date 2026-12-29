@@ -57,8 +57,11 @@ assert.throws(() => unit(base, 'entry', 'failure'), /worked/);
 function direct() {
   const m = fixture();
   const one = { id: 'A', label: 'Chain', construction: 'Apply transitivity' };
-  const route = { id: 'A', title: one.label, construction: one.construction, next: 'Use the common middle term' };
+  const route = { ...m['directions-blind'].routes[0], id: 'A', title: one.label, construction: one.construction, next: 'Use the common middle term' };
+  delete route.partial;
+  delete route.obstruction;
   m['directions-blind'].routes = [route];
+  m['directions-blind'].preferred = 'A';
   m.scout = {
     problem: 'Compare endpoints', reduction: 'Chain', criterion: 'Order', uncertainty: 'local',
     routes: [one], experiment: { skip: 'Direct transitivity' },
@@ -69,7 +72,7 @@ function direct() {
   delete study.comparison;
   Object.assign(study, { caseStudy: null, simplify: null, inverse: { skip: 'No parameter' } });
   delete m.unfold.path[0].failed;
-  m.critique = { path: { status: 'supported', reason: 'Direct', next: 'Done' } };
+  m.critique = { turn: m.critique.turn, path: { status: 'supported', reason: 'Direct', next: 'Done' } };
   m['explanation-plan'].units[1].alternative = null;
   m.reconstruction.units[1] = { ...base, id: 'step', derivation: 'Original step' };
   return m;
@@ -113,14 +116,14 @@ try {
     'namespace Demo\ntheorem chain (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := Nat.le_trans hab hbc\nend Demo\n');
   const m = direct();
   m.statements[1].clauses.push({ source: 'Demo.chain', condition: 'Second premise', quote: '(hbc : b ≤ c)' });
-  m['source-review'][1] = { ...open, support: [1, 0] };
+  m['source-review'][1] = { ...open, motivation: [1,2], support: [1, 0] };
   m['reader-review'][1] = open;
   for (const round of [1, 2]) {
     const prefix = 'rounds/' + round + '/';
     const derivation = round === 1 ? 'Dropped evidence' : 'Restored both premises';
     m[prefix + 'rewrite'] = [{ id: 'step', decision: 'Revise', unit: { ...m.reconstruction.units[1], derivation } }];
     m[prefix + 'source-review'] = [m['source-review'][0],
-      round === 1 ? { ...open, support: [0, 2] } : { ...ok, support: [2, 3] }];
+      round === 1 ? { ...open, motivation: [1,2], support: [0, 2] } : { ...ok, motivation: [1,2], support: [2, 3] }];
     m[prefix + 'source-review'] = m[prefix + 'source-review'].map(row => ({ ...row, regressions: [] }));
     for (const k of ['reader', 'motivation']) m[prefix + k + '-review'] = m['motivation-review'];
   }
@@ -129,6 +132,18 @@ try {
   assert.deepEqual(decisions.map(d => d.accept), [false, true]);
   assert.deepEqual(decisions[0].lostSupport, ['step.1']);
   assert.equal(decisions[1].before, decisions[0].before);
+  const pathRecord = book.json('discovery-path');
+  assert.equal(pathRecord.forecast.prediction, m['directions-blind'].routes[0].prediction);
+  assert.deepEqual(pathRecord.basis, { kind: 'statement', quote: 'a ≤ b' });
+  assert.equal(pathRecord.turn.selectedBeforeProof, true);
+  assert.equal(pathRecord.turn.action.quote, 'Nat.le_trans hab hbc');
+  assert.equal(pathRecord.article.need.id, 'step.before');
+  assert.equal(pathRecord.article.idea.id, 'step.repair');
+  assert.equal(pathRecord.article.support, 'step.repair');
+  assert.equal(pathRecord.article.hash, book.result.article);
+  assert.equal(pathRecord.locks.context, book.json('input').questionContext);
+  assert.match(book.read('report.html'), /id="discovery-path"[\s\S]*Selected before seeing the proof/);
+  assert.match(book.read('PROOF.md'), /Nat.le_trans hab hbc/);
   assert.equal(book.result.coverage, 3);
   assert.equal(book.result.witness, null);
   assert.deepEqual(book.json('forks'), []);
@@ -143,7 +158,7 @@ try {
     const prefix = 'rounds/' + round + '/';
     unsafe[prefix + 'rewrite'][0].unit.derivation = 'Dropped evidence for the bound';
     unsafe[prefix + 'source-review'][1] = {
-      ...ok, support: [2, 3],
+      ...ok, motivation: [1,2], support: [2, 3],
       regressions: [{ clause: 'step.1', kind: 'calculation', reason: 'Unjustified strict bound' }],
     };
   }
@@ -166,7 +181,12 @@ try {
   const [a, b] = mixed.reconstruction.units;
   Object.assign(a, { temptation: 'Alternate', fork: { comparison: 'Tradeoff' } });
   Object.assign(b, { temptation: 'Old', failure: '', repair: 'New', fork: { reason: 'Needed bound', cost: 'Cost' } });
+  Object.assign(mixed['discovery-case'].turn, { status: 'refined', obstacle: 'Need the shared endpoint',
+    cost: 'Keep b fixed' });
   const output = publish('mixed', mixed, 'ko');
+  assert.equal(output.result.discovery.selectedBeforeProof, false);
+  assert.match(output.read('PROOF.ko.md'), /예상에서 실제 증명까지[\s\S]*한국어 Need the shared endpoint/);
+  assert.match(output.read('PROOF.ko.md'), /Nat.le_trans hab hbc/);
   assert.deepEqual(output.json('forks').map(f => f.mode), ['comparison', 'definition']);
   assert.deepEqual(output.json('paragraph-map').map(u => u.claims[0].paragraph), ['entry.comparison', 'step.reason']);
   assert.deepEqual(sections(b).map(([id]) => id), ['before','temptation','reason','repair','derivation','cost','after']);
@@ -176,7 +196,13 @@ try {
   const worked = fixture();
   for (const key of ['oldDefinition','newDefinition','repair','price','use'])
     delete worked['discovery-case'].caseStudy[key];
+  Object.assign(worked['discovery-case'].turn, { status: 'unresolved', action: null,
+    obstacle: 'Insufficient evidence to decide' });
+  worked.critique.turn.status = 'uncertain';
   const attempt = publish('failure', worked);
+  assert(attempt.json('open').some(x => x.kind === 'discovery' && x.id === 'step'));
+  assert(attempt.json('open').some(x => x.trial === 'turn'));
+  assert.equal(attempt.result.status, 'REVIEW_REQUIRED');
   assert.equal(attempt.json('forks')[0].mode, 'failure');
   assert.match(attempt.read('report.html'), /id="obstruction"/);
   assert.doesNotMatch(attempt.read('report.html'), /id="repair"|undefined|>null</);

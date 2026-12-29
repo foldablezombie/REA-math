@@ -71,17 +71,21 @@ function routes(ctx){
   const flexible=ctx.meta.release&&!ctx.meta.reuse;
   const direct=adaptive(ctx.meta.release)&&!ctx.meta.reuse;
   const prompt=direct?require('./prompts/adaptive').directions:require('./prompts/research').directions(!!flexible);
-  const v=ctx.request('directions-blind',prompt,
+  const context=require('./release').freshForecast(ctx.meta)
+    ? JSON.parse(read(path.join(ctx.dir,'question-context.json'))) : null;
+  const v=ctx.request('directions-blind',prompt+(context?require('./prompts/forecast').directions:''),
     {'problem.txt':statement},w=>{
       requireText(w,'assumption criterion reason');
       check(Array.isArray(w.routes)&&w.routes.length<4&&w.routes.length>=(flexible?1:3),'Invalid number of routes');
       for(const r of w.routes){requireText(r,direct?'id title construction next':'id title construction partial obstruction next');
+        if(context)require('./discovery-path').prediction(r,context);
         if(direct)for(const key of ['partial','obstruction'])if(r[key]!=null)requireText(r,key);
         check(/^[A-Za-z]{1,18}$/.test(r.id),'Bad route id')}
       for(const k of ['id','title','construction'])check(new Set(w.routes.map(r=>r[k].trim())).size===w.routes.length,'Duplicate '+k);
       check(w.preferred===null||w.routes.some(r=>r.id===w.preferred),'Unknown preferred route');
     });
-  ctx.store('directions-lock.json',json({version:ctx.meta.release||'0.2.1',question:digest(statement),routes:ctx.hashes['directions-blind.json']}));
+  ctx.store('directions-lock.json',json({version:ctx.meta.release||'0.2.1',question:digest(statement),routes:ctx.hashes['directions-blind.json'],
+    ...(context?{context:ctx.meta.questionContext}:{})}));
   return v;
 }
 module.exports={session,routes,requireText,version};

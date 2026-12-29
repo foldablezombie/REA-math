@@ -12,19 +12,23 @@ function critic(run, ctx, lesson, chain) {
   ];
   const excerpts = seeds.map((s) => windowOf(ctx, s, 8500));
   const adaptive = require('./release').adaptive(ctx.meta.release);
+  const forecast = require('./release').freshForecast(ctx.meta);
   const keys = ['inverse', 'definition', 'simplification', 'path'];
   const applicable = adaptive ? [
     ...(!lesson.affine.skip ? ['inverse'] : []),
     ...(lesson.caseStudy ? ['definition'] : []),
     ...(lesson.simplify ? ['simplification'] : []),
     'path',
+    ...(forecast ? ['turn'] : []),
   ] : keys;
   const prompt = adaptive ? require('./prompts/adaptive').critique(applicable)
     : require('./prompts/research').critique;
   return run.request(
     'critique',
-    prompt,
-    { 'study.json': json(lesson), 'path.json': json(chain), 'excerpts.json': json(excerpts) },
+    prompt + (forecast ? require('./prompts/forecast').critique : ''),
+    { 'study.json': json(lesson), 'path.json': json(chain), 'excerpts.json': json(excerpts),
+      ...(forecast ? { 'problem.txt': ctx.get('problem.txt'), 'prior.json': ctx.get('discovery/directions-blind.json'),
+        'frozen.json': ctx.get('discovery/spine-lock.json') } : {}) },
     (v) => {
       if (adaptive) check(Object.keys(v).length === applicable.length, 'Review only applicable parts');
       for (const k of applicable) {
@@ -39,6 +43,12 @@ function execute(dir, opts = {}) {
   const prepared = require('./writer').input(dir);
   const { meta } = prepared;
   check(meta.analysis === 'reverse', 'Expected a reverse-engineering run');
+  if (opts.until === 'question') {
+    const context = meta.questionContext
+      ? JSON.parse(require('./writer').read(require('node:path').join(dir, 'question-context.json'))) : null;
+    return { problem: meta.problem, definitions: context?.definitions.map(d => d.name) || [],
+      definitionMissing: context?.definitionMissing ?? null, revision: context?.library?.revision ?? null };
+  }
   const run = session(dir, opts),
     strategy = routes(run);
   if (opts.until === 'directions') return { preferred: strategy.preferred };
@@ -59,7 +69,8 @@ function execute(dir, opts = {}) {
   const lesson = design(run, ctx, strategy),
     chain = explain(run, ctx, lesson);
   const critique = critic(run, ctx, lesson, chain);
-  if (opts.until === 'study') return { depth: chain.path.length };
+  if (opts.until === 'study') return { depth: chain.path.length,
+    ...(require('./release').freshForecast(meta) ? { turn: lesson.turn, review: critique.turn } : {}) };
   if (modern) article = require('./motivated').reconstruct(run, ctx, { lesson, critique, chain }, opts);
   if (opts.until === 'draft') return { draft: true };
   return require('./reverse-publish')(run, ctx, { ...article, lesson, chain, critique, strategy }, opts);

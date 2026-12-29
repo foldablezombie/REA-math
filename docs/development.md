@@ -10,7 +10,8 @@ Run commands from the repository root with Node.js 22+, Python 3.9+ and Git on m
 | --- | --- |
 | `node rea-math/tests/run.js quick` | Arithmetic, trials, review logic, checkpoints, reference maps, library fixtures and offline HTML freshness |
 | `node rea-math/tests/run.js` or `npm test` | Quick checks plus discovery, providers, languages, previous generations and archived receipts |
-| `node rea-math/tests/pipeline.js` | Resume each checkpoint of a small book, compare its receipt and audit it without the writer |
+| `node rea-math/tests/pipeline.js` | Resume 0.2.3 and 0.2.4 books, compare their captured receipts and audit them without the writer |
+| `node rea-math/tests/forecast.js` | Check proof isolation, local and locked definitions, prediction binding, actual proof excerpts and motivation links |
 | `node rea-math/tests/adaptive.js` | Check per-clause evidence, revision rollback, optional examples, rendering and translated comparisons |
 | `node rea-math/tests/archives.js` | Replay the tracked chain, palette and ISP examples |
 | `npm run typecheck` | Strict TypeScript checking of the JS review contracts and prompt builders in [tsconfig.json](../tsconfig.json) |
@@ -34,19 +35,21 @@ The deployable skill is [rea-math/](../rea-math/). Its [plugin entry point](../s
 ```mermaid
 flowchart TD
   CLI["cli.js / commands.js"] --> D["discovery-cli.js / discovery.js"]
-  D --> Blind["directions from problem.txt"]
+  D --> Question["statement-context.js for fresh 0.2.5 analyses"]
+  Question --> Blind["directions from problem.txt"]
   Blind --> Research["pipeline/research.js"]
   V8["eight-run.js"] --> Research
   Research --> Stages["pipeline/stages.js"]
   V7["seven-run.js"] --> Stages
   Research --> Design["pipeline/design.js / context.js"]
-  Design --> Current["v0.2.3 and v0.2.4 study and article"]
+  Design --> Current["v0.2.3–0.2.5 study and article"]
   Design --> Old["historical readers and editions"]
   Current --> Reviews["motivated.js / pipeline/review.js"]
   Reviews --> Publish["reverse-publish.js"]
 ```
 
 - [discovery-cli.js](../rea-math/scripts/discovery-cli.js) parses options. [discovery.js](../rea-math/scripts/discovery.js) selects the order of study, writing and review for each release. [writer.js](../rea-math/scripts/writer.js) prepares and revalidates source material.
+- [statement-context.js](../rea-math/scripts/statement-context.js) builds the proof-blind question. [statement-library.js](../rea-math/scripts/statement-library.js) resolves optional pinned definitions. [discovery-path.js](../rea-math/scripts/discovery-path.js) checks the selected route, clause, declaration body and final paragraph links. [forecast.js](../rea-math/scripts/prompts/forecast.js) adds instructions only on fresh 0.2.5 analyses.
 - [pipeline/research.js](../rea-math/scripts/pipeline/research.js) runs scout, decide, hypotheses and design. Scout and decide only see the statement and prior blind outputs. Proof files become available at hypotheses. [pipeline/stages.js](../rea-math/scripts/pipeline/stages.js) handles stage files, retries and receipts. [discovery-stage.js](../rea-math/scripts/discovery-stage.js) handles the separate discovery record format and batch reviews.
 - [pipeline/context.js](../rea-math/scripts/pipeline/context.js) builds the reference graph, reverse edges and source anchors. [pipeline/design.js](../rea-math/scripts/pipeline/design.js) compares experiments and checks how each unit connects to its consumer.
 - [prompts/research.js](../rea-math/scripts/prompts/research.js) and [prompts/article.js](../rea-math/scripts/prompts/article.js) build discovery and article instructions. Earlier phase templates remain in [eight-prompts.js](../rea-math/scripts/eight-prompts.js) and [locales.js](../rea-math/scripts/locales.js).
@@ -63,6 +66,7 @@ Read the book's `input.json` before selecting a command. The numeric format vers
 | `analysis: "reverse"`, release 0.2.2 | `audit-reverse` | hybrid-analysis.js, article before study |
 | `analysis: "reverse"`, release 0.2.3 | `audit-reverse` | motivated.js, study before article |
 | `analysis: "reverse"`, release 0.2.4 | `audit-reverse` | motivated.js, optional alternatives and clause-level revision checks |
+| `analysis: "reverse"`, release 0.2.5 | `audit-reverse` | frozen statement context and prediction, proof comparison and paragraph links for fresh books |
 | Historical format 8 without reverse analysis | `audit8` | eight-run.js and eight.js |
 | Historical formats 7 and 6 | `audit7`, `audit6` | seven-run.js and six.js |
 

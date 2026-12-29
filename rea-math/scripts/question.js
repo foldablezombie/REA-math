@@ -1,7 +1,7 @@
 'use strict';
 const {mask}=require('./lean');
 // Read the statement only. Never traverse the proof-term dependency graph.
-function question(graph,sources,open=false){
+function statementOf(graph,sources,open=false){
   const node=graph.nodes.find(n=>n.name===graph.target);
   const text=n=>mask(sources[n.file].replace(/\r\n?/g,'\n')).split('\n').slice(n.start-1,n.end).join('\n');
   const source=text(node);
@@ -22,6 +22,11 @@ function question(graph,sources,open=false){
     if(!/^(?:¬\s*)?[\p{L}_][\p{L}\p{M}\p{N}_.'!?]*$/u.test(statement))throw Error('--open-question은 명제 이름 하나 또는 그 부정에만 사용하세요.');
     statement=statement.replace(/^¬\s*/,'');
   }
+  return statement;
+}
+function question(graph,sources,open=false){
+  const statement=statementOf(graph,sources,open);
+  const text=n=>mask(sources[n.file].replace(/\r\n?/g,'\n')).split('\n').slice(n.start-1,n.end).join('\n');
   const defs=[],seen=new Set();
   const eligible=graph.nodes.filter(n=>['def','abbrev','structure','inductive'].includes(n.kind));
   const collect=s=>{
@@ -45,3 +50,4 @@ function question(graph,sources,open=false){
   return body+'\n';
 }
 module.exports=question;
+module.exports.statementOf=statementOf;

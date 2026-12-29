@@ -24,7 +24,7 @@ function settings(meta){
 function memory(dir,receipt){
   const load=name=>JSON.parse(read(path.join(dir,name+'.json')));
   const meta=load('input');
-  check(motivated(meta.release)&&meta.lang==='en'&&meta.publication.languages.length>1,'Need an audited translated 0.2.3 or 0.2.4 book');
+  check(motivated(meta.release)&&meta.lang==='en'&&meta.publication.languages.length>1,'Need an audited translated 0.2.3, 0.2.4 or 0.2.5 book');
   const passages=load('editions').passages;
   const values=new Map();
   for(const lang of meta.publication.languages.slice(1)){
@@ -100,6 +100,7 @@ function copyAnalysis(previous,dir,requested,record,editorial){
   const meta=JSON.parse(read(path.join(previous,'input.json')));
   const languages=selection(requested,meta.lang);
   const names=['graph.json','problem.txt','index.txt','prior-lock.json','observations.json','contrasts.json','mapping.json','opening.json','routes.json','results.json'];
+  if(meta.questionContext)names.push('question-context.json');
   if(meta.proofMap)names.push('proof-map.json');
   if(meta.editorial&&!editorial)names.push('editorial.json');
   for(const stage of ['scout','decide','hypotheses','design'])for(const suffix of ['.json','-prompt.txt','-run.json']){

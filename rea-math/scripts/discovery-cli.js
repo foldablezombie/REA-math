@@ -33,7 +33,7 @@ module.exports = function cli(cmd, raw, execute) {
     until = take('--until');
   check(
     !until ||
-      ['directions', 'scout', 'decide', 'hypotheses', 'design', 'spine', 'study', 'draft'].includes(
+      ['question', 'directions', 'scout', 'decide', 'hypotheses', 'design', 'spine', 'study', 'draft'].includes(
         until,
       ),
     'Invalid --until stage',
@@ -45,8 +45,9 @@ module.exports = function cli(cmd, raw, execute) {
     manifest = take('--manifest'),
     library = take('--library');
   check(
-    [archive, manifest, library].every(Boolean) || ![archive, manifest, library].some(Boolean),
-    'Use --archive --manifest --library together',
+    (!manifest && !library && !archive) ||
+      (manifest && library && (archive || ['decompile', 'reverse'].includes(cmd))),
+    'Pass --manifest and --library together for a new analysis. An archive requires both.',
   );
   const language = require('./report-language');
   let dir, cache;
@@ -96,7 +97,7 @@ module.exports = function cli(cmd, raw, execute) {
       target,
       out,
       base,
-      { eight: true, reverse: true, proofMap, lang: 'en', publication, providers: roles },
+      { eight: true, reverse: true, proofMap, lang: 'en', publication, providers: roles, manifest, library },
     );
     dir = out;
   }

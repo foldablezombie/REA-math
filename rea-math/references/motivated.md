@@ -1,4 +1,4 @@
-# REA-math 0.2.4 · From mathematical constraints to a readable proof
+# REA-math 0.2.5 · From mathematical constraints to a readable proof
 
 ## Generate and check
 
@@ -14,7 +14,25 @@ node rea-math/scripts/cli.js localize BOOK NEW_BOOK --provider codex --lang ko
 node rea-math/scripts/cli.js localize NEXT_BOOK NEW_TRANSLATION --provider codex --lang ko --translation-cache NEW_BOOK
 ```
 
-The first command audits the existing book and publishes into a new directory. Both commands reuse previously recorded analysis. The optional cache must be an audited 0.2.3 or 0.2.4 multilingual book based on the same source graph. Reuse requires an exact match on an English passage. Token checks run even on reused material. Each translation file records reused passage indices and the parent digest. The separate file `translations/<language>.check.json` links the passages to the English units and flags possible changes to quantifiers, common witnesses, disjunctions and relations. These are heuristic checks, without additional calls. Formula placeholder checks cannot establish semantic equivalence. Verify qualifications and the scope of quantifiers in a translated text before relying on it.
+The first command audits the existing book and publishes into a new directory. Both commands reuse previously recorded analysis. The optional cache must be an audited 0.2.3, 0.2.4 or 0.2.5 multilingual book based on the same source graph. Reuse requires an exact match on an English passage. Token checks run even on reused material. Each translation file records reused passage indices and the parent digest. The separate file `translations/<language>.check.json` links the passages to the English units and flags possible changes to quantifiers, common witnesses, disjunctions and relations. These are heuristic checks, without additional calls. Formula placeholder checks cannot establish semantic equivalence. Verify qualifications and the scope of quantifiers in a translated text before relying on it.
+
+## From the initial prediction to the proof
+
+```sh
+node rea-math/scripts/cli.js decompile PROJECT Main.lean Theorem.name BOOK --until question \
+  --manifest lake-manifest.json --library LIBRARY_CHECKOUT
+node rea-math/scripts/cli.js resume-reverse BOOK --provider codex --until directions
+node rea-math/scripts/cli.js resume-reverse BOOK --provider codex --until study
+node rea-math/scripts/cli.js resume-reverse BOOK --provider codex
+```
+
+The first command makes no provider calls. Omit both library flags for a project-only question. This optional pair is independent of the post-proof export archive. The importer checks the pinned local Git checkout and follows imports, then searches only names from the statement, relevant binders and definition bodies. It limits expansion to four levels, 24 definitions and a 32,000 character question. Ambiguous or proof-bearing definitions may be omitted. The notation list is lexical. It cannot identify all overloads, implicit arguments or typeclass instances. The book keeps the selected excerpts, file digests and revision in `question-context.json`. An offline audit replays local extraction and checks the saved external snapshot and its digest. It cannot authenticate upstream sources.
+
+In a fresh 0.2.5 analysis the first session sees only `problem.txt`. Each route quotes a mathematical starting point in `basis` and gives a testable `prediction`. The separate scout and decision retain their own route IDs. Once the proof is visible, `discovery/lesson.json` compares the preferred initial route with one decisive use. If no route was selected, the comparison is explicitly retrospective. A direct match needs no failed approach. A refinement or redirection must explain the obstacle, useful progress and new obligation. An unavailable named proposition or insufficient evidence leaves the comparison unresolved.
+
+`discovery-path.json` binds the original prediction to the locked clause, an excerpt from an applicable declaration body, the downstream use and the selected article. The source reviewer locates the mathematical demand and the motivation for the construction in visible paragraph order. A direct inference can occupy one paragraph. A missing link stays open and a revision that loses either link is rejected. Independent article readers receive none of these records. The links and literal quotations are checked mechanically. The interpretation is a plausible reconstruction subject to review. It cannot establish the author's intentions.
+
+The controlled `rebuild-reverse` workflow preserves its original 0.2.1 blind material without adding retrospective predictions. Start a fresh analysis to use the new protocol.
 
 ## How an explanation is built
 
@@ -61,4 +79,4 @@ node rea-math/scripts/cli.js decompile PROJECT Main.lean Theorem.name BOOK --pro
 
 The checkout must be a local Git repository at a dependency revision in the supplied manifest. The importer checks the export digest, verifies the checkout HEAD against the manifest, and compares local source bytes against committed blobs. It reads Lean text without building the project or contacting the network. It records external declaration locations, revision and digests plus exported paths through selected generated constants. Matching is lexical and bounded. Source location hints for anonymous instances are deliberately separate from generated constants. Some references remain unresolved. These resources do not modify the direct local graph. The user supplies the source and matching lockfile. A hash binds the supplied inputs, without authenticating upstream provenance.
 
-Use `--until directions`, `scout`, `decide`, `hypotheses`, `design`, `spine`, `study` or `draft` to stop after a stage. Continue with `resume-reverse BOOK --provider codex`. If you stopped before the resource index was written, supply the library flags again. Once indexed, the book contains its own resources. To detect replacement of the whole record keep the final audit digest separately. Earlier 0.2.1 and 0.2.2 publications retain their original offline audit paths.
+Use `--until question`, `directions`, `scout`, `decide`, `hypotheses`, `design`, `spine`, `study` or `draft` to stop after a stage. Continue with `resume-reverse BOOK --provider codex`. If using an exported archive, supply the three archive flags again when resuming before the post-proof resource index was written. Once indexed, the book contains its own resources. To detect replacement of the whole record keep the final audit digest separately. Existing 0.2.1 through 0.2.4 publications retain their original offline audit paths.

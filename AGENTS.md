@@ -16,7 +16,7 @@ All paths below are relative to `rea-math/`.
 | Change | Start here | Focused test |
 | --- | --- | --- |
 | CLI and checkpoints | `scripts/discovery-cli.js`, `scripts/discovery.js`, `scripts/pipeline/` | `tests/pipeline.js` |
-| Statement extraction and references | `scripts/question.js`, `scripts/lean-parser.js`, `scripts/proof-index.js` | `tests/paper.js`, `tests/proof-map.js` |
+| Statement extraction and references | `scripts/question.js`, `scripts/statement-context.js`, `scripts/lean-parser.js`, `scripts/proof-index.js` | `tests/forecast.js`, `tests/paper.js`, `tests/proof-map.js` |
 | Reconstruction, review and prompts | `scripts/motivated.js`, `scripts/pipeline/review.js`, `scripts/prompts/` | `tests/motivated.js`, `tests/discovery.js` |
 | Publishing, translations, provider transport | `scripts/reverse-publish.js`, `scripts/report-language.js`, `scripts/providers.js` | `tests/discovery.js`, `tests/providers.js` |
 | Studio and offline UI | `app/`, `scripts/studio.js` | `tests/browser.js`, `tests/studio.js` |

@@ -43,22 +43,35 @@ async function routes(archive,roots,known){
   }
   return {result,wanted};
 }
-function library(dir,lock,wanted){
+function checkout(dir,lock){
   // Read only committed blobs. An unrelated checkout, dirty file or ambiguous
   // lexical name cannot silently supply a statement for a locked dependency.
   const git=(...args)=>cp.execFileSync('git',['--no-replace-objects','-C',dir,...args],{encoding:'utf8',maxBuffer:32*1024*1024});
   const revision=git('rev-parse','HEAD').trim();
   const pkg=lock.packages.find(x=>x.rev===revision);
   check(pkg&&/^[a-f0-9]{40}$/.test(revision),'Library HEAD missing from lake-manifest.json');
-  const found=new Map(),duplicate=new Set(),leafs=new Set([...wanted].map(n=>n.split('.').at(-1)));
+  const files=new Map();
   const root=fs.realpathSync(dir)+path.sep;
   for(const line of git('-c','core.quotePath=false','ls-tree','-r',revision).split('\n')){
     const m=line.match(/^100\d+ blob ([a-f0-9]+)\t(.+\.lean)$/u);
     if(!m)continue;
     const [,blob,file]=m,f=path.resolve(root,file);
     if(!f.startsWith(root)||!fs.existsSync(f)||!fs.realpathSync(f).startsWith(root))continue;
+    files.set(file, {f,blob});
+  }
+  function readSource(file){
+    const {f,blob}=files.get(file);
     const raw=fs.readFileSync(f);
     check(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')===blob,'Dirty library source '+file);
+    return raw;
+  }
+  return {pkg,revision,files,readSource};
+}
+function library(dir,lock,wanted){
+  const {pkg,revision,files,readSource}=checkout(dir,lock);
+  const found=new Map(),duplicate=new Set(),leafs=new Set([...wanted].map(n=>n.split('.').at(-1)));
+  for(const file of files.keys()){
+    const raw=readSource(file);
     const body=raw.toString();
     if(![...body.matchAll(/\b(?:theorem|lemma|def|abbrev|class|structure)\s+([^\s:({\[]+)/gu)].some(x=>leafs.has(x[1].split('.').at(-1))))continue;
     const cleaned=strip(body).text,lines=cleaned.split('\n');
@@ -93,8 +106,13 @@ function load(run,ctx,options){
   if(!fs.existsSync(f))return;
   const raw=read(f),index=JSON.parse(raw);
   check(index.design===digest(ctx.get('design.json'))&&index.archive===ctx.proof?.stats.archive,'Wrong resource index');
+  if(ctx.meta.questionContext){
+    const lib=JSON.parse(ctx.get('question-context.json')).library;
+    if(lib)check(lib.revision===index.external.revision&&lib.manifest===index.lock,
+      'Statement and proof use different library snapshots');
+  }
   run.store('resource-lock.json',json({hash:digest(raw),revision:index.external.revision,lock:index.lock}));
   ctx.resources=index;
 }
 if(require.main===module)build(...process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1});
-module.exports={seeds,load,build};
+module.exports={seeds,load,build,checkout};

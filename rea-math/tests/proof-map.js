@@ -8,7 +8,7 @@ const root=fs.mkdtempSync(path.join(os.tmpdir(),'rea-compiled-'));
 const name=k=>path.join(root,k),target='Demo.chain',cli=path.resolve(__dirname,'../scripts/cli.js');
 const run=(...argv)=>JSON.parse(cp.execFileSync(process.execPath,[cli,...argv],{encoding:'utf8',stdio:'pipe'}));
 async function test(){
-  assert.equal(cp.execFileSync(process.execPath,[cli,'--version'],{encoding:'utf8'}).trim(),'REA-math v0.2.4');
+  assert.equal(cp.execFileSync(process.execPath,[cli,'--version'],{encoding:'utf8'}).trim(),'REA-math v0.2.5');
   const proof='namespace Demo\nabbrev R := Nat\ntheorem middle : 0 ≤ (0 : R) := by decide\ntheorem chain (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := Nat.le_trans hab hbc\nend Demo\n';
   fs.writeFileSync(name('Demo.lean'),proof);
   prepare(root,'Demo.lean',target,name('prior'),'',{eight:true,reverse:true,lang:'en'});
@@ -43,7 +43,7 @@ async function test(){
   assert.equal(result.basis,'export');assert.equal(result.rechecked,1);
   assert.equal(result.forks,1);assert.equal(result.clauses,2);
   assert.deepEqual(run('audit-reverse',out),result);
-  for(const k of ['proof-map','spine','review-log','forks','clause-map','units','explanation-plan','paragraph-map','rounds','discovery/rounds/1/result']){
+  for(const k of ['proof-map','question-context','discovery-path','discovery/directions-lock','spine','review-log','forks','clause-map','units','explanation-plan','paragraph-map','rounds','discovery/rounds/1/result']){
     const file=path.join(out,k+'.json'),original=fs.readFileSync(file,'utf8');
     fs.writeFileSync(file,original+' ');assert.throws(()=>run('audit-reverse',out));fs.writeFileSync(file,original);
   }

@@ -44,14 +44,20 @@ function design(run,ctx,prior){
   const plan=JSON.parse(ctx.get('design.json'));
   const units=[plan.opening,...plan.units];
   const seeds=[...new Set(units.flatMap(u=>[u.anchor,u.consumer,...(u.refs||[])]))].slice(0,110);
-  const windows=seeds.map(s=>windowOf(ctx,s,3000));
+  const forecast=require('./release').freshForecast(ctx.meta);
+  const windows=forecast?ctx.structure.sources:seeds.map(s=>windowOf(ctx,s,3000));
   const forks=ctx.trials.spec.map(h=>contrast(h,ctx.g));
   run.store('witnesses.json',json(forks));
   const choices=forks.flatMap(h=>h.pairs.map((p,i)=>({key:h.id+'/'+i,question:h.question,bridge:h.bridge,...p})));
   const material={'sources.json':json(windows),'forks.json':json(choices),'prior.json':json(prior),'design.json':json(plan)};
   if(ctx.structure)Object.assign(material,{'frozen.json':json(ctx.structure.spine),'clauses.json':json(ctx.structure.clauses)});
   const adaptive=require('./release').adaptive(ctx.meta.release);
-  const v=run.request('discovery-case',require('./prompts/research').caseStudy(!!ctx.structure,adaptive),material,x=>{
+  if(forecast)material['problem.txt']=ctx.get('problem.txt');
+  const prompt=require('./prompts/research').caseStudy(!!ctx.structure,adaptive)
+    +(forecast?require('./prompts/forecast').study:'');
+  let turn;
+  const v=run.request('discovery-case',prompt,material,x=>{
+    if(forecast)turn=require('./discovery-path').bind(x.turn,prior,ctx.structure,windows);
     requireText(x,'title need problem derivation root rootQuote');
     if(!adaptive||x.comparison!=null)requireText(x,'comparison');
     const locate=k=>{const s=windows.find(v=>v.name===k);check(s,'Missing declaration '+k);return s};
@@ -65,8 +71,14 @@ function design(run,ctx,prior){
     }
     solve(x.inverse);
   });
-  const record={...v,affine:solve(v.inverse),contrast:choices.find(c=>c.key===v.caseStudy?.pair)||null,
-    references:[...new Set([v.root,v.caseStudy?.anchor,v.simplify?.anchor,v.inverse.anchor].filter(Boolean))].map(n=>{
+  const cited=[v.root,v.caseStudy?.anchor,v.simplify?.anchor,v.inverse.anchor];
+  if(turn){
+    const claim=ctx.structure.spine.find(c=>c.id===turn.claimId);
+    const condition=ctx.structure.clauses.find(c=>c.id===turn.clause);
+    cited.push(turn.action?.name,condition.source,claim.anchor,claim.consumer);
+  }
+  const record={...v,...(forecast?{turn}:{}),affine:solve(v.inverse),contrast:choices.find(c=>c.key===v.caseStudy?.pair)||null,
+    references:[...new Set(cited.filter(Boolean))].map(n=>{
       const {file,start,end}=ctx.anchor(n);
       return {name:n,file,start,end,route:ctx.g.routes[n]||null};
     })};
