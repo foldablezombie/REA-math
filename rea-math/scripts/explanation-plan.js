@@ -33,7 +33,8 @@ function plan(run,ctx,study){
     inputs['prior.json']=ctx.get('discovery/directions-blind.json');
   }
   const prompt=require('./prompts/research').explanationPlan(ids,adaptive)
-    +(forecast?require('./prompts/forecast').exposition:'');
+    +(forecast?require('./prompts/forecast').exposition:'')
+    +(ctx.meta.reviewPolicy?require('./prompts/joint').plan:'');
   const v=run.request('explanation-plan',prompt,inputs,v=>{
     requireText(v,'reason');
     if(adaptive)check(!['order','designOrder','sourceLock','checks'].some(k=>Object.hasOwn(v,k)),
@@ -45,7 +46,11 @@ function plan(run,ctx,study){
       check(Array.isArray(u.symbols)&&u.symbols.every(s=>typeof s==='string'&&s.trim()),'List symbols');
       check(Array.isArray(u.extra),'Supply extra names as an array');
       for(const s of u.extra)check(names.has(s),'Unknown extra source '+s);
-      if(adaptive)mode(u.alternative);
+      if(adaptive){
+        const kind=mode(u.alternative);
+        if(ctx.meta.reviewPolicy && kind==='failure')
+          check(clauses.some(c=>c.id===u.failureClause),'A worked failure needs a locked failureClause · '+u.id);
+      }
       else if(u.alternative!==null)requireText(u.alternative,'attempt partial breaks salvage price');
       for(const k of ['simplify','inverse'])if(u[k]!==null)requireText(u,k);
     }

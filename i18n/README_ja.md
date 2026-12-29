@@ -49,9 +49,9 @@ REA-math は **6174** から逆算します。数字を降順に並べると、�
 
 [全 384 通りを見る](https://foldablezombie.github.io/REA-math/kaprekar/inputs.txt) · [**別の数で試す →**](https://foldablezombie.github.io/REA-math/ja/#k-try)
 
-[`v0.2.5`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · ソース **v0.2.6-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.6`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
-[三角形の塗り分け](https://foldablezombie.github.io/REA-math/ja/#colour) · [**タオと比較**](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/) · [使い方とよくある質問](https://foldablezombie.github.io/REA-math/ja/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ja/benchmarks/) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
+[三角形の塗り分け](https://foldablezombie.github.io/REA-math/ja/#colour) · [**タオと比較**](https://foldablezombie.github.io/REA-math/ja/invariant-subspace-problem/) · [使い方とよくある質問](https://foldablezombie.github.io/REA-math/ja/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ja/benchmarks/) · [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
 
 [English](../README.md)　·　[한국어](README_ko.md)　·　**日本語**　·　[简体中文](README_zh.md)
 
@@ -79,11 +79,13 @@ $$
 
 規則 $G$ に従って定義と補題を組み合わせると、証明 $X$ ができます。REA-math は $X$ から各段階の必要性を説明する方針 $\hat{G}$ を復元します。同じ証明を説明できる方針は複数あり得ます。復元した方針は一つの仮説であり、著者の実際の思考過程は分かりません。
 
-## 0.2.5 の変更点
+## 0.2.6 の変更点
 
 新しい解析では命題だけから予想を立て、実際の Lean 証明と照合します。`discovery-path.json` で予想から Lean の根拠、解説の段落までをたどれます。`--until question` でモデルを呼び出す前に命題を確認できます。
 
-なぜこのパラメータを選ぶのか。もっと簡単な方法はどこで行き詰まるのか。こうした問いに沿って説明を組み立て、各主張を本文の段落と Lean の根拠に結びつけます。出典、推論、動機を個別に検討し、該当箇所を最大 2 回書き直します。他の判定が悪化せず、改善があった場合だけ採用します。
+なぜこのパラメータを選ぶのでしょうか。REA-math はどの条件のもとでその選択が役立つかを説明します。単純な方法との比較は選択の理由が明確になる場合に限り、失敗した試みは根拠がある場合にだけ再構成します。既知の答えから逆算した説明と、答えを独自に導いた説明を区別して検討します。
+
+各回のレビューではモデルを一度呼び出し、論理と動機を別々に評価します。出典の確認と最終レビューは引き続き個別に行います。該当箇所は最大 2 回書き直し、他の判定を下げずに少なくとも一つが改善した場合だけ採用します。
 
 **既定では英語版のみを生成します。** 翻訳が必要な場合だけ `--lang ja`、`--lang ko`、`--lang zh` を指定してください。
 
@@ -128,7 +130,7 @@ https://github.com/foldablezombie/REA-math をインストールし、./Solution
 
 パスと定理名はご自身のものに置き換えてください。
 
-### [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)
+### [Studio をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
 
 Node.js 22 以上と Python 3.9 以上を用意し、リポジトリのルートで実行します。端末に表示されるローカル URL をブラウザで開きます。終了は Ctrl+C です。
 
@@ -156,7 +158,7 @@ node rea-math/scripts/studio.js
 <details>
 <summary>スキルの導入と CLI の使い方</summary>
 
-[**v0.2.5**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5)　[全体版をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5.zip)　·　[エージェントプラグイン](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5-plugin.zip)　·　[スキル](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/REA-math-v0.2.5-skill.zip)　·　[チェックサム](https://github.com/foldablezombie/REA-math/releases/download/v0.2.5/SHA256SUMS.txt)
+[**v0.2.6**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6)　[全体版をダウンロード](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)　·　[エージェントプラグイン](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6-plugin.zip)　·　[スキル](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6-skill.zip)　·　[チェックサム](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/SHA256SUMS.txt)
 
 | ツール | リポジトリのルートでインストール | 新しいセッションで呼び出す |
 |---|---|---|
@@ -329,7 +331,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>言語はどう切り替えますか？</summary>
 
-0.2.5 は既定で英語版だけを生成します。翻訳を追加する場合は `--lang ja`、`--lang ko`、`--lang zh`、または `--lang all` を指定します。翻訳には追加のモデル呼び出しが必要です。画面の言語は `--ui-lang` で設定します。
+0.2.6 は既定で英語版だけを生成します。翻訳を追加する場合は `--lang ja`、`--lang ko`、`--lang zh`、または `--lang all` を指定します。翻訳には追加のモデル呼び出しが必要です。画面の言語は `--ui-lang` で設定します。
 
 </details>
 
@@ -355,6 +357,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 [開発とテスト](../docs/development.md) · [エージェント向けリポジトリガイド](../AGENTS.md)
 
+- [v0.2.6](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · 重要な選択の理由を説明し、論理と動機を一度に検討 [変更履歴](../CHANGELOG.md)
 - [v0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 命題からの予想と Lean 証明の照合 [変更履歴](../CHANGELOG.md)
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · 着想の復元、段落ごとの根拠、自動改稿、指定時のみの翻訳に対応しました。
 - [v0.2.1](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.1) · 証明の逆解析、英語を既定とするオフライン報告書、ページ間での表示言語の維持に対応しました。

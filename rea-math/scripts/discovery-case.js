@@ -54,7 +54,8 @@ function design(run,ctx,prior){
   const adaptive=require('./release').adaptive(ctx.meta.release);
   if(forecast)material['problem.txt']=ctx.get('problem.txt');
   const prompt=require('./prompts/research').caseStudy(!!ctx.structure,adaptive)
-    +(forecast?require('./prompts/forecast').studyFor(ctx.meta.declarationSyntax):'');
+    +(forecast?require('./prompts/forecast').studyFor(ctx.meta.declarationSyntax):'')
+    +(ctx.meta.reviewPolicy?require('./prompts/joint').choices+require('./prompts/joint').origin:'');
   const complete=ctx.meta.declarationSyntax ? w=>windowOf(ctx,w.name,Infinity).code : null;
   let turn;
   const v=run.request('discovery-case',prompt,material,x=>{

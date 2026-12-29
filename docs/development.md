@@ -72,6 +72,8 @@ Read the book's `input.json` before selecting a command. The numeric format vers
 | Historical format 8 without reverse analysis | `audit8` | eight-run.js and eight.js |
 | Historical formats 7 and 6 | `audit7`, `audit6` | seven-run.js and six.js |
 
+For new 0.2.6-dev books, `input.json` pins `reviewPolicy` to `joint-v1`. One article-only request returns two separately validated verdict arrays. See [the joint review contract](../rea-math/references/motivated.md#reviewing-the-origin-of-an-idea). A missing marker preserves the original stages, including for earlier development checkpoints. Keep the marker when copying a book for translation or editorial notes.
+
 For instance, run `node rea-math/scripts/cli.js audit-reverse output/i18n-test/chain-fixed`. An audit reconstructs files from saved inputs and compares bytes. A book can replay successfully with unresolved mathematical questions. Check `open.json` and `semanticCheck` separately.
 
 For a behavior change that alters an existing digest, preserve the old release's template and renderer and route new books to a new release. Investigate the first mismatched artifact before changing any test expectation. For refactors the existing receipt should remain stable.

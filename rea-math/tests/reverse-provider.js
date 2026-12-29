@@ -36,6 +36,14 @@ module.exports=function reverseProvider(legacy=false,release=require('../scripts
     mock.critique.turn={status:'supported',reason:'The same b occurs in both bounds',next:'Check the endpoint'};
     mock['source-review'][1].motivation=[1,2];
   }
+  if(!legacy && require('../scripts/release').reviewPolicy(release)){
+    mock['explanation-plan'].units[1].failureClause='step.1';
+    mock['reader-review']={
+      reader:mock['reader-review'],
+      motivation:mock['motivation-review'].map(row=>({...row,origin:'direct',note:'The shared bound suggests transitivity.'}))
+    };
+    delete mock['motivation-review'];
+  }
   return mock;
 }
 

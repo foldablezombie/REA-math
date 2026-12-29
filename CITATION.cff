@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite REA-math and identify the release or commit used in your analysis."
 title: "REA-math — A Lean 4 proof explainer and mathematical decompiler"
 type: software
-version: "0.2.5"
+version: "0.2.6"
 license: MIT
 authors:
   - name: foldablezombie

@@ -7,7 +7,9 @@ const version = versions.at(-1);
 const stable = versions.findLast(v => !v.endsWith('-dev'));
 const forecast = release => versions.includes(release);
 const freshForecast = meta => forecast(meta.release) && !meta.reuse;
+// Earlier checkpoints of the same development release used separate readers.
+const reviewPolicy = release => forecast(release) && release !== '0.2.5' ? 'joint-v1' : undefined;
 const adaptive = (release) => release === '0.2.4' || forecast(release);
 const motivated = (release) => release === '0.2.3' || adaptive(release);
 const locked = (release) => release === '0.2.2' || motivated(release);
-module.exports = { version, stable, forecast, freshForecast, adaptive, motivated, locked };
+module.exports = { version, stable, forecast, freshForecast, reviewPolicy, adaptive, motivated, locked };

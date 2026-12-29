@@ -31,7 +31,7 @@ function reply(phase, fn) {
 // Synthetic answers exercise the real ISP graph and both release policies.
 // No saved experiment or publication is used to answer the reader tasks.
 function mock(old) {
-  const raw = JSON.stringify(fixture(old)).replaceAll('Demo.chain', spec.source.target)
+  const raw = JSON.stringify(fixture(old, old ? '0.2.3' : '0.2.5')).replaceAll('Demo.chain', spec.source.target)
     .replaceAll('(hab : a ≤ b)', 'IspMinimal.exists_no_invariant_subspace');
   const v = JSON.parse(raw);
   if (!old) {

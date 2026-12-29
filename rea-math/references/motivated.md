@@ -1,4 +1,4 @@
-# REA-math 0.2.6-dev · From mathematical constraints to a readable proof
+# REA-math 0.2.6 · From mathematical constraints to a readable proof
 
 ## Generate and check
 
@@ -44,11 +44,17 @@ The controlled `rebuild-reverse` workflow preserves its original 0.2.1 blind mat
 2. Collect local declarations and context. Give priority to definitions, abbreviations, structures, classes and instances on the selected paths. Keep the original direct references and freeze claims, downstream uses and literal citations in `discovery/spine-lock.json`.
 3. Explain direct steps immediately. Compare real choices under the same criterion. For a useful failed attempt record the last successful step and the obstruction. When a definition changes, derive the change and its cost. Either part may stand alone. Where a scalar model fits, solve its rational affine constraints and probe boundaries. Follow one dependency path. If a simplification is meaningful, test it and preserve its scope and objections. This study runs before drafting.
 4. Construct `explanation-plan.json`. Keep the opening and final goal fixed. Choose the order of intermediate ideas by the questions they resolve. For each unit record the need, derivation, bridge, symbols, evidence and any applicable alternative, inverse calculation and simplification. Record shared witnesses with their actual arguments. Check consistency of repeated identifiers. For power bounds the optional arithmetic check sums rational exponent vectors, checks the direction for signed powers, and tests strict negativity of each residual over an open interval. These checks concern the transcribed data.
-5. Write the paper in discovery order, assigning space to inferential difficulty. The source review checks claims against Lean excerpts and returns a supporting paragraph for each clause or a missing link. `paragraph-map.json` records paragraph hashes, first literal symbol matches and reviewer links. These annotations can be wrong. Reader and motivation reviews receive only the article and reconstruct the logic and discovery independently. The writer's plan is hidden from them.
-6. When a review blocks an inference, collect additional definitions and rewrite the affected text inside its original units. Repeat all three reviews over the entire candidate. Accept a strict improvement with no worse per-unit verdict. Roll back a regression. At most two rounds are attempted. `rounds.json` summarizes decisions. The individual inputs, requests, retrievals, drafts and results remain in `discovery/rounds/`. A final separate reading receives the selected article alone. It cannot trigger editing. Preserve remaining issues in `open.json`.
+5. Write the paper in discovery order, assigning space to inferential difficulty. The source review checks claims against Lean excerpts and returns a supporting paragraph for each clause or a missing link. `paragraph-map.json` records paragraph hashes, first literal symbol matches and reviewer links. These annotations can be wrong. One reader receives only the article, including the section headings. It assesses logical support and motivation separately without seeing the plan or sources.
+6. When a review blocks an inference, collect additional definitions and rewrite the affected text inside its original units. Repeat the source check and the combined reading over the entire candidate. Accept a strict improvement with no worse per-unit verdict. Roll back a regression. At most two rounds are attempted. `rounds.json` summarizes decisions. The individual inputs, requests, retrievals, drafts and results remain in `discovery/rounds/`. A final separate reading receives the selected article alone. It cannot trigger editing. Preserve remaining issues in `open.json`.
 7. Render `paper.md`, `paper.html`, `report.html` and `PROOF.md` from the selected version. An explicit editorial edition is separate from automatic generation. It retains the prior reading judgments.
 
-The three independent review requests may run concurrently under the Codex provider. They use separate isolated working directories. Separate sessions may use the same underlying model. No model verdict proves the correctness of the mathematical explanation.
+New analyses store `reviewPolicy: "joint-v1"` in `input.json`. The source check and the combined reading can run concurrently under Codex in separate working directories. Older analyses without this field keep their original prompts and review calls, including separate motivation calls where applicable. Separate sessions may use the same underlying model. No model verdict proves the correctness of the mathematical explanation.
+
+## Reviewing the origin of an idea
+
+Explain which constraint suggests each key move and what the move makes possible. Compare a simpler strategy only when the comparison explains a choice. A worked failure needs a `failureClause` on the plan unit pointing to a locked premise and a calculation, contradiction or checked witness showing where the attempt breaks. The engine checks that the clause exists. The source reviewer judges whether the argument supports the failure.
+
+The combined `reader-review` response contains ordered `reader` and `motivation` arrays. Each motivation row records `origin` as `direct`, `retrospective`, `derived` or `overclaim`. A reader who finds an overclaim must report a gap even if all calculations are correct. For example, working back from 6174 to the inputs that produce it explains a known value. An independent derivation would have to obtain 6174 without taking it as the target. The distinction applies to headings and summaries too. A revision may correct the section heading and, in the first unit, the article title or abstract. The final reading still runs in a fresh session.
 
 ## Revision rules in 0.2.4
 
@@ -70,7 +76,7 @@ The goal is a plausible mathematical route. The result makes no claim about what
 | Which choices of parameter could work? | Use `inverse` to separate the admissible range from the value in the proof. When available, inspect the finite probes and the exact affine calculation. | Check signs, endpoints, and which quantities were fixed. An interval calculated for a local model has only that scope. |
 | Can a step or hypothesis be removed? | State the proposed simplification, its scope and its remaining obligations. | Compare `discovery/critique.json`, `explanation-plan.json` and the final text. A proposal need not survive. |
 
-The plan supplies candidates. A separate motivation review receives the article alone. In the decision rule, a negative judgment in an unchanged unit also prevents acceptance. Separate model runs can disagree, so a rejection does not establish that the revised passage itself caused a new error.
+The plan supplies candidates. The reader checks motivation from the article alone. In the decision rule, a negative judgment in an unchanged unit also prevents acceptance. Separate model runs can disagree, so a rejection does not establish that the revised passage itself caused a new error.
 
 ## Optional source evidence
 

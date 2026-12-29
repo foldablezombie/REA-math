@@ -74,6 +74,7 @@ function direct() {
   delete m.unfold.path[0].failed;
   m.critique = { turn: m.critique.turn, path: { status: 'supported', reason: 'Direct', next: 'Done' } };
   m['explanation-plan'].units[1].alternative = null;
+  delete m['explanation-plan'].units[1].failureClause;
   m.reconstruction.units[1] = { ...base, id: 'step', derivation: 'Original step' };
   return m;
 }
@@ -88,8 +89,13 @@ const assert=require('node:assert/strict');
 if(stage.startsWith('rounds/') && stage.endsWith('source-review')){
   assert.equal(JSON.parse(files['previous.json']).units[1].paragraphs[2],'Original step');
 }
-if(stage.endsWith('reader-review') || stage.endsWith('motivation-review'))
+assert(!stage.endsWith('motivation-review'));
+if(stage.endsWith('reader-review') || stage==='final-reading'){
   assert.deepEqual(Object.keys(files),['article.json']);
+  const unit=JSON.parse(files['article.json']).units[1];
+  assert.deepEqual(Object.keys(unit),['id','heading','paragraphs']);
+  assert(unit.heading);
+}
 if(stage==='rounds/2/rewrite'){
   const regression=JSON.parse(files['issues.json']).avoidRegressions;
   if(regression.regressions.length)assert.equal(regression.regressions[0].kind,'calculation');
@@ -117,7 +123,7 @@ try {
   const m = direct();
   m.statements[1].clauses.push({ source: 'Demo.chain', condition: 'Second premise', quote: '(hbc : b ≤ c)' });
   m['source-review'][1] = { ...open, motivation: [1,2], support: [1, 0] };
-  m['reader-review'][1] = open;
+  m['reader-review'].reader[1] = open;
   for (const round of [1, 2]) {
     const prefix = 'rounds/' + round + '/';
     const derivation = round === 1 ? 'Dropped evidence' : 'Restored both premises';
@@ -125,7 +131,7 @@ try {
     m[prefix + 'source-review'] = [m['source-review'][0],
       round === 1 ? { ...open, motivation: [1,2], support: [0, 2] } : { ...ok, motivation: [1,2], support: [2, 3] }];
     m[prefix + 'source-review'] = m[prefix + 'source-review'].map(row => ({ ...row, regressions: [] }));
-    for (const k of ['reader', 'motivation']) m[prefix + k + '-review'] = m['motivation-review'];
+    m[prefix + 'reader-review'] = fixture()['reader-review'];
   }
   const book = publish('direct', m);
   const decisions = book.json('rounds').decisions;
@@ -148,8 +154,36 @@ try {
   assert.equal(book.result.witness, null);
   assert.deepEqual(book.json('forks'), []);
   assert.deepEqual(book.json('open'), []);
+  assert.equal(book.json('input').reviewPolicy, 'joint-v1');
+  for (const prefix of ['', 'rounds/1/', 'rounds/2/']) {
+    assert.throws(() => book.read('discovery/' + prefix + 'motivation-review.json'), /ENOENT/);
+    assert.match(book.read('discovery/' + prefix + 'reader-review-prompt.txt'), /overclaim/);
+  }
+  assert.match(book.read('discovery/final-reading-prompt.txt'), /independent discovery/);
   assert.match(book.read('paper.md'), /Restored both premises/);
   assert.doesNotMatch(book.read('report.html'), /Dropped evidence|undefined|>null<|id="(obstruction|repair|simplify|inverse)"/);
+
+  // Correct a discovery claim confined to a heading. The mathematical
+  // inference was already supported, so only the motivation verdict changes.
+  const heading = direct();
+  heading['explanation-plan'].units[1].title = 'Independent discovery';
+  heading['rounds/1/reader-review'] = structuredClone(heading['reader-review']);
+  heading['rounds/1/reader-review'].motivation[1].origin = 'retrospective';
+  Object.assign(heading['reader-review'].motivation[1], {
+    status: 'conflict', origin: 'overclaim', gap: 'The candidate is given in the target.',
+  });
+  heading['rounds/1/rewrite'] = [{
+    id: 'step', decision: 'Correct the heading', heading: 'Checking the given candidate',
+    unit: heading.reconstruction.units[1],
+  }];
+  heading['rounds/1/source-review'] = heading['source-review'].map(r => ({ ...r, regressions: [] }));
+  const corrected = publish('heading', heading);
+  assert.equal(corrected.result.rewritten, 1);
+  assert.equal(corrected.json('rounds').initial[0].kind, 'motivation');
+  assert.equal(corrected.json('review-log')[1].motivation.origin, 'retrospective');
+  assert.match(corrected.read('paper.md'), /## Checking the given candidate/);
+  assert.doesNotMatch(corrected.read('paper.md'), /Independent discovery/);
+  assert.equal(corrected.json('discovery/final-reading').inputs['article.json'], corrected.result.article);
 
   // Both edits move the pointer to a paragraph with a bad bound. An improved
   // reader verdict cannot override that report, even on the last attempt.
@@ -172,6 +206,7 @@ try {
   assert.equal(rolledBack.json('paragraph-map')[1].claims[1].paragraph, null);
 
   const mixed = fixture();
+  delete mixed['explanation-plan'].units[1].failureClause;
   for (const choice of mixed.design.opening.choices) delete choice.obstacle;
   const study = mixed['discovery-case'].caseStudy;
   for (const field of ['attempt', 'step1', 'step2', 'salvage', 'breaks']) delete study[field];
@@ -204,6 +239,9 @@ try {
   assert(attempt.json('open').some(x => x.trial === 'turn'));
   assert.equal(attempt.result.status, 'REVIEW_REQUIRED');
   assert.equal(attempt.json('forks')[0].mode, 'failure');
+  assert.equal(attempt.json('forks')[0].failureClause, 'step.1');
+  worked['explanation-plan'].units[1].failureClause = 'step.999';
+  assert.throws(() => publish('ungrounded', worked), /locked failureClause/);
   assert.match(attempt.read('report.html'), /id="obstruction"/);
   assert.doesNotMatch(attempt.read('report.html'), /id="repair"|undefined|>null</);
   console.log('Clause regressions, retry from accepted text, direct, comparison and definition paths OK');

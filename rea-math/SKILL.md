@@ -4,7 +4,7 @@ license: MIT
 description: Reverse-engineer a Lean 4 proof into its mathematical strategy and evidence. Compare strategies from the statement, test simpler alternatives and trace each choice to its Lean declaration. Use for proof decompilation, evidence review, or independent reconstruction in English, Korean, Japanese or Simplified Chinese.
 ---
 
-# REA-math v0.2.6-dev
+# REA-math v0.2.6
 
 ## Reverse-engineering workflow
 
@@ -21,7 +21,7 @@ Use the actual entry file, qualified theorem and a fresh folder. Write the recon
 
 Use [compiled references and statement review](references/proof-map.md) for source-bound maps, controlled comparisons and review details. With a supplied map pass `--proof-map MAP.json`. For a controlled reanalysis of a v0.2.1 book use `rebuild-reverse OLD NEW --provider PROVIDER` with the map if available. This reuses the initial experiments and source language. A supplied plan must be disclosed. Explain the distinction between compiled reference coverage, source review, independent reading of the article and kernel verification. Never run Lake on an untrusted project.
 
-For each automatic run check the publication record, final reading, discovery motivation, arithmetic coverage and unresolved issues. Use [the 0.2.5 workflow](references/motivated.md) for optional locked libraries and the revision protocol.
+For each automatic run check the publication record, final reading, discovery motivation, arithmetic coverage and unresolved issues. Explain which constraints suggest the key choices. Compare simpler approaches only where informative and give evidence for any obstruction. Distinguish verification or retrospective reconstruction from independent discovery in headings and prose. Check both verdicts from the combined reader. Use [the reconstruction and review workflow](references/motivated.md) for optional locked libraries and the revision protocol.
 
 Lead with the recovered strategy, then the decisive construction, its mathematical necessity, the relevant Lean references and the remaining uncertainty. Link `report.html`, `paper.html`, `PROOF.md` and `open.json`. Keep finite calculations, proposed simplifications, source evidence and formal verification distinct. Do not ask the user to derive steps, complete exercises or grade the explanation.
 

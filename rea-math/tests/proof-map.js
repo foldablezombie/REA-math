@@ -30,9 +30,9 @@ async function test(){
   const parent=dominators({target:'x',nodes:Object.entries({x:['a','b'],a:['c','d'],b:['c'],c:['x'],d:[]}).map(([name,deps])=>({name,deps}))}).parent;
   assert.equal(parent.get('c'),'x');assert.equal(parent.get('d'),'a');
   const mock=require('./reverse-provider')();
-  for(const k of ['source','reader','motivation'])mock['rounds/1/'+k+'-review']=structuredClone(mock[k+'-review']);
+  for(const k of ['source','reader'])mock['rounds/1/'+k+'-review']=structuredClone(mock[k+'-review']);
   for(const row of mock['rounds/1/source-review'])row.regressions=[];
-  mock['reader-review'][1]={id:'step',status:'uncertain',note:'scope',gap:'Need transitivity'};
+  mock['reader-review'].reader[1]={id:'step',status:'uncertain',note:'scope',gap:'Need transitivity'};
   mock['rounds/1/rewrite']=[{id:'step',decision:'Show the step',unit:{...mock.reconstruction.units[1],derivation:'By transitivity.'}}];
   fs.writeFileSync(name('writer'),'#!/usr/bin/env node\nconst {stage,files}=JSON.parse(require("node:fs").readFileSync(0));\n'+
     'if(stage==="design"&&!files["proof-index.txt"])process.exit(2);\n'+

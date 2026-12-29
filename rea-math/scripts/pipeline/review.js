@@ -4,7 +4,7 @@
  * @typedef {{partial:string, cost:string, revisit:string}} Fork
  * @typedef {{comparison:string} | {reason:string, cost:string} | Fork} Choice
  * @typedef {{id:string, before:string, temptation:string, failure:string,
- *   repair:string, derivation:string, after:string, fork:Choice|null}} Unit
+ *   repair:string, derivation:string, after:string, fork:Choice|null, heading?:string}} Unit
  * @typedef {{title:string, abstract:string, limits:string, units:Unit[]}} Article
  * @typedef {{id:string, status:'supported'|'uncertain'|'conflict',
  *   note:string, gap:string|null}} Verdict
@@ -87,6 +87,19 @@ function verify(rows, ids) {
   });
 }
 
+/** @param {unknown} answer @param {string[]} ids */
+function verifyJoint(answer, ids) {
+  if (!object(answer)) throw Error('Expected reader and motivation arrays');
+  verify(answer.reader, ids);
+  verify(answer.motivation, ids);
+  for (const row of answer.motivation) {
+    if (!('origin' in row) || !['direct', 'retrospective', 'derived', 'overclaim'].some(x => x === row.origin))
+      throw Error('Missing discovery assessment · ' + row.id);
+    if (row.origin === 'overclaim' && row.status === 'supported')
+      throw Error('An unsupported discovery claim requires a gap · ' + row.id);
+  }
+}
+
 // The same field list defines the public text and the evidence paragraph IDs.
 /** @param {Unit} x @returns {Array<[string,string]>} */
 function sections(x) {
@@ -152,11 +165,13 @@ function flagMissingSupport(row) {
 }
 
 /** Only these fields reach the blind readers. @param {Article} model */
-function visible(model) {
+function visible(model, headings = false) {
   return {
     title: model.title,
     abstract: model.abstract,
-    units: model.units.map((u) => ({ id: u.id, paragraphs: paragraphs(u) })),
+    units: model.units.map((u) => ({
+      id: u.id, ...(headings ? { heading: u.heading } : {}), paragraphs: paragraphs(u),
+    })),
     limits: model.limits,
   };
 }
@@ -237,6 +252,7 @@ function choose(prior, candidate, guard = true, focus = null) {
 module.exports = {
   unit,
   verify,
+  verifyJoint,
   verifySource,
   flagMissingSupport,
   sections,

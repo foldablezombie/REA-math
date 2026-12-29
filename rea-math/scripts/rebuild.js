@@ -11,6 +11,7 @@ function rebuild(old,out,receipt,map,plan,roles){
   const copy=['graph.json','index.txt','problem.txt','design-prompt.txt','discovery/directions-blind.json'];
   for(const stage of ['scout','decide','hypotheses'])for(const suffix of ['-prompt.txt','.json','-run.json'])copy.push(stage+suffix);
   const next={...meta,release:version,providers:roles,reuse:{version:receipt.version,parent:receipt.record,files:{}}};
+  next.reviewPolicy=require('./release').reviewPolicy(version);
   delete next.publication;
   fs.mkdirSync(out);
   attach(out,next,graph,map);

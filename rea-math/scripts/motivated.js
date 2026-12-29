@@ -8,6 +8,7 @@ const {
   verifySource,
   flagMissingSupport,
   verify,
+  verifyJoint,
   visible,
   tags,
   problem,
@@ -18,6 +19,7 @@ const { requireText } = require('./discovery-stage');
 const { widen, compact } = require('./excerpts');
 
 const articlePrompts = require('./prompts/article');
+const jointPrompts = require('./prompts/joint');
 function manuscript(model, ids, modes) {
   requireText(model, 'title abstract limits');
   check(require('../app/brief').valid(model.overview, ids), 'Check highlights length and order');
@@ -26,6 +28,7 @@ function manuscript(model, ids, modes) {
 }
 const hash = (v) => digest(json(v));
 function report(run, prefix, model, inputs, ids, adaptive, previous) {
+  const joint = !!run.meta.reviewPolicy;
   const compare = adaptive && !!previous;
   const focus = inputs['prior.json'] && JSON.parse(inputs['study.json']).lesson.turn.claimId;
   function verifyEvidence(rows) {
@@ -33,23 +36,29 @@ function report(run, prefix, model, inputs, ids, adaptive, previous) {
     if (focus) require('./discovery-path').review(rows, model, focus);
   }
   const sourceFiles = { 'article.json': json(model), ...inputs };
-  if (compare) sourceFiles['previous.json'] = json(visible(previous));
-  const blind = { 'article.json': json(visible(model)) };
+  if (compare) sourceFiles['previous.json'] = json(visible(previous, joint));
+  const blind = { 'article.json': json(visible(model, joint)) };
   const { clauses } = JSON.parse(inputs['statements.json']);
   const counts = ids.map((id) => clauses.filter((c) => c.claimId === id).length);
   const labels = ids.map((id, i) => id + '=' + counts[i]).join(', ');
-  const tasks = tags.map((kind) => {
+  const kinds = joint ? ['source', 'reader'] : tags;
+  const tasks = kinds.map((kind) => {
     const source = kind === 'source';
+    if (joint && !source)
+      return [prefix + 'reader-review', jointPrompts.reader(ids), blind, answer => verifyJoint(answer, ids)];
     return [
       prefix + kind + '-review',
       articlePrompts.review(kind, ids, labels, adaptive, compare) +
-        (source && focus ? require('./prompts/forecast').review(focus) : ''),
+        (source && focus ? require('./prompts/forecast').review(focus) : '') +
+        (joint && source ? jointPrompts.source : ''),
       source ? sourceFiles : blind,
       source ? verifyEvidence : (rows) => verify(rows, ids),
     ];
   });
   const results = run.batch(tasks);
-  const reviewed = Object.fromEntries(tags.map((k, i) => [k, results[i]]));
+  const reviewed = joint
+    ? { source: results[0], reader: results[1].reader, motivation: results[1].motivation }
+    : Object.fromEntries(tags.map((k, i) => [k, results[i]]));
   reviewed.source = reviewed.source.map(flagMissingSupport);
   if (focus) reviewed.source = reviewed.source.map(row =>
     row.id === focus ? require('./discovery-path').flagGap(row) : row);
@@ -84,7 +93,8 @@ function reconstruct(run, ctx, study, opts) {
     { lock, clauses } = ordered;
   const adaptive = require('./release').adaptive(ctx.meta.release);
   const focus = require('./release').freshForecast(ctx.meta) ? study.lesson.turn.claimId : null;
-  const guidance = focus ? require('./prompts/forecast').exposition : '';
+  const joint = !!ctx.meta.reviewPolicy;
+  const guidance = (focus ? require('./prompts/forecast').exposition : '') + (joint ? jointPrompts.write : '');
   const modes = new Map();
   if (adaptive) {
     const { mode } = require('./explanation-plan');
@@ -94,14 +104,15 @@ function reconstruct(run, ctx, study, opts) {
     manuscript(m, ids, modes),
   );
   if (opts.until === 'draft') return { model: draft, list };
-  let model = draft,
+  // Only rendered headings enter the blind copy. Never expose the plan or its sources.
+  let model = joint ? { ...draft, units: draft.units.map((u, i) => ({ ...u, heading: list[i].title })) } : draft,
     reviews = report(run, '', model, inputs, ids, adaptive),
     initial = reviews;
   const decisions = [],
     changes = new Map(),
     extra = [];
   let rejection = null;
-  run.store('rounds/0/result.json', json({ article: hash(visible(model)), issues: issuesOf(reviews) }));
+  run.store('rounds/0/result.json', json({ article: hash(visible(model, joint)), issues: issuesOf(reviews) }));
   for (let round = 1; round <= 2; round++) {
     const issues = issuesOf(reviews);
     if (!issues.length) break;
@@ -112,7 +123,9 @@ function reconstruct(run, ctx, study, opts) {
     extra.push(...more);
     const enriched = { ...inputs, 'additional.json': json(compact(extra)) };
     run.store(prefix + 'retrieval.json', json({ issues, more, scope: subset }));
-    const prompt = articlePrompts.rewrite(subset, adaptive) + guidance;
+    const prompt = articlePrompts.rewrite(subset, adaptive) + guidance + (joint
+      ? ' To correct a misleading section heading, add heading beside unit in that edit. For the first article unit only, you may also supply title or abstract beside unit to correct a global overclaim.'
+      : '');
     const edits = run.request(
       prefix + 'rewrite',
       prompt,
@@ -126,16 +139,30 @@ function reconstruct(run, ctx, study, opts) {
         v.forEach((x, i) => {
           check(x.id === subset[i], 'Correction order');
           requireText(x, 'decision');
+          if (joint) {
+            for (const field of ['heading', 'title', 'abstract']) {
+              if (!Object.hasOwn(x, field)) continue;
+              check(field === 'heading' || x.id === ids[0], 'Global edit outside first unit');
+              requireText(x, field);
+            }
+          }
           unit(x.unit, x.id, modes.get(x.id));
         });
       },
     );
+    const first = joint && edits.find(e => e.id === ids[0]);
     const candidate = {
       ...model,
-      units: model.units.map((u) => edits.find((e) => e.id === u.id)?.unit || u),
+      ...(first?.title ? { title: first.title } : {}),
+      ...(first?.abstract ? { abstract: first.abstract } : {}),
+      units: model.units.map((u) => {
+        const edit = edits.find(e => e.id === u.id);
+        if (!edit) return u;
+        return joint ? { ...edit.unit, heading: edit.heading ?? u.heading } : edit.unit;
+      }),
     };
-    const before = hash(visible(model)),
-      after = hash(visible(candidate));
+    const before = hash(visible(model, joint)),
+      after = hash(visible(candidate, joint));
     const proposed = before === after ? reviews : report(run, prefix, candidate, enriched, ids, adaptive, model);
     const decision = {
       round,
@@ -159,10 +186,10 @@ function reconstruct(run, ctx, study, opts) {
     model = candidate;
     reviews = proposed;
   }
-  const article = visible(model);
+  const article = visible(model, joint);
   const holdout = run.request(
     'final-reading',
-    articlePrompts.finalReading(ids),
+    articlePrompts.finalReading(ids) + (joint ? jointPrompts.final : ''),
     { 'article.json': json(article) },
     (x) => verify(x, ids),
     true,
@@ -189,6 +216,7 @@ function reconstruct(run, ctx, study, opts) {
             kind: 'reconstructed-motivation',
             attempt: x.temptation,
             ...(adaptive ? { mode: modes.get(x.id) } : {}),
+            ...(joint && modes.get(x.id) === 'failure' ? { failureClause: plan.units[i].failureClause } : {}),
             ...('partial' in x.fork ? { partial: x.fork.partial, failure: x.failure }
               : 'comparison' in x.fork ? { comparison: x.fork.comparison }
               : { reason: x.fork.reason }),
@@ -214,7 +242,7 @@ function reconstruct(run, ctx, study, opts) {
   return {
     model,
     review,
-    list,
+    list: joint ? list.map((u, i) => ({ ...u, title: model.units[i].heading })) : list,
     supplement: { ...ordered, reader, motivation, holdout, forks, history, plan, rounds, links },
   };
 }

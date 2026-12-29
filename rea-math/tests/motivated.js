@@ -27,4 +27,13 @@ assert(!choose(b,b).accept);
 assert(!choose(a,{...b,motivation:[s],source:[{...u,support:[1]}]}).accept);
 const blind=visible({title:'a',abstract:'b',limits:'c',evidence:'hidden',units:[{id:'a',before:'i',repair:'j',derivation:'k',after:'l',notes:'hidden'}]});
 assert(!JSON.stringify(blind).includes('hidden'));assert.deepEqual(blind.units[0].paragraphs,['i','j','k','l']);
+const {verifyJoint}=require('../scripts/pipeline/review');
+const reader=[{...s,note:'The calculation is valid.'}];
+const hindsight={...u,note:'The target is given.',origin:'overclaim',gap:'This only verifies the given number.'};
+verifyJoint({reader,motivation:[hindsight]},['x']);
+for(const invalid of [reader,{reader},{reader,motivation:reader},
+  {reader,motivation:[{...hindsight,id:'y'}]},
+  {reader,motivation:[{...hindsight,status:'supported',gap:null}]}])
+  assert.throws(()=>verifyJoint(invalid,['x']));
+assert(!choose({...a,motivation:[s]},{...b,motivation:[hindsight]}).accept);
 console.log('Witness reuse, exact exponents, strict open intervals, regression rejection and reader isolation passed.');
