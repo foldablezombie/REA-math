@@ -1,0 +1,86 @@
+{
+  "provider": "codex",
+  "job": "c3579e74c0dcf03229d0f9eac2d3d2cdf2d5d92cd71828bfe0aa31d3221f11c2",
+  "answer": [
+    {
+      "index": 2,
+      "paragraphs": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "answer": "For z = x or x₁, with 0 < z ≤ A, use the common range 1 ≤ ν ≤ A and weight (A/ν − A/z)⁺/A, zero when ν ≥ z. Translation by the place of −ν and the thick class −1 give T times the level-N₀ weight for the restricted contribution. The unrestricted contribution gives U times the level-one weight. Subtracting the identical main term yields R = A[T(E_N₀(x) − E_N₀(x₁)) + UE₁(x₁)].",
+      "missing": "The original remainder sum, place definitions and counting identities establishing both multiplicities are omitted."
+    },
+    {
+      "index": 3,
+      "paragraphs": [
+        37,
+        39,
+        41,
+        42,
+        43,
+        45
+      ],
+      "answer": "Use the same D, independent rows y with n ≥ (1 − 4/b²)d, index cost ≤ δ, squared covolume ≤ exp V at every σ, and one auxiliary family meeting both estimates’ coprimality, denominator and height conditions. For the short family V = nh. The nonzero auxiliary/reference volume ratio Z satisfies Z²Z⁻² = 1. The height bounds therefore give 0 ≤ 2(V + 2δ + db) + 2d(2L − H), hence d(H − 3L) ≤ V + 2δ using db ≤ dL.",
+      "missing": "The auxiliary family's precise conditions, construction and individual volume estimates’ proofs are absent."
+    },
+    {
+      "index": 4,
+      "paragraphs": [
+        28,
+        36,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "answer": "Fix admissible P and 0 < ε < 1/100. For large x choose log x₁ = x^(ε/6) ≥ t², t = 10⁶ log x. Since T ≥ U/log b, X = U/T ≤ log b = x^ε ≤ exp t. Both errors are polar. Keep x fixed and replace log x₁ by their common witness t ≤ u ≤ t² ≤ log x₁. Then E_N₀(x) ≤ (log B)²Q/(mAT) + exp(−t) ≤ x^(8ε−1/2), invoking thickness and log log b = ε log x.",
+      "missing": "The data construction, preserved scale inequalities and detailed final exponent comparison are not supplied."
+    },
+    {
+      "index": 5,
+      "paragraphs": [
+        20,
+        21,
+        22,
+        23,
+        56,
+        58,
+        62,
+        63,
+        66
+      ],
+      "answer": "For q ≠ 0, Re ρ > 1/2 and χ ≠ 1 or ρ ≠ 1, a supposed zero lifts to the entire function at M = 18480q. Choose a = M/2 − 1, a unit since a² − 1 = M(M/4 − 1). Its primes satisfy d ≡ 7 mod 8, M ∣ 2(d + 1), M ∤ d + 1. Set ε = (min(Re ρ,1) − 1/2)/51 and β = 1/2 + 8ε < Re ρ. Each prime supplies eventual E_M(x) ≤ x^(β−1), contradicting the lifted zero by the criterion.",
+      "missing": "The level-change formula and arithmetic parameter construction are unstated."
+    },
+    {
+      "index": 0,
+      "paragraphs": [
+        2,
+        7,
+        26
+      ],
+      "answer": "For prime d ≡ 7 mod 8 coprime to M ≠ 0, the stated cutoff weight is (A/ν − A/z)⁺/A = max(1/ν − 1/z,0). The text uses entire Fξ with the principal pole removed and A(s) = (∑ξ(F′ξᵈ/Fξᵈ − F′ξ/Fξ) − 1)/φ(M). The error subtracts log x/φ(M) + Re A(1) from the difference.",
+      "missing": "The two original sums, their arithmetic coefficients, explicit character range and pole-removal factor are absent. The full difference weight and normalization cannot be derived from the displayed transform alone as presented."
+    },
+    {
+      "index": 1,
+      "paragraphs": [
+        7,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        71
+      ],
+      "answer": "The polar Landau implication used is that β > 0, eventual E_M(exp v) ≤ exp((β−1)v) and Re r(w) ≥ 0 for real w > β force r(ρ) = 0 for Re ρ > β. For β > 1/2 choose one twist protecting all characters at height |Im ρ|. For β < w < 1, twisted orders vanish and w(1−w) > 0. For w ≥ 1 residues vanish. Direct nonvanishing handles Re ρ ≥ 1. Otherwise any original zero contributes positive order without cancellation, contradicting r(ρ) = 0.",
+      "missing": "The complete polar Landau hypotheses and proof are not given."
+    }
+  ]
+}

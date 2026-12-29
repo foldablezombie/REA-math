@@ -1,0 +1,60 @@
+{
+  "provider": "codex",
+  "job": "47f1ecddbb13524d5b6f3e27d78ce48b27a4109e825b555e366f928ba5b545f0",
+  "answer": [
+    {
+      "index": 0,
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "reason": "All three recover the congruence filter, quadratic factor, endpoint subtraction, full character range, principal extension, positive pole correction and κ subtraction. Readers 2 and 3 additionally exhibit the exact averaged polar term."
+    },
+    {
+      "index": 1,
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "reason": "All invoke the article’s polar-pair hypothesis, state the real-residue and eventual-bound conditions with the correct quantifiers, and select one prime clearing every twist. Each connects vanishing residues to zero untwisted orders and handles the remaining half-plane."
+    },
+    {
+      "index": 2,
+      "scores": [
+        1,
+        2,
+        1
+      ],
+      "reason": "All recover both weighted multiplicities without dividing by zero. Reader 2 also connects the original remainder to the cutoff identity, κ₁ and the place count explaining AQ cancellation. Readers 1 and 3 merely assert that cancellation."
+    },
+    {
+      "index": 3,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All identify common twists and independent rows and recover the resulting inequality. None specifies the simultaneous coprimality, denominator allowances and ramified-ratio height controls required of the twist family. Reader 1 also leaves the squared-ratio cancellation implicit."
+    },
+    {
+      "index": 4,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All recover the window choice, updated scale constraints and negative relative exponents. None establishes the upper bound on f needed for the claimed intermediate exponent or supplies the article’s alternative fixed-constant comparison using f/T."
+    },
+    {
+      "index": 5,
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "reason": "All correctly transfer an assumed zero through the finite Euler product, preserve principality and exclude the pole. Each constructs the required prime class, verifies both divisibility conditions and applies the eventual estimate at the same modulus and strictly separated β."
+    }
+  ]
+}

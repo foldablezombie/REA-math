@@ -1,0 +1,756 @@
+[
+  {
+    "id": "entry",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "entry",
+      "status": "supported",
+      "note": "The divisibility tests force h = M/2. Since 16 ∣ M, the class is 7 modulo 8 and its square is 1 modulo M. Each class prime supplies both tests and coprimality. The finite trials agree.",
+      "gap": null,
+      "support": [
+        1,
+        6,
+        6,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "entry",
+      "status": "supported",
+      "note": "¶¶5–6. The divisibility tests force 0 < h < M and M ∣ 2h, hence h = M/2. Since 16 ∣ M, a = h − 1 is 7 modulo 8 and a² ≡ 1 modulo M. Thus every class prime satisfies both tests and is coprime to M.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "entry",
+      "status": "supported",
+      "note": "The class −1 preserves the desired congruence but fails the nondivisibility test. Writing the shift as h forces 2h = M with 0 < h < M. The resulting half-shift requires 16 ∣ M for the congruence modulo 8, already covered by the arithmetic modulus.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "entry",
+      "status": "supported",
+      "note": "For q > 0, the two divisibility tests force h = M/2. Since 16 divides M, a = h − 1 is 7 modulo 8 and a² ≡ 1 modulo M. Every class prime supplies both tests and coprimality. The finite residue trials agree.",
+      "gap": null,
+      "support": [
+        1,
+        6,
+        6,
+        6
+      ]
+    },
+    "reader": {
+      "id": "entry",
+      "status": "supported",
+      "note": "¶¶5–6. The divisibility tests require 0 < h < M and M ∣ 2h, forcing h = M/2. Since 16 ∣ M, a = h − 1 is 7 modulo 8 and a² ≡ 1 modulo M. Every class prime therefore satisfies both tests and is coprime to M.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "entry",
+      "status": "supported",
+      "note": "The class −1 supplies coprimality and the desired congruence but gives excessive divisibility. The quarter shift loses the doubled divisibility. Solving 2h ≡ 0 with h ≠ 0 forces the half shift. The modulus accommodates its congruence and inverse requirements.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "entry",
+      "status": "supported",
+      "note": "¶¶1–6, 8–9. Writing d + 1 ≡ h modulo M converts the divisibility tests into 2h ≡ 0 and h ≠ 0. Thus h = M/2. Since 16 ∣ M, a = M/2 − 1 is 7 modulo 8 and a² ≡ 1 modulo M. This single unit class supplies both arithmetic and analytic conditions.",
+      "gap": null
+    }
+  },
+  {
+    "id": "criterion",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "criterion",
+      "status": "supported",
+      "note": "The weighted transform, regularization constant and residue signs agree with the declarations. Choosing d after ρ permits a prime-dependent threshold. Landau applies above β, and vanishing of the untwisted order sum excludes zeros below 1. Nonvanishing covers the remaining region.",
+      "gap": null,
+      "support": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    "initialReader": {
+      "id": "criterion",
+      "status": "supported",
+      "note": "¶¶6–9. Orthogonality and endpoint subtraction give Φⱼ(s) = (Gⱼ(s)/s − κⱼ)/(s − 1). A common twist free of zeros in the required region makes real residues nonnegative. Landau’s implication annihilates the residue at ρ, forcing every untwisted order there to vanish. The imported nonvanishing theorem covers Re(ρ) ≥ 1.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "criterion",
+      "status": "supported",
+      "note": "Direct integration controls only the positive part. Subtracting the error from an exponential majorant restores positivity. Character orthogonality supplies the difference of zero orders, the endpoint subtraction supplies the transform denominators, and removing the principal polar terms makes Landau’s argument applicable. The price is control of every real residue above β.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "criterion",
+      "status": "supported",
+      "note": "The weighted transform and residue signs agree with the declarations. After fixing ρ, one prime clears the required height. Its individual eventual bound becomes Landau’s exponential bound. Vanishing residues force zero untwisted orders below 1, while existing nonvanishing covers Re(ρ) ≥ 1.",
+      "gap": null,
+      "support": [
+        9,
+        9,
+        9,
+        6,
+        9
+      ]
+    },
+    "reader": {
+      "id": "criterion",
+      "status": "supported",
+      "note": "¶¶6–9. Integrating the cutoff gives denominator s(s − 1). Subtracting the logarithmic and constant terms yields the stated polar transform. A common zero-free twist makes real residues nonnegative above β. Landau’s implication annihilates the residue at ρ, forcing every untwisted order there to vanish when β < Re(ρ) < 1. Initial nonvanishing covers Re(ρ) ≥ 1.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "criterion",
+      "status": "supported",
+      "note": "An upper bound controls only the positive part of the transform. Character orthogonality supplies the order difference, endpoint subtraction supplies the transform denominators, and regularization removes the poles at 1. Landau positivity then requires real residue signs and a common twist.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "criterion",
+      "status": "supported",
+      "note": "¶¶2–6, 8–9. Orthogonality and the endpoint subtraction give the transform denominator s(s − 1). Removing the logarithmic and constant terms leaves residues proportional to untwisted minus twisted zero orders. A common zero-free twist makes real residues nonnegative. Landau’s implication annihilates residues above β, forcing all untwisted orders there to vanish.",
+      "gap": null
+    }
+  },
+  {
+    "id": "twist",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "twist",
+      "status": "supported",
+      "note": "Choosing 0 < 9η < min(1,β − 1/2) gives the required region containment and counting exponent. The finite character union preserves the exponent. Absolute convergence at 1 − η/4 and logarithmic weighting at 1 contradict progression divergence, yielding one simultaneous prime.",
+      "gap": null,
+      "support": [
+        1,
+        1,
+        1,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "twist",
+      "status": "supported",
+      "note": "¶¶5–9. Choose 0 < 9η < min(1,β − 1/2). The density theorem bounds the finite union of exceptional prime sets by O(x^(1−η/2)). Covering the progression would imply convergence of Σ log(p)/p there, contradicting progression divergence. One remaining prime clears all characters through the prescribed finite height.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "twist",
+      "status": "supported",
+      "note": "Separate choices leave other twisted orders free to cancel untwisted orders. Their individual density estimates remain useful after a finite union. Choosing 0 < 9η < min(1, β − 1/2) ensures region containment and a counting exponent below 1. The resulting prime depends on the prescribed height.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "twist",
+      "status": "supported",
+      "note": "The choice 0 < 9η < min(1, β − 1/2) gives region containment and the correct density exponent. The finite union precedes prime selection. Absolute convergence at 1 − η/4 permits logarithmic weighting at 1, contradicting progression divergence. One prime covers every character and both closed boundaries.",
+      "gap": null,
+      "support": [
+        1,
+        1,
+        1,
+        6
+      ]
+    },
+    "reader": {
+      "id": "twist",
+      "status": "supported",
+      "note": "¶¶5–9. Choose 0 < 9η < min(1,β − 1/2). The density region contains the required region, and the finite union of exceptional sets remains O(x^(1−η/2)). Covering every class prime would imply absolute convergence at 1 − η/4 and convergence of Σ log(p)/p at 1, contradicting progression divergence. One prime therefore clears all characters at the fixed height.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "twist",
+      "status": "supported",
+      "note": "Separate good primes leave other twisted orders capable of cancellation. Summing the individual exceptional counts preserves a sublinear exponent. Choosing 0 < 9η < min(1,β − 1/2) ensures containment and convergence slack. The resulting prime depends on the fixed height.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "twist",
+      "status": "supported",
+      "note": "¶¶2–9. Separate twists permit cancellation by other characters. Choose 0 < 9η < min(1,β − 1/2). The density theorem bounds the finite union of exceptional sets by O(x^(1−η/2)). Covering the entire progression would imply convergence of Σ log(p)/p there, contradicting progression divergence. One prime therefore clears every character at the required finite height.",
+      "gap": null
+    }
+  },
+  {
+    "id": "remainder",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "remainder",
+      "status": "supported",
+      "note": "Translation gives tνλ₁(ν) = Tλ_N₀(ν), including nonunits. The cutoff vanishes at equality. Using f = Aφ(N₀) and κ₁ = −1 − c_d cancels exactly A copies of the main term. The auxiliary signs and recovered coefficient A/T agree.",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        1,
+        6,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "remainder",
+      "status": "supported",
+      "note": "¶¶1,5–6,9. Translation gives tνλ₁(ν) = Tλ_N₀(ν), including nonunits because the tower adds no prime divisors. The cutoff identity and κ₁ = −1 − c_d make the common terms equal AQ. Subtraction gives R = C[T(e_N₀(x) − e_N₀(x₁)) + Ae₁(x₁)], permitting division when T > 0.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "remainder",
+      "status": "supported",
+      "note": "A common cutoff reproduces the kernel but loses the residue-class filter. Translating the tops by −ν reaches the thick class exactly for ν ≡ 1 modulo N₀. Retaining the common cutoff at x₁ and changing the thick places recovers the filter at the price of two errors sharing x₁ with multiplier A/T.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "remainder",
+      "status": "supported",
+      "note": "Translation gives tνλ₁(ν) = Tλ_N₀(ν), including nonunits. The positive-part cutoff vanishes at equality. With A = towerDeg and f = Aφ(N₀), subtracting Q once per top cancels the logarithmic and constant terms, leaving the stated difference and positive modulus-one contribution.",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        1,
+        6,
+        6
+      ]
+    },
+    "reader": {
+      "id": "remainder",
+      "status": "supported",
+      "note": "¶¶1,5–6,9. Translating the tops gives exactly T thick intersections when ν ≡ 1 modulo N₀ and zero otherwise. Nonunits introduce no exception because N₁ adds no prime divisors. Expanding the cutoff sums and using κ₁ = −1 − c_d and f = Aφ(N₀) cancels AQ, leaving R = C[T(e_N₀(x) − e_N₀(x₁)) + A e₁(x₁)].",
+      "gap": null
+    },
+    "motivation": {
+      "id": "remainder",
+      "status": "supported",
+      "note": "The common cutoff reproduces the desired weight but misses the residue class. Translating the thick subset by −ν selects precisely the required congruence while preserving the common baseline. Cancellation produces the target error at the price of two auxiliary errors sharing one endpoint and multiplier A/T.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "remainder",
+      "status": "supported",
+      "note": "¶¶2–6, 9. Translating the tops selects exactly T thick places when ν ≡ 1 modulo N₀ and none otherwise. The two cutoffs therefore produce the modulus-N₀ difference and the level-one baseline. Using κ₁ = −1 − c_d and f = Aφ(N₀), the logarithmic terms cancel against AQ, giving R = C[T(e_N₀(x) − e_N₀(x₁)) + Ae₁(x₁)].",
+      "gap": null
+    }
+  },
+  {
+    "id": "window",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "window",
+      "status": "supported",
+      "note": "A common radius above 3 and threshold precede X. With k = ⌈t²/9⌉, both tail ratios and the signed moment ratio tend uniformly to zero. The two-point calculations agree with the trials and explicitly retain their good-second-point assumption.",
+      "gap": null,
+      "support": [
+        1,
+        6,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "window",
+      "status": "supported",
+      "note": "¶¶5–9. Removability at 1 supplies a common Taylor radius 3 < R₀ < 4 and uniform moment bounds. With k = ⌈t²/9⌉, failure throughout the window yields three normalized terms tending uniformly to zero for X ≤ exp(t), contradicting their sum being at least 1. Hence one endpoint controls both errors.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "window",
+      "status": "supported",
+      "note": "The two-point example illustrates why minimizing E alone can fail as X changes. Testing the signed difference preserves the shared endpoint. Analyticity gives R₀ > 3, while the peak and tail estimates allow 0 < c < min(3, 1/log 3) for k ≈ ct². The threshold is uniform, but the witness depends on X.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "window",
+      "status": "supported",
+      "note": "Both polar hypotheses yield a common radius above 3 and a threshold independent of X. The three normalized bounds decay uniformly for X ≤ exp(t), giving one shared u. The two-point arithmetic matches the trial, whose assumed good second point is explicitly distinguished from analytic existence.",
+      "gap": null,
+      "support": [
+        1,
+        6,
+        6
+      ]
+    },
+    "reader": {
+      "id": "window",
+      "status": "supported",
+      "note": "¶¶5–9. Removability at 1 and compactness give a common Taylor radius 3 < R₀ < 4 and uniform moment bounds. With k = ⌈t²/9⌉, failure throughout [t,t²] forces three normalized error terms whose sum is at least 1. All tend uniformly to zero for X ≤ exp(t), since log(R₀/3) > 0 and log(3)/9 < 1.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "window",
+      "status": "supported",
+      "note": "The two-point example isolates dependence on X without claiming existence. A positive moment tests both errors together. Analytic continuation gives R₀ > 3, beating the growth estimate. Choosing k near ct² with 0 < c < min(3,1/log 3) balances concentration and tail losses uniformly for X ≤ exp(t).",
+      "gap": null
+    },
+    "holdout": {
+      "id": "window",
+      "status": "supported",
+      "note": "¶¶3–9. Analyticity beyond the radius-three disk gives a common R₀ > 3 and factorial moment bounds. Testing E − XE′ with vᵏ exp(−3v), k = ⌈t²/9⌉, controls both exterior tails. Assuming the correction exceeds exp(−t) throughout the window yields three normalized bounds tending uniformly to zero for X ≤ exp(t), contradicting the required mass.",
+      "gap": null
+    }
+  },
+  {
+    "id": "scale",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "scale",
+      "status": "supported",
+      "note": "The existence theorem supplies one datum with all stated scales and thickness. The prime-window application uses positive Q = N₀d and natural n. Decreasing U within the prescribed interval preserves both upper inequalities by monotonicity, the lower floor by selection, and every other arithmetic field.",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "scale",
+      "status": "supported",
+      "note": "¶¶1,5–6,9. For fixed P and 0 < ε < 1/100, the existence theorem supplies B = x^ε, U = B^(1/6) ≥ (10⁶ log x)² and T ≥ A/B eventually. Every replacement 10⁶L ≤ u ≤ U preserves all five scale inequalities and the stated arithmetic data.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "scale",
+      "status": "uncertain",
+      "note": "The floor remains useful as the window start, and covering its square explains 0 < α ≤ ε/6. The deeper arithmetic construction introduces m²², x⁵, J₀ = 324s and a three-term avoidance condition without explaining which subsequent estimates require them.",
+      "gap": "A reader cannot anticipate these tower and thickness requirements from endpoint flexibility alone. State the arithmetic constraints that dictate the exponents and the forbidden configuration, identifying the losses they must absorb."
+    },
+    "change": {
+      "id": "scale",
+      "decision": "Derive the scale and thickness requirements from the eventual error bound, the arithmetic size inequalities and the losses in the sphere construction. Specify the simultaneous prime and generator requirements before constructing them. The exact cutoff 324s and the necessity of the chosen tower exponents remain unproved.",
+      "unit": {
+        "id": "scale",
+        "before": "The window requires an initial datum whose auxiliary logarithm can be decreased to any point in a prescribed interval. There is also an arithmetic reason to seek a large thick set. The volume comparison will give mR ≤ fCB⁵. Dividing by mCT in the remainder identity leaves fB⁵/(mT). Since f = Aφ(N₀), taking T ≥ A/B limits the loss from thinning to one power of B. Taking m ≥ √x then gives the desired half-power saving before the losses in B.\n\nFor fixed P let c_P be the positive constant absorbing the fixed field, character and cyclotomic quantities in the size estimates. Admissibility requires 10¹²c_P ≤ log B, 100 log B ≤ L, 10⁶L ≤ U, 10⁶U ≤ B and 6 log U ≤ log B. Here B = log b.",
+        "temptation": "Set U = 10⁶L immediately, the smallest permissible value.",
+        "failure": "The window starting at 10⁶L may deliver a point as high as (10⁶L)². Starting at the floor gives no guarantee that the chosen endpoint can be reached by decreasing U.",
+        "repair": "Prescribe log B = εL with 0 < ε < 1/100. For U = x^α, covering the squared logarithm eventually requires α > 0 within this family. The two upper constraints give α < ε and 6α ≤ ε. Thus 0 < α ≤ ε/6 suffices. Take the maximal choice W = U = x^(ε/6), so B = W⁶.\n\nThe arithmetic construction imposes further conditions. Its dimensions involve ϱ = m/2 − 1, k = r + 1 − m, t = 5r and n(m) = k + m(t + 1). The filling estimates require 1000(2ϱ + 2)⁹ ≤ k and k ≤ f. With m of order √x the ninth power costs x^(9/2), so r of order x⁵ leaves a positive power of slack. Then n(m) has order x^(11/2). The prescribed tower 2ˢ = m²² has the scale x¹¹ of n(m)² and supplies ample room for k ≤ f. These comparisons explain sufficient room in the chosen scales. They do not establish that 22 is necessary.\n\nCounting the prime sums required only class −1 modulo N₀. The arithmetic datum additionally requires class −1 modulo M₀ = N₀3^(⌊log₃ s⌋+5) and excludes nonconstant weighted three-term configurations after reduction ψ modulo 2^(s+1). For 0 < i < j ≤ 324s and thick σ,τ,ρ, the equality ψ(τ/σ)ʲ = ψ(ρ/σ)ⁱ must imply ψ(τ/σ) = 1. In exponent coordinates this excludes a strict weighted intermediate point. The exact cutoff is an imported arithmetic requirement. Its origin deeper in the argument is unresolved here.\n\nWe also need distinct primes g₀,g₁ in [b¹⁰,b¹¹], each congruent to 1 modulo Mω², where Mω = (N₀d)^(s+6), and an algebraic integer π in ℚ(√−d) with ππ̄ = g₀g₁. Since N₁d ∣ Mω the congruences give splitting and the level congruences. The filling construction uses the two residue-field sizes, disjoint chosen places avoiding their conjugates and a simultaneous divisibility test for g₀g₁. The generator selects places through π̄. The size bounds give b²⁰ ≤ g₀g₁ ≤ b²², inside the required [b¹⁹,b²³]. A separate level prime must be available with log p ∈ [V,V + √B] and p ≡ 1 modulo Mω² for every V ∈ [100B,2ˢ]. Its target depends on the weights and g₀g₁, so it must remain available when U changes.",
+        "derivation": "For every fixed P and 0 < ε/6 with ε < 1/100, the arithmetic existence theorem gives, for every sufficiently large real x, one admissible D with this x, log B = εL, U = W ≥ (10⁶L)² and T ≥ A/B. We explain how its requirements fit together.\n\nFor y ≥ 1 and h > 1 there is an integer o ≥ 0 with hᵒ ≤ y < h^(o+1). Taking the next powers at √x and x⁵ gives m = 2^(o+1) ∈ [√x,2√x] and r = 3^(e+1) ∈ [x⁵,3x⁵]. Set s = 22(o+1). Then 2ˢ = m²² ≥ x¹¹ and s ≤ 32L eventually since 11/log 2 < 32. The five scale inequalities follow respectively from εL → ∞, 100ε < 1, W/L² → ∞, W⁵ → ∞ and 6 log W = log B.\n\nTo preserve class −1 modulo M₀ take c = p(−1) and g = p(M₀ + 1). Both are units since M₀ contains every prime divisor of N₁. Every cgᵉ has the required class, hence also class −1 modulo each divisor of M₀. For any integer q with |q| > 1 and positive a, qᵃ ≡ 1 modulo 2^(s+1) implies 2ˢ ≤ (|q| + 1)a. Applying this to q = M₀ + 1 gives ord(ψ(g)) ≥ 2ˢ/(M₀ + 2).\n\nFor a homomorphism ψ of commutative groups, elements c,g and positive integers n,H,J₀ with (J₀H)ⁿ ≤ ord(ψ(g)), the sphere construction gives at least Hⁿ/(nH²) elements cgᵉ satisfying the stated three-term implication up to J₀. Encode vectors with digits below H in base J₀H. There are at most nH² squared radii, so one sphere retains the indicated number. The base prevents carries in jv = iw + (j − i)u and the order prevents modular wraparound. Strict convexity forces the three vectors to coincide.\n\nHere J₀ = 324s. We must absorb the factor (M₀ + 2)J₀ⁿ in the order test and nH² in the count. Fix an integer n > max(6,99N₀d/(ε/6)). Choose H = 2ᵏ with Hⁿ ≤ 2ˢ/W < 2ⁿHⁿ. Since s ≤ 32L and M₀ ≤ 8019N₀L eventually, W dominates (M₀ + 2)J₀ⁿ. Thus the order test holds. Also 2ˢ ≤ Wⁿ, so H ≤ W. Consequently T ≥ Hⁿ/(nH²) > 2ˢ/(2ⁿnW³). Since A ≤ 8019L·2ˢ and W³ eventually exceeds 8019·2ⁿnL, this gives T ≥ A/W⁶ = A/B.\n\nFor fixed positive Q divisible by 4 and integer n, eventually in W, every k > 1 with Qᵏ ≤ Wⁿ and every V ∈ [W,Wⁿ] admit a prime p ≡ 1 modulo Qᵏ with log p ∈ [V,V + W]. Take Q = N₀d and k = 2(s + 6). Indeed k log Q ≤ 99QL < n log W eventually, and 2ˢ ≤ Qᵏ. For i from 0 through the class number of ℚ(√−d), take disjoint windows starting at 10W⁶ + 2iW. Their endpoints lie below 11W⁶ eventually and n > 6 puts their starts below Wⁿ. The resulting distinct primes split by the quadratic splitting criterion since they are 1 modulo N₁d. Write (pᵢ) = IᵢJᵢ with both ideal norms pᵢ. Two Iᵢ have equal ideal class, so IᵢJⱼ is principal for i ≠ j. Taking norms gives ππ̄ = pᵢpⱼ. Use these two primes. Finally [100B,2ˢ] lies in [W,Wⁿ] and W ≤ √B, giving every required level-prime window.",
+        "after": "Retain this entire datum while changing U. If 10⁶L ≤ u ≤ U, replace log x₁ by u and update the scale certificate. The lower bound 10⁶L ≤ u holds by selection, 10⁶u ≤ 10⁶U ≤ B and 6 log u ≤ 6 log U ≤ log B. The first two inequalities are unchanged. The tower, thick set, primes, generator, prime-window assertion and fields m,r,x,b remain fixed. Quantities defined from the nominal weights may now be evaluated at the new endpoint.",
+        "fork": {
+          "partial": "The floor satisfies the lower constraint exactly and eventually obeys both upper constraints, since B = x^ε dominates every fixed power of log x.",
+          "cost": "The initial scale must cover a squared logarithm while retaining U ≤ B^(1/6). The sphere construction also spends part of the available thickness on the order and cardinality losses. The threshold depends on P and ε.",
+          "revisit": "The floor remains the lower endpoint of the analytic window. The larger initial scale covers every possible witness and supplies the growing factor W used to absorb the arithmetic losses."
+        }
+      }
+    },
+    "final": {
+      "id": "scale",
+      "status": "supported",
+      "note": "One datum realizes W = x^(ε/6), B = W⁶, squared-window coverage and T ≥ A/B. The sphere count, order test, prime windows and generator construction agree with the supplied existence argument. Decreasing U within the stated interval preserves all five inequalities and the independent arithmetic fields.",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "reader": {
+      "id": "scale",
+      "status": "supported",
+      "note": "¶¶1,5–6,9. For 0 < ε < 1/100, W = x^(ε/6) covers (10⁶L)² eventually and B = W⁶ meets the scale constraints. The sphere count gives T > 2ˢ/(2ⁿnW³) ≥ A/B eventually. The stated prime-window theorem and ideal-class argument supply the auxiliary primes and generator. Decreasing U within [10⁶L,W] preserves admissibility.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "scale",
+      "status": "uncertain",
+      "note": "The endpoint range, thickness budget, sphere losses and prime windows are motivated quantitatively. The tower exponent has a plausible size comparison. The stronger congruence and weighted configuration exclusion enter as additional arithmetic requirements, with the origin of the cutoff 324s expressly unresolved.",
+      "gap": "The preceding counting and scale constraints do not predict which weighted configurations obstruct the arithmetic construction. Give the downstream obstruction requiring their exclusion and explain how its index range yields 324s."
+    },
+    "holdout": {
+      "id": "scale",
+      "status": "supported",
+      "note": "¶¶1, 4–9. Taking B = x^ε and W = B^(1/6) covers the squared logarithmic window. The chosen powers give m ≥ √x and 2ˢ = m²². The sphere construction absorbs polynomial logarithmic losses into W, yielding T ≥ A/B. Congruence-prime windows and ideal-class repetition supply the auxiliary primes and generator. Decreasing U within the specified interval preserves admissibility.",
+      "gap": null
+    }
+  },
+  {
+    "id": "long",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "long",
+      "status": "supported",
+      "note": "The row and inverse squared-volume comparisons use the same fit family. Nonzero determinant norms permit cancellation. The doubled index cost and inverse constant contribution give 0 ≤ 2(V + 2δ + D₀b) + 2D₀(2L₀ − H). Using b ≤ L₀ yields the stated direction.",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "long",
+      "status": "supported",
+      "note": "¶¶1,5–9. For the same fit family, square the row ratio and multiply by the inverse squared lift ratio. Nonvanishing permits exact cancellation. The product formula gives 0 ≤ 2(V + 2δ + D₀b) + 2D₀(2L₀ − H). Using b ≤ L₀ yields D₀(H − 3L₀) ≤ V + 2δ.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "long",
+      "status": "supported",
+      "note": "The row comparison retains the covolume and denominator costs but lacks −H and gives a nonconstant ratio. The inverse lift comparison supplies −H. Squaring the first ratio and using the same fit family makes the product 1, enabling the product formula. The surviving costs are 3L₀ per dimension and 2δ overall.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "long",
+      "status": "supported",
+      "note": "The same independent row family supplies the rank, local index and squared-covolume hypotheses. A common fit family allows the squared row ratio to cancel the inverse squared ratio. Product-formula nonnegativity and b ≤ L₀ give D₀(H − 3L₀) ≤ V + 2δ.",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        6
+      ]
+    },
+    "reader": {
+      "id": "long",
+      "status": "supported",
+      "note": "¶¶5–9. For the same fit family, square the row ratio and multiply by its inverse squared ratio from lift factorization. Nonvanishing permits cancellation. The product formula gives 0 ≤ 2(V + 2δ + D₀b) + 2D₀(2L₀ − H). Using b ≤ L₀ yields D₀(H − 3L₀) ≤ V + 2δ under the four stated row hypotheses.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "long",
+      "status": "supported",
+      "note": "The row estimate captures denominator costs but lacks −H and an identity for the product formula. The inverse lift comparison supplies both after matching twists and squaring the first ratio. The constant factor and doubled index charge explain the resulting allowances 3L₀ and 2δ.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "long",
+      "status": "supported",
+      "note": "¶¶1, 4–9. The row comparison charges V + 2δ + D₀b. Lift factorization bounds the inverse squared ratio by 2D₀(2L₀ − H). Using the same fit family makes the squared row ratio cancel exactly. Product-formula nonnegativity and b ≤ L₀ then yield D₀(H − 3L₀) ≤ V + 2δ.",
+      "gap": null
+    }
+  },
+  {
+    "id": "short",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "short",
+      "status": "supported",
+      "note": "The positive rational scaling preserves the translated ranges. Extracting a basis from their controlled generators preserves membership, giving the same independent family the rank bound and index witness δ = #t₀ c₀J. Hadamard’s inequality supplies the common squared-covolume ceiling exp(nh).",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "short",
+      "status": "uncertain",
+      "note": "¶¶5–6,9. Selecting a basis from Y preserves the index and individual norm bounds, and Hadamard gives exp(nh). However, S spans only the ramified subspace. The asserted equality between span Y and the sum of the full ranges of P_g requires clarification of the maps’ domains.",
+      "gap": "Specify that P_g has the ramified subspace as its domain, or establish that restricting to that subspace preserves the range dimension required by the independent range theorem."
+    },
+    "initialMotivation": {
+      "id": "short",
+      "status": "supported",
+      "note": "Cancellation of H suggests a row ceiling containing H − mR. An arbitrary basis preserves rank but permits unbounded rescaling and loses the index guarantee. Extracting a basis from the controlled generators preserves both estimates. The translation bound limits δ to 5D₀ log(1 + b²)J while allowing a rank deficit of 4D₀/b².",
+      "gap": null
+    },
+    "change": {
+      "id": "short",
+      "decision": "Define every projected Poincaré map on the ramified subspace itself. The spanning theorem and the range theorem then concern exactly the same domain, and nonzero rational scaling preserves each range.",
+      "unit": {
+        "id": "short",
+        "before": "The previous comparison dictates how short forms must be selected. To recover R after canceling H, seek a per-row logarithmic norm-square ceiling h = H − mR + L₀. A family of n such rows will have a squared-covolume ceiling exp(nh), provided the same vectors also satisfy the local index condition.",
+        "temptation": "Construct a large span of short generators and then take an arbitrary basis of that span.",
+        "failure": "Multiplying a basis vector by a nonzero scalar c multiplies its norm square by |c|². Even an independent basis of the correct span can have arbitrarily large norms. General linear combinations also lose the generator-membership hypothesis used for the index bound.",
+        "repair": "Extract a basis from the actual translated short generators. The spanning and range estimates must use maps on the same domain. The metric and local estimates must use the same rational scaling and the same selected translations.",
+        "derivation": "Let V_col be the column space of complex dimension c₀, and let V_ram ⊆ V_col be the range of the ramifying operator. Write V_row for the row space of dimension D₀. A vector of V_ram is integral if its underlying form is integral at every prime and every corresponding place. Denote this set by I. For each translation g in the datum's group define the complex linear map P_g : V_ram → V_row by composing the scaled inclusion of V_ram into V_col, the Poincaré map and projected translation by g. Thus range P_g already means P_g(V_ram). The dimension c₀ used to charge for translations is that of the full column space.\n\nThe short-form theorem gives, for every admissible D, a rational q₀ > 0, maps B_g = q₀P_g and a set S ⊆ I with spanℂ S = V_ram such that for every φ ∈ S, every translation g and every place σ,\n\n‖Θ₁(B_gφ)‖²σ ≤ exp(h).\n\nFor the same maps, every finite translation set t₀, every n and every family y of n rows with each entry in {B_gφ ∣ g ∈ t₀, φ ∈ I} have index cost at most #t₀ c₀J. This joint conclusion makes the rational scaling compatible with both the archimedean bound and the local integrality condition.\n\nThe independent range theorem gives, for every admissible D, c₀,D₀ > 0 and a finite translation set t₀ satisfying\n\n#t₀ c₀ ≤ 5D₀ log(1 + b²),\n\ndimℂ(Σ_{g∈t₀} range P_g) ≥ (1 − 4/b²)D₀.\n\nUse this t₀ with the q₀ and S above. For each selected g, linearity gives spanℂ(B_g(S)) = B_g(spanℂ S) = B_g(V_ram). Since q₀ ≠ 0, multiplication by q₀ maps every complex subspace onto itself, so B_g(V_ram) = P_g(V_ram). Consequently, for Y = {B_gφ ∣ g ∈ t₀, φ ∈ S},\n\nspanℂ Y = Σ_{g∈t₀} range P_g.\n\nEvery spanning set of a finite-dimensional subspace contains a basis of that subspace. Choose such a basis y₁,…,yₙ from Y. It is independent and n ≥ (1 − 4/b²)D₀.\n\nSince S ⊆ I, each selected row meets the index hypothesis with the same t₀. Thus δ = #t₀ c₀J is an index allowance and δ ≤ 5D₀ log(1 + b²)J because J > 0. Membership in Y also gives the individual norm bound at every σ. For any positive semidefinite Gram matrix, Hadamard's inequality bounds its determinant by the product of its diagonal entries. Applied to the forms Θ₁yᵢ at σ, this bounds the squared covolume by ∏ᵢ exp(h) = exp(nh).",
+        "after": "All four hypotheses of the lower comparison hold for these same n,y,δ, with V = nh. We obtain D₀(H − 3L₀) ≤ nh + 2δ and retain the explicit upper bound on δ.",
+        "fork": {
+          "partial": "Any basis preserves independence and the dimension of the span, so it would satisfy the rank requirement.",
+          "cost": "Selection from the controlled generators guarantees only the dimension provided by the translated ranges. A small deficit from full rank remains.",
+          "revisit": "An arbitrary change of basis would require new norm and denominator estimates. Keeping the original generators allows the two imported theorems to apply together, leaving only the rank deficit to estimate."
+        }
+      }
+    },
+    "final": {
+      "id": "short",
+      "status": "supported",
+      "note": "The projected maps have domain V_ram, while the translation charge uses the full column dimension. Nonzero rational scaling preserves their ranges. A basis selected from the controlled generators simultaneously inherits the rank, index allowance and all local norm bounds. Hadamard gives exp(nh) for every squared covolume.",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        6
+      ]
+    },
+    "reader": {
+      "id": "short",
+      "status": "supported",
+      "note": "¶¶5–9. Since S spans V_ram and q₀ ≠ 0, the scaled generators span the translated ranges. Extracting a basis from those generators preserves the required rank, integrality and norm bounds simultaneously. The translation count gives δ ≤ 5D₀ log(1 + b²)J. Hadamard gives V = nh, so the lower comparison applies to this same family.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "short",
+      "status": "supported",
+      "note": "An arbitrary basis preserves rank but can destroy norm and integrality control. Extracting a basis from the translated generators retains both estimates under the common rational scaling. The range theorem controls translation cost, and Hadamard gives the desired ceiling at the price of a rank deficit.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "short",
+      "status": "supported",
+      "note": "¶¶1, 4–9. Nonzero rational scaling preserves each translated range, and the integral short generators span the ramifying domain. Extracting a basis directly from their translated images preserves the rank, index and norm guarantees simultaneously. Hadamard’s inequality gives squared covolume ≤ exp(nh), so the lower comparison applies with V = nh and δ ≤ 5D₀ log(1 + b²)J.",
+      "gap": null
+    }
+  },
+  {
+    "id": "loss",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "loss",
+      "status": "supported",
+      "note": "The selected family supplies all four lower-bound hypotheses. Independence makes D₀ − n nonnegative, allowing the one-sided bound on −h. The deficit costs at most 4D₀x⁹⁹. Division by positive D₀ and logarithmic absorption give mR ≤ B²J. The trials confirm the direct replacement can fail.",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "loss",
+      "status": "supported",
+      "note": "¶¶5–6,9. The rank deficit lies in [0,4D₀/b²], while −h ≤ b²x⁹⁹. Thus replacing nh by D₀h costs at most 4D₀x⁹⁹. Canceling H gives mR ≤ 4L₀ + 4x⁹⁹ + 10 log(1 + b²)J ≤ (34B + 4)J ≤ B²J for large B.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "loss",
+      "status": "supported",
+      "note": "Replacing n by D₀ works for h ≥ 0 but reverses the needed inequality for negative h. Keeping (D₀ − n)(−h) exposes the relevant cost. The crude bound b²x⁹⁹ makes a deficit fraction at most 4/b² sufficient, costing at most 4x⁹⁹ per dimension before absorption.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "loss",
+      "status": "supported",
+      "note": "The selected witnesses give the required comparison. Independence and the rank threshold bound the nonnegative deficit. Multiplication by the crude bound for −h costs at most 4D₀x⁹⁹. The doubled index contributes 10 log(1 + b²)J per row. The scale inequalities absorb the total into B²J, consistent with the rank trials.",
+      "gap": null,
+      "support": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "reader": {
+      "id": "loss",
+      "status": "supported",
+      "note": "¶¶5–9. Independence and the rank threshold give 0 ≤ D₀ − n ≤ 4D₀/b². The crude height estimate bounds −h by b²x⁹⁹, so the deficit costs at most 4D₀x⁹⁹. Substitution cancels H. Using L₀ = BJ, x⁹⁹ ≤ J and log(1 + b²) ≤ 3B gives mR ≤ (34B + 4)J ≤ B²J for large B.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "loss",
+      "status": "supported",
+      "note": "Replacing n by D₀ works only for nonnegative h. The exact deficit correction isolates the dangerous sign. The crude bound b²x⁹⁹ makes a deficit fraction 4/b² sufficient, costing 4x⁹⁹ per full row. The scale inequalities absorb this and the logarithmic index charge.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "loss",
+      "status": "supported",
+      "note": "¶¶1, 4–9. Since h may be negative, retain nh = D₀h + (D₀ − n)(−h). The rank deficit and crude height bound limit the correction to 4D₀x⁹⁹. Canceling H gives mR ≤ 4L₀ + 4x⁹⁹ + 10 log(1 + b²)J. Using L₀ = BJ, x⁹⁹ ≤ J and logarithmic absorption gives mR ≤ B²J.",
+      "gap": null
+    }
+  },
+  {
+    "id": "bound",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "bound",
+      "status": "supported",
+      "note": "Both polar inputs and the updated datum match. The logarithmic instances yield fB⁵/(mT) ≤ x^(−1/2+32ε/5). Both residual exponents and endpoints match the transcription, including −49999979/50. The fixed-parameter shortcut f/T ≤ φ(N₀)B and sufficient range c ≥ 10⁶ are valid.",
+      "gap": null,
+      "support": [
+        1,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "bound",
+      "status": "supported",
+      "note": "¶¶1,5–6,9. Construct D before choosing X = A/T ≤ B. The window supplies u admissible for D′. Applying both remainder results there gives e_N₀(x) ≤ fB⁵/(mT) + x^(−1000000). Since f/T ≤ φ(N₀)B and m ≥ √x, the first term is at most φ(N₀)x^(6ε−1/2), sufficient for fixed P and ε.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "bound",
+      "status": "supported",
+      "note": "The original endpoint admits the volume bound, but absolute growth overwhelms the desired decay. Constructing D first fixes X, then decreasing U preserves the arithmetic data. The scale floor dominates the other restrictions on c, permitting c = 10⁶. The arithmetic exponent costs 32ε/5, leaving 8ε/5 of slack.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "bound",
+      "status": "supported",
+      "note": "The updated datum preserves thickness and admissibility. Canceling C gives fB⁵/(mT). The declared logarithmic bounds yield −1/2 + 32ε/5. Both residual exponents and endpoint fractions are transcribed correctly. Their sum of ratios tends to zero for fixed admissible ε. The alternative f/T ≤ φ(N₀)B also suffices.",
+      "gap": null,
+      "support": [
+        1,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "reader": {
+      "id": "bound",
+      "status": "supported",
+      "note": "¶¶1,5–9. Construct D before choosing X = A/T ≤ B ≤ exp(t), with t = 10⁶L. The common witness u ≤ t² ≤ U preserves admissibility. Applying both estimates to D′ gives e_N₀(x) ≤ fB⁵/(mT) + x^(−1000000). Since f/T ≤ φ(N₀)B and m ≥ √x, both terms together are eventually ≤ x^(8ε−1/2) for fixed positive ε < 1/100.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "bound",
+      "status": "supported",
+      "note": "Absolute growth at the initial endpoint overwhelms the desired decay. Constructing the datum first fixes X, and uniformity then permits a compatible witness. The scale floor determines c = 10⁶. Reapplying the arithmetic estimate after modification leaves exponent −1/2 + 32ε/5, with explicit slack below the target.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "bound",
+      "status": "supported",
+      "note": "¶¶1, 4–9. Construct D before choosing X = A/T ≤ B. The common window supplies u compatible with the modified datum. Applying the remainder identity and arithmetic bound there gives e_N₀(x) ≤ fB⁵/(mT) + x^(−1000000). Directly, f/T ≤ φ(N₀)B and m ≥ √x yield an exponent 6ε − 1/2, leaving sufficient slack for 8ε − 1/2.",
+      "gap": null
+    }
+  },
+  {
+    "id": "grh",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "grh",
+      "status": "supported",
+      "note": "The capped distance divided by 51 satisfies both strict inequalities. Change of level preserves principality and transfers the assumed zero outside the excluded pair. The criterion uses the matching class, exponent and prime-specific parameters. Every fixed K > 50 works, while K = 50 fails at Δ = 1/2.",
+      "gap": null,
+      "support": [
+        1,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "initialReader": {
+      "id": "grh",
+      "status": "supported",
+      "note": "¶¶5–9. Taking ε = (min(Re(ρ),1) − 1/2)/51 ensures 0 < ε < 1/100 and 1/2 < β = 1/2 + 8ε < Re(ρ). Change of level carries an assumed zero to modulus 18480q. The pole exclusion permits regularization, and the prime estimate supplies the criterion contradicting that zero.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "grh",
+      "status": "supported",
+      "note": "Fixed ε excludes zeros only beyond 1/2 + 8ε. Choosing the proposed zero first and capping its distance by Δ ≤ 1/2 permits ε = Δ/K with K > 50, which also ensures separation. The price is a threshold depending on the proposed zero and the class prime.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "grh",
+      "status": "supported",
+      "note": "The capped distance gives ε ≤ 1/102 and 8ε < Δ. Change of level preserves the assumed zero under the stated pole exception. Each class prime supplies one matching P and exponent β − 1. Every K > 50 works, while K = 50 fails at Δ = 1/2.",
+      "gap": null,
+      "support": [
+        1,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "reader": {
+      "id": "grh",
+      "status": "supported",
+      "note": "¶¶5–9. Taking ε = (min(Re(ρ),1) − 1/2)/51 ensures 0 < ε < 1/100 and 1/2 < β = 1/2 + 8ε < Re(ρ). Change of level transfers any assumed zero to modulus 18480q. The pole exclusion preserves it under regularization. The progression and eventual prime bound then satisfy the criterion, contradicting that zero.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "grh",
+      "status": "supported",
+      "note": "Fixed ε leaves a strip uncovered. Choosing ε from the proposed zero’s capped distance gives the simultaneous requirements K > 50 and K > 8, explaining 51. The cost is a point-dependent threshold. Change of level transfers the zero while the pole exclusion justifies regularization.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "grh",
+      "status": "supported",
+      "note": "¶¶1, 3–9. For each proposed zero choose Δ = min(Re(ρ),1) − 1/2 and ε = Δ/51. Then ε < 1/100 and β = 1/2 + 8ε < Re(ρ). The finite change-of-level product preserves the assumed zero, including principal regularization away from 1. The progression estimate and common-twist criterion contradict that induced zero.",
+      "gap": null
+    }
+  },
+  {
+    "id": "target",
+    "lock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+    "initial": {
+      "id": "target",
+      "status": "supported",
+      "note": "The level-one substitutions at s and 1 − s are correct. ζ(0) ≠ 0 removes the reflected pole case, and the exclusions permit completion and reflection. The overview and abstract accurately summarize the conditional exposition. The supplied declarations establish the stated implication chain without independent kernel verification.",
+      "gap": null,
+      "support": [
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    "initialReader": {
+      "id": "target",
+      "status": "supported",
+      "note": "¶¶1–4. Level-one nonvanishing excludes Re(s) > 1/2. Since ζ(0) ≠ 0 and negative even integers are excluded, a zero on the left gives a completed zero at s and hence at 1 − s. The reflected gamma factor is finite and nonzero, yielding a forbidden zeta zero on the right.",
+      "gap": null
+    },
+    "initialMotivation": {
+      "id": "target",
+      "status": "supported",
+      "note": "Level-one nonvanishing directly excludes the right half-plane. Reflection transfers a left-hand zero there once ζ(0) ≠ 0 and the negative-even exclusions remove the exceptional gamma arguments. The reflected gamma factor is finite and nonzero, and the reflected argument avoids the principal pole.",
+      "gap": null
+    },
+    "change": null,
+    "final": {
+      "id": "target",
+      "status": "supported",
+      "note": "The level-one applications exclude both strict half-planes after removing zero and the negative even gamma exceptions. Reflection preserves the completed zero, and s ≠ 0 excludes the reflected pole. The final implication, overview and abstract accurately summarize the supplied theorem chain within the stated exposition scope.",
+      "gap": null,
+      "support": [
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    "reader": {
+      "id": "target",
+      "status": "supported",
+      "note": "¶¶2–4. Modulus-one nonvanishing excludes zeros with Re(s) > 1/2. The exclusions and ζ(0) ≠ 0 remove exceptional gamma arguments. For Re(s) < 1/2, the functional equation transfers a completed zero to 1 − s, where the gamma factor is finite and nonzero and 1 − s ≠ 1. This contradicts modulus-one nonvanishing, leaving Re(s) = 1/2.",
+      "gap": null
+    },
+    "motivation": {
+      "id": "target",
+      "status": "supported",
+      "note": "Level-one nonvanishing immediately excludes the right half-plane. Reflection transfers a remaining left-hand zero there. The exclusions of zero and negative even arguments ensure valid conversion through the gamma factor, and s ≠ 0 also prevents reflection onto the principal pole.",
+      "gap": null
+    },
+    "holdout": {
+      "id": "target",
+      "status": "supported",
+      "note": "¶¶1–4. Modulus-one nonvanishing excludes zeta zeros right of 1/2. The exclusions and ζ(0) ≠ 0 remove the exceptional gamma arguments. A remaining zero left of 1/2 gives a completed zero at 1 − s by reflection. Its gamma factor is finite and nonzero, and 1 − s ≠ 1. This contradicts modulus-one nonvanishing.",
+      "gap": null
+    }
+  }
+]

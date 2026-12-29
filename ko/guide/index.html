@@ -25,21 +25,25 @@
 <meta name="twitter:title" content="REA-math로 Lean 4 증명을 해설하는 방법 | REA-math">
 <meta name="twitter:description" content="저장된 예시를 읽거나 브라우저에서 Lean 파일을 여세요. 새 해설은 로컬 Studio에서 Codex, Claude Code 또는 Gemini CLI로 생성할 수 있습니다.">
 <meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ko/guide/#page","url":"https://foldablezombie.github.io/REA-math/ko/guide/","name":"REA-math로 Lean 4 증명을 해설하는 방법 | REA-math","description":"저장된 예시를 읽거나 브라우저에서 Lean 파일을 여세요. 새 해설은 로컬 Studio에서 Codex, Claude Code 또는 Gemini CLI로 생성할 수 있습니다.","inLanguage":"ko","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","version":"0.2.3","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ko/guide/#page","url":"https://foldablezombie.github.io/REA-math/ko/guide/","name":"REA-math로 Lean 4 증명을 해설하는 방법 | REA-math","description":"저장된 예시를 읽거나 브라우저에서 Lean 파일을 여세요. 새 해설은 로컬 Studio에서 Codex, Claude Code 또는 Gemini CLI로 생성할 수 있습니다.","inLanguage":"ko","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../style.css?v=0.2.3">
 
 <script src="../../gallery.js" defer></script>
 </head>
 <body><header><nav>
-<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math</a>
+<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math <small>0.2.3</small></a>
 <a href="../">증명 갤러리</a>
 <a data-page="studio.html" href="../../studio.html?lang=ko">작업 공간</a>
 <a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
 <select id="lang" aria-label="언어"><option value="en" lang="en">English</option><option value="ko" lang="ko" selected>한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
 </nav></header>
 <main><div class="hero"><h1>REA-math로 Lean 4 증명을 해설하는 방법</h1><p>저장된 예시를 읽거나 브라우저에서 Lean 파일을 여세요. 새 해설은 로컬 Studio에서 Codex, Claude Code 또는 Gemini CLI로 생성할 수 있습니다.</p></div>
-<article class="guide">
+<article class="guide"><h2><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3">REA-math 0.2.3 ↗</a></h2><p>0.2.3은 수학적 선택의 이유에 따라 설명 순서를 정합니다. 출처와 추론, 발상의 동기를 각각 검토하고 필요한 단원을 최대 두 번 다시 씁니다. 기본 결과물은 영어판 하나이며, 언어를 지정할 때만 번역합니다.</p>
+<pre>--lang ko  |  --lang ja  |  --lang zh  |  --lang all</pre>
+<h2>리만가설 · 분석 사례 · 영문</h2><p>소수에 가중치를 준 합의 상계로 어떻게 영점의 존재를 배제할까요? 각 추론의 Lean 근거를 살펴보고 세 판이 같은 여섯 단계를 어떻게 설명하는지 비교해 보세요.</p><div class="links rh-links"><a class="primary" href="../../riemann-hypothesis/report.html" hreflang="en">보고서 열기 →</a>
+<a href="../../riemann-hypothesis/paper.html" hreflang="en">해설 논문</a>
+<a href="../../riemann-hypothesis/comparison.html" hreflang="en">세 판 비교 →</a></div>
 <h2>수학 디컴파일이란 무엇인가요?</h2><p>Lean 증명에는 정리를 도출하는 과정이 기록됩니다. REA-math는 그 과정을 거슬러 올라가 특정 보조정리나 구성이 왜 유용한지 설명합니다. 여러 전략이 같은 증명을 설명할 수 있으며 저자의 실제 생각은 알 수 없습니다.</p>
 <h2>비트 선택이 왜 중요할까요?</h2><p>삼각형 (0, 2, 8)을 보세요. 홀짝만 비교하면 세 변 모두 색이 2입니다. 블록별 규칙을 쓰면 두 번째 비트가 0과 2를 구별합니다. 변 2–8의 색이 바뀌어 단색 삼각형이 사라집니다.</p>
 <div class="links"><a href="../#colour">비교 없음 → 하위 비트 → 블록별 선택</a>
@@ -52,7 +56,7 @@
 <div class="links"><a href="https://github.com/foldablezombie/REA-math/blob/main/output/i18n-test/palette-fixed/PROOF.md">PROOF.md ↗</a>
 <a href="https://github.com/foldablezombie/REA-math/blob/main/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Example.lean ↗</a>
 <a href="https://github.com/foldablezombie/REA-math/blob/main/output/i18n-test/palette-fixed/open.json">open.json ↗</a><a href="../benchmarks/">벤치마크 →</a></div></article>
-<footer><b>검증 범위</b><p>저장된 분석 결과입니다. 그림은 브라우저에서 삼각형 220개를 다시 계산합니다. 두 분석 모두 Lean 커널을 새로 실행하지 않았으며 검토할 항목이 남아 있습니다.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">검증 기록 ↗</a>
+<footer><b>검증 범위</b><p>저장된 분석 결과입니다. 그림은 브라우저에서 삼각형 220개를 다시 계산합니다. 두 분석 모두 Lean 커널을 새로 실행하지 않았으며 검토할 항목이 남아 있습니다.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/output/i18n-test/verification.json">검증 기록 ↗</a>
 <div class="links"><a href="../">증명 갤러리</a><a href="../benchmarks/">벤치마크</a><a href="../invariant-subspace-problem/">Lean 4로 살펴보는 불변부분공간 문제</a></div>
 <div class="links"><a lang="en" data-lang="en" href="../../guide/">English</a><a lang="ko" data-lang="ko" href="../../ko/guide/">한국어</a><a lang="ja" data-lang="ja" href="../../ja/guide/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../../zh/guide/">简体中文</a>
 <a rel="license" href="../../license.txt">MIT</a>

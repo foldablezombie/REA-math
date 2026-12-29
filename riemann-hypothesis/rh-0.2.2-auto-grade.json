@@ -1,0 +1,60 @@
+{
+  "provider": "codex",
+  "job": "9f3145f410d657a462f77333b290a9f2427ba4b51e243e0c3bdeb38f7e3f78dc",
+  "answer": [
+    {
+      "index": 0,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All three recover the cutoff weight, centering and principal-pole removal. None derives the congruence-restricted Λ(n)(1−χ_d(n)) coefficient, specifies the full character range, or establishes the polar coefficient’s sign."
+    },
+    {
+      "index": 1,
+      "scores": [
+        2,
+        1,
+        1
+      ],
+      "reason": "Reader 1 supplies the transform, positive β, real-axis sign condition, eventual bound, complex residue conclusion and contradiction from original orders. Readers 2 and 3 reconstruct the application but omit the transform condition essential to the Landau implication."
+    },
+    {
+      "index": 2,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All recover the stated multiplicities and centered remainder. Reader 3 explicitly warns against division by vanishing cutoff weights. None reconstructs the original remainder and weighted counting identity or handles vanishing arithmetic coefficients sufficiently to derive both multiplicities."
+    },
+    {
+      "index": 3,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All distinguish the independent rows from the shared auxiliary family and correctly explain cancellation of the nonzero volume ratio. None specifies the simultaneous coprimality, denominator and ramification-height constraints beyond generic descriptions."
+    },
+    {
+      "index": 4,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All recover the fixed parameters, common window witness and final bound. None establishes the three preserved inequalities, defines Q and ℓ with the required parameter bounds, or demonstrates that both normalized error terms vanish."
+    },
+    {
+      "index": 5,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All correctly identify the enlarged level, prime class, divisibility conditions, β and eventual estimate. They assert zero transfer without recovering the level-change product or explaining preservation of principality and its connection to the pole exception."
+    }
+  ]
+}

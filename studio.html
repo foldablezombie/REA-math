@@ -388,7 +388,8 @@ function content(work,t,katex,mode='file'){
   function row(r,i){
     const location=[r.file,r.line?'L'+r.line:''].filter(Boolean).join(' · ');
     const label=local?r.anchor:title(r,i,t);
-    const values=local?[]:[['temptation',r.temptation],['failure',r.failure],['repair',r.repair],['after',r.after]];
+    const values=local?[]:[['temptation',r.temptation],['dPartial',r.fork?.partial],['failure',r.failure],['repair',r.repair],
+      ['dCost',r.fork?.cost],['dNext',r.fork?.revisit],['after',r.after]].filter(([,x])=>x);
     return '<details class="br-item" id="br-item-'+i+'"><summary><span class="br-id">'+idx(i)+'</span><strong>'+text(label)+'</strong></summary>'+
       '<div class="br-body">'+values.map(([k,v])=>'<p><b>'+esc(t[k])+'</b> '+text(v)+'</p>').join('')+
       '<div class="br-source"><code>'+esc(r.anchor)+'</code> '+esc(location)+'<pre>'+esc(r.quote)+'</pre></div>'+
@@ -401,7 +402,7 @@ function content(work,t,katex,mode='file'){
       '<strong>'+esc(x.trial||x.target||'')+'</strong>';
     return '<li>'+prefix+' '+text(x.reason)+'</li>';
   }
-  const scope=local?t.localHelp:[work.origin==='lean-constants'?t.leanTrace:t.lexical,audit?t.examined:live?t.readerNote:t.raw].join(' · ');
+  const scope=local?t.localHelp:[work.origin==='lean-constants'?t.leanTrace:['compiled-local','export'].includes(work.origin)?work.origin:t.lexical,audit?t.examined:live?t.readerNote:t.raw].join(' · ');
   const tables=trials.map(c=>'<div class="br-trial"><strong>'+esc(c.id)+'</strong>'+
     c.bars.map(b=>'<div><span>'+text(b.label)+'</span><meter max="'+b.total+'" value="'+b.count+'"></meter><code>'+b.count+'/'+b.total+'</code></div>').join('')+'</div>').join('');
   return '<div class="brief"><div class="br-side"><span>'+esc(t.shortReport)+'</span>'+
@@ -493,7 +494,9 @@ function asReport(data,audit,dir,lang='en'){
     if(!path.every(x=>typeof x==='string'))throw Error();
     const linked=trials.filter(x=>u.id==='entry'?data.observations?.trials?.includes(x):u.trials?.includes(x.id));
     const chart=linked.map(x=>bars[trials.indexOf(x)]);
-    return {...p,id:u.id,heading:data.design?.units?.find(x=>x.id===u.id)?.title,essay,chart,route:path,
+    const extra=['0.2.2','0.2.3'].includes(e.release)?{statement:data.spine?.find(x=>x.id===u.id)?.statement,
+      clauses:data['clause-map']?.filter(x=>x.claimId===u.id),reader:u.review?.reader,edges:u.references}:{};
+    return {...p,...extra,id:u.id,heading:u.heading||data.design?.units?.find(x=>x.id===u.id)?.title,essay,chart,route:path,
       file:source?.file,line:u.span?.[0]||source?.start,note:u.review?.referee?.note,verdict:u.review?.referee?.source};
   });
   if(new Set(items.map(x=>x.id)).size!==items.length)throw Error();
@@ -529,6 +532,8 @@ function asReport(data,audit,dir,lang='en'){
     for(const s of copy.overview?.steps||[])fields(s,'title detail');
     for(const r of copy.items){
       fields(r,'heading before temptation failure repair after derivation demand claim use note');
+      fields(r,'statement');fields(r.fork,'partial cost revisit');fields(r.reader,'note gap');
+      for(const c of r.clauses||[])fields(c,'condition');
       fields(r.essay,'why strategy concept claim derivation before temptation failure repair after');
       for(const c of r.candidates||[])fields(c,'label mechanism comparison obstacle');
     }
@@ -693,7 +698,7 @@ return module.exports})()(strip,()=>null);</script><script>function draw(){
 // The local pass uses names, never Lean evaluation or a provider.
 const session=document.querySelector('meta[name=rea-session]')?.content;
 let loaded=null, job=null, pollTimer, serverReport=null;
-const form={root:'./project',file:'Solution.lean',target:'Solution.main',dir:'./book',lang:'all',provider:'codex',reviewer:'same'};
+const form={root:'./project',file:'Solution.lean',target:'Solution.main',dir:'./book',lang:'en',provider:'codex',reviewer:'same'};
 const relative=f=>f.webkitRelativePath?.split('/').slice(1).join('/')||f.name;
 const leaf=s=>s.split('.').at(-1);
 function references(index,n){
@@ -803,7 +808,7 @@ function generate(){
   const n=chosen();
   if(!n||!$('consent').checked||job?.state==='running')return;
   $('consent').checked=false;
-  runJob('generate',{files:loaded.files,entry:n.file,target:n.name,lang:form.lang||lang,writer:form.provider,
+  runJob('generate',{files:loaded.files,entry:n.file,target:n.name,lang:form.lang||'en',writer:form.provider,
     reviewer:form.reviewer==='same'?form.provider:form.reviewer});
 }
 function configure(){
@@ -842,7 +847,7 @@ function configure(){
     const vals=['root','file','target','dir'].map(k=>form[k].trim());
     const valid=vals.every(s=>s&&!s.startsWith('--')&&!/[\u0000-\u001f]/.test(s))&&vals[1].endsWith('.lean');
     $('copy').textContent=t.copy;$('copy').disabled=!valid;
-    $('command').textContent=valid?'node rea-math/scripts/cli.js decompile '+vals.map(quote).join(' ')+' --provider '+form.provider+(form.reviewer==='same'?'':' --reviewer '+form.reviewer)+' --lang '+(form.lang||lang)+' --ui-lang '+lang:'…';
+    $('command').textContent=valid?'node rea-math/scripts/cli.js decompile '+vals.map(quote).join(' ')+' --provider '+form.provider+(form.reviewer==='same'?'':' --reviewer '+form.reviewer)+' --lang '+(form.lang||'en')+' --ui-lang '+lang:'…';
     $('snippet').textContent=chosen()?.statement||'';
     $('recommend').textContent=loaded&&chosen()===loaded.nodes[0]?t.suggest:'';
     $('preview').disabled=!chosen();
@@ -913,7 +918,7 @@ function lesson(r){
   }
   const a=r.essay||{};
   return {title:label(r,position),
-    levels:[a.why||r.before,a.strategy||r.repair,a.concept||r.failure,a.claim||r.claim||r.after,a.derivation||r.derivation||r.use||r.after,r.quote]};
+    levels:[a.why||r.before,a.strategy||r.repair,a.concept||r.failure||r.statement||a.derivation,r.statement||a.claim||r.claim||r.after,a.derivation||r.derivation||r.use||r.after,r.quote]};
 }
 function label(r,i){
   if(work.kind==='demoLabel')return i?t['s'+(i-1)]:t.budget;
@@ -939,8 +944,12 @@ function route(r){
 }
 function trace(r){
   const demo=work.kind==='demoLabel';
+  const details=r.edges?.map(x=>'<p class="minor">'+esc(x.from)+' → '+esc(x.to)+' · '+esc(x.role)+'</p>').join('')||'';
+  const clauses=r.clauses?.map(c=>'<details><summary>'+esc(c.condition)+'</summary><pre>'+esc(c.quote)+'</pre><small>'+
+    esc(c.file)+' L'+esc(String(c.start))+'–'+esc(String(c.end))+'</small></details>').join('')||'';
   return source(r)+(demo?'<a class="link" href="'+EXAMPLE.base+'/'+r.file+'#L'+r.line+'" rel="noreferrer" target="_blank">'+t.sourceLink+' ↗</a>':'')+
-    '<h2>'+t.path+'</h2>'+dependencies(r)+route(r)+
+    '<h2>'+t.path+'</h2>'+dependencies(r)+route(r)+details+clauses+
+    (r.reader?textBlock(t.dReview+' · '+r.reader.status,r.reader.note):'')+
     (r.use?textBlock(t.after,r.use):'')+(r.note?textBlock(t.review,r.note):'')+
     '<p class="minor">'+esc(work.origin||'')+' '+(demo?t.modelNote:work.kind==='offline'?t.localHelp:t.unverified)+'</p>';
 }

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "scale",
+    "kind": "motivation",
+    "reason": "The preceding counting and scale constraints do not predict which weighted configurations obstruct the arithmetic construction. Give the downstream obstruction requiring their exclusion and explain how its index range yields 324s."
+  },
+  {
+    "trial": "rank_loss",
+    "kind": "sample",
+    "reason": "Some candidates have the same pattern of successes and failures."
+  },
+  {
+    "trial": "inverse",
+    "kind": "check",
+    "reason": "The affine model is internally consistent. For every sufficiently small fixed ε > 0, negligibility requires u > 1/2 − 8ε, and coefficient coverage requires u ≥ ε. The imposed scale floor gives u ≥ 10⁶, including equality. For fixed u, u²(log x)² is eventually below x^(ε/6). However, the excerpt uses 10⁶ directly and omits the definitions establishing the proposed scale constraints and remainder assumptions. It does not establish necessity of that floor. Verify the scale definition, exists_data bounds and final remainder estimate for arbitrary fixed u ≥ 10⁶. Keep the eventual threshold dependent on ε and u."
+  }
+]

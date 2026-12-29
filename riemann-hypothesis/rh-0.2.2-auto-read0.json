@@ -1,0 +1,89 @@
+{
+  "provider": "codex",
+  "job": "6edb3585a097219ef054bd5d38b770c9eb6d27ca531f4525b16faafcea4406f4",
+  "answer": [
+    {
+      "index": 0,
+      "paragraphs": [
+        2,
+        7,
+        26
+      ],
+      "answer": "For 0 < z ≤ A and 1 ≤ ν ≤ A, the cutoff weight is (A/ν − A/z)⁺/A = max(1/ν − 1/z, 0). The difference of weighted prime sums is centered by subtracting log x/φ(M) + κ, where κ = Re A(1) and A(s) = (∑ξ(F′ξᵈ/Fξᵈ − F′ξ/Fξ) − 1)/φ(M). The principal pole is removed to obtain entire Fξ.",
+      "missing": "The explicit prime coefficients, derivation of the weight from the logarithmic derivatives, exact character summation range and explicit principal-pole removal formula are absent."
+    },
+    {
+      "index": 1,
+      "paragraphs": [
+        7,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        71
+      ],
+      "answer": "For Re ρ > β > 1/2, choose one twist avoiding all twisted zeros in Re s ≥ β, |Im s| ≤ |Im ρ|. Direct nonvanishing handles Re ρ ≥ 1. Otherwise the transform is (A(s)/s − κ)/(s − 1). With β > 0, eventual E_M(exp v) ≤ exp((β − 1)v) and Re r(w) ≥ 0 for every real w > β, polar Landau gives r(ρ) = 0. But r(ρ) = ∑ξ ordρ Fξ/(φ(M)ρ(1 − ρ)), so any original zero contradicts this.",
+      "missing": "The full polar Landau theorem and its proof are not supplied."
+    },
+    {
+      "index": 2,
+      "paragraphs": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "answer": "Use the common range 1 ≤ ν ≤ A with weight max(1/ν − 1/z, 0) for z = x,x₁. Terms with ν ≥ z vanish. Translating top places by the place of −ν and using thick class −1 yields multiplicity T for the restricted level-N₀ weight. The unrestricted level-one weight has multiplicity U. Subtracting the matching main term gives R = A[T(E_N₀(x) − E_N₀(x₁)) + UE₁(x₁)].",
+      "missing": "The original remainder sum, precise restriction, translation-counting argument and treatment of vanishing arithmetic weights are absent, preventing independent recovery of both multiplicities."
+    },
+    {
+      "index": 3,
+      "paragraphs": [
+        37,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45
+      ],
+      "answer": "Use the same D and one auxiliary family satisfying both estimates’ coprimality, denominator and height requirements. The independent rows satisfy n ≥ (1 − 4/b²)d, index cost ≤ δ and squared covolume ≤ exp V at every embedding, with V = nh for the short family. For the common nonzero volume ratio Z, Z²Z⁻² = 1. The height bounds give 0 ≤ 2(V + 2δ + db) + 2d(2L − H), hence d(H − 2L − b) ≤ V + 2δ. Since db ≤ dL, obtain d(H − 3L) ≤ V + 2δ.",
+      "missing": "The auxiliary family's explicit construction and exact simultaneous admissibility conditions are omitted."
+    },
+    {
+      "index": 4,
+      "paragraphs": [
+        28,
+        36,
+        53,
+        54,
+        55,
+        56,
+        57,
+        71
+      ],
+      "answer": "Fix admissible P and 0 < ε < 1/100. For sufficiently large x choose D with log x₁ = x^(ε/6) ≥ t², t = 10⁶ log x. Thickness gives 0 ≤ X = U/T ≤ log b = x^ε ≤ exp t. Both errors are polar. Keep x fixed and replace log x₁ by their common witness t ≤ u ≤ t² ≤ log x₁. Dividing by AT gives E_N₀(x) ≤ (log B)²Q/(mAT) + exp(−t) ≤ x^(8ε − 1/2).",
+      "missing": "The individual preserved scale constraints and detailed exponent comparison are omitted. The text cites log log b = ε log x and thickness."
+    },
+    {
+      "index": 5,
+      "paragraphs": [
+        20,
+        23,
+        56,
+        57,
+        58,
+        61,
+        62,
+        63,
+        64,
+        66
+      ],
+      "answer": "For q ≠ 0, Re ρ > 1/2 and χ ≠ 1 or ρ ≠ 1, a supposed zero lifts to level M = 18480q. Choose a = M/2 − 1. Since a² − 1 = M(M/4 − 1), a is a unit. Its primes satisfy d ≡ 7 mod 8, M ∣ 2(d + 1) and M ∤ d + 1. Set ε = (min(Re ρ,1) − 1/2)/51. Then β = 1/2 + 8ε < Re ρ. Each such prime supplies eventual E_M(x) ≤ x^(β − 1), contradicting the lifted zero.",
+      "missing": "The level-change formula and explicit construction of admissible arithmetic parameters are omitted."
+    }
+  ]
+}

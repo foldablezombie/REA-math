@@ -96,3 +96,19 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 #bench .links,.guide .links,footer .links{gap:12px 22px}
 @media(max-width:540px){nav{gap:10px}nav select{padding:.45em .3em}nav a{white-space:nowrap}}
 @media(max-width:385px){nav{font-size:.74rem;gap:8px}}
+.brand small{font-size:.71rem;letter-spacing:0;padding:3px 7px;background:#e2eee9;color:#00695f;border-radius:5px;font-weight:650}
+#riemann{padding:clamp(28px,3.6vw,46px) 0}
+#riemann h2{margin:10px 0 14px}
+#riemann .tag a{text-transform:none;letter-spacing:.025em}
+.rh-links{margin-top:20px}
+.rh-chart{background:#112f36;color:#f4fcf8;border-radius:18px;padding:clamp(18px,2.3vw,30px)}
+.rh-chart h3{margin:0;font-size:1rem;font-weight:600}
+.rh-chart ul{padding:0;margin:16px 0 18px;list-style:none}
+.rh-chart li{display:grid;grid-template-columns:8rem minmax(30px,1fr) 3rem;align-items:center;gap:12px;font-variant-numeric:tabular-nums;font-size:.87rem;margin:11px 0}
+.rh-chart b{text-align:right;white-space:nowrap}
+.rh-chart .track{background:#35535a;border-radius:3px;overflow:hidden}
+.rh-chart i{display:block;height:8px;background:#aec8c4}
+.rh-chart li:last-child{color:var(--mint);font-weight:650}
+.rh-chart li:last-child i{background:var(--mint)}
+.rh-chart p{border-top:1px solid #416168;padding-top:13px;color:#cbe2df;font-size:.82rem;line-height:1.5}
+@media(max-width:540px){.rh-chart li{grid-template-columns:7.2rem 1fr 2.8rem;gap:7px;font-size:.81rem}.rh-links{font-size:.87rem;gap:12px}.rh-links .primary{padding:.7em .9em}}

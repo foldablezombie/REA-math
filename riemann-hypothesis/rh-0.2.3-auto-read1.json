@@ -1,0 +1,93 @@
+{
+  "provider": "codex",
+  "job": "2ac3f3c904547fd6d69aa3a09fc325cbe9574fa349b77cf2d29849cc3b43302f",
+  "answer": [
+    {
+      "index": 2,
+      "paragraphs": [
+        29,
+        34,
+        37
+      ],
+      "answer": "In R=Στ(Pτ−Q), put K_z(ν)=(C/ν−C/z)⁺. Counting translated thick tops gives λ₁(ν)[tνK_x(ν)+(A−tν)K_x₁(ν)]. Translation covers all T thick places precisely for ν≡1 mod N₀. Nonunits translate by identity and cannot reach class −1. Thus tνλ₁=Tλ_N₀ and (A−tν)λ₁=Aλ₁−Tλ_N₀, without dividing by possibly zero weights. Using ΣλⱼK_z=C(eⱼ(z)+log z/φ(j)+κⱼ), κ₁=−1−c_d and f=Aφ(N₀), the common terms equal AQ. Hence R=C[T(e_N₀(x)−e_N₀(x₁))+Ae₁(x₁)].",
+      "missing": null
+    },
+    {
+      "index": 3,
+      "paragraphs": [
+        56,
+        61,
+        62,
+        65,
+        70,
+        73,
+        78,
+        79,
+        82
+      ],
+      "answer": "For one datum and common fit twist family θ, squaring Z(θ)/Z(1) cancels the inverse squared ratio. The product formula gives 0≤2(V+2δ+D₀b)+2D₀(2L₀−H), hence D₀(H−3L₀)≤V+2δ. Select independent rows from the same scaled translated generators B_gS, with n≥(1−4/b²)D₀ and δ=#t₀c₀J≤5D₀log(1+b²)J. Hadamard gives V=nh, h=H−mR+L₀. Since (D₀−n)(−h)≤4D₀x⁹⁹, cancellation of H gives mR≤4L₀+4x⁹⁹+10log(1+b²)J≤B²J.",
+      "missing": null
+    },
+    {
+      "index": 4,
+      "paragraphs": [
+        43,
+        47,
+        51,
+        52,
+        55,
+        82,
+        83,
+        87,
+        88,
+        91
+      ],
+      "answer": "Fix P, 0<ε<1/100. Set L=log x, t=10⁶L, B=x^ε, U=x^(ε/6)≥t². Choose D with √x≤m≤2√x, 2ˢ=m²², T≥A/B. Then X=A/T≤B≤exp(t). Choose u∈[t,t²] with E_N₀(u)−XE₁(u)≤exp(−t). Replacing U by u preserves 10¹²c_P≤log B, 100log B≤L, 10⁶L≤u, 10⁶u≤B, 6log u≤log B and fixed arithmetic data. Apply mR′≤B²J′, J′=fCB³. Thus e_N₀(x)≤fB⁵/(mT)+x^(−1000000)≤x^(−1/2+32ε/5)+x^(−1000000). Relative exponents against x^(−1/2+8ε) are −8ε/5 and −1999999/2−8ε, both negative.",
+      "missing": null
+    },
+    {
+      "index": 5,
+      "paragraphs": [
+        2,
+        6,
+        7,
+        19,
+        28,
+        91,
+        92,
+        96,
+        97,
+        100
+      ],
+      "answer": "For q>0, Re(ρ)>1/2 and χ≠1 or ρ≠1, take Δ=min(Re(ρ),1)−1/2, ε=Δ/51 and β=1/2+8ε<Re(ρ). Extend χ to χ′ modulo M=18480q. An assumed zero gives L(χ′,ρ)=L(χ,ρ)∏_{p∣M}(1−χ(p)p^(−ρ))=0. Principality is preserved, so L⁎(χ′,ρ)=0. For a=M/2−1, a²≡1 mod M. Every class prime satisfies d≡7 mod 8, gcd(M,d)=1, M∣2(d+1), M∤d+1. Thus each P=(M,d) supplies e_M(x)≤x^(β−1) eventually. The common-twist criterion gives L⁎(χ′,ρ)≠0, a contradiction.",
+      "missing": null
+    },
+    {
+      "index": 0,
+      "paragraphs": [
+        11,
+        16
+      ],
+      "answer": "Average over all φ(j) characters ξ modulo j, including the principal character. Orthogonality gives λⱼ(k)=Λ(k)1_{k≡1 mod j}(1−χ_d(k)). Hence Sⱼ(0,x)−Sⱼ(1,x)=Σ_{k≤x}λⱼ(k)(1/k−1/x), vanishing at the endpoint. Every twist is nonprincipal. For the untwisted principal character use L⁎=(s−1)L, with L⁎(1)=∏_{p∣j}(1−1/p). Regularization contributes 1/(s−1) before averaging. With the −1 in Gⱼ, the remaining term is s/[φ(j)(s−1)]. Subtract log x/φ(j) and κⱼ=Re Gⱼ(1) to obtain Φⱼ(s)=(Gⱼ(s)/s−κⱼ)/(s−1).",
+      "missing": null
+    },
+    {
+      "index": 1,
+      "paragraphs": [
+        11,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        25,
+        27,
+        28
+      ],
+      "answer": "For a polar pair, β>0, Re r(z)≥0 at every real z>β and eventually E(v)≤exp((β−1)v) imply r(ρ)=0 whenever Re(ρ)>β. For β>1/2 choose one class prime clearing every twist on Re(s)≥β, |Im(s)|≤|Im(ρ)|. Density with 0<9η<min(1,β−1/2), finite union and progression divergence supply it. Then r_M(z)=Σξ(oξ(z)−oξ,d(z))/(φ(M)z(1−z))≥0 for β<z<1 and vanishes for z≥1. Substitute x=exp(v). Below 1, zero residue forces every untwisted order at ρ to vanish. At Re(ρ)≥1 use initial nonvanishing.",
+      "missing": null
+    }
+  ]
+}

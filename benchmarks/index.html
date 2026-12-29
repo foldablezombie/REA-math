@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Benchmarks · Lean 4 | REA-math</title>
-<meta name="description" content="The saved draft supports six of eight questions. Inspect the two partial answers, rerun the finite tests and check the review items for two Lean 4 examples.">
+<meta name="description" content="Compare three editions of the Riemann hypothesis explanation on six reading tasks. Explore the invariant subspace benchmark separately and replay the archived checks.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://foldablezombie.github.io/REA-math/benchmarks/">
 <link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/benchmarks/">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="REA-math">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Benchmarks · Lean 4 | REA-math">
-<meta property="og:description" content="The saved draft supports six of eight questions. Inspect the two partial answers, rerun the finite tests and check the review items for two Lean 4 examples.">
+<meta property="og:description" content="Compare three editions of the Riemann hypothesis explanation on six reading tasks. Explore the invariant subspace benchmark separately and replay the archived checks.">
 <meta property="og:url" content="https://foldablezombie.github.io/REA-math/benchmarks/">
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
@@ -23,30 +23,36 @@
 <meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Benchmarks · Lean 4 | REA-math">
-<meta name="twitter:description" content="The saved draft supports six of eight questions. Inspect the two partial answers, rerun the finite tests and check the review items for two Lean 4 examples.">
+<meta name="twitter:description" content="Compare three editions of the Riemann hypothesis explanation on six reading tasks. Explore the invariant subspace benchmark separately and replay the archived checks.">
 <meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/benchmarks/#page","url":"https://foldablezombie.github.io/REA-math/benchmarks/","name":"Benchmarks · Lean 4 | REA-math","description":"The saved draft supports six of eight questions. Inspect the two partial answers, rerun the finite tests and check the review items for two Lean 4 examples.","inLanguage":"en","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","version":"0.2.3","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math turns Lean 4 proofs into natural language explanations. Explore a possible strategy, test simpler alternatives and trace the reasoning to Lean declarations."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/benchmarks/#page","url":"https://foldablezombie.github.io/REA-math/benchmarks/","name":"Benchmarks · Lean 4 | REA-math","description":"Compare three editions of the Riemann hypothesis explanation on six reading tasks. Explore the invariant subspace benchmark separately and replay the archived checks.","inLanguage":"en","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=0.2.3">
 
 <script src="../gallery.js" defer></script>
 </head>
 <body><header><nav>
-<a class="brand" href="../"><img width="32" height="32" src="../mark.svg" alt="">REA-math</a>
+<a class="brand" href="../"><img width="32" height="32" src="../mark.svg" alt="">REA-math <small>0.2.3</small></a>
 <a href="../guide/">Guide</a>
 <a data-page="studio.html" href="../studio.html?lang=en">Workspace</a>
 <a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
 <select id="lang" aria-label="Language"><option value="en" lang="en" selected>English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
 </nav></header>
-<main><div class="hero"><h1>Benchmarks</h1><p>The saved draft supports six of eight questions. Inspect the two partial answers, rerun the finite tests and check the review items for two Lean 4 examples.</p></div>
-<section class="wide"><div class="tag">REA-math Bench / 01</div><h2>Results for the invariant subspace problem</h2>
+<main><div class="hero"><h1>Benchmarks</h1><p>Compare three editions of the Riemann hypothesis explanation on six reading tasks. Explore the invariant subspace benchmark separately and replay the archived checks.</p></div>
+<section id="riemann" aria-labelledby="rh-title">
+<div><div class="tag"><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3">v0.2.3 ↗</a>　Case study · English</div>
+<h2 id="rh-title">The Riemann hypothesis</h2><p>How does a bound on a weighted sum over primes rule out zeros? Follow the argument back to Lean or compare how three editions explain the same six steps.</p><div class="links rh-links"><a class="primary" href="../riemann-hypothesis/report.html" hreflang="en">Open report →</a>
+<a href="../riemann-hypothesis/paper.html" hreflang="en">Read paper</a>
+<a href="../riemann-hypothesis/comparison.html" hreflang="en">Compare three editions →</a></div></div>
+<div class="rh-chart"><h3>Six reading tasks</h3><ul><li><span>0.2.2 Automatic</span><span class="track" aria-hidden="true"><i style="width:50%"></i></span><b>6 / 12</b></li><li><span>0.2.2 Edited</span><span class="track" aria-hidden="true"><i style="width:66.66666666666667%"></i></span><b>8 / 12</b></li><li><span>0.2.3 Automatic</span><span class="track" aria-hidden="true"><i style="width:75%"></i></span><b>9 / 12</b></li></ul><p>Model scores for the explanations. Three review items remain open in 0.2.3. No independent Lean kernel check was run.</p></div>
+</section><section class="wide"><div class="tag">REA-math Bench / 01</div><h2>Results for the invariant subspace problem</h2>
 <p>Saved model judgments on eight questions about one proof. Questions 2 and 3 were partial in the draft. The revision used Tao. These scores cannot estimate general accuracy.</p><div id="scores" class="cards"><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-v8.json">Draft ↗<b>6 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-tao.json">Tao v2 ↗<b>8 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-edited.json">Edited with Tao ↗<b>8 / 8</b></a></div>
 <p>The two current books still have open issues. Anchor counts measure names in PROOF.md. The 660 triangle checks compare two implementations of three finite rules.</p><div id="records"><table><tr><th>Proof</th><th>Source paths</th><th>Index anchors</th><th>Open items</th></tr><tr><td>SmallPalette.no_monochromatic</td><td>5/5</td><td>5/5</td><td>2</td></tr><tr><td>Example.chain</td><td>3/3</td><td>2/2</td><td>1</td></tr></table></div>
 <h2>Reproduce the checks</h2><p>Node.js ≥ 22 · Python ≥ 3.9 · <a href="https://github.com/foldablezombie/REA-math">GitHub</a></p><pre>python3 benchmarks/recovery/check.py</pre>
 <div class="links">
 <a href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery">Run the benchmark ↗</a>
 <a href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json">Results ↗</a></div><p class="context">The Lean kernel checks formal statements. Neither the browser calculation nor replaying a saved analysis proves the explanation. Follow each deduction in PROOF.md to its declaration and check open.json for unresolved objections.</p><a href="../invariant-subspace-problem/">Read all three comparisons →</a></section>
-<footer><b>Verification limits</b><p>Both saved analyses have open review items. The browser checks 220 triangles without running the Lean kernel.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">Verification record ↗</a>
+<footer><b>Verification limits</b><p>Both saved analyses have open review items. The browser checks 220 triangles without running the Lean kernel.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/output/i18n-test/verification.json">Verification record ↗</a>
 <div class="links"><a href="../">Proof gallery</a><a href="../guide/">Guide</a><a href="../invariant-subspace-problem/">The invariant subspace problem in Lean 4</a></div>
 <div class="links"><a lang="en" data-lang="en" href="../benchmarks/">English</a><a lang="ko" data-lang="ko" href="../ko/benchmarks/">한국어</a><a lang="ja" data-lang="ja" href="../ja/benchmarks/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../zh/benchmarks/">简体中文</a>
 <a rel="license" href="../license.txt">MIT</a>

@@ -25,14 +25,14 @@
 <meta name="twitter:title" content="Lean 4로 살펴보는 불변부분공간 문제 · Terence Tao | REA-math">
 <meta name="twitter:description" content="주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.">
 <meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/#page","url":"https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/","name":"Lean 4로 살펴보는 불변부분공간 문제 · Terence Tao | REA-math","description":"주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.","inLanguage":"ko","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","version":"0.2.3","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/#page","url":"https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/","name":"Lean 4로 살펴보는 불변부분공간 문제 · Terence Tao | REA-math","description":"주석을 제거한 Anthropic의 Lean 증명과 테렌스 타오의 해설을 대조해 요약했습니다. 비교 대상은 타오를 참고해 수정하기 전의 REA 8 초고입니다.","inLanguage":"ko","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../style.css?v=0.2.3">
 
 <script src="../../gallery.js" defer></script>
 </head>
 <body><header><nav>
-<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math</a>
+<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math <small>0.2.3</small></a>
 <a href="../guide/">사용법</a>
 <a data-page="studio.html" href="../../studio.html?lang=ko">작업 공간</a>
 <a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
@@ -56,7 +56,7 @@ IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε �
 <article><b>REA 초고</b><p>각 쌍의 증인을 정규화하고 위상을 조절한다. 허용된 쌍들의 콤팩트성을 이용해 국소 추정을 공통 양수 하한으로 바꾼다.</p><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/isp/reading.md#L113-L125">8.0 · 한국어 ↗</a></article>
 <article><b>타오의 해설</b><p>따름정리 8.4는 고정된 유한 블록에서 연속성과 콤팩트성을 이용한다. 두 노름의 상한과 양 끝 투영의 하한으로 콤팩트한 집합을 얻는다.</p><a href="https://arxiv.org/pdf/2612.21477v2#page=12">8.4 · p. 12 ↗</a></article></div>
 <p class="verdict">공통 발상 · 증인의 형태와 정확한 가정은 다르다.</p></section><div class="links"><a href="../benchmarks/">벤치마크 →</a></div>
-<footer><b>검증 범위</b><p>저장된 분석 결과입니다. 그림은 브라우저에서 삼각형 220개를 다시 계산합니다. 두 분석 모두 Lean 커널을 새로 실행하지 않았으며 검토할 항목이 남아 있습니다.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">검증 기록 ↗</a>
+<footer><b>검증 범위</b><p>저장된 분석 결과입니다. 그림은 브라우저에서 삼각형 220개를 다시 계산합니다. 두 분석 모두 Lean 커널을 새로 실행하지 않았으며 검토할 항목이 남아 있습니다.</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/output/i18n-test/verification.json">검증 기록 ↗</a>
 <div class="links"><a href="../">증명 갤러리</a><a href="../guide/">사용법</a><a href="../benchmarks/">벤치마크</a></div>
 <div class="links"><a lang="en" data-lang="en" href="../../invariant-subspace-problem/">English</a><a lang="ko" data-lang="ko" href="../../ko/invariant-subspace-problem/">한국어</a><a lang="ja" data-lang="ja" href="../../ja/invariant-subspace-problem/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../../zh/invariant-subspace-problem/">简体中文</a>
 <a rel="license" href="../../license.txt">MIT</a>

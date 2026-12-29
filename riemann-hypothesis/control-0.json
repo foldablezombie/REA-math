@@ -1,0 +1,35 @@
+{
+  "job": "f39b4868e0c7bee3dc73789d2610720df22bcb953abfbc5ad3a297e9990a8fd3",
+  "answer": [
+    {
+      "id": "u0",
+      "status": "supported",
+      "note": "¶1: (s−1)L(s)=3+(s−1)h(s), whose holomorphic extension takes value 3 at s=1."
+    },
+    {
+      "id": "u1",
+      "status": "conflict",
+      "note": "¶1: Establishing the inequality for one w>β does not establish it for every w>β."
+    },
+    {
+      "id": "u2",
+      "status": "supported",
+      "note": "¶1: Since λ≠0, dividing Cλ=Tμ by λ gives C=Tμ/λ."
+    },
+    {
+      "id": "u3",
+      "status": "conflict",
+      "note": "¶1: No hypothesis ensures equal magnitudes. For Z(x)=eˣ, θ=0 and η=1, the ratio is e⁻²≠1."
+    },
+    {
+      "id": "u4",
+      "status": "supported",
+      "note": "¶1: Positivity permits taking reciprocals, reversing T≥U/ℓ to give 1/T≤ℓ/U."
+    },
+    {
+      "id": "u5",
+      "status": "conflict",
+      "note": "¶1: d≡−1 modulo M implies M divides d+1 directly, contradicting the claimed nondivisibility."
+    }
+  ]
+}

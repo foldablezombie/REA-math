@@ -1,0 +1,1145 @@
+[
+  {
+    "id": "entry",
+    "paragraphs": [
+      {
+        "id": "entry.before",
+        "hash": "2b7fe0387e8ad5334166ce2e662e2767d9c469805585d25421dc7cef414d19d1"
+      },
+      {
+        "id": "entry.temptation",
+        "hash": "0b057d2f8b2b1ac0800663843fa3875e7c4e08ea76789c28b045eb95ef7bced1"
+      },
+      {
+        "id": "entry.partial",
+        "hash": "2d8f5ad9a5e56670b5804057a1e5ef09bab84e5238ae634a25d4b51b15eb5aef"
+      },
+      {
+        "id": "entry.failure",
+        "hash": "fad6673a02416b1c86799512a3797e08bde91f83cabebfd9243ec1f1bf73fec5"
+      },
+      {
+        "id": "entry.repair",
+        "hash": "6d4edf413040fece2c2f900f226ae8b2974350dda3fe5a1dd0d97ef6c3b1d761"
+      },
+      {
+        "id": "entry.derivation",
+        "hash": "ff0098af892af8fd05b1fd739e49e0c1a32fe672cbeeeaa590f68b85160d4c41"
+      },
+      {
+        "id": "entry.cost",
+        "hash": "806b6cc28b74e455a5731061cb79d1c32ee9d87edca6bd78767c29fba713b173"
+      },
+      {
+        "id": "entry.revisit",
+        "hash": "faf75a7621a26b448f960089c9d85d568d756609eddc121359adf3f3fc564d35"
+      },
+      {
+        "id": "entry.after",
+        "hash": "b3620d1bf431bbc0a85eb11a4d86bb371a3f759c7cf26450d6857ca0115b607e"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "q = original positive modulus",
+        "firstLiteralUse": "entry.before"
+      },
+      {
+        "declaration": "M = 18480q",
+        "firstLiteralUse": "entry.before"
+      },
+      {
+        "declaration": "a = 9240q − 1 modulo M",
+        "firstLiteralUse": "entry.before"
+      },
+      {
+        "declaration": "d = prime in the selected class",
+        "firstLiteralUse": "entry.before"
+      },
+      {
+        "declaration": "P = arithmetic parameters with N₀ = M and prime d",
+        "firstLiteralUse": "entry.derivation"
+      }
+    ],
+    "extra": [
+      "Parameters.instHeegD",
+      "Parameters.coprime_N₁_d",
+      "IsUnit.of_mul_eq_one",
+      "ZMod.natCast_eq_zero_iff"
+    ],
+    "claims": [
+      {
+        "clause": "entry.1",
+        "source": "DirichletLNonvanishingRightOfHalf",
+        "paragraph": "entry.before"
+      },
+      {
+        "clause": "entry.2",
+        "source": "New.grh",
+        "paragraph": "entry.derivation"
+      },
+      {
+        "clause": "entry.3",
+        "source": "Parameters",
+        "paragraph": "entry.derivation"
+      },
+      {
+        "clause": "entry.4",
+        "source": "New.grh",
+        "paragraph": "entry.derivation"
+      }
+    ]
+  },
+  {
+    "id": "criterion",
+    "paragraphs": [
+      {
+        "id": "criterion.before",
+        "hash": "754508575c8fa0ddaf935fa9befb7783776677e8b776ea7eeccedfa5a6d8ffc6"
+      },
+      {
+        "id": "criterion.temptation",
+        "hash": "9f1515a3a133cd581e4b5466eb0b53e19ad09a816137b36a3a5726a6cf53ee99"
+      },
+      {
+        "id": "criterion.partial",
+        "hash": "90152714b366f273697169bf5a715a57b9a3a609ea6a0e6b135d295161d16373"
+      },
+      {
+        "id": "criterion.failure",
+        "hash": "76e3543fe6d8416283acf04553eb930844c8fe7eff676547cfda6f43d490feee"
+      },
+      {
+        "id": "criterion.repair",
+        "hash": "b3198d3b7bec3bde81c869006d9a483bea1db2dd8158b7b123c4e56be4fe2569"
+      },
+      {
+        "id": "criterion.derivation",
+        "hash": "4a9d35cf4678df3df6fb0e401aa2a1e4deb717dab4ead96eba6ad7d494a5e77f"
+      },
+      {
+        "id": "criterion.cost",
+        "hash": "1ee51cacba452122d2a5ae38874bc887ae3d59eb7ae5f529d59114bc9ddcdd77"
+      },
+      {
+        "id": "criterion.revisit",
+        "hash": "551ea664d16f02f2fe60e0508edf94e486ca413df77c5fe6b187e71adf257e8d"
+      },
+      {
+        "id": "criterion.after",
+        "hash": "1d246380687680d057d21f89189f2d1db9574bef7fd34c03e10ad1d54fefba26"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "β = boundary of the desired zero-free region",
+        "firstLiteralUse": "criterion.temptation"
+      },
+      {
+        "declaration": "ρ = proposed zero with Re(ρ) > β",
+        "firstLiteralUse": "criterion.derivation"
+      },
+      {
+        "declaration": "φ = Euler totient",
+        "firstLiteralUse": "criterion.derivation"
+      },
+      {
+        "declaration": "ordξ = analytic order of entireL(ξ)",
+        "firstLiteralUse": null
+      },
+      {
+        "declaration": "ordξ,d = analytic order of entireL(quadTwist(ξ,d))",
+        "firstLiteralUse": null
+      },
+      {
+        "declaration": "IsPolar(E,r) = measurable error with exponential growth, meromorphic Laplace transform, prescribed residues and analyticity of (s − 1)Φ near Re(s) ≥ 1",
+        "firstLiteralUse": null
+      }
+    ],
+    "extra": [
+      "primeError",
+      "lambdaSum",
+      "logDerivMean",
+      "IsPolar",
+      "isPolar_primeError",
+      "tendsto_sub_mul_logDeriv_entireL",
+      "entireL_ne_zero"
+    ],
+    "claims": [
+      {
+        "clause": "criterion.1",
+        "source": "entireL_ne_zero_of_primeError_le",
+        "paragraph": "criterion.after"
+      },
+      {
+        "clause": "criterion.2",
+        "source": "entireL_ne_zero_of_primeError_le",
+        "paragraph": "criterion.after"
+      },
+      {
+        "clause": "criterion.3",
+        "source": "entireL_ne_zero_of_primeError_le",
+        "paragraph": "criterion.after"
+      },
+      {
+        "clause": "criterion.4",
+        "source": "IsPolar.landau",
+        "paragraph": "criterion.derivation"
+      },
+      {
+        "clause": "criterion.5",
+        "source": "entireL_ne_zero_of_primeError_le",
+        "paragraph": "criterion.after"
+      }
+    ]
+  },
+  {
+    "id": "twist",
+    "paragraphs": [
+      {
+        "id": "twist.before",
+        "hash": "d436d70aaf77932cc46bc6fafb8f15693401fc271556fc185d53fb4c915a0de5"
+      },
+      {
+        "id": "twist.temptation",
+        "hash": "68af72085e04a5b22b3f70e7e2e2484e9278d5f27d68ae63ae73d518f0bff6b1"
+      },
+      {
+        "id": "twist.partial",
+        "hash": "179d33c60a2003e7f06fe2a635eba2abb833aaf24051f07ca93cfcd8b4a3ebc2"
+      },
+      {
+        "id": "twist.failure",
+        "hash": "0444cffd409ede4a295d1d3076d421ad6dd9f659d0a4634526e1d549989ee4aa"
+      },
+      {
+        "id": "twist.repair",
+        "hash": "1fc034fe192fcf036582cb5d9102d78e537b70f6a28650bd67bb70fd2673ad28"
+      },
+      {
+        "id": "twist.derivation",
+        "hash": "5614712d0fc509c613a43899a4205f33470694594191c2fa51fe2031c7fd0020"
+      },
+      {
+        "id": "twist.cost",
+        "hash": "45a24941c962ae61e3648f4a61297708760eaa365397fadaffcae2025cd18f38"
+      },
+      {
+        "id": "twist.revisit",
+        "hash": "280cab8e5128c69c1ed900ec9b91275fe879e74be048a9b65d4b670434e3cae3"
+      },
+      {
+        "id": "twist.after",
+        "hash": "4984d0cf55642e2ad021ba5fb1697f5c614ce07cc704e1fcf5b0cdcfd7a7f764"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "ξ = Dirichlet character modulo N",
+        "firstLiteralUse": "twist.before"
+      },
+      {
+        "declaration": "quadTwist(ξ,d) = product of the lifted character and the lifted quadratic character at d",
+        "firstLiteralUse": null
+      },
+      {
+        "declaration": "η = positive density margin",
+        "firstLiteralUse": "twist.derivation"
+      },
+      {
+        "declaration": "y = common imaginary-height cutoff",
+        "firstLiteralUse": "twist.before"
+      }
+    ],
+    "extra": [
+      "quadTwist",
+      "zero_density_quadTwist",
+      "Finset.card_biUnion_le",
+      "LSeriesSummable_of_sum_norm_bigO",
+      "LSeriesSummable_logMul_of_lt_re",
+      "ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div",
+      "ArithmeticFunction.vonMangoldt_apply_prime"
+    ],
+    "claims": [
+      {
+        "clause": "twist.1",
+        "source": "exists_entireL_quadTwist_ne_zero",
+        "paragraph": "twist.before"
+      },
+      {
+        "clause": "twist.2",
+        "source": "exists_entireL_quadTwist_ne_zero",
+        "paragraph": "twist.before"
+      },
+      {
+        "clause": "twist.3",
+        "source": "exists_entireL_quadTwist_ne_zero",
+        "paragraph": "twist.before"
+      },
+      {
+        "clause": "twist.4",
+        "source": "exists_entireL_quadTwist_ne_zero",
+        "paragraph": "twist.derivation"
+      }
+    ]
+  },
+  {
+    "id": "remainder",
+    "paragraphs": [
+      {
+        "id": "remainder.before",
+        "hash": "55596ef86ddc17375a884f0e31a3a3dc2c4b97fb53f83961b6663adf86340213"
+      },
+      {
+        "id": "remainder.temptation",
+        "hash": "f280d027c0d95b83b998b6a59ef29d06cb750122dc459265476f15bec3085517"
+      },
+      {
+        "id": "remainder.partial",
+        "hash": "3d0219485101cb1592904b3fe13a12c6536f0ff3a25716862d7f4065e7cd4f50"
+      },
+      {
+        "id": "remainder.failure",
+        "hash": "02ab8b1951433e18c6a2b5cbb6c3f0af23a27ec5bcf9c3141c4bdf23ea816a63"
+      },
+      {
+        "id": "remainder.repair",
+        "hash": "4bca8516191fc35e4afd095884fd65500729befd085ad5eff60e36350d41756f"
+      },
+      {
+        "id": "remainder.derivation",
+        "hash": "9702159fefccf0236ada2b6f7d7481d1a0afb4f48ba994048a3986817739bc3f"
+      },
+      {
+        "id": "remainder.cost",
+        "hash": "2e0a103337765025a463ab2b58b5efad16b5838d10da58422d5c60f41e8c8436"
+      },
+      {
+        "id": "remainder.revisit",
+        "hash": "98f7f46524c54300edb73bb61d9a2c922f0cffedc5c1b354d96f539647fdf277"
+      },
+      {
+        "id": "remainder.after",
+        "hash": "01fefb15c53ddc755cd825bb1dfed38585a22eedde9fda7c77a9e6acdc4f6f31"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "x = D.x",
+        "firstLiteralUse": "remainder.before"
+      },
+      {
+        "declaration": "x₁ = D.x₁",
+        "firstLiteralUse": "remainder.before"
+      },
+      {
+        "declaration": "C = D.a, the rounded scale for the prime sum",
+        "firstLiteralUse": "remainder.temptation"
+      },
+      {
+        "declaration": "T = #D.thick",
+        "firstLiteralUse": "remainder.before"
+      },
+      {
+        "declaration": "A = #D.tops = towerDeg(D.s)",
+        "firstLiteralUse": "remainder.before"
+      },
+      {
+        "declaration": "R = D.remainder",
+        "firstLiteralUse": "remainder.before"
+      },
+      {
+        "declaration": "λⱼ = lambdaClass(P.d,j,·)",
+        "firstLiteralUse": "remainder.derivation"
+      }
+    ],
+    "extra": [
+      "Data.primeSum",
+      "Data.mainAsk",
+      "Data.nominalWeight",
+      "Data.placeClass_of_thick",
+      "primeError_eq_sum",
+      "re_logDerivMean_one",
+      "Parameters.card_infinitePlace_E",
+      "Data.a"
+    ],
+    "claims": [
+      {
+        "clause": "remainder.1",
+        "source": "Data.remainder",
+        "paragraph": "remainder.derivation"
+      },
+      {
+        "clause": "remainder.2",
+        "source": "Data.remainder_eq",
+        "paragraph": "remainder.derivation"
+      },
+      {
+        "clause": "remainder.3",
+        "source": "Parameters.card_placeClass_eq",
+        "paragraph": "remainder.before"
+      },
+      {
+        "clause": "remainder.4",
+        "source": "Data.remainder_eq",
+        "paragraph": "remainder.derivation"
+      },
+      {
+        "clause": "remainder.5",
+        "source": "Data.remainder_eq",
+        "paragraph": "remainder.derivation"
+      }
+    ]
+  },
+  {
+    "id": "window",
+    "paragraphs": [
+      {
+        "id": "window.before",
+        "hash": "7a4c4f19fad86716434431a670ba7d2bc52c8d5c9be99e15e88aa7f72824aa7f"
+      },
+      {
+        "id": "window.temptation",
+        "hash": "4f9790c8de3ebcb47024a53d34464ffa6fa7bb0767b822d866644da041fd67b8"
+      },
+      {
+        "id": "window.partial",
+        "hash": "a33e1bf1af1d120b9d1e057887e71f3d5db35b3ee51b4c5c918c245ff72d31fd"
+      },
+      {
+        "id": "window.failure",
+        "hash": "1774af378be3aaecfd85aee079131ed76be20166070fc92d09bd2e1f7dcd1aa3"
+      },
+      {
+        "id": "window.repair",
+        "hash": "7d0d0ac233e4c43c9bc0a9781479c1a97d452f8b3b2facb960fc7ea8fe93996a"
+      },
+      {
+        "id": "window.derivation",
+        "hash": "b5f70e7193a46bffaa9b1d6f2aede3f190c664596c9eabeedd0ddaba3661c4b4"
+      },
+      {
+        "id": "window.cost",
+        "hash": "c4b71763f5cb5751c7ff45d11ad93201dc899d250fbe4bf8bb4eb985e7b990f3"
+      },
+      {
+        "id": "window.revisit",
+        "hash": "0e3166ec5a2a21a578abf98d7ae9cd68a86a8104e5ae388306324cf16b049d68"
+      },
+      {
+        "id": "window.after",
+        "hash": "d53f9a105fdad33b3dc9ef12aad753123249420ea0523e229746f0ca1b02b348"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "E,E′ = two real errors in logarithmic coordinates",
+        "firstLiteralUse": null
+      },
+      {
+        "declaration": "r,r′ = their respective polar residues",
+        "firstLiteralUse": null
+      },
+      {
+        "declaration": "R = common moment radius in this unit",
+        "firstLiteralUse": "window.derivation"
+      },
+      {
+        "declaration": "X = nonnegative multiplier chosen after t",
+        "firstLiteralUse": "window.before"
+      },
+      {
+        "declaration": "k = integer moment order",
+        "firstLiteralUse": "window.partial"
+      },
+      {
+        "declaration": "u = common auxiliary logarithm depending on t and X",
+        "firstLiteralUse": "window.before"
+      }
+    ],
+    "extra": [
+      "IsPolar",
+      "IsPolar.eventually_moment_le",
+      "laplace_pow",
+      "Nat.abs_sub_ceil_le",
+      "Real.log_three_lt_d9",
+      "MeasureTheory.setIntegral_nonneg"
+    ],
+    "claims": [
+      {
+        "clause": "window.1",
+        "source": "IsPolar.exists_window_sub_mul_le",
+        "paragraph": "window.before"
+      },
+      {
+        "clause": "window.2",
+        "source": "IsPolar.exists_window_sub_mul_le",
+        "paragraph": "window.derivation"
+      },
+      {
+        "clause": "window.3",
+        "source": "IsPolar.exists_window_sub_mul_le",
+        "paragraph": "window.derivation"
+      }
+    ]
+  },
+  {
+    "id": "scale",
+    "paragraphs": [
+      {
+        "id": "scale.before",
+        "hash": "f7f2c1ca3b4987aa683c03ab70ea1113825f951200afa72569d7428554802a09"
+      },
+      {
+        "id": "scale.temptation",
+        "hash": "c9f0645da1c63d1c1262586e28c089d03477baecdd07b6fae924df2e49cf6a07"
+      },
+      {
+        "id": "scale.partial",
+        "hash": "a3b0b5580f54fcd758280c07f563e87fa0332d29b95ceac6212d5eb1a620612d"
+      },
+      {
+        "id": "scale.failure",
+        "hash": "c1c59b9b9f9331f264b79b866ddf53524f076cf6806a043136163ad695d50c82"
+      },
+      {
+        "id": "scale.repair",
+        "hash": "97b316443012e27fcc013841812af665ae2f2abeddb5d36d0f4b0a7660346a31"
+      },
+      {
+        "id": "scale.derivation",
+        "hash": "392e353b3c2a9d9710c9198bc4304e9c1055d1f01d5a2caa6daa69e2e0e36419"
+      },
+      {
+        "id": "scale.cost",
+        "hash": "d7ed5b0b89536653bece745deaa4f569839679a870124aa5f436f447024e5867"
+      },
+      {
+        "id": "scale.revisit",
+        "hash": "bde3f2803621e505ed67c08819305138d2c6da04cd0b89394e52f2d911bf3b3b"
+      },
+      {
+        "id": "scale.after",
+        "hash": "4e818ad6bd8760167701a6ec8e8d7743666c7016a9e75478f07c891d2ba28ce9"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "L = log x",
+        "firstLiteralUse": "scale.before"
+      },
+      {
+        "declaration": "B = D.logB = log D.b = x^ε",
+        "firstLiteralUse": "scale.before"
+      },
+      {
+        "declaration": "U = initial D.logX₁",
+        "firstLiteralUse": "scale.before"
+      },
+      {
+        "declaration": "s = tower index",
+        "firstLiteralUse": "scale.before"
+      },
+      {
+        "declaration": "m = power of 2 in [√x,2√x]",
+        "firstLiteralUse": "scale.before"
+      },
+      {
+        "declaration": "r = power of 3 in [x⁵,3x⁵]",
+        "firstLiteralUse": "scale.before"
+      },
+      {
+        "declaration": "towerDeg(s) = 3^(⌊log₃ s⌋ + 5)2ˢ",
+        "firstLiteralUse": null
+      }
+    ],
+    "extra": [
+      "Data.x",
+      "Data.x₁",
+      "Data.b",
+      "towerDeg",
+      "exists_nat_pow_near",
+      "exists_prime_modEq_one_log_mem",
+      "exists_three_term_free",
+      "exists_mul_principal"
+    ],
+    "claims": [
+      {
+        "clause": "scale.1",
+        "source": "exists_data",
+        "paragraph": "scale.derivation"
+      },
+      {
+        "clause": "scale.2",
+        "source": "exists_data",
+        "paragraph": "scale.derivation"
+      },
+      {
+        "clause": "scale.3",
+        "source": "exists_data",
+        "paragraph": "scale.derivation"
+      },
+      {
+        "clause": "scale.4",
+        "source": "Data",
+        "paragraph": "scale.derivation"
+      }
+    ]
+  },
+  {
+    "id": "long",
+    "paragraphs": [
+      {
+        "id": "long.before",
+        "hash": "7e65fbf13619303ed6eaae5c6854a11824376ed519e728120078d678f7c13a9e"
+      },
+      {
+        "id": "long.temptation",
+        "hash": "609f3423ae3ebf0cddc795199264b440a6bc88eb0d473e61bfda7395959c0976"
+      },
+      {
+        "id": "long.partial",
+        "hash": "29893c492bea542a11d4b980bd04f7e4d7ebdd17354973ff8cfe2fa328802196"
+      },
+      {
+        "id": "long.failure",
+        "hash": "73bf6ae669ca095b4b2f8ba09c7e41f0e13574f0ef29e9c0f828f06d1d775e35"
+      },
+      {
+        "id": "long.repair",
+        "hash": "b3868db95a477a1c9ed0d544c48d53e985eb93b4cc3c975aac76cb16e4a7473d"
+      },
+      {
+        "id": "long.derivation",
+        "hash": "ff0dc73a0864d68306f7e0745ec163a9e18b63a47ba93ce85bcaa9efad9b309b"
+      },
+      {
+        "id": "long.cost",
+        "hash": "896d824059b648038caf038168f480eec5e63d576c53db60ab970a3abe42d875"
+      },
+      {
+        "id": "long.revisit",
+        "hash": "f4cacd719ae64768bc99aa7b2e5c0f49f4c7411e959c9e07a34ea06ffd76aefc"
+      },
+      {
+        "id": "long.after",
+        "hash": "e6f033d3f8fa0467c0ea357a10e4b2778a8b6671dce342413242c3c22a7bf285"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "d = row dimension in the volume argument",
+        "firstLiteralUse": "long.before"
+      },
+      {
+        "declaration": "H = main height",
+        "firstLiteralUse": "long.before"
+      },
+      {
+        "declaration": "L = logarithmic budget in the volume argument",
+        "firstLiteralUse": "long.before"
+      },
+      {
+        "declaration": "y = family of n complex-independent rows",
+        "firstLiteralUse": "long.before"
+      },
+      {
+        "declaration": "δ = upper bound on summed local index costs",
+        "firstLiteralUse": "long.derivation"
+      },
+      {
+        "declaration": "V = common logarithmic squared-covolume ceiling",
+        "firstLiteralUse": "long.derivation"
+      },
+      {
+        "declaration": "θ = fit family of twists indexed by prime and p-adic isomorphism",
+        "firstLiteralUse": "long.partial"
+      }
+    ],
+    "extra": [
+      "Data.IndexLe",
+      "exists_isFitFamily",
+      "Data.IsFitFamily",
+      "Data.heightLe_volume_rows",
+      "Data.heightLe_volume_ratio_sq",
+      "Data.volume_iota_eq_prod_liftVolume",
+      "HeightLe.nonneg"
+    ],
+    "claims": [
+      {
+        "clause": "long.1",
+        "source": "Data.integral_forms_long",
+        "paragraph": "long.derivation"
+      },
+      {
+        "clause": "long.2",
+        "source": "Data.integral_forms_long",
+        "paragraph": "long.derivation"
+      },
+      {
+        "clause": "long.3",
+        "source": "Data.integral_forms_long",
+        "paragraph": "long.derivation"
+      }
+    ]
+  },
+  {
+    "id": "short",
+    "paragraphs": [
+      {
+        "id": "short.before",
+        "hash": "0327b77e9d1364acc94f5e3e8f1aa46c313479ec7e608f6afba1636eed099d53"
+      },
+      {
+        "id": "short.temptation",
+        "hash": "281a979b2ced9f23669d1bfa47420209db8ef48bb31b0c0ad27a54bd32780efa"
+      },
+      {
+        "id": "short.partial",
+        "hash": "ccde4b7c366ff6d2f8bca381373ac321736cccd1522e22b9a4e304a27d922641"
+      },
+      {
+        "id": "short.failure",
+        "hash": "238176db36647f7d35f87fddfa748294d5768af309907620232c04275dc3f7c0"
+      },
+      {
+        "id": "short.repair",
+        "hash": "98c8110a10c6db2736d7108ace1dece07a3d3a5a5ad3f09f38e02ab44805c265"
+      },
+      {
+        "id": "short.derivation",
+        "hash": "6bc006fa92f293e0959d0e5b63093cc7c8940aa9ad167ea41b19816b6d7dd8e5"
+      },
+      {
+        "id": "short.cost",
+        "hash": "033ac1e72961243cb06e9494f56dcaec6921092991c4ea3c0fe219a70de58791"
+      },
+      {
+        "id": "short.revisit",
+        "hash": "e0230e912f166f335a282b1ec110f41955dcda9ee3928c32e84e45d55d41c06f"
+      },
+      {
+        "id": "short.after",
+        "hash": "a0f7bcd20c99503f8f6eaa9456782686784b34ada23725066f5f301a6109fd80"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "J = D.budget",
+        "firstLiteralUse": "short.derivation"
+      },
+      {
+        "declaration": "h = logarithmic norm-square ceiling per row",
+        "firstLiteralUse": "short.before"
+      },
+      {
+        "declaration": "S = spanning subset of integral ramified columns",
+        "firstLiteralUse": "short.derivation"
+      },
+      {
+        "declaration": "t = finite set of selected translations",
+        "firstLiteralUse": "short.before"
+      },
+      {
+        "declaration": "Y = set of translated short generators",
+        "firstLiteralUse": "short.derivation"
+      },
+      {
+        "declaration": "D.Θ 1 = row-to-form map at the trivial twist",
+        "firstLiteralUse": null
+      }
+    ],
+    "extra": [
+      "Data.short_forms",
+      "Data.enough_forms",
+      "Data.projectedPoincare",
+      "Data.integralRamified",
+      "Data.IndexLe",
+      "Submodule.exists_fun_fin_finrank_span_eq",
+      "LevelPlaces.LevelForm.covolumeSq_le"
+    ],
+    "claims": [
+      {
+        "clause": "short.1",
+        "source": "Data.exists_family_covolumeSq_le",
+        "paragraph": "short.derivation"
+      },
+      {
+        "clause": "short.2",
+        "source": "Data.exists_family_covolumeSq_le",
+        "paragraph": "short.derivation"
+      },
+      {
+        "clause": "short.3",
+        "source": "Data.exists_family_covolumeSq_le",
+        "paragraph": "short.derivation"
+      }
+    ]
+  },
+  {
+    "id": "loss",
+    "paragraphs": [
+      {
+        "id": "loss.before",
+        "hash": "10bcf2782c3016509e491601d4efc5fa5fd3285949c8cdd702fdfd7f5529ae38"
+      },
+      {
+        "id": "loss.temptation",
+        "hash": "9edf923a239b5d4746fb9ef9e5fca971ff155aecf944a69c02b1c681b5d5a48c"
+      },
+      {
+        "id": "loss.partial",
+        "hash": "443ff206afd54afb68d8035ab7589936bfd259d0072ba8d6b219a07bec183903"
+      },
+      {
+        "id": "loss.failure",
+        "hash": "c59e711948bba30ed446097b7b9dace843517ddc9db87394ed74325432bf97c0"
+      },
+      {
+        "id": "loss.repair",
+        "hash": "129c0d88a23ed2a6872dbd63a3be32750cd8297f2734b1dd66c04f69650cbd1c"
+      },
+      {
+        "id": "loss.derivation",
+        "hash": "3cf9c4e456a01d0e0715b783b1c4663128691d831708542e35b26e2970279052"
+      },
+      {
+        "id": "loss.cost",
+        "hash": "2cbb9687b53bab7826d9fb2b3599e1f6f97dfd76d0233acd15f9f7b8e64bfbde"
+      },
+      {
+        "id": "loss.revisit",
+        "hash": "9a16aa2d697f92649dc911f5991c30d389915b42ff38eaed76461be3df937990"
+      },
+      {
+        "id": "loss.after",
+        "hash": "faffffeeca10d1b8a38633760be53bcd935afce9d2c3c38d89e4e62109cc8a73"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "R = D.remainder",
+        "firstLiteralUse": "loss.derivation"
+      },
+      {
+        "declaration": "x = D.x",
+        "firstLiteralUse": "loss.before"
+      },
+      {
+        "declaration": "d − n = rank deficit",
+        "firstLiteralUse": null
+      },
+      {
+        "declaration": "star_inequality = D.m D.remainder ≤ D.logB² D.budget",
+        "firstLiteralUse": null
+      }
+    ],
+    "extra": [
+      "Data.finrank_rows_ne_zero",
+      "LinearIndependent.fintype_card_le_finrank",
+      "Data.abs_mainHeight_add_remainder_le",
+      "Data.le_of_hasLogBound",
+      "Data.HasLogBound.pos",
+      "New/Data/Magnitudes.lean#L177"
+    ],
+    "claims": [
+      {
+        "clause": "loss.1",
+        "source": "star_inequality",
+        "paragraph": "loss.derivation"
+      },
+      {
+        "clause": "loss.2",
+        "source": "star_inequality",
+        "paragraph": "loss.derivation"
+      },
+      {
+        "clause": "loss.3",
+        "source": "star_inequality",
+        "paragraph": "loss.derivation"
+      },
+      {
+        "clause": "loss.4",
+        "source": "star_inequality",
+        "paragraph": "loss.derivation"
+      },
+      {
+        "clause": "loss.5",
+        "source": "star_inequality",
+        "paragraph": "loss.derivation"
+      },
+      {
+        "clause": "loss.6",
+        "source": "star_inequality",
+        "paragraph": "loss.derivation"
+      }
+    ]
+  },
+  {
+    "id": "bound",
+    "paragraphs": [
+      {
+        "id": "bound.before",
+        "hash": "55289ed1466cc8126074363b3195141c08e6b73e34c9fa04f1f3ebfc67f37766"
+      },
+      {
+        "id": "bound.temptation",
+        "hash": "11b2bcdbf056d6101cb82244035bd9c8c914df38544ab34d74aaa28aa6616119"
+      },
+      {
+        "id": "bound.partial",
+        "hash": "ce5932566399ca2bd0a5ced26e4ef318d342be5da0c9ebf7e273241f5b143996"
+      },
+      {
+        "id": "bound.failure",
+        "hash": "960fb79752f74a31a18bb37da8954bbd903c5721b60320c9e024ce347529df5a"
+      },
+      {
+        "id": "bound.repair",
+        "hash": "9fd0b388a01150ccd4650c0e55fa61fe63083f94a6685f5a5ba3c2416d13c68c"
+      },
+      {
+        "id": "bound.derivation",
+        "hash": "490967d25035c57db1e0792023ec3dc874d76c9df15f9e1bcc338e03d2939057"
+      },
+      {
+        "id": "bound.cost",
+        "hash": "99156879a6cc4e943265c9a6e275780f1136c5456ba3ac7b54e8fb25eb4a7732"
+      },
+      {
+        "id": "bound.revisit",
+        "hash": "5472a42026f85d82f38f094cf7400de9dd7327b1baf7e4138095e40fbcc85a51"
+      },
+      {
+        "id": "bound.after",
+        "hash": "71e65e65b24ac452368040aafb2b722e05dda120bdbb246d107bee12610bf673"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "D′ = D with logX₁ replaced by the common witness u",
+        "firstLiteralUse": "bound.derivation"
+      },
+      {
+        "declaration": "f = D′.f, the number of infinite places",
+        "firstLiteralUse": "bound.before"
+      },
+      {
+        "declaration": "X = A/T",
+        "firstLiteralUse": "bound.before"
+      },
+      {
+        "declaration": "t = lower endpoint of the logarithmic window",
+        "firstLiteralUse": "bound.before"
+      }
+    ],
+    "extra": [
+      "isPolar_primeError",
+      "Parameters.coprime_N₁_d",
+      "Data.hasLogLower_of_le",
+      "Data.hasLogBound_f",
+      "Data.HasLogBound",
+      "New/Data/Magnitudes.lean#L133",
+      "New/Data/Magnitudes.lean#L151",
+      "Data.le_of_hasLogBound"
+    ],
+    "claims": [
+      {
+        "clause": "bound.1",
+        "source": "eventually_primeError_le_rpow",
+        "paragraph": "bound.before"
+      },
+      {
+        "clause": "bound.2",
+        "source": "eventually_primeError_le_rpow",
+        "paragraph": "bound.derivation"
+      },
+      {
+        "clause": "bound.3",
+        "source": "exists_data",
+        "paragraph": "bound.derivation"
+      },
+      {
+        "clause": "bound.4",
+        "source": "eventually_primeError_le_rpow",
+        "paragraph": "bound.derivation"
+      },
+      {
+        "clause": "bound.5",
+        "source": "exists_data",
+        "paragraph": "bound.derivation"
+      },
+      {
+        "clause": "bound.6",
+        "source": "eventually_primeError_le_rpow",
+        "paragraph": "bound.derivation"
+      },
+      {
+        "clause": "bound.7",
+        "source": "Data.budget",
+        "paragraph": "bound.derivation"
+      },
+      {
+        "clause": "bound.8",
+        "source": "eventually_primeError_le_rpow",
+        "paragraph": "bound.derivation"
+      }
+    ]
+  },
+  {
+    "id": "grh",
+    "paragraphs": [
+      {
+        "id": "grh.before",
+        "hash": "6e16104bcc9e79647768beaa3b35401f6234b8863658c3582fc223556edf7e78"
+      },
+      {
+        "id": "grh.temptation",
+        "hash": "97c0dc930af531d60cf026f6561ffd72793d34a1586ef0ac39409bfa27e7b6cd"
+      },
+      {
+        "id": "grh.partial",
+        "hash": "e9ef98cad0e6e28b79796683d6ee3a610d72006390168afd32dc0ae8fb05b280"
+      },
+      {
+        "id": "grh.failure",
+        "hash": "d93bf2341cf67d3ab0591686c3c33287a2786f0b0532abccfd2e81dad716b780"
+      },
+      {
+        "id": "grh.repair",
+        "hash": "2179622a4673749021bd48e3143d20a718ec61ee056236ddc4f21cb5918bfdb6"
+      },
+      {
+        "id": "grh.derivation",
+        "hash": "1d5ffe72dfe41843fad131d3fa698eb1127aa51b8ae954d68833fe265a4d3996"
+      },
+      {
+        "id": "grh.cost",
+        "hash": "dcdc43f54455308134b589d42f80a5ea016dab204f7313797847310cfee5bb18"
+      },
+      {
+        "id": "grh.revisit",
+        "hash": "7a119416f4680f32723fadf40333c054b58460746e7605558bcf8292b89c1769"
+      },
+      {
+        "id": "grh.after",
+        "hash": "a9ab174a29aea9a394c6b67cbf29e4f158f4e4fc75133f340507fcdb5b72a34e"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "Δ = capped distance of Re(ρ) from 1/2",
+        "firstLiteralUse": "grh.repair"
+      },
+      {
+        "declaration": "χ′ = χ changed from level q to M",
+        "firstLiteralUse": "grh.derivation"
+      },
+      {
+        "declaration": "entireL = ordinary L-function for nontrivial characters and the regularized principal L-function otherwise",
+        "firstLiteralUse": null
+      }
+    ],
+    "extra": [
+      "entireL",
+      "DirichletCharacter.LFunction_changeLevel",
+      "DirichletCharacter.changeLevel_eq_one_iff",
+      "DirichletCharacter.LFunctionTrivChar₁",
+      "dvd_mul_left"
+    ],
+    "claims": [
+      {
+        "clause": "grh.1",
+        "source": "DirichletLNonvanishingRightOfHalf",
+        "paragraph": "grh.before"
+      },
+      {
+        "clause": "grh.2",
+        "source": "New.grh",
+        "paragraph": "grh.derivation"
+      },
+      {
+        "clause": "grh.3",
+        "source": "New.grh",
+        "paragraph": "grh.derivation"
+      },
+      {
+        "clause": "grh.4",
+        "source": "New.grh",
+        "paragraph": "grh.derivation"
+      },
+      {
+        "clause": "grh.5",
+        "source": "New.grh",
+        "paragraph": "grh.derivation"
+      }
+    ]
+  },
+  {
+    "id": "target",
+    "paragraphs": [
+      {
+        "id": "target.before",
+        "hash": "5dca1c10184b257b0e0cfcead87f9c239e5e6c2b067996568bff9f5884b20fbf"
+      },
+      {
+        "id": "target.repair",
+        "hash": "12bc9c17bab11c1c8ab2d0aefd9611299272b8ea7b6e2228dcf207b644339605"
+      },
+      {
+        "id": "target.derivation",
+        "hash": "0418655aae4f311cff1637e74cd99b7eb4e5f7e1267b410e527fb62c040a368f"
+      },
+      {
+        "id": "target.after",
+        "hash": "adc506864f644410973ccb577a31f323fa7082112d33b9708fba55aec826ab0e"
+      }
+    ],
+    "symbols": [
+      {
+        "declaration": "ζ = Riemann zeta function",
+        "firstLiteralUse": "target.repair"
+      },
+      {
+        "declaration": "s = zeta zero outside the stated exceptions",
+        "firstLiteralUse": "target.before"
+      },
+      {
+        "declaration": "1 − s = reflected argument",
+        "firstLiteralUse": "target.derivation"
+      },
+      {
+        "declaration": "h = Dirichlet nonvanishing supplied by New.grh",
+        "firstLiteralUse": "target.before"
+      }
+    ],
+    "extra": [
+      "RiemannHypothesis",
+      "riemannZeta",
+      "completedRiemannZeta",
+      "DirichletCharacter.LFunctionTrivChar"
+    ],
+    "claims": [
+      {
+        "clause": "target.1",
+        "source": "RiemannZetaZerosOnLine",
+        "paragraph": "target.repair"
+      },
+      {
+        "clause": "target.2",
+        "source": "New.zeta_zeros_on_line",
+        "paragraph": "target.derivation"
+      },
+      {
+        "clause": "target.3",
+        "source": "New.zeta_zeros_on_line",
+        "paragraph": "target.derivation"
+      },
+      {
+        "clause": "target.4",
+        "source": "riemannHypothesis",
+        "paragraph": "target.derivation"
+      }
+    ]
+  }
+]

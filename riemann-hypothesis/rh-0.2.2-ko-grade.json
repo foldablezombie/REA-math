@@ -1,0 +1,60 @@
+{
+  "provider": "codex",
+  "job": "6f9163c2e4f39668f487697350ec386948a38c88cb7c597f1f543f16c706ef10",
+  "answer": [
+    {
+      "index": 0,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All three derive the weight, include every character, and explain principal-pole removal and κ. None recovers paragraph 24’s sign conversion from the logarithmic derivative difference to the pole coefficient with original orders minus twisted orders."
+    },
+    {
+      "index": 1,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All three recover the real-axis sign condition, eventual upper bound and complex residue conclusion, but omit β>0 from the precise implication. Reader 2’s stronger restriction appears only in the twist selection. Reader 1 places the final order argument in the missing field."
+    },
+    {
+      "index": 2,
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "reason": "All three start from the original place sum, use the common cutoff and bijective −ν shift, retain the weighted identity even for zero weights, and correctly separate U for the baseline from T for the difference before subtracting main terms."
+    },
+    {
+      "index": 3,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All three distinguish y from θ and obtain the correct cancellation, but none explicitly establishes nonvanishing at the common ι. Reader 1 identifies all three fitness conditions, Reader 2 leaves ramified height unspecified, and Reader 3 omits the conditions entirely."
+    },
+    {
+      "index": 4,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "All three recover the updated auxiliary point, three preserved inequalities, growth bounds and vanishing exponent ratios. None defines Q=fAℓ³, leaving the connection between the remainder estimate and the final error bound incomplete. Reader 1 also omits the r choice."
+    },
+    {
+      "index": 5,
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "reason": "All three correctly transfer the zero through finite Euler factors, preserve principality and handle the pole exception. They establish both divisibility conditions for the chosen prime class and apply the eventual bound for each eligible prime at the same enlarged modulus and β."
+    }
+  ]
+}

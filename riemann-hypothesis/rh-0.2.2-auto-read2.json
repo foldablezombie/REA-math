@@ -1,0 +1,90 @@
+{
+  "provider": "codex",
+  "job": "fa61262018099895fa24d3e3439850ce0c547136040dc479d1aa46b8dc89b549",
+  "answer": [
+    {
+      "index": 4,
+      "paragraphs": [
+        26,
+        28,
+        36,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "answer": "Fix admissible P and 0 < ε < 1/100. For sufficiently large x choose D realizing x with log x₁ = x^(ε/6) ≥ t², t = 10⁶ log x. Since T ≥ U/log b, 0 ≤ U/T ≤ log b = x^ε ≤ exp(t). Both errors are polar. Replace only log x₁ by u satisfying t ≤ u ≤ t² ≤ log x₁. Dividing by AT gives E_N₀(x) ≤ (log B)²Q/(mAT) + x^(−10⁶) ≤ x^(−1/2+8ε).",
+      "missing": "The data construction, individual preserved scale inequalities and detailed final scale comparison are not supplied."
+    },
+    {
+      "index": 5,
+      "paragraphs": [
+        20,
+        21,
+        22,
+        23,
+        56,
+        58,
+        61,
+        62,
+        63,
+        66
+      ],
+      "answer": "For q ≠ 0, Re ρ > 1/2 and χ ≠ 1 or ρ ≠ 1, a supposed zero lifts to an entire-function zero at M = 18480q. Choose a = M/2 − 1. Since a² − 1 = M(M/4 − 1), a is a unit. Its primes satisfy d ≡ 7 mod 8, M ∣ 2(d+1), M ∤ d+1. Taking ε = (min(Re ρ,1) − 1/2)/51 gives β = 1/2 + 8ε < Re ρ. Each such prime supplies E_M(x) ≤ x^(β−1) eventually, contradicting the lifted zero by the criterion.",
+      "missing": "The level-change formula and arithmetic parameter construction are unstated."
+    },
+    {
+      "index": 0,
+      "paragraphs": [
+        2,
+        7,
+        26
+      ],
+      "answer": "For 0 < z ≤ A and 1 ≤ ν ≤ A, the stated cutoff weight is (A/ν − A/z)⁺/A = (1/ν − 1/z)⁺. It equals 1/ν − 1/z for ν < z and zero otherwise. The signed derivative average is A(s) = (∑ξ(F′ξᵈ/Fξᵈ − F′ξ/Fξ) − 1)/φ(M). Fξ denotes the entire version with the principal pole removed. The error subtracts log x/φ(M) + Re A(1).",
+      "missing": "The character summation range, full prime coefficients, explicit pole-removal factor and derivation of the weight from the two sums are absent."
+    },
+    {
+      "index": 1,
+      "paragraphs": [
+        7,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        71
+      ],
+      "answer": "Assume β > 1/2 and every prime in the specified unit class satisfies the arithmetic restrictions and eventually E_M(x) ≤ x^(β−1). For β < Re ρ < 1 choose one twist avoiding zeros for every character at height |Im ρ| throughout the required region. Then Re r(w) ≥ 0 for β < w < 1 and r(w) = 0 for w ≥ 1. Since E_M(exp v) ≤ exp((β−1)v) eventually, polar Landau forces r(ρ) = 0. Vanishing twisted orders and nonnegative original orders then exclude any original zero. Direct nonvanishing covers Re ρ ≥ 1.",
+      "missing": "The full polar Landau theorem and its proof are not supplied."
+    },
+    {
+      "index": 2,
+      "paragraphs": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "answer": "T counts thick places and U counts top places. Translation by the place of −ν and the thick class −1 give T times the level-N₀ weight for the restricted contribution. The unrestricted contribution gives U times the level-one weight. Subtracting the matching main term yields R = A[T(E_N₀(x) − E_N₀(x₁)) + UE₁(x₁)]. The cutoff weight (A/ν − A/z)⁺/A vanishes when ν ≥ z, so such terms contribute zero and cannot determine multiplicities by division.",
+      "missing": "The original remainder sum, place definitions and detailed counting identities needed to derive both multiplicities independently are absent."
+    },
+    {
+      "index": 3,
+      "paragraphs": [
+        37,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "answer": "Use the same D, n independent rows with n ≥ (1 − 4/b²)d, index cost ≤ δ, squared covolume ≤ exp V at every σ, and one auxiliary family meeting both estimates’ coprimality, denominator and height requirements. For the common nonzero auxiliary/reference volume ratio Z, the height bounds are V + 2δ + db for Z and 2d(2L − H) for Z⁻². Since Z²Z⁻² = 1, 0 ≤ 2(V + 2δ + db) + 2d(2L − H). Thus d(H − 3L) ≤ V + 2δ using db ≤ dL.",
+      "missing": "The auxiliary family's explicit construction and detailed admissibility conditions are omitted."
+    }
+  ]
+}

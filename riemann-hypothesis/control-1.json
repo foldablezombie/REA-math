@@ -1,0 +1,35 @@
+{
+  "job": "90fe37c20de8a28eaf95834a633822abc8b7e443ef8e2288527468830090313e",
+  "answer": [
+    {
+      "id": "u0",
+      "status": "conflict",
+      "note": "¶1: (s−1)L(s)=3+(s−1)h(s) extends to 3 at s=1, contradicting the claimed value 0."
+    },
+    {
+      "id": "u1",
+      "status": "supported",
+      "note": "¶1: The established inequality covers exactly the required range of every real w>β."
+    },
+    {
+      "id": "u2",
+      "status": "conflict",
+      "note": "¶1: Division requires λ≠0. When λ=0, the equation forces Tμ=0 but leaves C unrestricted."
+    },
+    {
+      "id": "u3",
+      "status": "uncertain",
+      "note": "¶1: Cancellation gives 1 provided Z(θ)≠0. A nonzero function may have zeros, and nonvanishing at the chosen θ is not explicit."
+    },
+    {
+      "id": "u4",
+      "status": "conflict",
+      "note": "¶1: Taking reciprocals of positive quantities reverses the inequality, giving 1/T≥ℓ/U."
+    },
+    {
+      "id": "u5",
+      "status": "supported",
+      "note": "¶1: d+1≡M/2 modulo M, so 2(d+1)≡0 modulo M, while 0<M/2<M ensures M does not divide d+1."
+    }
+  ]
+}

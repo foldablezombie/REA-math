@@ -25,21 +25,27 @@
 <meta name="twitter:title" content="Lean 4 证明解释工具与数学反编译器 | REA-math">
 <meta name="twitter:description" content="REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。">
 <meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/zh/#page","url":"https://foldablezombie.github.io/REA-math/zh/","name":"Lean 4 证明解释工具与数学反编译器 | REA-math","description":"REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。","inLanguage":"zh-Hans","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","version":"0.2.3","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/zh/#page","url":"https://foldablezombie.github.io/REA-math/zh/","name":"Lean 4 证明解释工具与数学反编译器 | REA-math","description":"REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。","inLanguage":"zh-Hans","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=0.2.3">
 <script src="../colour.js" defer></script>
 <script src="../gallery.js" defer></script>
 </head>
 <body><header><nav>
-<a class="brand" href="./"><img width="32" height="32" src="../mark.svg" alt="">REA-math</a>
+<a class="brand" href="./"><img width="32" height="32" src="../mark.svg" alt="">REA-math <small>0.2.3</small></a>
 <a href="./guide/">使用指南</a>
 <a data-page="studio.html" href="../studio.html?lang=zh">工作区</a>
 <a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
 <select id="lang" aria-label="语言"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans" selected>简体中文</option></select>
 </nav></header>
 <main><div class="hero"><h1>Lean 4 证明为什么成立？</h1><p>REA-math 将 Lean 4 形式化证明转化为自然语言解释。探索可能的证明策略，检验更简单的方案，并追溯每一步推理所依据的 Lean 声明。</p></div>
-<section id="colour">
+<section id="riemann" aria-labelledby="rh-title">
+<div><div class="tag"><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3">v0.2.3 ↗</a>　分析案例 · 英文</div>
+<h2 id="rh-title">黎曼猜想</h2><p>为什么素数加权和的上界能排除零点的存在？可追溯每一步的 Lean 依据，也可比较三个版本如何解释相同的六个推理步骤。</p><div class="links rh-links"><a class="primary" href="../riemann-hypothesis/report.html" hreflang="en">打开报告 →</a>
+<a href="../riemann-hypothesis/paper.html" hreflang="en">阅读论文</a>
+<a href="../riemann-hypothesis/comparison.html" hreflang="en">三版对比 →</a></div></div>
+<div class="rh-chart"><h3>六项阅读任务</h3><ul><li><span>0.2.2 自动版</span><span class="track" aria-hidden="true"><i style="width:50%"></i></span><b>6 / 12</b></li><li><span>0.2.2 编辑版</span><span class="track" aria-hidden="true"><i style="width:66.66666666666667%"></i></span><b>8 / 12</b></li><li><span>0.2.3 自动版</span><span class="track" aria-hidden="true"><i style="width:75%"></i></span><b>9 / 12</b></li></ul><p>分数来自模型对讲解的评估。0.2.3 仍有三项待审阅，未用 Lean 内核独立验证证明。</p></div>
+</section><section id="colour">
 <div class="intro">
 <div class="tag" data-t="first">01 / 组合数学</div>
 <h2 data-t="title">为什么要换一个比特来比较？</h2>
@@ -51,7 +57,7 @@
 <div class="links">
 <a class="primary" data-page="palette/report.html" href="../palette/report.html?lang=zh" data-t="report">打开报告 →</a>
 <a data-page="palette/paper.html" href="../palette/paper.html?lang=zh" data-t="paper">解说论文</a>
-<a data-source="palette" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Lean ↗</a>
+<a data-source="palette" href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Lean ↗</a>
 </div>
 </div>
 <figure>
@@ -108,7 +114,7 @@ IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε �
 <div class="links">
 <a class="primary" data-page="chain/report.html" href="../chain/report.html?lang=zh" data-t="report">打开报告 →</a>
 <a data-page="chain/paper.html" href="../chain/paper.html?lang=zh" data-t="paper">解说论文</a>
-<a data-source="chain" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/examples/order/Example.lean">Lean ↗</a>
+<a data-source="chain" href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/examples/order/Example.lean">Lean ↗</a>
 </div>
 </div>
 <div class="equation"><div>a ≤ b　 b ≤ c</div><div><b>a ≤ c</b>　 c ≤ d</div><div>a ≤ d</div></div>
@@ -126,7 +132,7 @@ IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε �
 <a href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery">运行基准测试 ↗</a>
 <a href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json">结果 ↗</a></div></section>
 
-<footer><b>验证范围</b><p>这里展示的是已保存的分析。浏览器会重新计算图中的 220 个三角形。两项分析均未重新运行 Lean 内核，仍有待审查的项目。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">验证记录 ↗</a>
+<footer><b>验证范围</b><p>这里展示的是已保存的分析。浏览器会重新计算图中的 220 个三角形。两项分析均未重新运行 Lean 内核，仍有待审查的项目。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/output/i18n-test/verification.json">验证记录 ↗</a>
 <div class="links"><a href="./guide/">使用指南</a><a href="./benchmarks/">基准测试</a><a href="./invariant-subspace-problem/">从 Lean 4 证明理解不变子空间问题</a></div>
 <div class="links"><a lang="en" data-lang="en" href="../">English</a><a lang="ko" data-lang="ko" href="../ko/">한국어</a><a lang="ja" data-lang="ja" href="../ja/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../zh/">简体中文</a>
 <a rel="license" href="../license.txt">MIT</a>

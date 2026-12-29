@@ -25,21 +25,27 @@
 <meta name="twitter:title" content="Lean 4 の証明解説ツールと数学デコンパイラ | REA-math">
 <meta name="twitter:description" content="REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。">
 <meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ja/#page","url":"https://foldablezombie.github.io/REA-math/ja/","name":"Lean 4 の証明解説ツールと数学デコンパイラ | REA-math","description":"REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。","inLanguage":"ja","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","version":"0.2.3","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ja/#page","url":"https://foldablezombie.github.io/REA-math/ja/","name":"Lean 4 の証明解説ツールと数学デコンパイラ | REA-math","description":"REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。","inLanguage":"ja","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=0.2.3">
 <script src="../colour.js" defer></script>
 <script src="../gallery.js" defer></script>
 </head>
 <body><header><nav>
-<a class="brand" href="./"><img width="32" height="32" src="../mark.svg" alt="">REA-math</a>
+<a class="brand" href="./"><img width="32" height="32" src="../mark.svg" alt="">REA-math <small>0.2.3</small></a>
 <a href="./guide/">使い方</a>
 <a data-page="studio.html" href="../studio.html?lang=ja">作業画面</a>
 <a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
 <select id="lang" aria-label="言語"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja" selected>日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
 </nav></header>
 <main><div class="hero"><h1>Lean 4 の証明はなぜ成り立つのか？</h1><p>REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。</p></div>
-<section id="colour">
+<section id="riemann" aria-labelledby="rh-title">
+<div><div class="tag"><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3">v0.2.3 ↗</a>　分析例 · 英語</div>
+<h2 id="rh-title">リーマン予想</h2><p>素数の重み付き和の上界から、なぜ零点の存在を排除できるのでしょうか。Lean の根拠をたどり、同じ六つの推論を 3 版で読み比べられます。</p><div class="links rh-links"><a class="primary" href="../riemann-hypothesis/report.html" hreflang="en">報告書を開く →</a>
+<a href="../riemann-hypothesis/paper.html" hreflang="en">解説論文</a>
+<a href="../riemann-hypothesis/comparison.html" hreflang="en">3 版を比較 →</a></div></div>
+<div class="rh-chart"><h3>読解課題 6 問</h3><ul><li><span>0.2.2 自動版</span><span class="track" aria-hidden="true"><i style="width:50%"></i></span><b>6 / 12</b></li><li><span>0.2.2 編集版</span><span class="track" aria-hidden="true"><i style="width:66.66666666666667%"></i></span><b>8 / 12</b></li><li><span>0.2.3 自動版</span><span class="track" aria-hidden="true"><i style="width:75%"></i></span><b>9 / 12</b></li></ul><p>モデルによる解説の評価です。0.2.3 では 3 件が未解決です。Lean カーネルでの独立検証は行っていません。</p></div>
+</section><section id="colour">
 <div class="intro">
 <div class="tag" data-t="first">01 / 組合せ論</div>
 <h2 data-t="title">なぜ比較するビットを変えるのか</h2>
@@ -51,7 +57,7 @@
 <div class="links">
 <a class="primary" data-page="palette/report.html" href="../palette/report.html?lang=ja" data-t="report">報告書を開く →</a>
 <a data-page="palette/paper.html" href="../palette/paper.html?lang=ja" data-t="paper">解説論文</a>
-<a data-source="palette" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Lean ↗</a>
+<a data-source="palette" href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/output/i18n-test/palette-fixed/src/Example.lean#L7-L31">Lean ↗</a>
 </div>
 </div>
 <figure>
@@ -108,7 +114,7 @@ IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε �
 <div class="links">
 <a class="primary" data-page="chain/report.html" href="../chain/report.html?lang=ja" data-t="report">報告書を開く →</a>
 <a data-page="chain/paper.html" href="../chain/paper.html?lang=ja" data-t="paper">解説論文</a>
-<a data-source="chain" href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/examples/order/Example.lean">Lean ↗</a>
+<a data-source="chain" href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/examples/order/Example.lean">Lean ↗</a>
 </div>
 </div>
 <div class="equation"><div>a ≤ b　 b ≤ c</div><div><b>a ≤ c</b>　 c ≤ d</div><div>a ≤ d</div></div>
@@ -126,7 +132,7 @@ IsBlock (lift d T + ε • R) (q * (d + 1)) ∧ (lift d T + ε • R) ^ q = ε �
 <a href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery">ベンチマークを実行 ↗</a>
 <a href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json">結果 ↗</a></div></section>
 
-<footer><b>検証範囲</b><p>保存済みの分析です。図ではブラウザが 220 個の三角形を再計算します。どちらも Lean カーネルによる再検証は行っておらず、未確認の項目が残っています。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">検証記録 ↗</a>
+<footer><b>検証範囲</b><p>保存済みの分析です。図ではブラウザが 220 個の三角形を再計算します。どちらも Lean カーネルによる再検証は行っておらず、未確認の項目が残っています。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/output/i18n-test/verification.json">検証記録 ↗</a>
 <div class="links"><a href="./guide/">使い方</a><a href="./benchmarks/">ベンチマーク</a><a href="./invariant-subspace-problem/">Lean 4 で読む不変部分空間問題</a></div>
 <div class="links"><a lang="en" data-lang="en" href="../">English</a><a lang="ko" data-lang="ko" href="../ko/">한국어</a><a lang="ja" data-lang="ja" href="../ja/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../zh/">简体中文</a>
 <a rel="license" href="../license.txt">MIT</a>

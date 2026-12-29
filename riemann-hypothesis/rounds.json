@@ -1,0 +1,70 @@
+{
+  "decisions": [
+    {
+      "round": 1,
+      "before": "e7a1d623cc417facd37cb927f73309aa3a6173b6ef0d15bcb3b46ce7626519a5",
+      "after": "c530327a5d4abdeefc1846660a3a61ddff15ba93151e9f68d264e03afc171854",
+      "remaining": [
+        {
+          "kind": "motivation",
+          "id": "criterion",
+          "status": "uncertain",
+          "blocked": "Explain why the arithmetic comparison needs a positive-part cutoff, or how subtracting 1/x improves the transform sufficiently to motivate its selection."
+        },
+        {
+          "kind": "motivation",
+          "id": "scale",
+          "status": "uncertain",
+          "blocked": "State the required auxiliary prime and generator properties before constructing them, and explain which later arithmetic hypotheses require their congruences, sizes and simultaneous availability."
+        },
+        {
+          "kind": "motivation",
+          "id": "long",
+          "status": "uncertain",
+          "blocked": "Give the connection between R and row norms before introducing the determinant strategy. Explain why a lower volume estimate with main term H would constrain R."
+        }
+      ],
+      "accept": false,
+      "reason": "Regression in motivation / criterion"
+    },
+    {
+      "round": 2,
+      "before": "e7a1d623cc417facd37cb927f73309aa3a6173b6ef0d15bcb3b46ce7626519a5",
+      "after": "2837c08b774a2a494ac031662306a99246d640171e9bdfdf7f8dd91dcad4f06c",
+      "remaining": [
+        {
+          "kind": "motivation",
+          "id": "scale",
+          "status": "uncertain",
+          "blocked": "The preceding counting and scale constraints do not predict which weighted configurations obstruct the arithmetic construction. Give the downstream obstruction requiring their exclusion and explain how its index range yields 324s."
+        }
+      ],
+      "accept": true,
+      "reason": "Improved with no new review gaps"
+    }
+  ],
+  "initial": [
+    {
+      "kind": "reader",
+      "id": "short",
+      "status": "uncertain",
+      "blocked": "Specify that P_g has the ramified subspace as its domain, or establish that restricting to that subspace preserves the range dimension required by the independent range theorem."
+    },
+    {
+      "kind": "motivation",
+      "id": "scale",
+      "status": "uncertain",
+      "blocked": "A reader cannot anticipate these tower and thickness requirements from endpoint flexibility alone. State the arithmetic constraints that dictate the exponents and the forbidden configuration, identifying the losses they must absorb."
+    }
+  ],
+  "final": [
+    {
+      "kind": "motivation",
+      "id": "scale",
+      "status": "uncertain",
+      "blocked": "The preceding counting and scale constraints do not predict which weighted configurations obstruct the arithmetic construction. Give the downstream obstruction requiring their exclusion and explain how its index range yields 324s."
+    }
+  ],
+  "article": "2837c08b774a2a494ac031662306a99246d640171e9bdfdf7f8dd91dcad4f06c",
+  "holdout": []
+}

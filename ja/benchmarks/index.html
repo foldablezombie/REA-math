@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ベンチマーク · Lean 4 | REA-math</title>
-<meta name="description" content="保存済みの草稿は 8 問中 6 問で十分な根拠を示しました。残る 2 問と Lean 4 の証明例の未解決項目を確認し、有限計算を再現できます。">
+<meta name="description" content="リーマン予想の解説 3 版を六つの読解課題で比較します。不変部分空間問題の評価と過去の検討記録も確認できます。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://foldablezombie.github.io/REA-math/ja/benchmarks/">
 <link rel="alternate" hreflang="en" href="https://foldablezombie.github.io/REA-math/benchmarks/">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="REA-math">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="ベンチマーク · Lean 4 | REA-math">
-<meta property="og:description" content="保存済みの草稿は 8 問中 6 問で十分な根拠を示しました。残る 2 問と Lean 4 の証明例の未解決項目を確認し、有限計算を再現できます。">
+<meta property="og:description" content="リーマン予想の解説 3 版を六つの読解課題で比較します。不変部分空間問題の評価と過去の検討記録も確認できます。">
 <meta property="og:url" content="https://foldablezombie.github.io/REA-math/ja/benchmarks/">
 <meta property="og:image" content="https://foldablezombie.github.io/REA-math/social.png">
 <meta property="og:image:width" content="1280">
@@ -23,30 +23,36 @@
 <meta property="og:image:alt" content="REA-math · Lean 4 · 40 → 12 → 0">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ベンチマーク · Lean 4 | REA-math">
-<meta name="twitter:description" content="保存済みの草稿は 8 問中 6 問で十分な根拠を示しました。残る 2 問と Lean 4 の証明例の未解決項目を確認し、有限計算を再現できます。">
+<meta name="twitter:description" content="リーマン予想の解説 3 版を六つの読解課題で比較します。不変部分空間問題の評価と過去の検討記録も確認できます。">
 <meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ja/benchmarks/#page","url":"https://foldablezombie.github.io/REA-math/ja/benchmarks/","name":"ベンチマーク · Lean 4 | REA-math","description":"保存済みの草稿は 8 問中 6 問で十分な根拠を示しました。残る 2 問と Lean 4 の証明例の未解決項目を確認し、有限計算を再現できます。","inLanguage":"ja","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","version":"0.2.3","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math は Lean 4 の証明を自然言語で解説します。考えられる方針を探り、単純な代案を試し、推論の根拠を Lean の宣言までたどれます。"},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ja/benchmarks/#page","url":"https://foldablezombie.github.io/REA-math/ja/benchmarks/","name":"ベンチマーク · Lean 4 | REA-math","description":"リーマン予想の解説 3 版を六つの読解課題で比較します。不変部分空間問題の評価と過去の検討記録も確認できます。","inLanguage":"ja","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../style.css?v=0.2.3">
 
 <script src="../../gallery.js" defer></script>
 </head>
 <body><header><nav>
-<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math</a>
+<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math <small>0.2.3</small></a>
 <a href="../guide/">使い方</a>
 <a data-page="studio.html" href="../../studio.html?lang=ja">作業画面</a>
 <a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
 <select id="lang" aria-label="言語"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja" selected>日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
 </nav></header>
-<main><div class="hero"><h1>ベンチマーク</h1><p>保存済みの草稿は 8 問中 6 問で十分な根拠を示しました。残る 2 問と Lean 4 の証明例の未解決項目を確認し、有限計算を再現できます。</p></div>
-<section class="wide"><div class="tag">REA-math Bench / 01</div><h2>不変部分空間問題の評価結果</h2>
+<main><div class="hero"><h1>ベンチマーク</h1><p>リーマン予想の解説 3 版を六つの読解課題で比較します。不変部分空間問題の評価と過去の検討記録も確認できます。</p></div>
+<section id="riemann" aria-labelledby="rh-title">
+<div><div class="tag"><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3">v0.2.3 ↗</a>　分析例 · 英語</div>
+<h2 id="rh-title">リーマン予想</h2><p>素数の重み付き和の上界から、なぜ零点の存在を排除できるのでしょうか。Lean の根拠をたどり、同じ六つの推論を 3 版で読み比べられます。</p><div class="links rh-links"><a class="primary" href="../../riemann-hypothesis/report.html" hreflang="en">報告書を開く →</a>
+<a href="../../riemann-hypothesis/paper.html" hreflang="en">解説論文</a>
+<a href="../../riemann-hypothesis/comparison.html" hreflang="en">3 版を比較 →</a></div></div>
+<div class="rh-chart"><h3>読解課題 6 問</h3><ul><li><span>0.2.2 自動版</span><span class="track" aria-hidden="true"><i style="width:50%"></i></span><b>6 / 12</b></li><li><span>0.2.2 編集版</span><span class="track" aria-hidden="true"><i style="width:66.66666666666667%"></i></span><b>8 / 12</b></li><li><span>0.2.3 自動版</span><span class="track" aria-hidden="true"><i style="width:75%"></i></span><b>9 / 12</b></li></ul><p>モデルによる解説の評価です。0.2.3 では 3 件が未解決です。Lean カーネルでの独立検証は行っていません。</p></div>
+</section><section class="wide"><div class="tag">REA-math Bench / 01</div><h2>不変部分空間問題の評価結果</h2>
 <p>一つの証明に関する 8 問のモデル判定記録です。初稿は問 2 と 3 が部分的でした。改訂版はタオを参照しています。一般的な精度は推定できません。</p><div id="scores" class="cards"><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-v8.json">初稿 ↗<b>6 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-tao.json">タオ v2 ↗<b>8 / 8</b></a><a href="https://github.com/foldablezombie/REA-math/blob/main/output/v8/test-edited.json">タオ参照の改訂版 ↗<b>8 / 8</b></a></div>
 <p>現行の 2 例には未解決項目があります。索引は PROOF.md の宣言名を数えます。三角形は 3 規則の独立した二つの実装で 660 件を照合します。</p><div id="records"><table><tr><th>証明</th><th>原文経路</th><th>索引の宣言</th><th>未解決</th></tr><tr><td>SmallPalette.no_monochromatic</td><td>5/5</td><td>5/5</td><td>2</td></tr><tr><td>Example.chain</td><td>3/3</td><td>2/2</td><td>1</td></tr></table></div>
 <h2>検査の再現方法</h2><p>Node.js ≥ 22 · Python ≥ 3.9 · <a href="https://github.com/foldablezombie/REA-math">GitHub</a></p><pre>python3 benchmarks/recovery/check.py</pre>
 <div class="links">
 <a href="https://github.com/foldablezombie/REA-math/tree/main/benchmarks/recovery">ベンチマークを実行 ↗</a>
 <a href="https://github.com/foldablezombie/REA-math/blob/main/benchmarks/recovery/results.json">結果 ↗</a></div><p class="context">Lean カーネルが検査するのは形式化された命題です。ブラウザの計算や保存済みの分析の再現だけでは解説の正しさは保証されません。PROOF.md から宣言をたどり、open.json の未解決項目を確認してください。</p><a href="../invariant-subspace-problem/">3 件の比較をすべて読む →</a></section>
-<footer><b>検証範囲</b><p>保存済みの分析です。図ではブラウザが 220 個の三角形を再計算します。どちらも Lean カーネルによる再検証は行っておらず、未確認の項目が残っています。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.1/output/i18n-test/verification.json">検証記録 ↗</a>
+<footer><b>検証範囲</b><p>保存済みの分析です。図ではブラウザが 220 個の三角形を再計算します。どちらも Lean カーネルによる再検証は行っておらず、未確認の項目が残っています。</p><a href="https://github.com/foldablezombie/REA-math/blob/v0.2.3/output/i18n-test/verification.json">検証記録 ↗</a>
 <div class="links"><a href="../">証明ギャラリー</a><a href="../guide/">使い方</a><a href="../invariant-subspace-problem/">Lean 4 で読む不変部分空間問題</a></div>
 <div class="links"><a lang="en" data-lang="en" href="../../benchmarks/">English</a><a lang="ko" data-lang="ko" href="../../ko/benchmarks/">한국어</a><a lang="ja" data-lang="ja" href="../../ja/benchmarks/">日本語</a><a lang="zh-Hans" data-lang="zh" href="../../zh/benchmarks/">简体中文</a>
 <a rel="license" href="../../license.txt">MIT</a>

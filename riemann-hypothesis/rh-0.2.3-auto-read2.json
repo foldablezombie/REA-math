@@ -1,0 +1,91 @@
+{
+  "provider": "codex",
+  "job": "8d55d6be6ce48b1795705e198f5ab2cf7b75313acedb267621a15ae39c3a7291",
+  "answer": [
+    {
+      "index": 4,
+      "paragraphs": [
+        47,
+        51,
+        52,
+        55,
+        83,
+        88,
+        91
+      ],
+      "answer": "Fix P and 0<ε<1/100. Set L=log x, B=x^ε, t=10⁶L, U=x^(ε/6)≥t². Choose admissible D with √x≤m≤2√x, 2ˢ=m²² and T≥A/B. Since X=A/T≤B≤exp(t), select u∈[t,t²] with E_N₀(u)−XE₁(u)≤exp(−t). Replacing U by u preserves 10¹²c_P≤log B, 100log B≤L, 10⁶L≤u, 10⁶u≤B and 6log u≤log B. Arithmetic fields remain fixed. Applying the modified remainder bound gives e_N₀(x)≤fB⁵/(mT)+x^(−1000000)≤x^(−1/2+32ε/5)+x^(−1000000). Relative to x^(−1/2+8ε), exponents are −8ε/5 and −1999999/2−8ε, both negative.",
+      "missing": null
+    },
+    {
+      "index": 5,
+      "paragraphs": [
+        2,
+        6,
+        7,
+        19,
+        28,
+        91,
+        96,
+        97,
+        98
+      ],
+      "answer": "For Re(ρ)>1/2 and χ≠1 or ρ≠1, take Δ=min(Re(ρ),1)−1/2, ε=Δ/51 and β=1/2+8ε<Re(ρ). Set M=18480q. Extension gives L(χ′,ρ)=L(χ,ρ)∏_{p∣M}(1−χ(p)p^(−ρ)). An original zero therefore gives L⁎(χ′,ρ)=0, since principality is preserved and the principal pole excluded. The unit a=M/2−1 satisfies a²≡1 modulo M. Every class prime d satisfies M∣2(d+1), M∤d+1, d≡7 modulo 8 and gcd(M,d)=1. Thus each yields e_M(x)≤x^(β−1) eventually. The common-twist criterion at height |Im(ρ)| gives L⁎(χ′,ρ)≠0, a contradiction.",
+      "missing": null
+    },
+    {
+      "index": 0,
+      "paragraphs": [
+        11,
+        16
+      ],
+      "answer": "Sum over all characters ξ modulo j, including the principal character. Orthogonality gives λⱼ(k)=Λ(k)1_{k≡1 mod j}(1−χ_d(k)). Since Sⱼ(r,x)=x^(−r)Σ_{k≤⌊x⌋}λⱼ(k)k^(r−1), subtracting r=1 from r=0 gives weight λⱼ(k)(1/k−1/x), zero at the endpoint. Every twist is nonprincipal. For principal ξ use L⁎=(s−1)L off 1 and L⁎(1)=∏_{p∣j}(1−1/p). Regularization contributes 1/(s−1) before averaging. With the extra −1 in Gⱼ's numerator, the series equals Gⱼ(s)+s/[φ(j)(s−1)]. Subtract log x/φ(j) and κⱼ=Re Gⱼ(1) to remove the transform's poles at 1.",
+      "missing": null
+    },
+    {
+      "index": 1,
+      "paragraphs": [
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        25,
+        28
+      ],
+      "answer": "Landau's implication requires a polar pair, β>0, Re r(z)≥0 for every real z>β and eventually E(v)≤exp((β−1)v). Then r(ρ)=0 for Re(ρ)>β. For β>1/2 choose one class prime clearing every twist on Re(s)≥β, |Im(s)|≤|Im(ρ)|. The residue r_M(s)=Σξ(oξ(s)−oξ,d(s))/[φ(M)s(1−s)] is nonnegative for β<s<1 and zero for real s≥1. Substitute x=exp(v). Below Re(ρ)=1, vanishing forces Σξoξ(ρ)=0, hence every order vanishes. Above or on 1 use initial nonvanishing. Density, finite union and progression divergence supply the common prime.",
+      "missing": null
+    },
+    {
+      "index": 2,
+      "paragraphs": [
+        29,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "answer": "There are A tops. Let tν count those with p(−ν)τ thick. Their contribution is λ₁(ν)[tνK_x(ν)+(A−tν)K_x₁(ν)], where K_z(ν)=(C/ν−C/z)⁺. For units, translation bijectively reaches class −ν, containing all T thick places exactly when ν≡1 modulo N₀. Nonunits remain nonunits modulo N₀ and identity translation misses class −1. Thus tνλ₁=Tλ_N₀ and (A−tν)λ₁=Aλ₁−Tλ_N₀, without dividing by potentially zero weights. Summation and subtraction of AQ cancel the common main term, giving R=C[T(e_N₀(x)−e_N₀(x₁))+Ae₁(x₁)].",
+      "missing": null
+    },
+    {
+      "index": 3,
+      "paragraphs": [
+        56,
+        60,
+        61,
+        62,
+        69,
+        70,
+        73,
+        78,
+        79,
+        82
+      ],
+      "answer": "Use the same admissible D and fit twist family θ. Select independent rows from {q₀P_gφ:g∈t₀,φ∈S}, with n≥(1−4/b²)D₀, δ=#t₀c₀J and squared covolumes ≤exp(nh), h=H−mR+L₀. Squaring Z(θ)/Z(1) and multiplying by its inverse squared gives 1. The product formula yields 0≤2(nh+2δ+D₀b)+2D₀(2L₀−H), hence D₀(H−3L₀)≤nh+2δ. Write nh=D₀h+(D₀−n)(−h), with correction ≤4D₀x⁹⁹. Cancel H and divide by D₀ to obtain mR≤4L₀+4x⁹⁹+10log(1+b²)J≤B²J.",
+      "missing": null
+    }
+  ]
+}

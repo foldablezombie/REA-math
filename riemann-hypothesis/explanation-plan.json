@@ -1,0 +1,823 @@
+{
+  "sourceLock": "5dd3b3d9c4ceadda4d1d423a81d9d3251a7e292e6c63991e2f7d65ef4eaf2741",
+  "designOrder": [
+    "entry",
+    "twist",
+    "criterion",
+    "scale",
+    "remainder",
+    "short",
+    "long",
+    "loss",
+    "window",
+    "bound",
+    "grh",
+    "target"
+  ],
+  "order": [
+    "entry",
+    "criterion",
+    "twist",
+    "remainder",
+    "window",
+    "scale",
+    "long",
+    "short",
+    "loss",
+    "bound",
+    "grh",
+    "target"
+  ],
+  "reason": "Use entry, criterion, twist, remainder, window, scale, long, short, loss, bound, grh, target. Compared with proving twist before criterion, the criterion first explains why one prime must work for every character. Moving remainder and window before scale derives the required flexibility of the auxiliary scale. Presenting long before short identifies exactly what the constructed family must achieve. Bound then discharges the outstanding estimate. The final power comparison has slack because 5 + 2/5 + 1 < 8.",
+  "units": [
+    {
+      "id": "entry",
+      "title": "Find a residue class satisfying both divisibility tests",
+      "need": "The enlarged modulus must support a unit class whose primes satisfy two different divisibility conditions and the required quadratic congruence.",
+      "derive": "Write M = 18480q. The conditions on d + 1 require a nonzero element killed by 2 modulo M. Its unique possibility is M/2. Hence a = M/2 − 1. Since 4 divides M, a² = 1 − M + M²/4 ≡ 1 modulo M.",
+      "bridge": "For q > 0, 8 divides 9240q, so d ≡ a implies d ≡ 7 modulo 8. The inverse a gives gcd(M,d) = 1. The congruence d + 1 ≡ M/2 gives M ∣ 2(d + 1) and M ∤ d + 1, exactly the conditions for Parameters with N₀ = M.",
+      "symbols": [
+        "q = original positive modulus",
+        "M = 18480q",
+        "a = 9240q − 1 modulo M",
+        "d = prime in the selected class",
+        "P = arithmetic parameters with N₀ = M and prime d"
+      ],
+      "extra": [
+        "Parameters.instHeegD",
+        "Parameters.coprime_N₁_d",
+        "IsUnit.of_mul_eq_one",
+        "ZMod.natCast_eq_zero_iff"
+      ],
+      "alternative": {
+        "attempt": "Take a = −1 modulo M.",
+        "partial": "This gives a² ≡ 1, d ≡ 7 modulo 8 and M ∣ 2(d + 1).",
+        "breaks": "It also forces M ∣ d + 1. A shift by M/4 instead gives 2(d + 1) ≡ M/2.",
+        "salvage": "Keep the shift from −1 and solve 2h ≡ 0 with h ≠ 0 modulo M.",
+        "price": "The half-modulus shift needs sufficient divisibility of M to preserve the unit and modulo-eight conditions."
+      },
+      "inverse": "For h in [0,M), M ∣ 2h and M ∤ h force h = M/2. Requiring 8 ∣ h gives 16 ∣ M. The supplied multiple 18480q also meets the stronger Parameters requirement.",
+      "simplify": null
+    },
+    {
+      "id": "criterion",
+      "title": "Turn a one-sided prime estimate into a zero exclusion",
+      "need": "A proposed zero must be detected by an error estimate that controls only the upper side. Twisted zeros could cancel its contribution.",
+      "derive": "For M > 0 set E(v) = primeError(d,M,exp(v)). The difference of the two lambda sums supplies the kernel 1/k − 1/x for k ≤ x. Subtract log x/φ(M) and Re(logDerivMean(d,M,1)) to obtain the polar transform Φ(s) = (logDerivMean(d,M,s)/s − Re(logDerivMean(d,M,1)))/(s − 1). Its residue is r(s) = Σξ(ordξ(s) − ordξ,d(s))/(φ(M)s(1 − s)).",
+      "bridge": "Assume β > 1/2, a is a unit and every class prime has the arithmetic conditions and its own eventual estimate. Demand one d clearing all twists up to height |Im(ρ)|. For β < z < 1 real, r(z) ≥ 0. At z ≥ 1 all orders vanish and r(z) = 0. Substitution x = exp(v) gives E(v) ≤ exp((β − 1)v) eventually. IsPolar.landau gives r(ρ) = 0 when Re(ρ) > β. Below 1 this forces every untwisted order to vanish. At Re(ρ) ≥ 1 use entireL_ne_zero.",
+      "symbols": [
+        "β = boundary of the desired zero-free region",
+        "ρ = proposed zero with Re(ρ) > β",
+        "φ = Euler totient",
+        "ordξ = analytic order of entireL(ξ)",
+        "ordξ,d = analytic order of entireL(quadTwist(ξ,d))",
+        "IsPolar(E,r) = measurable error with exponential growth, meromorphic Laplace transform, prescribed residues and analyticity of (s − 1)Φ near Re(s) ≥ 1"
+      ],
+      "extra": [
+        "primeError",
+        "lambdaSum",
+        "logDerivMean",
+        "IsPolar",
+        "isPolar_primeError",
+        "tendsto_sub_mul_logDeriv_entireL",
+        "entireL_ne_zero"
+      ],
+      "alternative": {
+        "attempt": "Infer transform convergence directly from E(v) ≤ exp((β − 1)v).",
+        "partial": "The positive part is integrable against exp((1 − s)v) for real s > β.",
+        "breaks": "The negative part has no corresponding decay. The absolute integral need not converge from this estimate alone.",
+        "salvage": "Choose K large enough that K exp(βv) − E(v)exp(v) ≥ 0 for v > 0. Its transform is K/(s − β) − Φ(s). At a real convergence boundary above β, positivity and Re(r) ≥ 0 force the possible residue to vanish. Removability and the positive moment expansion extend convergence past that boundary.",
+        "price": "Landau requires the polar continuation and the real residue sign throughout the interval above β."
+      },
+      "inverse": null,
+      "simplify": "The criterion needs an eventual upper bound for each d separately. A common threshold over the entire progression is unnecessary because d is selected before applying Landau."
+    },
+    {
+      "id": "twist",
+      "title": "Clear every twisted order with one prime",
+      "need": "The residue contains a sum over characters. Separate choices of prime would give different residue functions and leave cancellation possible.",
+      "derive": "For N > 0, β > 1/2 and real y, call a prime bad for ξ if its twist vanishes somewhere with Re(s) ≥ β and |Im(s)| ≤ y. Enlarge this region to the density region Re(s) ≥ 1/2 + 9η. Each bad set has count O(x^(1 − η/2)). A finite union over ξ preserves the saving.",
+      "bridge": "Assume a is a unit modulo N and every class prime is 7 modulo 8 and coprime to N. If every class prime were bad, its indicator would have partial sums O(x^(1 − η/2)). Absolute convergence at 1 − η/4 then gives convergence after logarithmic weighting at 1, contradicting divergence of Σ_{p≡a} log(p)/p. Set N = M and y = |Im(ρ)| to discharge the criterion's demand, including every real point above β.",
+      "symbols": [
+        "ξ = Dirichlet character modulo N",
+        "quadTwist(ξ,d) = product of the lifted character and the lifted quadratic character at d",
+        "η = positive density margin",
+        "y = common imaginary-height cutoff"
+      ],
+      "extra": [
+        "quadTwist",
+        "zero_density_quadTwist",
+        "Finset.card_biUnion_le",
+        "LSeriesSummable_of_sum_norm_bigO",
+        "LSeriesSummable_logMul_of_lt_re",
+        "ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div",
+        "ArithmeticFunction.vonMangoldt_apply_prime"
+      ],
+      "alternative": {
+        "attempt": "For each ξ separately find dξ with ordξ,dξ(ρ) = 0.",
+        "partial": "The density estimate excludes a sparse exceptional set for each individual character.",
+        "breaks": "For fixed dξ the sum Σψ ordψ,dξ(ρ) can still be positive. The quantifiers ∀ξ ∃d do not give ∃d ∀ξ.",
+        "salvage": "Count the union of the exceptional sets before choosing d.",
+        "price": "The implied constant may depend on the fixed modulus, margin and height."
+      },
+      "inverse": "Require η > 0, 9η ≤ β − 1/2 and 1 − η/2 ≥ 0 to use the counting-to-convergence implication. The source takes the sufficient strict range 0 < 9η < min(1,β − 1/2), leaving 1 − η/2 < 1 − η/4 < 1.",
+      "simplify": null
+    },
+    {
+      "id": "remainder",
+      "title": "Isolate the desired error by canceling the main contribution",
+      "need": "The geometric expression sums over top places, while the criterion asks for one modulus and one real argument. The auxiliary endpoint also contributes.",
+      "derive": "Write Eⱼ(z) = primeError(P.d,j,z). To represent its cutoff kernel use C = D.a and nominal weight C/x on thick places, C/x₁ elsewhere. For 0 < z ≤ C, the weighted summand is λⱼ(ν)(C/ν − C/z)⁺/C. Translating top places by placeOfInt(−ν) changes the thick count times λ₁(ν) into Tλ_N₀(ν). Thus the difference of the two cutoffs has coefficient T, while the baseline has coefficient A.",
+      "bridge": "For every D, both Στ primeSum(C,τ) and A mainAsk contain C[T(log x − log x₁)/φ(N₀) + A(log x₁ − 1 − chowlaSelbergConst(P.d))]. Subtraction gives R = C[T(E_N₀(x) − E_N₀(x₁)) + A E₁(x₁)]. When T > 0, E_N₀(x) = R/(CT) + E_N₀(x₁) − (A/T)E₁(x₁).",
+      "symbols": [
+        "x = D.x",
+        "x₁ = D.x₁",
+        "C = D.a, the rounded scale for the prime sum",
+        "T = #D.thick",
+        "A = #D.tops = towerDeg(D.s)",
+        "R = D.remainder",
+        "λⱼ = lambdaClass(P.d,j,·)"
+      ],
+      "extra": [
+        "Data.primeSum",
+        "Data.mainAsk",
+        "Data.nominalWeight",
+        "Data.placeClass_of_thick",
+        "primeError_eq_sum",
+        "re_logDerivMean_one",
+        "Parameters.card_infinitePlace_E",
+        "Data.a"
+      ],
+      "alternative": {
+        "attempt": "Use the cutoff C/x for every place.",
+        "partial": "The positive-part kernel still gives the prime error at x.",
+        "breaks": "Summing the identical weight over all tops gives Aλ₁(ν), losing the translated thick-place filter Tλ_N₀(ν).",
+        "salvage": "Start from the common C/x₁ cutoff and add the difference only on translated thick places.",
+        "price": "The identity retains two auxiliary errors with a fixed relative coefficient A/T."
+      },
+      "inverse": null,
+      "simplify": null
+    },
+    {
+      "id": "window",
+      "title": "Control the weighted correction at a common point",
+      "need": "The remainder identity requires two errors at the same endpoint. Neither separate optimization nor smallness of the first error guarantees a small signed difference.",
+      "derive": "For IsPolar(E,r) and IsPolar(E′,r′), take one 3 < R < 4 where both moment estimates hold eventually. Differentiating the transform at 4 gives moments with weight vᵏexp(−3v). Analytic continuation of the removable expression around the closed radius-three ball yields |∫₀∞ vᵏexp(−3v)E(v)dv| ≤ k!t/Rᵏ, and likewise for E′. Choose k = ⌈t²/9⌉ to put the weight's peak k/3 inside [t,t²] for large t.",
+      "bridge": "Eventually in t, for every 0 ≤ X ≤ exp(t), put F = E − XE′. Its weighted moment is at most k!t(1 + X)/Rᵏ in absolute value. If F > exp(−t) throughout [t,t²], the growth bounds outside give k!exp(−t)/3^(k+1) ≤ k![exp(7t)/R^(k+1) + exp(2t − t²) + t(1 + X)/Rᵏ]. Each right-hand contribution is eventually smaller than one third of the left. Hence some u ∈ [t,t²] satisfies F(u) ≤ exp(−t).",
+      "symbols": [
+        "E,E′ = two real errors in logarithmic coordinates",
+        "r,r′ = their respective polar residues",
+        "R = common moment radius in this unit",
+        "X = nonnegative multiplier chosen after t",
+        "k = integer moment order",
+        "u = common auxiliary logarithm depending on t and X"
+      ],
+      "extra": [
+        "IsPolar",
+        "IsPolar.eventually_moment_le",
+        "laplace_pow",
+        "Nat.abs_sub_ceil_le",
+        "Real.log_three_lt_d9",
+        "MeasureTheory.setIntegral_nonneg"
+      ],
+      "alternative": {
+        "attempt": "Minimize E alone, resolving ties at the first point.",
+        "partial": "In the two-point model take E₁ = E₂ = −1/2, E′₁ = −1/2, E′₂ = −3/8. At X = 1 the first correction is 0.",
+        "breaks": "At X = 2 the same choice gives 1/2 > 1/4. The second correction is 1/4. For target −1/2 the respective normalized remainders are −1 and −3/4, so both identities hold.",
+        "salvage": "Apply the moment argument directly to E − XE′. The finite example illustrates the choice under its good-second-point premise.",
+        "price": "The witness may depend on X. Both polar estimates must hold at a common radius with a threshold independent of the subsequent X."
+      },
+      "inverse": "For k approximately ct², the R-tail needs c > 0 since log(R/3) > 0. The far-tail comparison needs c log 3 < 1. Placing the peak below t² also asks c < 3. Thus 0 < c < min(3,1/log 3) suffices asymptotically for these comparisons. The proof uses c = 1/9.",
+      "simplify": "The stated existence needs no attained minimum of F. A single point violating the strict reverse inequality suffices. Measurability alone would not justify an argmin."
+    },
+    {
+      "id": "scale",
+      "title": "Build data with room for the entire auxiliary window",
+      "need": "The multiplier A/T must fit the analytic window, and changing its endpoint must preserve all arithmetic data and scale inequalities.",
+      "derive": "For fixed P and 0 < ε/6 with ε < 1/100, prescribe L = log x and log B = εL. The upper constraint 6 log U ≤ log B suggests the maximal initial U = B^(1/6) = x^(ε/6). This dominates (10⁶L)² eventually. Choose powers m of 2 and r of 3 near √x and x⁵, with 2ˢ = m²². The large-order place class and the three-term-free construction supply T ≥ towerDeg(s)/B. Congruence-prime windows and a principal ideal product supply the other data.",
+      "bridge": "For every sufficiently large real x, exists_data gives one D with D.x = x, U = log D.x₁ ≥ (10⁶L)², B = log D.b and T ≥ A/B. Simultaneously 10¹²P.c ≤ log B, 100 log B ≤ L, 10⁶L ≤ U, 10⁶U ≤ B and 6 log U ≤ log B. Any u between 10⁶L and U preserves the last three inequalities on replacing U by u. The other fields and thickness are unchanged.",
+      "symbols": [
+        "L = log x",
+        "B = D.logB = log D.b = x^ε",
+        "U = initial D.logX₁",
+        "s = tower index",
+        "m = power of 2 in [√x,2√x]",
+        "r = power of 3 in [x⁵,3x⁵]",
+        "towerDeg(s) = 3^(⌊log₃ s⌋ + 5)2ˢ"
+      ],
+      "extra": [
+        "Data.x",
+        "Data.x₁",
+        "Data.b",
+        "towerDeg",
+        "exists_nat_pow_near",
+        "exists_prime_modEq_one_log_mem",
+        "exists_three_term_free",
+        "exists_mul_principal"
+      ],
+      "alternative": {
+        "attempt": "Fix U = 10⁶L immediately.",
+        "partial": "This meets the lower scale constraint and eventually satisfies the upper scale inequalities.",
+        "breaks": "The window only promises u ≤ (10⁶L)², which can exceed U. The initial data would not establish coverage by decreasing U.",
+        "salvage": "Retain 10⁶L as the lower endpoint and construct data with a larger initial logarithm.",
+        "price": "The initial scale must dominate a squared logarithm while staying below B^(1/6)."
+      },
+      "inverse": "For U = x^α, eventual window coverage requires α > 0 within this power family. The constraints 10⁶U ≤ B and 6 log U ≤ log B give α < ε and α ≤ ε/6. Thus 0 < α ≤ ε/6 suffices for the scale comparisons. The supplied existence theorem realizes α = ε/6.",
+      "simplify": null
+    },
+    {
+      "id": "long",
+      "title": "Determine the lower volume estimate the family must meet",
+      "need": "A small complex covolume can result from rescaling. To extract an arithmetic inequality one must control denominators and compare the same family across places.",
+      "derive": "Let d = D.rowDim, H = D.mainHeight and L = D.logB D.budget. For an independent near-full family with IndexLe y δ and all squared covolumes ≤ exp(V), a fit twist family θ gives the row-ratio height bound V + 2δ + dD.b. The inverse squared ratio has bound 2d(2L − H) from the lift-volume factorization. Squaring the former ratio makes the product exactly 1.",
+      "bridge": "For every D,n,y,δ,V assume independence, n ≥ (1 − 4/D.b²)d, IndexLe y δ and the common ceiling for every σ. Use the same θ in both bounds. HeightLe.nonneg gives 0 ≤ 2(V + 2δ + dD.b) + 2d(2L − H). Since D.b ≤ L, obtain d(H − 3L) ≤ V + 2δ. The short construction must now supply these four hypotheses together.",
+      "symbols": [
+        "d = row dimension in the volume argument",
+        "H = main height",
+        "L = logarithmic budget in the volume argument",
+        "y = family of n complex-independent rows",
+        "δ = upper bound on summed local index costs",
+        "V = common logarithmic squared-covolume ceiling",
+        "θ = fit family of twists indexed by prime and p-adic isomorphism"
+      ],
+      "extra": [
+        "Data.IndexLe",
+        "exists_isFitFamily",
+        "Data.IsFitFamily",
+        "Data.heightLe_volume_rows",
+        "Data.heightLe_volume_ratio_sq",
+        "Data.volume_iota_eq_prod_liftVolume",
+        "HeightLe.nonneg"
+      ],
+      "alternative": {
+        "attempt": "Use the row-ratio estimate alone to infer 0 ≤ V + 2δ + dD.b.",
+        "partial": "It bounds the height of the ratio D.𝔷(θι)/D.𝔷(1).",
+        "breaks": "HeightLe.nonneg in the supplied argument requires the constant family 1. The row ratio has not been identified with 1 and its bound lacks the required negative H term.",
+        "salvage": "Multiply its square by the inverse squared ratio from lift volumes. Nonzero volumes permit exact cancellation.",
+        "price": "The two comparisons require a common fit family and the squared determinant comparison retains the doubled index cost."
+      },
+      "inverse": null,
+      "simplify": null
+    },
+    {
+      "id": "short",
+      "title": "Select independent rows without losing the local index bound",
+      "need": "The lower volume estimate demands high rank, small squared covolumes and controlled local denominators for one family. Separate constructions would not suffice.",
+      "derive": "Write d = D.rowDim, b = D.b, J = D.budget and h = D.mainHeight − D.m D.remainder + D.logB J. Short forms give a positive rational scaling q₀, maps Bₛ = q₀ projectedPoincare(s) and a spanning integral set S whose translated images have norm squares ≤ exp(h). Enough forms gives translations t with #t dimℂ(Column) ≤ 5d log(1 + b²) and range dimension ≥ (1 − 4/b²)d.",
+      "bridge": "Take a basis from Y = {Bₛφ | s ∈ t, φ ∈ S}. Since q₀ ≠ 0 and S spans, span Y is the sum of the selected ranges. Thus n ≥ (1 − 4/b²)d. Membership gives IndexLe y δ with δ = #t dimℂ(Column)J ≤ 5d log(1 + b²)J. Hadamard gives covolumeSq(D.Θ 1 ∘ y,σ) ≤ exp(nh) for every σ. Use V = nh in long.",
+      "symbols": [
+        "J = D.budget",
+        "h = logarithmic norm-square ceiling per row",
+        "S = spanning subset of integral ramified columns",
+        "t = finite set of selected translations",
+        "Y = set of translated short generators",
+        "D.Θ 1 = row-to-form map at the trivial twist"
+      ],
+      "extra": [
+        "Data.short_forms",
+        "Data.enough_forms",
+        "Data.projectedPoincare",
+        "Data.integralRamified",
+        "Data.IndexLe",
+        "Submodule.exists_fun_fin_finrank_span_eq",
+        "LevelPlaces.LevelForm.covolumeSq_le"
+      ],
+      "alternative": {
+        "attempt": "Choose an arbitrary basis of span Y after establishing its dimension.",
+        "partial": "The rank and independence requirements survive.",
+        "breaks": "Replacing a basis vector by c times itself multiplies its norm square by |c|². Arbitrary combinations also lose the generator-membership premise of the index estimate.",
+        "salvage": "Extract independent vectors from Y itself, retaining every individual bound and the same translation set.",
+        "price": "The rank guaranteed by the selected ranges can fall short of the full row dimension."
+      },
+      "inverse": null,
+      "simplify": null
+    },
+    {
+      "id": "loss",
+      "title": "Pay explicitly for the missing rows",
+      "need": "The upper volume bound uses n rows and the lower bound uses d. The sign of the per-row height is unknown, so replacing n by d may reverse the estimate.",
+      "derive": "Set L = D.logB J and h = H − D.m R + L. For the short family, long gives d(H − 3L) ≤ nh + 2δ. Expand nh = dh + (d − n)(−h). Independence and near-full rank give 0 ≤ d − n ≤ 4d/b². The crude estimate |H| + D.m|R| ≤ b²x⁹⁹ and L ≥ 0 give −h ≤ b²x⁹⁹.",
+      "bridge": "The missing rows cost at most 4dx⁹⁹. Substitute 2δ ≤ 10d log(1 + b²)J and divide by d > 0. Then D.m R ≤ 4L + 4x⁹⁹ + 10 log(1 + b²)J ≤ D.logB² J by the logarithmic bounds. This holds for every D, including the modified datum used in bound.",
+      "symbols": [
+        "R = D.remainder",
+        "x = D.x",
+        "d − n = rank deficit",
+        "star_inequality = D.m D.remainder ≤ D.logB² D.budget"
+      ],
+      "extra": [
+        "Data.finrank_rows_ne_zero",
+        "LinearIndependent.fintype_card_le_finrank",
+        "Data.abs_mainHeight_add_remainder_le",
+        "Data.le_of_hasLogBound",
+        "Data.HasLogBound.pos",
+        "New/Data/Magnitudes.lean#L177"
+      ],
+      "alternative": {
+        "attempt": "Use n ≤ d to write nh ≤ dh.",
+        "partial": "This is valid when h ≥ 0.",
+        "breaks": "For d = 10, n = 9 and h = −2, nh = −18 > −20 = dh.",
+        "salvage": "Keep the exact correction (d − n)(−h) and multiply its nonnegative deficit by the crude upper bound.",
+        "price": "The comparison adds 4x⁹⁹ per full row before logarithmic absorption."
+      },
+      "inverse": "With a deficit fraction κ and −h ≤ b²x⁹⁹, the cost per row is at most κb²x⁹⁹. To keep it within 4x⁹⁹ it suffices that κ ≤ 4/b². This explains the supplied rank tolerance without asserting optimality for the final budget.",
+      "simplify": "Only the one-sided estimate −h ≤ b²x⁹⁹ is needed here. The stronger absolute-height lemma supplies it even when H and R have unfavorable signs."
+    },
+    {
+      "id": "bound",
+      "title": "Combine the common endpoint with the geometric estimate",
+      "need": "The criterion requires a bound at every sufficiently large real x. The correction point must be chosen after the data determine its multiplier, while the remainder estimate must remain applicable.",
+      "derive": "Fix P and 0 < ε < 1/100. For large x take D from scale. Put B = x^ε, A = towerDeg(D.s), T = #D.thick and t = 10⁶ log x. Since T ≥ A/B > 0, X = A/T lies in [0,B] ⊆ [0,exp(t)]. Apply the two polar hypotheses at moduli P.N₀ and 1. Choose u ∈ [t,t²] and form D′ by changing only logX₁ to u.",
+      "bridge": "The initial U ≥ t² preserves all scale inequalities and T ≥ A/B. With Eⱼ(v) = primeError(P.d,j,exp(v)), the same D′ gives E_N₀(log x) = D′.m D′.remainder/(D′.m D′.a T) + E_N₀(u) − XE₁(u) ≤ B² D′.budget/(D′.m D′.a T) + exp(−t). Expand budget = f D′.a B³. The resulting fB⁵/(mT) + x^(−1000000) is eventually ≤ x^(8ε − 1/2).",
+      "symbols": [
+        "D′ = D with logX₁ replaced by the common witness u",
+        "f = D′.f, the number of infinite places",
+        "X = A/T",
+        "t = lower endpoint of the logarithmic window"
+      ],
+      "extra": [
+        "isPolar_primeError",
+        "Parameters.coprime_N₁_d",
+        "Data.hasLogLower_of_le",
+        "Data.hasLogBound_f",
+        "Data.HasLogBound",
+        "New/Data/Magnitudes.lean#L133",
+        "New/Data/Magnitudes.lean#L151",
+        "Data.le_of_hasLogBound"
+      ],
+      "alternative": {
+        "attempt": "Use the initial endpoint U directly and estimate the correction by absolute values.",
+        "partial": "The remainder estimate already applies there, and the polar growth bounds give |E_N₀(U) − XE₁(U)| ≤ (C₀ + XC₁)exp(U).",
+        "breaks": "With U = x^(ε/6), that upper bound grows beyond every fixed power of x. It cannot establish the requested decay.",
+        "salvage": "Keep the constructed data and its multiplier, then apply the signed window estimate and lower the endpoint.",
+        "price": "The analytic threshold must be uniform in admissible X, and the geometric estimate must hold for every admissible modified datum."
+      },
+      "inverse": "For fixed ε and t = c log x, require c > 1/2 − 8ε for negligible window error, c ≥ ε for X ≤ xᶜ, and c ≥ 10⁶ to preserve the scale floor for every witness. For each fixed c, c²(log x)² ≤ x^(ε/6) eventually. These sufficient constraints give c ∈ [10⁶,∞). Choose 10⁶. This proves no optimality beyond this construction.",
+      "simplify": "The identity f = Aφ(P.N₀) gives the shorter comparison f/T ≤ φ(P.N₀)B. Thus the first term is ≤ φ(P.N₀)x^(6ε − 1/2), sufficient for fixed P and ε. The explicit logarithmic comparison in growth also works without this cancellation and records the supplied magnitude instances."
+    },
+    {
+      "id": "grh",
+      "title": "Fit the error exponent to each proposed Dirichlet zero",
+      "need": "The prime estimate loses 8ε in the exponent. An arbitrary fixed ε would leave a strip immediately to the right of 1/2 untreated.",
+      "derive": "For q > 0, Re(ρ) > 1/2 and χ ≠ 1 or ρ ≠ 1, suppose L(χ,ρ) = 0. Cap the available distance at Δ = min(Re(ρ),1) − 1/2. Set ε = Δ/51 and β = 1/2 + 8ε. Then 0 < ε/6, ε < 1/100 and β < Re(ρ).",
+      "bridge": "For q ∣ M the changed L-function equals L(χ,ρ) times ∏_{p∣M}(1 − χ(p)p^(−ρ)). Triviality is preserved by changeLevel. In the trivial case ρ ≠ 1, so multiplication by ρ − 1 also preserves the zero of entireL. Apply the criterion at M,a,β,ρ and χ′. Each class prime gives P from entry and the bound with exponent β − 1. This contradicts the induced zero and supplies DirichletLNonvanishingRightOfHalf.",
+      "symbols": [
+        "Δ = capped distance of Re(ρ) from 1/2",
+        "χ′ = χ changed from level q to M",
+        "entireL = ordinary L-function for nontrivial characters and the regularized principal L-function otherwise"
+      ],
+      "extra": [
+        "entireL",
+        "DirichletCharacter.LFunction_changeLevel",
+        "DirichletCharacter.changeLevel_eq_one_iff",
+        "DirichletCharacter.LFunctionTrivChar₁",
+        "dvd_mul_left"
+      ],
+      "alternative": {
+        "attempt": "Fix ε once for all zeros.",
+        "partial": "The criterion then excludes Re(ρ) > 1/2 + 8ε.",
+        "breaks": "For Re(ρ) = 1/2 + 4ε the required strict inequality β < Re(ρ) fails.",
+        "salvage": "Choose ε after fixing ρ and before constructing the estimate for each class prime.",
+        "price": "The eventual thresholds may depend on the proposed zero through ε."
+      },
+      "inverse": "The direct constraints are 0 < ε < min(1/100,(Re(ρ) − 1/2)/8). For ε = Δ/K uniformly over 0 < Δ ≤ 1/2, K > 50 ensures the strict size bound and K > 8 ensures the separation. Hence every K > 50 suffices. Choose K = 51.",
+      "simplify": "Replacing 51 by any real K > 50 preserves both theorem calls and the later level-one specialization. At K = 50 and Δ = 1/2 the strict hypothesis ε < 1/100 fails. The generalization concerns the parameter choice only and supplies no uniform threshold in K."
+    },
+    {
+      "id": "target",
+      "title": "Reflect the remaining zeta zeros onto the forbidden side",
+      "need": "Dirichlet nonvanishing excludes zeros to the right of the critical line. A zeta zero to the left must be transferred through the completion without introducing exceptional gamma factors.",
+      "derive": "Take ζ(s) = 0 with s ≠ 1 and s ≠ −2(n + 1) for every natural n. Since ζ(0) ≠ 0, also s ≠ 0. These exclusions remove the exceptional gamma arguments at s. The completed functional equation identifies the completion at s with that at 1 − s.",
+      "bridge": "Apply New.zeta_zeros_on_line with h = New.grh. If Re(s) > 1/2, h at modulus 1, trivial character and s contradicts ζ(s) = 0. If Re(s) < 1/2, the completion transfers the zero to ζ(1 − s), where Re(1 − s) > 1/2 and 1 − s ≠ 1. Apply the same h there. Excluding both strict inequalities gives Re(s) = 1/2.",
+      "symbols": [
+        "ζ = Riemann zeta function",
+        "s = zeta zero outside the stated exceptions",
+        "1 − s = reflected argument",
+        "h = Dirichlet nonvanishing supplied by New.grh"
+      ],
+      "extra": [
+        "RiemannHypothesis",
+        "riemannZeta",
+        "completedRiemannZeta",
+        "DirichletCharacter.LFunctionTrivChar"
+      ],
+      "alternative": null,
+      "inverse": null,
+      "simplify": "The final implication uses only the trivial character at level one. The stronger nonvanishing theorem remains the supplied hypothesis, and reflection still requires the exclusions at zero and the negative even integers."
+    }
+  ],
+  "objects": [
+    {
+      "id": "progression",
+      "scope": "entry, criterion, twist and grh for fixed q",
+      "actual": "9240q − 1 mod M",
+      "uses": [
+        {
+          "source": "entireL_ne_zero_of_primeError_le",
+          "binder": "a",
+          "actual": "9240q − 1 mod M"
+        },
+        {
+          "source": "exists_entireL_quadTwist_ne_zero",
+          "binder": "a",
+          "actual": "9240q − 1 mod M"
+        }
+      ]
+    },
+    {
+      "id": "twist-prime",
+      "scope": "criterion for fixed M, β and ρ",
+      "actual": "d★",
+      "uses": [
+        {
+          "source": "exists_entireL_quadTwist_ne_zero",
+          "binder": "d",
+          "actual": "d★"
+        },
+        {
+          "source": "entireL_ne_zero_of_primeError_le",
+          "binder": "d",
+          "actual": "d★"
+        },
+        {
+          "source": "isPolar_primeError",
+          "binder": "d",
+          "actual": "d★"
+        }
+      ]
+    },
+    {
+      "id": "arithmetic-data",
+      "scope": "grh and bound for each fixed class prime d",
+      "actual": "P(M,d)",
+      "uses": [
+        {
+          "source": "Parameters.coprime_N₁_d",
+          "binder": "P",
+          "actual": "P(M,d)"
+        },
+        {
+          "source": "eventually_primeError_le_rpow",
+          "binder": "P",
+          "actual": "P(M,d)"
+        },
+        {
+          "source": "exists_data",
+          "binder": "P",
+          "actual": "P(M,d)"
+        }
+      ]
+    },
+    {
+      "id": "moment-radius",
+      "scope": "window for the fixed pair E,E′",
+      "actual": "R★",
+      "uses": [
+        {
+          "source": "IsPolar.eventually_moment_le",
+          "binder": "R for h",
+          "actual": "R★"
+        },
+        {
+          "source": "IsPolar.eventually_moment_le",
+          "binder": "R for h′",
+          "actual": "R★"
+        }
+      ]
+    },
+    {
+      "id": "fit-twists",
+      "scope": "long for fixed D",
+      "actual": "θ★",
+      "uses": [
+        {
+          "source": "exists_isFitFamily",
+          "binder": "θ",
+          "actual": "θ★"
+        },
+        {
+          "source": "Data.heightLe_volume_rows",
+          "binder": "θ",
+          "actual": "θ★"
+        },
+        {
+          "source": "Data.heightLe_volume_ratio_sq",
+          "binder": "θ",
+          "actual": "θ★"
+        }
+      ]
+    },
+    {
+      "id": "short-rows",
+      "scope": "short, long and loss for the same D",
+      "actual": "y★",
+      "uses": [
+        {
+          "source": "Data.exists_family_covolumeSq_le",
+          "binder": "y",
+          "actual": "y★"
+        },
+        {
+          "source": "Data.integral_forms_long",
+          "binder": "y",
+          "actual": "y★"
+        },
+        {
+          "source": "Data.IndexLe",
+          "binder": "y",
+          "actual": "y★"
+        }
+      ]
+    },
+    {
+      "id": "short-rank",
+      "scope": "short, long and loss for y★",
+      "actual": "n★",
+      "uses": [
+        {
+          "source": "Data.exists_family_covolumeSq_le",
+          "binder": "n",
+          "actual": "n★"
+        },
+        {
+          "source": "Data.integral_forms_long",
+          "binder": "n",
+          "actual": "n★"
+        }
+      ]
+    },
+    {
+      "id": "short-index",
+      "scope": "short, long and loss for y★",
+      "actual": "δ★",
+      "uses": [
+        {
+          "source": "Data.exists_family_covolumeSq_le",
+          "binder": "δ",
+          "actual": "δ★"
+        },
+        {
+          "source": "Data.integral_forms_long",
+          "binder": "δ",
+          "actual": "δ★"
+        },
+        {
+          "source": "Data.IndexLe",
+          "binder": "δ",
+          "actual": "δ★"
+        }
+      ]
+    },
+    {
+      "id": "window-point",
+      "scope": "bound for fixed x and X = A/T",
+      "actual": "u★",
+      "uses": [
+        {
+          "source": "IsPolar.exists_window_sub_mul_le",
+          "binder": "u",
+          "actual": "u★"
+        },
+        {
+          "source": "Data",
+          "binder": "logX₁",
+          "actual": "u★"
+        }
+      ]
+    },
+    {
+      "id": "modified-data",
+      "scope": "bound after selecting the common endpoint",
+      "actual": "D′",
+      "uses": [
+        {
+          "source": "Data.remainder_eq",
+          "binder": "D",
+          "actual": "D′"
+        },
+        {
+          "source": "star_inequality",
+          "binder": "D",
+          "actual": "D′"
+        },
+        {
+          "source": "Data.hasLogLower_of_le",
+          "binder": "D",
+          "actual": "D′"
+        },
+        {
+          "source": "Data.budget",
+          "binder": "D",
+          "actual": "D′"
+        }
+      ]
+    },
+    {
+      "id": "zero-margin",
+      "scope": "grh for a fixed proposed zero ρ",
+      "actual": "Δ/51",
+      "uses": [
+        {
+          "source": "eventually_primeError_le_rpow",
+          "binder": "ε",
+          "actual": "Δ/51"
+        },
+        {
+          "source": "exists_data",
+          "binder": "ε",
+          "actual": "Δ/51"
+        }
+      ]
+    }
+  ],
+  "growth": {
+    "variable": "ε",
+    "fixed": "Fix P and ε before x tends to infinity through real values. Thresholds may depend on both. Write B = D′.logB = x^ε, A = towerDeg(D′.s), T = #D′.thick and f = D′.f. Expand B² budget/(m a T) using budget = f a B³ and cancel a > 0. The tower lower bound gives A ≥ x¹¹, so T ≥ A/B ≥ x^(11 − ε). The f instance gives log f ≤ 11 log x + log B/5 + P.c. Since 10¹²P.c ≤ log B, use the sufficient upper exponent 11 + 2ε/5. The first product has exponent −1/2 + 32ε/5, strictly below −1/2 + 8ε. The second exponent is −1000000. Both ratios to the target tend to zero, so their sum eventually has coefficient at most one.",
+    "positive": "For sufficiently large x > 1, B, f, a, m and A are positive. Thickness gives T ≥ A/B > 0. All canceled and inverted factors are positive, and both summands are nonnegative.",
+    "maximum": "1/100",
+    "target": [
+      "-1/2",
+      8
+    ],
+    "terms": [
+      {
+        "label": "Geometric remainder after expanding the budget and canceling a",
+        "factors": [
+          {
+            "label": "B from the squared loss allowance",
+            "source": "exists_data",
+            "bound": "equal",
+            "power": 2,
+            "exponent": [
+              0,
+              1
+            ]
+          },
+          {
+            "label": "B from budget = f a B³",
+            "source": "Data.budget",
+            "bound": "equal",
+            "power": 3,
+            "exponent": [
+              0,
+              1
+            ]
+          },
+          {
+            "label": "f with the fixed P.c absorbed using the scale inequality",
+            "source": "Data.hasLogBound_f",
+            "bound": "upper",
+            "power": 1,
+            "exponent": [
+              11,
+              "2/5"
+            ]
+          },
+          {
+            "label": "m from its lower logarithmic bound",
+            "source": "New/Data/Magnitudes.lean#L131",
+            "bound": "lower",
+            "power": -1,
+            "exponent": [
+              "1/2",
+              0
+            ]
+          },
+          {
+            "label": "T via thickness T ≥ A/B and the tower lower bound",
+            "source": "Data.hasLogLower_of_le",
+            "bound": "lower",
+            "power": -1,
+            "exponent": [
+              11,
+              -1
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Common-window correction",
+        "factors": [
+          {
+            "label": "exp(−10⁶ log x)",
+            "source": "eventually_primeError_le_rpow",
+            "bound": "equal",
+            "power": 1,
+            "exponent": [
+              -1000000,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "growth": {
+      "scope": "Affine exponents only, fixed parameter in the open interval",
+      "terms": [
+        {
+          "label": "Geometric remainder after expanding the budget and canceling a",
+          "exponent": [
+            "-1/2",
+            "32/5"
+          ],
+          "residual": [
+            "0",
+            "-8/5"
+          ],
+          "endpoints": [
+            "0",
+            "-2/125"
+          ],
+          "strict": true
+        },
+        {
+          "label": "Common-window correction",
+          "exponent": [
+            "-1000000",
+            "0"
+          ],
+          "residual": [
+            "-1999999/2",
+            "-8"
+          ],
+          "endpoints": [
+            "-1999999/2",
+            "-49999979/50"
+          ],
+          "strict": true
+        }
+      ],
+      "strict": true
+    },
+    "inverse": {
+      "set": {
+        "lo": {
+          "value": "1000000",
+          "closed": true
+        },
+        "hi": null
+      },
+      "label": "[1000000, ∞)",
+      "steps": [
+        {
+          "alone": "[1/2, ∞)",
+          "joint": "[1/2, ∞)"
+        },
+        {
+          "alone": "(0, ∞)",
+          "joint": "[1/2, ∞)"
+        },
+        {
+          "alone": "[1000000, ∞)",
+          "joint": "[1000000, ∞)"
+        }
+      ],
+      "keep": [
+        2
+      ],
+      "removed": [
+        1,
+        0
+      ],
+      "necessary": [
+        {
+          "index": 2,
+          "without": "(−∞, ∞)"
+        }
+      ],
+      "examples": [
+        {
+          "value": "1/4",
+          "fail": 0
+        },
+        {
+          "value": "1",
+          "fail": 2
+        },
+        {
+          "value": "1000000",
+          "fail": -1
+        },
+        {
+          "value": "2000000",
+          "fail": -1
+        }
+      ]
+    },
+    "shared": [
+      "progression",
+      "twist-prime",
+      "arithmetic-data",
+      "moment-radius",
+      "fit-twists",
+      "short-rows",
+      "short-rank",
+      "short-index",
+      "window-point",
+      "modified-data",
+      "zero-margin"
+    ],
+    "scope": "Exact arithmetic on transcribed factors and consistency of witness identifiers. Verify actual mathematical premises against the sources."
+  }
+}

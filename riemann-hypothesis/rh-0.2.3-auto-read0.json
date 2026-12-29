@@ -1,0 +1,82 @@
+{
+  "provider": "codex",
+  "job": "845778cab90a3484a68a5b861c5ebae74712f0360057cd99dab04962b2b47521",
+  "answer": [
+    {
+      "index": 0,
+      "paragraphs": [
+        7,
+        11,
+        16
+      ],
+      "answer": "Average over all φ(j) characters ξ modulo j. Orthogonality gives λⱼ(k)=Λ(k)1_{k≡1 mod j}(1−χ_d(k)), with χ_d zero on multiples of d. Since Sⱼ(r,x)=x^(−r)Σ_{k≤⌊x⌋}λⱼ(k)k^(r−1), subtracting r=1 from r=0 gives weight 1/k−1/x. Every twist is nonprincipal. For the untwisted principal character use L⁎=(s−1)L, assigning ∏_{p∣j}(1−1/p) at 1. Regularization contributes 1/(s−1) before averaging. Subtracting log x/φ(j) removes the transform’s double pole, and κⱼ=Re Gⱼ(1) removes the remaining singularity.",
+      "missing": null
+    },
+    {
+      "index": 1,
+      "paragraphs": [
+        11,
+        16,
+        18,
+        19,
+        25,
+        28
+      ],
+      "answer": "For a polar pair (E,r), β>0, Re r(z)≥0 for every real z>β and eventually E(v)≤exp((β−1)v) imply r(ρ)=0 for Re(ρ)>β. For β>1/2 choose one progression prime clearing every twist on Re(s)≥β, |Im(s)|≤|Im(ρ)|. Density, finite union and progression divergence supply it. Substituting x=exp(v) gives the bound. Real residues are nonnegative below 1 and zero from 1 onward. For Re(ρ)<1, r_M(ρ)=Σξ oξ(ρ)/(φ(M)ρ(1−ρ))=0 forces every nonnegative order to vanish. For Re(ρ)≥1 use the initial nonvanishing theorem.",
+      "missing": null
+    },
+    {
+      "index": 2,
+      "paragraphs": [
+        29,
+        33,
+        34,
+        37
+      ],
+      "answer": "Write K_z(ν)=(C/ν−C/z)⁺. Among A tops let tν count those translated by p(−ν) into the thick set. Their combined contribution is λ₁(ν)[tνK_x(ν)+(A−tν)K_x₁(ν)]. For units, translation gives the entire class −ν, so tν=T exactly when ν≡1 modulo N₀ and otherwise zero. Nonunits remain nonunits modulo N₀ and identity translation misses class −1. Thus tνλ₁=Tλ_N₀ and (A−tν)λ₁=Aλ₁−Tλ_N₀, without dividing by possibly zero weights. Subtracting AQ cancels the common terms, giving R=C[T(e_N₀(x)−e_N₀(x₁))+Ae₁(x₁)].",
+      "missing": null
+    },
+    {
+      "index": 3,
+      "paragraphs": [
+        56,
+        61,
+        65,
+        70,
+        73,
+        79
+      ],
+      "answer": "Use the same fit twists θ for the ratio and inverse-square comparisons. Nonzero determinants cancel by the product formula, giving D₀(H−3L₀)≤V+2δ. Choose an independent basis from {q₀P_gφ:g∈t₀,φ∈S}, with S integral and spanning V_ram. These same rows satisfy n≥(1−4/b²)D₀, δ=#t₀ c₀J≤5D₀ log(1+b²)J and, by Hadamard, V=nh, h=H−mR+L₀. Since (D₀−n)(−h)≤4D₀x⁹⁹, substitute nh=D₀h+(D₀−n)(−h). Cancel H to obtain mR≤4L₀+4x⁹⁹+10 log(1+b²)J≤B²J.",
+      "missing": null
+    },
+    {
+      "index": 4,
+      "paragraphs": [
+        43,
+        47,
+        51,
+        52,
+        55,
+        83,
+        88
+      ],
+      "answer": "Fix P and 0<ε<1/100. Take L=log x, B=log b=x^ε, t=10⁶L, U=x^(ε/6)≥t², √x≤m≤2√x and T≥A/B. With X=A/T≤B≤exp(t), select u∈[t,t²] satisfying E_N₀(u)−XE₁(u)≤exp(−t). Replace log x₁ by u, retaining arithmetic data. Then 10¹²c_P≤log B, 100log B≤L, t≤u, 10⁶u≤B and 6log u≤log B. Using J′=fCB³ gives e_N₀(x)≤fB⁵/(mT)+x^(−1000000)≤x^(−1/2+32ε/5)+x^(−1000000). Relative to x^(−1/2+8ε), exponents −8ε/5 and −1999999/2−8ε are negative, so their ratios eventually sum to at most one.",
+      "missing": null
+    },
+    {
+      "index": 5,
+      "paragraphs": [
+        2,
+        6,
+        7,
+        19,
+        91,
+        92,
+        96,
+        97
+      ],
+      "answer": "For Re(ρ)>1/2 and χ≠1 or ρ≠1, put Δ=min(Re(ρ),1)−1/2, ε=Δ/51 and β=1/2+8ε<Re(ρ). Extend χ to χ′ modulo M=18480q. The identity L(χ′,ρ)=L(χ,ρ)∏_{p∣M}(1−χ(p)p^(−ρ)) preserves an assumed zero. Principality is preserved, so regularization gives L⁎(χ′,ρ)=0. Take a=M/2−1. Since a²≡1 modulo M, every class prime d is coprime to M, satisfies d≡7 modulo 8 and M∣2(d+1), M∤d+1. Thus eventually e_M(x)≤x^(8ε−1/2)=x^(β−1) for each d. The common-twist criterion contradicts the induced zero.",
+      "missing": null
+    }
+  ]
+}
