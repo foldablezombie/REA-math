@@ -28,7 +28,7 @@ for (const [command, book, receipt] of books) {
 // The literal quotation is identical in both interpretations. Supply model
 // readings explicitly so this offline test exercises the comparison itself.
 const { validateClaims } = require('../scripts/proof-structure');
-const { validateReadings, compare } = require('../scripts/pipeline/agents');
+const { validateReadings, compare } = require('../scripts/pipeline/agents-v1');
 const source = 'reach_of_qual', quote = '∃ S ∈ I1 T';
 const file = path.resolve(__dirname, '../../output/v8/isp/src/Minimal/Lemma2Reach.lean');
 const code = fs.readFileSync(file, 'utf8').split('theorem ' + source)[1].split(':= by')[0];

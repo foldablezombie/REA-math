@@ -39,6 +39,9 @@ function verify(root,dir){
   const axioms=JSON.parse(ax.slice(7));
   const edges=new Map(lines.filter(x=>x.startsWith('RTP-EDGE ')).map(x=>JSON.parse(x.slice(9))));
   const roleRows=lines.filter(x=>x.startsWith('RTP-ROLES ')).map(x=>JSON.parse(x.slice(10)));
+  const views=lines.filter(x=>x.startsWith('RTP-TYPE ')).map(x=>JSON.parse(x.slice(9)));
+  const types=Object.fromEntries(views);
+  if(Object.keys(types).length!==views.length)throw Error('Ambiguous theorem names in Lean trace');
   const roles=Object.fromEntries(roleRows.map(([n,rs])=>[n,Object.fromEntries(rs)]));
   if(Object.keys(roles).length!==edges.size||roleRows.length!==edges.size)throw Error('Ambiguous local names or missing trace roles');
   if(!edges.has(g.target))throw Error('목표 정리 추적 실패');
@@ -51,7 +54,7 @@ function verify(root,dir){
     citedOutsideTrace:[...new Set(citations.filter(n=>!edges.has(n)))],scope:'Local imported constants reachable in types and values; auxiliary constants included. No verdict on prose.'};
   if(sourceMode!==checkSources())throw Error('실행 중 원본과 사본이 교체되었습니다.');
   save(dest,json({...results,format:'rea-proof-map-1',basis:'compiled-local',lean:version,
-    sources:meta.changes.map(c=>[c.file,c.original]),roles,dependencies:Object.fromEntries(edges)}));
+    sources:meta.changes.map(c=>[c.file,c.original]),roles,types,dependencies:Object.fromEntries(edges)}));
   if(extra.length)process.exitCode=2;
   return results;
 }

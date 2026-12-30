@@ -10,8 +10,9 @@ Run commands from the repository root with Node.js 22+, Python 3.9+ and Git on m
 | --- | --- |
 | `node rea-math/tests/run.js quick` | Arithmetic, trials, review logic, checkpoints, reference maps, library fixtures and offline HTML freshness |
 | `node rea-math/tests/run.js` or `npm test` | Quick checks plus discovery, providers, languages, previous generations and archived receipts |
-| `node rea-math/tests/pipeline.js` | Resume 0.2.3 through 0.2.6 books, compare their captured receipts and audit them without the writer |
-| `node rea-math/tests/agents.js` | Check isolated inputs, witness scope, necessity, rejected edits, unresolved objections, localization and tamper detection |
+| `node rea-math/tests/pipeline.js` | Resume 0.2.3 through 0.2.7-dev books, compare their captured receipts and audit them without the writer |
+| `node rea-math/tests/lean-source.js` | Check compiled type views, direction changes and replay. Set `REA_TEST_LEAN=1` with Lake on PATH to generate the map from a temporary test project. |
+| `node rea-math/tests/agents.js` | Check archived isolated inputs, witness scope, necessity, rejected edits, unresolved objections, localization and tamper detection |
 | `node rea-math/tests/forecast.js` | Check proof isolation, local and locked definitions, prediction binding, actual proof excerpts and motivation links |
 | `node rea-math/tests/adaptive.js` | Check per-clause evidence, revision rollback, optional examples, rendering and translated comparisons |
 | `node benchmarks/discovery/test.js` | Exercise the [blind ISP study](../benchmarks/discovery/README.md) with two generation policies and synthetic readers and reviewers |
@@ -72,12 +73,15 @@ Read the book's `input.json` before selecting a command. The numeric format vers
 | `analysis: "reverse"`, release 0.2.5 | `audit-reverse` | frozen statement context and prediction, proof comparison and paragraph links for fresh books |
 | `analysis: "reverse"`, release 0.2.6 | `audit-reverse` | joint reading of logic and motivation |
 | `analysis: "reverse"`, release 0.2.7-dev | `audit-reverse` | joint reading plus independent semantic comparisons and challenges |
+| `analysis: "reverse"`, release 0.2.8-dev or 0.2.8 | `audit-reverse` | type-assisted source review and independent Challenger |
 | Historical format 8 without reverse analysis | `audit8` | eight-run.js and eight.js |
 | Historical formats 7 and 6 | `audit7`, `audit6` | seven-run.js and six.js |
 
 From 0.2.6, `input.json` pins `reviewPolicy` to `joint-v1`. One article-only request returns two separately validated verdict arrays. See [the joint review contract](../rea-math/references/motivated.md#reviewing-the-origin-of-an-idea). Earlier checkpoints without this marker keep their original stages.
 
-From 0.2.7-dev, fresh and rebuilt books also require `agentPolicy` set to `independent-v1`. [pipeline/agents.js](../rea-math/scripts/pipeline/agents.js) validates the [agent responses](../rea-math/scripts/prompts/agents.js) and binds every comparison to the source lock and article hash. Keep the policy markers, prompt files and answers when copying a book. Replay recomputes the comparisons and checks the recorded bytes. See [independent reviews](../rea-math/references/motivated.md#independent-reviews).
+0.2.7-dev pins `independent-v1`. The old feature comparison lives in `pipeline/agents-v1.js` and loads only for that policy. New 0.2.8 books pin `lean-source-v1` and combine clause judgments with source review. [pipeline/agents.js](../rea-math/scripts/pipeline/agents.js) validates the [agent responses](../rea-math/scripts/prompts/agents.js) and binds every comparison to the source lock and article hash. Keep the policy markers, prompt files and answers when copying a book. Replay recomputes the comparisons and checks the recorded bytes. See [independent reviews](../rea-math/references/motivated.md#independent-reviews).
+
+A local mock comparison on `Demo.chain` used the same article, Lean 4.16 map and default English output without rewrites. Counting the prompt and individual input files with `o200k_base` gave 23,823 tokens in 17 calls for 0.2.7-dev and 18,873 in 15 calls for 0.2.8-dev. This excludes provider wrappers, output and caching. The example measures payload size only. Larger proofs, retries and edits will change the savings.
 
 For instance, run `node rea-math/scripts/cli.js audit-reverse output/i18n-test/chain-fixed`. An audit reconstructs files from saved inputs and compares bytes. A book can replay successfully with unresolved mathematical questions. Check `open.json` and `semanticCheck` separately.
 

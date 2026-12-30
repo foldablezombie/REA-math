@@ -10,9 +10,12 @@ const freshForecast = meta => forecast(meta.release) && !meta.reuse;
 // Earlier checkpoints of the same development release used separate readers.
 const reviewPolicy = release => forecast(release) && release !== '0.2.5' ? 'joint-v1' : undefined;
 // Agent reviews are mandatory for this generation, including rebuilt books.
-const agentPolicy = release => forecast(release) && versions.indexOf(release) >= versions.indexOf('0.2.7-dev')
-  ? 'independent-v1' : undefined;
+const agentPolicy = release => {
+  if (!forecast(release) || versions.indexOf(release) < versions.indexOf('0.2.7-dev')) return;
+  return release === '0.2.7-dev' ? 'independent-v1' : 'lean-source-v1';
+};
+const leanSource = meta => meta.agentPolicy === 'lean-source-v1';
 const adaptive = (release) => release === '0.2.4' || forecast(release);
 const motivated = (release) => release === '0.2.3' || adaptive(release);
 const locked = (release) => release === '0.2.2' || motivated(release);
-module.exports = { version, stable, forecast, freshForecast, reviewPolicy, agentPolicy, adaptive, motivated, locked };
+module.exports = { version, stable, forecast, freshForecast, reviewPolicy, agentPolicy, leanSource, adaptive, motivated, locked };

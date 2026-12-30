@@ -13,7 +13,7 @@
  * @typedef {'source'|'reader'|'motivation'} ReviewKind
  * @typedef {ReviewKind|'semantic'|'challenger'} Channel
  * @typedef {Verdict & {clause?:string, test?:string|null, quote?:string}} Finding
- * @typedef {Record<ReviewKind, Verdict[]> & {agents?:{semantic:Finding[], challenger:Finding[]}}} Reviews
+ * @typedef {Record<ReviewKind, Verdict[]> & {agents?:{policy?:string, semantic:Finding[], challenger:Finding[]}}} Reviews
  */
 
 /** @type {readonly ReviewKind[]} */
@@ -252,7 +252,7 @@ function choose(prior, candidate, guard = true, focus = null) {
     }
   }
   let wins = 0;
-  if (!!prior.agents !== !!candidate.agents) throw Error('Independent review policy changed');
+  if (!!prior.agents !== !!candidate.agents || prior.agents?.policy !== candidate.agents?.policy) throw Error('Independent review policy changed');
   for (const k of channels(prior)) {
     const before = findings(prior, k), after = findings(candidate, k);
     if (before.length !== after.length) throw Error('Review count changed · ' + k);
@@ -262,7 +262,9 @@ function choose(prior, candidate, guard = true, focus = null) {
         throw Error('Review order changed · ' + k);
       const delta = severity(row) - severity(next);
       if (delta < 0) return { accept: false, reason: 'Regression in ' + k + ' / ' + row.id };
-      wins += delta;
+      // A missing match can leave a conflict uncertain. That alone cannot
+      // establish that a revision fixed the disputed mathematical statement.
+      if (prior.agents?.policy !== 'lean-source-v1' || !problem(next)) wins += delta;
     }
   }
   return {

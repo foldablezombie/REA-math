@@ -99,6 +99,7 @@ module.exports=function publish(run,ctx,data,opts){
     reviews:review.map(x=>x.status),issues:open.length,status,semanticCheck:'NOT_FORMALLY_VERIFIED'};
   if(meta.agentPolicy)summary.agents={policy:meta.agentPolicy,semantic:book.agents.semantic.map(r=>r.status),
     challenger:book.agents.challenger.map(r=>r.status)};
+  if(require('./release').leanSource(meta))summary.agents.basis=book.agents.semantic.map(r=>r.basis);
   if(pathRecord)summary.discovery={status:lesson.turn.status,claimId:lesson.turn.claimId,
     selectedBeforeProof:lesson.turn.selectedBeforeProof,review:critique.turn.status};
   if(data.supplement){

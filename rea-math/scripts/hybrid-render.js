@@ -36,7 +36,8 @@ function render(data,summary,meta,t,ui){
   function independent(k){
     if(!s.agents)return [];
     const r=rows[k].review;
-    return [...r.semantic.map(x=>[agentLabels[0]+' · '+x.clause,x]),[agentLabels[1],r.challenger]];
+    const semantic=r.semantic.map(x=>[x.basis ? M[4]+' · '+x.clause+' · '+x.basis : agentLabels[0]+' · '+x.clause,x]);
+    return [...semantic,[agentLabels[1],r.challenger]];
   }
   function reviewExtra(k){
     if(!modern)return '';

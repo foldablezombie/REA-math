@@ -5,7 +5,7 @@ const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 const fs = require('node:fs');
 const os = require('node:os');
-const quick = ['check', 'trials', 'motivated', 'declaration', 'agents', 'forecast', 'adaptive', 'pipeline', 'proof-map', 'resource-index', 'bundle'];
+const quick = ['check', 'trials', 'motivated', 'declaration', 'agents', 'lean-source', 'forecast', 'adaptive', 'pipeline', 'proof-map', 'resource-index', 'bundle'];
 const core = [
   ...quick,
   'discovery',

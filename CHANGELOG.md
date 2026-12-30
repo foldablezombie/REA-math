@@ -2,9 +2,11 @@
 
 [Release guide](docs/releases.md) · [Published packages](https://github.com/foldablezombie/REA-math/releases) · [Research and earlier experiments](HISTORY.ko.md)
 
-## Unreleased
+## [0.2.8](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) — 2026-12-30
 
-- Add a Semantic Auditor that compares separate readings of Lean excerpts and article paragraphs. Flag changes in witness scope, inequalities and logical structure.
+- Use Lean's elaborated theorem types and definitionally equal order expressions from trusted `verify-lean` runs. The existing source review now checks each clause against a quoted passage.
+- Compared with 0.2.7-dev, skip two extraction requests on the initial draft and one per changed draft. Compact discovery inputs and retain the original 0.2.7-dev procedure for offline replay and resume.
+- Distinguish literal Lean matches, type-assisted judgments and model-only readings. Keep unsupported claims open for review. Lean does not certify the prose.
 - Add a Challenger that tests claims about necessity, failed attempts and discovery against the problem and the public explanation. Direct steps can stand on their own.
 - Review changed drafts before accepting them. Save objections, decisions and the selected article's evidence for offline replay. Earlier books retain their original review policies and receipts.
 

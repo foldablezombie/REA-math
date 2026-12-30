@@ -103,16 +103,7 @@ if(stage==='rounds/2/rewrite'){
   assert.equal(JSON.parse(files['article.json']).units[1].derivation,'Original step');
 }
 if(stage==='final-reading')assert(!files['article.json'].includes('Dropped evidence'));
-if(stage==='semantic-lean' || stage.endsWith('semantic-article')){
-  const lean=stage==='semantic-lean';
-  const loc=lean?JSON.parse(files['lean.json']).locations:JSON.parse(files['locations.json']);
-  const units=!lean&&JSON.parse(files['article.json']).units;
-  console.log(JSON.stringify(loc.map(({id,unit,paragraph:p,quote})=>({
-    id,quote:lean?quote:p?units.find(u=>u.id===unit).paragraphs[p-1]:null,
-    quantifiers:[],relations:lean||p?['le']:[],logic:[],note:'Weak bound',gap:lean||p?null:'Missing support'
-  }))));
-  process.exit(0);
-}
+assert(!stage.includes('semantic-'));
 if(stage.endsWith('challenger')){
   console.log(JSON.stringify(JSON.parse(files['article.json']).units.map(u=>{
     const direct=u.paragraphs.length===4;
@@ -122,6 +113,11 @@ if(stage.endsWith('challenger')){
   process.exit(0);
 }
 const answer=stage.startsWith('translate-') ? (${fixture.translate})(stage,files) : (${JSON.stringify(mock)})[stage];
+if(stage.endsWith('source-review')){
+  const units=JSON.parse(files['article.json']).units;
+  answer.forEach((r,i)=>{const paragraphs=(${sections})(units[i]);r.alignment=r.support.map(n=>n?
+    ['supported',paragraphs[n-1][1]]:['uncertain',null]);});
+}
 console.log(JSON.stringify(answer));`, { mode: 0o700 });
   const args = [root, 'Demo.lean', 'Demo.chain', dir, '--writer', writer, '--lang', lang];
   let result;

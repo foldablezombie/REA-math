@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { cli, execute } = require('../scripts/discovery');
-const { validateReadings, validateChallenges, compare } = require('../scripts/pipeline/agents');
+const { validateReadings, validateChallenges, compare } = require('../scripts/pipeline/agents-v1');
 const { choose } = require('../scripts/pipeline/review');
 const fixture = require('./reverse-provider');
 const id = 'step.1', location = { id, unit: 'step', paragraph: 1 };
@@ -59,7 +59,16 @@ const get = name => JSON.parse(read('book/' + name + '.json'));
 try {
   put('Demo.lean', 'namespace Demo\ntheorem chain (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) (h : ' +
     bound.quote + ') : a ≤ c := Nat.le_trans hab hbc\nend Demo\n');
-  const m = fixture();
+  // Exercise the archived policy on an interrupted 0.2.7-dev book.
+  const release = '0.2.7-dev';
+  function resume(name, writer) {
+    require('../scripts/writer').prepare(root, 'Demo.lean', 'Demo.chain', file(name), '', {
+      eight:true, reverse:true, release, lang:'en', publication:{languages:['en'],tokenizer:2},
+      providers:{writer:'external',reviewer:'external'}
+    });
+    return cli('resume-reverse', [file(name),'--writer',file(writer)]);
+  }
+  const m = fixture(false, release);
   m.statements[1].clauses[0].quote = bound.quote;
   m.statements[1].clauses[0].condition = 'PRIVATE_SOURCE_INTERPRETATION';
   m['semantic-lean'][1] = bound;
@@ -111,7 +120,7 @@ if(stage==='final-reading')assert.deepEqual(Object.keys(files),['article.json'])
 const answer=(${JSON.stringify(m)})[stage];
 if(stage==='semantic-article'&&!prompt.includes('Validation error'))answer[1].quote='Made up';
 console.log(JSON.stringify(answer));`);
-  const result = cli('decompile', [root,'Demo.lean','Demo.chain',file('book'),'--writer',file('writer')]);
+  const result = resume('book','writer');
   fs.unlinkSync(file('writer'));
   assert.equal(get('discovery/semantic-article').attempt, 2);
   assert.equal(get('input').agentPolicy, 'independent-v1');
@@ -147,7 +156,7 @@ console.log(JSON.stringify(answer));`);
   m['rounds/1/rewrite'] = [entry,step].map(unit=>({id:unit.id,decision:'No further evidence.',unit}));
   put('unchanged', '#!/usr/bin/env node\nconst {stage}=JSON.parse(require("fs").readFileSync(0));\n'+
     'console.log(JSON.stringify(('+JSON.stringify(m)+')[stage]));\n');
-  const pending = cli('decompile',[root,'Demo.lean','Demo.chain',file('pending'),'--writer',file('unchanged')]);
+  const pending = resume('pending','unchanged');
   fs.unlinkSync(file('unchanged'));
   assert.equal(pending.status,'REVIEW_REQUIRED');
   assert.equal(pending.rewritten,0);

@@ -36,7 +36,7 @@ REA-math tested **3 rules on 27 triples**. One shortcut overcounts. The other mi
 
 [**Analyze a proof →**](https://foldablezombie.github.io/REA-math/guide/#setup) · [Inspect the tests](docs/erdos-szekeres/README.md) · [Trace to Lean](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
-[`v0.2.6`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · Source **v0.2.7-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
 </div>
 
@@ -50,7 +50,7 @@ Install https://github.com/foldablezombie/REA-math and reverse-engineer Solution
 
 Replace the path and theorem with your own.
 
-### [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+### [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8.zip)
 
 From the repository root, run the command below with Node.js 22+ and Python 3.9+ installed. The terminal prints a local URL. Open it in your browser. Stop the server with Ctrl+C.
 
@@ -78,7 +78,7 @@ node rea-math/scripts/studio.js
 <details>
 <summary>Install a skill or use the CLI</summary>
 
-[**v0.2.6**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6)　[Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)　·　[Agent plugin](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6-plugin.zip)　·　[Skill](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6-skill.zip)　·　[Checksums](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/SHA256SUMS.txt)
+[**v0.2.8**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8)　[Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8.zip)　·　[Agent plugin](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8-plugin.zip)　·　[Skill](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8-skill.zip)　·　[Checksums](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/SHA256SUMS.txt)
 
 | Host | Install the skill from the repository root | Start a new session |
 |---|---|---|
@@ -349,7 +349,7 @@ Local exploration stays in the browser. The generation button sends the selected
 <details>
 <summary>How do I change the language?</summary>
 
-REA-math 0.2.6 publishes only the English original by default. Explicitly select `--lang ko`, `--lang ja` or `--lang zh` for one additional translation, or `--lang all` for all three. Translation requests call the selected writer. `--ui-lang` affects the interface only. [Language guide](docs/languages.md)
+REA-math 0.2.8 publishes only the English original by default. Explicitly select `--lang ko`, `--lang ja` or `--lang zh` for one additional translation, or `--lang all` for all three. Translation requests call the selected writer. `--ui-lang` affects the interface only. [Language guide](docs/languages.md)
 
 </details>
 
@@ -371,13 +371,13 @@ Find the step in the evidence index, follow its Lean location and review the ope
 
 </details>
 
-## What’s new in 0.2.6
+## What’s new in 0.2.8
 
-On a fresh run, REA-math records a prediction from the statement alone. It then compares that prediction with the Lean proof. Follow the result from the source to the article in `discovery-path.json`. Use `--until question` to inspect the statement before any model call.
+When a proof uses `a ≤ b`, the explanation may say `b ≥ a`. A proof map from `verify-lean` now supplies theorem types and simple order expressions that Lean has checked for definitional equality. Run this command only on trusted projects. Without a map, REA-math still works from source.
 
-Why choose this parameter? REA-math explains which constraints make the choice useful. It compares simpler approaches when they clarify the choice and describes a failed attempt only when the evidence supports it. The review checks whether the explanation works backwards from a known answer or derives it independently.
+The source reviewer now quotes the passage for each claim. An independent Challenger tests whether a choice was necessary, whether an alternative really failed and whether the explanation assumes the answer. See `agent-review.json` for the evidence and `open.json` for unresolved questions.
 
-One reader now assesses reasoning and motivation in a single call per round, recording a separate verdict for each. Source checks and the final reading remain separate. The writer can revise a passage twice. A revision must improve at least one judgment without weakening any other.
+The source review replaces two extra extraction calls from 0.2.7-dev on the first draft and one on each revision. Earlier reports retain their original review procedure. Lean checks the supplied mathematical expressions. The prose still needs review.
 
 **English only by default.** Add `--lang ko`, `--lang ja` or `--lang zh` to request one translation. A run without a language flag makes no translation calls.
 
@@ -385,6 +385,7 @@ One reader now assesses reasoning and motivation in a single call per round, rec
 
 [Development and tests](docs/development.md) · [Repository guide for agents](AGENTS.md)
 
+- [v0.2.8](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · Use Lean type evidence and challenge claims about key choices. [Changelog](CHANGELOG.md)
 - [v0.2.6](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · Explain key choices and review reasoning and motivation together. [Changelog](CHANGELOG.md)
 - [v0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · Compare predictions with Lean evidence. [Changelog](CHANGELOG.md)
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · Motivated explanations, paragraph-level evidence, automatic revision and optional translations.
@@ -397,7 +398,7 @@ Suggest a public proof or report a mismatch with the theorem, Lean lines and the
 
 [REA-video](https://github.com/JuneYaooo/rea-video) inspired the side-by-side examples, separate reader and agent outputs, and staged review. [Design notes](output/rea-video-review.md) · [Developer guide](docs/languages.md) · [Proof license](output/v8/isp/LICENSE) · [Notice](output/v8/isp/NOTICE)
 
-[Triangle puzzle](https://foldablezombie.github.io/REA-math/#colour) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+[Triangle puzzle](https://foldablezombie.github.io/REA-math/#colour) · [**Compare with Tao**](https://foldablezombie.github.io/REA-math/invariant-subspace-problem/) · [Guide & FAQ](https://foldablezombie.github.io/REA-math/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/benchmarks/) · [Download Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8.zip)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](CITATION.cff)
 

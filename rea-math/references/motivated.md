@@ -1,4 +1,4 @@
-# REA-math 0.2.7-dev · From mathematical constraints to a readable proof
+# REA-math 0.2.8 · From mathematical constraints to a readable proof
 
 ## Generate and check
 
@@ -52,17 +52,13 @@ New analyses store `reviewPolicy: "joint-v1"` in `input.json`. The source check 
 
 ## Independent reviews
 
-Starting with 0.2.7-dev, `agentPolicy` is `independent-v1`. The configured reviewer receives three separate requests for the draft. No request includes another agent's verdict or the writing plan.
+New books use `lean-source-v1`. The source reviewer quotes the passage supporting each clause and checks operands, hypotheses, conclusions and witness scope. When available, it also receives selected theorem types printed by Lean and pairs of order expressions that Lean found definitionally equal. The Challenger independently tests a choice against the problem and public article. A routine step needs no invented failure. The blind reader and final reader see the public text alone.
 
-| Stage | Inputs | Task |
-| --- | --- | --- |
-| `semantic-lean` | Locked quotations, declarations and context | Read each clause in scope, including the binders governing a witness. |
-| `semantic-article` | Public article and clause-to-paragraph addresses | Quote the corresponding passage and extract its meaning independently. Report an absent or ambiguous link. |
-| `challenger` | Problem and public article | Test the strongest claim about a choice in each unit. Try an alternative, check a boundary case or identify where an argument already assumes its answer. Direct steps may omit a test. |
+In `agent-review.json`, `lean-form` marks a literal match to one of the supplied forms. `type-assisted` means the reviewer received a type without such a match. `model-only` means it received no compiled type for this clause. A changed simple inequality with no matching form can trigger review. No match alone establishes a contradiction. Even a match cannot certify the surrounding argument. An unresolved conflict becoming uncertain earns no improvement by itself.
 
-The Semantic Auditor compares ordered quantifiers, relations and logical connectives per clause. For example, a witness chosen for each pair may depend on the pair. One witness that works for every pair is a stronger assertion. Different sequences flag a conflict. A gap or two empty readings leave the comparison uncertain. Matching sequences can still describe different variables or dependencies. Both readings and challenges are model judgments. The program checks quotation locations and compares features without proving equivalence in Lean.
+The extra Challenger call runs once per changed draft, including the initial draft. Archived `independent-v1` books keep their separate `semantic-lean` and `semantic-article` readings. The new procedure saves two requests on the initial article and one per changed draft before retries.
 
-Each changed draft adds two requests before retries. The Lean reading stays fixed. An unchanged draft keeps its findings. A worse semantic verdict on any clause or a worse challenge verdict on any unit blocks acceptance. Inspect `discovery/agent-review.json` for the first draft, `discovery/rounds/N/agent-review.json` for changed drafts and `agent-review.json` for the selected article. Remaining objections appear in `open.json`. Auditing replays stored answers offline. Translations reuse the original review and retain the original quotations.
+An unchanged draft keeps its findings. A worse semantic verdict on any clause or a worse challenge verdict on any unit blocks acceptance. Inspect `discovery/agent-review.json` for the first draft, `discovery/rounds/N/agent-review.json` for changed drafts and `agent-review.json` for the selected article. Remaining objections appear in `open.json`. Auditing replays stored answers offline. Translations reuse the original review and retain the original quotations.
 
 ## Reviewing the origin of an idea
 

@@ -1,6 +1,25 @@
 import Lean
 -- import here
 
+-- Export types from Lean's own environment. Only print reversed order notation
+-- if elaborating it with the same operands yields a definitionally equal Prop.
+open Lean Meta in
+private def reviewType (ty : Lean.Expr) : Lean.MetaM (String × Array (String × String)) := do
+  let printed := (← ppExpr ty).pretty
+  forallTelescope ty fun xs goal => do
+    let mut forms := #[]
+    for p in (← xs.mapM inferType).push goal do
+      let some op := p.getAppFn.constName? | continue
+      let some rev := [(``LE.le, ``GE.ge), (``GE.ge, ``LE.le), (``LT.lt, ``GT.gt), (``GT.gt, ``LT.lt)].lookup op | continue
+      let args := p.getAppArgs
+      if args.size != 4 || !args[2]!.isFVar || !args[3]!.isFVar then continue
+      try
+        let q ← mkAppM rev #[args[3]!, args[2]!]
+        if ← isDefEq p q then
+          forms := forms.push ((← ppExpr p).pretty, (← ppExpr q).pretty)
+      catch _ => pure ()
+    return (printed, forms)
+
 open Lean in
 run_cmd do
   let modules : Array String := #[] -- modules here
@@ -30,6 +49,9 @@ run_cmd do
       if types.contains k then (if values.contains k then "TV" else "T")
       else if values.contains k then "V" else "combined"
     let name := fun (k : Name) => (privateToUserName? k).getD k |>.toString
+    if ci.isTheorem then
+      let view ← Elab.Command.liftTermElabM (reviewType ci.type)
+      IO.println ("RTP-TYPE " ++ (toJson (name n, view)).compress)
     IO.println ("RTP-EDGE " ++ (toJson (name n, used.map name)).compress)
     IO.println ("RTP-ROLES " ++ (toJson (name n, used.map fun k => (name k, role k))).compress)
     todo := used ++ todo

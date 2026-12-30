@@ -36,7 +36,7 @@ REA-math 用 **27 个三元组检验了 3 种规则**。一种高估了长度，
 
 [**分析自己的证明 →**](https://foldablezombie.github.io/REA-math/zh/guide/#setup) · [查看实验记录（英文）](../docs/erdos-szekeres/README.md) · [查看 Lean 源码](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
-[`v0.2.6`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · 源码 **v0.2.7-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
 </div>
 
@@ -50,7 +50,7 @@ REA-math 用 **27 个三元组检验了 3 种规则**。一种高估了长度，
 
 请替换为自己的路径和定理名。
 
-### [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+### [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8.zip)
 
 安装 Node.js 22+ 和 Python 3.9+，在仓库根目录运行以下命令。在浏览器中打开终端显示的本机地址。按 Ctrl+C 停止服务。
 
@@ -78,7 +78,7 @@ node rea-math/scripts/studio.js
 <details>
 <summary>安装技能或使用 CLI</summary>
 
-[**v0.2.6**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6)　[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6-skill.zip)　·　[校验和](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/SHA256SUMS.txt)
+[**v0.2.8**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8)　[下载完整版](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8.zip)　·　[智能体插件](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8-plugin.zip)　·　[技能](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8-skill.zip)　·　[校验和](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/SHA256SUMS.txt)
 
 | 工具 | 在仓库根目录安装技能 | 在新会话中调用 |
 |---|---|---|
@@ -347,7 +347,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>如何切换语言？</summary>
 
-0.2.6 默认仅生成英文版。需要翻译时请指定 `--lang zh`、`--lang ko`、`--lang ja` 或 `--lang all`。翻译会额外调用模型。界面语言由 `--ui-lang` 设置。
+0.2.8 默认仅生成英文版。需要翻译时请指定 `--lang zh`、`--lang ko`、`--lang ja` 或 `--lang all`。翻译会额外调用模型。界面语言由 `--ui-lang` 设置。
 
 </details>
 
@@ -369,13 +369,13 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 </details>
 
-## 0.2.6 的变化
+## 0.2.8 的变化
 
-新分析先仅根据命题作出预测，再与实际的 Lean 证明对照。可在 `discovery-path.json` 中追踪预测、Lean 依据和讲解段落。使用 `--until question` 可在调用模型前检查命题。
+证明中的 `a ≤ b` 可以在讲解中写成 `b ≥ a`。现在，`verify-lean` 生成的引用图会记录定理的类型，以及经过 Lean 确认具有定义等价性的简单不等式写法。请只对可信项目执行此命令。没有引用图也可以从源码分析。
 
-为什么要这样选择参数？REA-math 会解释哪些约束使这个选择有效。只有在有助于理解选择时才比较更简单的方法，也只有在有依据时才还原失败的尝试。审阅时会区分从已知答案倒推的讲解和独立推导出答案的讲解。
+源码审阅者会逐项引用讲解中支持各个论断的段落。独立的 Challenger 会检查某项选择是否必要、其他方法究竟在哪一步失败，以及推导是否预先假定了答案。依据见 `agent-review.json`，未解决的问题见 `open.json`。
 
-每轮审阅只需调用一次模型，就能分别评估推理和动机。来源核查和最终审阅仍单独进行。相关章节最多重写两次，只有至少一项评价改善且其余评价没有下降时才采用改稿。
+与 0.2.7-dev 相比，初稿减少两次模型调用，每次修改后减少一次。旧报告仍按生成时的流程复核。Lean 的检查范围限于相关数学表达式，讲解文字的正确性仍需审阅。
 
 **默认只生成英文版。** 需要翻译时再指定 `--lang zh`、`--lang ko` 或 `--lang ja`。默认运行不会调用翻译模型。
 
@@ -383,6 +383,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 [开发与测试](../docs/development.md) · [智能体仓库指南](../AGENTS.md)
 
+- [v0.2.8](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · 结合 Lean 类型信息，对关键选择的理由进行独立审查 [版本记录](../CHANGELOG.md)
 - [v0.2.6](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · 解释关键选择的理由，在同一轮中审阅推理和动机 [版本记录](../CHANGELOG.md)
 - [v0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 将命题预测与 Lean 证明进行对照 [版本记录](../CHANGELOG.md)
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · 支持还原数学思路、逐段追踪依据、自动改稿和按需翻译。
@@ -395,7 +396,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 案例对比、读者与智能体分别使用的输出，以及分阶段审查都借鉴了 [REA-video](https://github.com/JuneYaooo/rea-video)。[设计笔记](../output/rea-video-review.md) · [开发者指南](../docs/languages.md) · [证明许可证](../output/v8/isp/LICENSE) · [声明](../output/v8/isp/NOTICE)
 
-[三角形染色](https://foldablezombie.github.io/REA-math/zh/#colour) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+[三角形染色](https://foldablezombie.github.io/REA-math/zh/#colour) · [**对照陶哲轩**](https://foldablezombie.github.io/REA-math/zh/invariant-subspace-problem/) · [使用指南与常见问题](https://foldablezombie.github.io/REA-math/zh/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/zh/benchmarks/) · [下载 Studio](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8.zip)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 

@@ -36,7 +36,7 @@ REA-math가 **수열 27개에 세 가지 규칙**을 적용했습니다. 한 방
 
 [**내 증명 분석하기 →**](https://foldablezombie.github.io/REA-math/ko/guide/#setup) · [실험 기록 (EN)](../docs/erdos-szekeres/README.md) · [Lean 원문](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
-[`v0.2.6`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · 소스 **v0.2.7-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
 </div>
 
@@ -50,7 +50,7 @@ https://github.com/foldablezombie/REA-math 저장소에서 REA-math를 설치하
 
 경로와 정리 이름은 분석할 대상에 맞게 바꾸세요.
 
-### [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+### [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8.zip)
 
 Node.js 22 이상과 Python 3.9 이상을 준비하고 저장소 루트에서 실행하세요. 터미널에 표시되는 로컬 주소를 브라우저에서 엽니다. 서버는 Ctrl+C로 종료합니다.
 
@@ -78,7 +78,7 @@ node rea-math/scripts/studio.js
 <details>
 <summary>스킬 설치와 CLI 사용법</summary>
 
-[**v0.2.6**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6)　[전체판 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)　·　[에이전트 플러그인](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6-plugin.zip)　·　[스킬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6-skill.zip)　·　[체크섬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/SHA256SUMS.txt)
+[**v0.2.8**](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8)　[전체판 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8.zip)　·　[에이전트 플러그인](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8-plugin.zip)　·　[스킬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8-skill.zip)　·　[체크섬](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/SHA256SUMS.txt)
 
 | 도구 | 저장소 최상위에서 스킬 설치 | 새 세션에서 호출 |
 |---|---|---|
@@ -351,7 +351,7 @@ node benchmarks/v8/verify.js
 <details>
 <summary>언어는 어떻게 바꾸나요?</summary>
 
-REA-math 0.2.6은 영어 원본만 기본으로 생성합니다. 요청한 경우에만 `--lang ko`, `--lang ja`, `--lang zh` 중 하나로 해당 번역을 추가하거나 `--lang all`로 세 번역을 모두 만듭니다. 번역에는 집필 서비스 호출이 추가됩니다. 화면 언어는 `--ui-lang`으로 설정합니다. [언어 안내](../docs/languages.md)
+REA-math 0.2.8은 영어 원본만 기본으로 생성합니다. 요청한 경우에만 `--lang ko`, `--lang ja`, `--lang zh` 중 하나로 해당 번역을 추가하거나 `--lang all`로 세 번역을 모두 만듭니다. 번역에는 집필 서비스 호출이 추가됩니다. 화면 언어는 `--ui-lang`으로 설정합니다. [언어 안내](../docs/languages.md)
 
 </details>
 
@@ -373,13 +373,13 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 </details>
 
-## 0.2.6의 변화
+## 0.2.8의 변화
 
-새 분석에서는 명제만 보고 풀이를 예상한 뒤 실제 Lean 증명과 대조합니다. `discovery-path.json`에서 예상과 Lean 근거, 해설 문단을 함께 확인할 수 있습니다. `--until question`을 쓰면 모델 호출 전에 명제를 확인할 수 있습니다.
+증명에 나온 `a ≤ b`를 해설에서는 `b ≥ a`로 쓸 수 있습니다. 이제 `verify-lean`으로 만든 참조 지도에 정리의 타입과 Lean이 정의적 동치를 확인한 단순 부등식 표현이 담깁니다. 이 명령은 신뢰하는 프로젝트에서만 실행하세요. 참조 지도 없이도 원문으로 분석할 수 있습니다.
 
-왜 이 매개변수를 선택했을까요? REA-math는 어떤 조건 때문에 이 선택이 유용한지 설명합니다. 단순한 방법과의 비교는 선택을 이해하는 데 도움이 될 때만 제시하고, 근거가 있는 경우에만 실패 과정을 재구성합니다. 이미 주어진 답에서 거슬러 올라간 설명과 답을 독립적으로 도출한 설명을 구분해 검토합니다.
+원문 검토자는 각 주장의 근거가 되는 해설 구절을 인용합니다. 독립된 Challenger는 특정 선택이 꼭 필요했는지, 다른 방법이 실제로 실패했는지, 답을 미리 가정하지 않았는지 검토합니다. `agent-review.json`에서 근거를, `open.json`에서 남은 쟁점을 확인하세요.
 
-검토 단계마다 모델을 한 번 호출해 해설의 논리와 발상의 동기를 각각 평가합니다. 출처 대조와 최종 검토는 별도로 진행합니다. 필요한 단원은 최대 두 번 다시 쓰고 다른 평가가 나빠지지 않으면서 하나 이상 개선된 수정안만 채택합니다.
+0.2.7-dev와 비교해 초고에서 모델 호출 두 번, 변경된 수정안마다 한 번을 줄였습니다. 기존 보고서는 생성 당시 절차로 검산합니다. Lean이 확인한 범위는 해당 수식까지이며 해설의 타당성은 별도로 검토해야 합니다.
 
 **기본 결과물은 영어판 하나입니다.** 번역이 필요할 때만 `--lang ko`, `--lang ja`, `--lang zh`를 지정하세요. 기본 실행에서는 번역 모델을 호출하지 않습니다.
 
@@ -387,6 +387,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 [개발 구조와 테스트](../docs/development.md) · [에이전트용 저장소 안내](../AGENTS.md)
 
+- [v0.2.8](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · Lean 타입 근거 활용과 주요 선택에 대한 독립 반론 검토 [변경 이력](../CHANGELOG.md)
 - [v0.2.6](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) · 핵심 선택의 이유 설명과 논리·동기 통합 검토 [변경 이력](../CHANGELOG.md)
 - [v0.2.5](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.5) · 명제만 보고 한 예측과 Lean 증명의 대조 [변경 이력](../CHANGELOG.md)
 - [v0.2.3](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.3) · 수학적 발상 복원, 문단별 근거 추적, 자동 재집필, 요청 시 번역을 지원합니다.
@@ -399,7 +400,7 @@ node rea-math/scripts/cli.js localize ./analysis ./translated --provider codex -
 
 [REA-video](https://github.com/JuneYaooo/rea-video)에서 사례 비교 방식과 독자용·에이전트용 결과물 구분, 단계별 검토 방식을 참고했습니다. [설계 기록](../output/rea-video-review.md) · [개발자 안내](../docs/languages.md) · [증명 라이선스](../output/v8/isp/LICENSE) · [고지](../output/v8/isp/NOTICE)
 
-[삼각형 색칠 문제](https://foldablezombie.github.io/REA-math/ko/#colour) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.6/REA-math-v0.2.6.zip)
+[삼각형 색칠 문제](https://foldablezombie.github.io/REA-math/ko/#colour) · [**타오와 비교**](https://foldablezombie.github.io/REA-math/ko/invariant-subspace-problem/) · [사용법과 자주 묻는 질문](https://foldablezombie.github.io/REA-math/ko/guide/) · [REA-math Bench](https://foldablezombie.github.io/REA-math/ko/benchmarks/) · [Studio 다운로드](https://github.com/foldablezombie/REA-math/releases/download/v0.2.8/REA-math-v0.2.8.zip)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-00695f.svg)](../LICENSE) · [llms.txt](https://foldablezombie.github.io/REA-math/llms.txt) · [CITATION.cff](../CITATION.cff)
 

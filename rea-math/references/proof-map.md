@@ -11,6 +11,18 @@
 
 귀납 선언을 묶은 자료는 대표 이름에 묶음의 참조를 귀속한다. 프로젝트의 정확한 이름과 일치하는 경우만 경로를 잇는다. 외부 라이브러리나 보조 상수를 건너뛰는 직접 참조를 만들지 않는다. `proof.closure.records`는 공개 자료의 해당 목표에서 도달한 레코드 수, `matched`는 이름이 일치한 선언 수, `reachable`은 로컬 선언만으로 이어진 도달 수다. 세 수의 차이는 증명의 완성도 지표가 아니다.
 
+## Lean에서 확인한 타입과 부등식 표기
+
+0.2.8부터 다음 절차로 신뢰하는 프로젝트의 타입 정보를 새 분석에 제공할 수 있다. 두 번째 명령은 Lake로 프로젝트를 빌드한다. 신뢰할 수 없는 입력이라면 이 절차를 생략하고 일반 `decompile`을 쓴다.
+
+```sh
+node scripts/cli.js decompile PROJECT Main.lean Main.goal SEED --until question
+node scripts/cli.js verify-lean PROJECT SEED
+node scripts/cli.js decompile PROJECT Main.lean Main.goal BOOK --proof-map SEED/lean-check.json
+```
+
+`lean-check.json`의 `types`에는 선언별로 Lean이 출력한 정리 타입과 표기 쌍이 있다. 변수끼리 비교하는 단순한 순서 관계에 한해 Lean이 뒤집은 표기를 구성하고 `isDefEq`로 대조한다. 가령 `a ≤ b`와 `b ≥ a`가 한 쌍이다. 복잡한 표현의 일반적인 동치 판정이나 자연어의 재형식화는 수행하지 않는다. 지도에 타입이 없거나 검토 입력 한도를 넘긴 선언은 원문으로 검토한다. 과거 지도도 사용할 수 있다.
+
 ## 초기 실험을 통제한 재작성
 
 ```sh
