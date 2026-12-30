@@ -93,3 +93,5 @@ replay('0.2.4', require('./reverse-provider')(false, '0.2.4'),
   'cf4cf086ce8cfda86f7be2870ac213d4028e31877607edf60906b1cba14b4c46');
 replay('0.2.5', require('./reverse-provider')(false, '0.2.5'),
   'd0a02cdba88959978ddb53e46c539d5df36f50cee75e94a488dc6a2a06a9dd2d');
+replay('0.2.6', require('./reverse-provider')(false, '0.2.6'),
+  '27f5d05461f5daaf1b424634849e7fceafd2d3bb73135823602377c3a338791c');

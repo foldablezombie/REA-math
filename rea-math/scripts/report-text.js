@@ -26,6 +26,11 @@ function visit(data,change){
     if(k||data.supplement?.plan)edit(list[k],'title');
     edit(rows[k].pivot,'before temptation failure repair after derivation');
     edit(review[k],'note gap');
+    if(data.supplement?.agents){
+      const {semantic,challenger}=rows[k].review;
+      for(const row of semantic)edit(row,'note gap');
+      edit(challenger,'note test gap');
+    }
     if(data.supplement){
       const fork=rows[k].pivot.fork;
       edit(fork,fork && 'partial' in fork ? 'partial cost revisit' : 'comparison reason cost');

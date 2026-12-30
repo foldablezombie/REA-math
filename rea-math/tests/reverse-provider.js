@@ -44,6 +44,15 @@ module.exports=function reverseProvider(legacy=false,release=require('../scripts
     };
     delete mock['motivation-review'];
   }
+  if(!legacy && require('../scripts/release').agentPolicy(release)){
+    const reading = (id, quote) => ({ id, quote, quantifiers: [], relations: ['le'], logic: [], note: 'Weak bound', gap: null });
+    mock['semantic-lean'] = ['entry.1','step.1'].map(id=>reading(id,quote));
+    mock['semantic-article'] = [reading('entry.1','f'),reading('step.1','partial')];
+    mock.challenger = mock['reader-review'].reader.map((row,i)=>({...row,quote:'a',kind:i?'failure':'direct',
+      test:i?'Check the two inequalities with equal endpoints.':null}));
+    for(const round of [1,2])for(const key of ['semantic-article','challenger'])
+      mock['rounds/'+round+'/'+key]=structuredClone(mock[key]);
+  }
   return mock;
 }
 

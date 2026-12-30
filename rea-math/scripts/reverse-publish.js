@@ -79,12 +79,26 @@ module.exports=function publish(run,ctx,data,opts){
     const {claimId,status,obstacle}=pathRecord.turn;
     if(status==='unresolved')open.push({id:claimId,kind:'discovery',reason:obstacle});
   }
+  if(meta.agentPolicy){
+    const agents=book.agents;
+    check(agents.policy===meta.agentPolicy && agents.article===book.rounds.article &&
+      agents.sourceLock===book.lock,'Independent review does not match the selected article');
+    write('agent-review.json',json(agents));
+    for(const kind of ['semantic','challenger'])for(const row of agents[kind]){
+      const item=rows.find(r=>r.id===row.id);
+      if(kind==='semantic')(item.review.semantic??=[]).push(row);
+      else item.review.challenger=row;
+      if(row.gap)open.push({kind,id:row.id,...(row.clause?{clause:row.clause}:{}),reason:row.gap});
+    }
+  }
   const status=open.length?'REVIEW_REQUIRED':'REVIEWED';
   const summary={version,analysis:'reverse',target:g.target,lang:meta.lang,graph:meta.graph,basis:g.mode,
     pivots:rows.length,paths:rows.filter(x=>x.usePath&&x.targetPath).length,levels:6,modules:g.modules.length,decls:g.nodes.length,
     routes:strategy.routes.length,preferred:strategy.preferred,trials:all.length,points:all.reduce((n,v)=>n+v.points,0),
     witness:lesson.caseStudy?.pair??null,interval:lesson.affine.label||null,depth:chain.path.length-1,
     reviews:review.map(x=>x.status),issues:open.length,status,semanticCheck:'NOT_FORMALLY_VERIFIED'};
+  if(meta.agentPolicy)summary.agents={policy:meta.agentPolicy,semantic:book.agents.semantic.map(r=>r.status),
+    challenger:book.agents.challenger.map(r=>r.status)};
   if(pathRecord)summary.discovery={status:lesson.turn.status,claimId:lesson.turn.claimId,
     selectedBeforeProof:lesson.turn.selectedBeforeProof,review:critique.turn.status};
   if(data.supplement){

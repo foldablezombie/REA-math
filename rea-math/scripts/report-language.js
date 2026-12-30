@@ -118,6 +118,8 @@ function copyAnalysis(previous,dir,requested,record,editorial){
   if(motivated(meta.release)){
     const hashes=JSON.parse(read(path.join(previous,'evidence.json'))).hashes;
     if(hashes['resources.json'])names.push('resources.json');
+    if(meta.agentPolicy)for(const key of Object.keys(hashes))
+      if(/^discovery\/(?:semantic-lean|(?:rounds\/[12]\/)?(?:semantic-article|challenger))(?:-prompt\.txt|\.json)$/.test(key))names.push(key);
     for(const key of Object.keys(hashes))
       if(/^discovery\/(?:explanation-plan|motivation-review|final-reading|rounds\/[12]\/(?:rewrite|(?:source|reader|motivation)-review))(?:-prompt\.txt|\.json)$/.test(key))names.push(key);
     if(!editorial&&meta.publication?.tokenizer===2)for(const code of languages)

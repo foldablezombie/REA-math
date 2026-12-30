@@ -29,9 +29,21 @@ function render(data,summary,meta,t,ui){
     n.body.split(/\n\n+/).map(P).join('')+fold(L[14],n.sources.map(c=>source({...c,name:'Lean'},c.quote)).join(''))+'</div>').join('');
   const appendix=id=>notes(id).flatMap(n=>['### '+editor+' · '+n.title,n.body,
     ...n.sources.map(c=>'- '+c.file+' L'+c.start+'–'+c.end+'　`'+c.quote.replace(/\s+/g,' ')+'`')]);
+  const agentLabels={
+    en:['Semantic Auditor','Challenger'],ko:['의미 대조','반론 검토'],
+    ja:['意味の照合','反論の検討'],zh:['语义核对','反驳审查']
+  }[meta.lang];
+  function independent(k){
+    if(!s.agents)return [];
+    const r=rows[k].review;
+    return [...r.semantic.map(x=>[agentLabels[0]+' · '+x.clause,x]),[agentLabels[1],r.challenger]];
+  }
   function reviewExtra(k){
     if(!modern)return '';
-    return [s.motivation[k],s.holdout[k]].map((v,j)=>fold(M[j]+' · '+verdict(v.status),P(v.note)+(v.gap?P(v.gap):''))).join('');
+    return [s.motivation[k],s.holdout[k]].map((v,j)=>fold(M[j]+' · '+verdict(v.status),P(v.note)+(v.gap?P(v.gap):''))).join('')+
+      independent(k).map(([name,v])=>fold(name+' · '+verdict(v.status),
+        (v.lean?P(v.lean.quote)+(v.article.quote?P(v.article.quote):''):P(v.quote))+
+        P(v.note)+(v.test?P(v.test):'')+(v.gap?P(v.gap):''))).join('');
   }
   function article(r,k){
     const x=r.pivot,y=review[k],z=s.reader[k],statement=s.spine[k];
@@ -66,7 +78,8 @@ function render(data,summary,meta,t,ui){
   const references=rows.flatMap((r,k)=>['## '+title(k),s.spine[k].statement,s.spine[k].use,trail(r),
     ...clauses(r.id).map(c=>'- '+c.condition+'　`'+c.source+'` · '+c.file+' L'+c.start+'–'+c.end+'　`'+c.quote.replace(/\s+/g,' ')+'`'),
     verdict(review[k].status)+' · '+review[k].note,L[12]+' · '+s.reader[k].note,
-    ...(modern?[M[0]+' · '+s.motivation[k].note,M[1]+' · '+s.holdout[k].note]:[]),...appendix(r.id)]);
+    ...(modern?[M[0]+' · '+s.motivation[k].note,M[1]+' · '+s.holdout[k].note]:[]),...independent(k).flatMap(([name,v])=>
+      [name+' · '+verdict(v.status),v.note,v.test,v.gap].filter(Boolean)),...appendix(r.id)]);
   const sources=s.references.map(x=>'- `'+x.name+'`　'+x.file+' L'+x.start+'–'+x.end+' → '+x.usedBy.join(', '));
   return {head,proof,index,reviews,paper,references:[...references,'## '+L[3],...sources],status:summary.basis==='source-lexical'?t.dStatus:L[5],label:L[3]};
 }

@@ -75,6 +75,7 @@ function prepare(root,entry,target,out,base='',options={}){
     write('question-context.json',context);
     metadata.questionContext=digest(context);
     metadata.reviewPolicy=require('./release').reviewPolicy(release);
+    metadata.agentPolicy=require('./release').agentPolicy(release);
     if(syntax)metadata.declarationSyntax=1;
     if(ast)metadata.leanAst=ast;
   }
@@ -84,6 +85,9 @@ function prepare(root,entry,target,out,base='',options={}){
 }
 function input(dir){
   const get=f=>read(path.join(dir,f)), meta=JSON.parse(get('input.json'));
+  if(meta.agentPolicy!==require('./release').agentPolicy(meta.release) ||
+      (meta.agentPolicy && (!meta.reviewPolicy || (!meta.reuse && meta.declarationSyntax!==1))))
+    throw Error('Missing or unsupported independent agent policy');
   if(meta.reviewPolicy!==undefined && meta.reviewPolicy!==require('./release').reviewPolicy(meta.release))
     throw Error('Unsupported review policy');
   const {graph,sources}=scan(path.join(dir,'src'),meta.entry,meta.target);

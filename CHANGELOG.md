@@ -2,6 +2,12 @@
 
 [Release guide](docs/releases.md) · [Published packages](https://github.com/foldablezombie/REA-math/releases) · [Research and earlier experiments](HISTORY.ko.md)
 
+## Unreleased
+
+- Add a Semantic Auditor that compares separate readings of Lean excerpts and article paragraphs. Flag changes in witness scope, inequalities and logical structure.
+- Add a Challenger that tests claims about necessity, failed attempts and discovery against the problem and the public explanation. Direct steps can stand on their own.
+- Review changed drafts before accepting them. Save objections, decisions and the selected article's evidence for offline replay. Earlier books retain their original review policies and receipts.
+
 ## [0.2.6](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6) — 2026-12-29
 
 - Explain the constraints behind key choices and require evidence for worked failures. Check whether a purported discovery already assumes the answer, including in headings.

@@ -100,13 +100,24 @@ function reconstruct(run, ctx, study, opts) {
     const { mode } = require('./explanation-plan');
     for (const u of plan.units) modes.set(u.id, mode(u.alternative));
   }
+  function reviewArticle(prefix, article, material, previous, prior) {
+    const result = report(run, prefix, article, material, ids, adaptive, previous);
+    if (run.meta.agentPolicy) {
+      const { audit } = require('./pipeline/agents');
+      const agents = audit(run, prefix, ordered, visible(article, true), article.units,
+        result.source, ctx.get('problem.txt'), prior);
+      result.agents = agents.record;
+      result.lean = agents.lean;
+    }
+    return result;
+  }
   const draft = run.request('reconstruction', articlePrompts.reconstruction(ids, adaptive) + guidance, inputs, (m) =>
     manuscript(m, ids, modes),
   );
   if (opts.until === 'draft') return { model: draft, list };
   // Only rendered headings enter the blind copy. Never expose the plan or its sources.
   let model = joint ? { ...draft, units: draft.units.map((u, i) => ({ ...u, heading: list[i].title })) } : draft,
-    reviews = report(run, '', model, inputs, ids, adaptive),
+    reviews = reviewArticle('', model, inputs),
     initial = reviews;
   const decisions = [],
     changes = new Map(),
@@ -123,7 +134,8 @@ function reconstruct(run, ctx, study, opts) {
     extra.push(...more);
     const enriched = { ...inputs, 'additional.json': json(compact(extra)) };
     run.store(prefix + 'retrieval.json', json({ issues, more, scope: subset }));
-    const prompt = articlePrompts.rewrite(subset, adaptive) + guidance + (joint
+    const prompt = articlePrompts.rewrite(subset, adaptive) + guidance +
+      (run.meta.agentPolicy ? require('./prompts/agents').revision : '') + (joint
       ? ' To correct a misleading section heading, add heading beside unit in that edit. For the first article unit only, you may also supply title or abstract beside unit to correct a global overclaim.'
       : '');
     const edits = run.request(
@@ -163,7 +175,7 @@ function reconstruct(run, ctx, study, opts) {
     };
     const before = hash(visible(model, joint)),
       after = hash(visible(candidate, joint));
-    const proposed = before === after ? reviews : report(run, prefix, candidate, enriched, ids, adaptive, model);
+    const proposed = before === after ? reviews : reviewArticle(prefix, candidate, enriched, model, initial.lean);
     const decision = {
       round,
       before,
@@ -206,6 +218,7 @@ function reconstruct(run, ctx, study, opts) {
     reader: reader[i],
     motivation: motivation[i],
     holdout: holdout[i],
+    ...(reviews.agents ? { semantic: reviews.agents.semantic.filter(r => r.id === id), challenger: reviews.agents.challenger[i] } : {}),
   }));
   const forks = model.units.flatMap((x, i) =>
     x.fork
@@ -243,7 +256,8 @@ function reconstruct(run, ctx, study, opts) {
     model,
     review,
     list: joint ? list.map((u, i) => ({ ...u, title: model.units[i].heading })) : list,
-    supplement: { ...ordered, reader, motivation, holdout, forks, history, plan, rounds, links },
+    supplement: { ...ordered, reader, motivation, holdout, forks, history, plan, rounds, links,
+      ...(reviews.agents ? { agents: reviews.agents } : {}) },
   };
 }
 module.exports = { reconstruct, visible, choose, trace, issuesOf, prompts: articlePrompts.prompts };

@@ -103,6 +103,24 @@ if(stage==='rounds/2/rewrite'){
   assert.equal(JSON.parse(files['article.json']).units[1].derivation,'Original step');
 }
 if(stage==='final-reading')assert(!files['article.json'].includes('Dropped evidence'));
+if(stage==='semantic-lean' || stage.endsWith('semantic-article')){
+  const lean=stage==='semantic-lean';
+  const loc=lean?JSON.parse(files['lean.json']).locations:JSON.parse(files['locations.json']);
+  const units=!lean&&JSON.parse(files['article.json']).units;
+  console.log(JSON.stringify(loc.map(({id,unit,paragraph:p,quote})=>({
+    id,quote:lean?quote:p?units.find(u=>u.id===unit).paragraphs[p-1]:null,
+    quantifiers:[],relations:lean||p?['le']:[],logic:[],note:'Weak bound',gap:lean||p?null:'Missing support'
+  }))));
+  process.exit(0);
+}
+if(stage.endsWith('challenger')){
+  console.log(JSON.stringify(JSON.parse(files['article.json']).units.map(u=>{
+    const direct=u.paragraphs.length===4;
+    return {id:u.id,quote:u.paragraphs[0],kind:direct?'direct':'alternative',status:'supported',
+      test:direct?null:'Compare both conditions at the common endpoint.',note:'Checked',gap:null};
+  })));
+  process.exit(0);
+}
 const answer=stage.startsWith('translate-') ? (${fixture.translate})(stage,files) : (${JSON.stringify(mock)})[stage];
 console.log(JSON.stringify(answer));`, { mode: 0o700 });
   const args = [root, 'Demo.lean', 'Demo.chain', dir, '--writer', writer, '--lang', lang];

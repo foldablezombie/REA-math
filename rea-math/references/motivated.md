@@ -1,4 +1,4 @@
-# REA-math 0.2.6 · From mathematical constraints to a readable proof
+# REA-math 0.2.7-dev · From mathematical constraints to a readable proof
 
 ## Generate and check
 
@@ -49,6 +49,20 @@ The controlled `rebuild-reverse` workflow preserves its original 0.2.1 blind mat
 7. Render `paper.md`, `paper.html`, `report.html` and `PROOF.md` from the selected version. An explicit editorial edition is separate from automatic generation. It retains the prior reading judgments.
 
 New analyses store `reviewPolicy: "joint-v1"` in `input.json`. The source check and the combined reading can run concurrently under Codex in separate working directories. Older analyses without this field keep their original prompts and review calls, including separate motivation calls where applicable. Separate sessions may use the same underlying model. No model verdict proves the correctness of the mathematical explanation.
+
+## Independent reviews
+
+Starting with 0.2.7-dev, `agentPolicy` is `independent-v1`. The configured reviewer receives three separate requests for the draft. No request includes another agent's verdict or the writing plan.
+
+| Stage | Inputs | Task |
+| --- | --- | --- |
+| `semantic-lean` | Locked quotations, declarations and context | Read each clause in scope, including the binders governing a witness. |
+| `semantic-article` | Public article and clause-to-paragraph addresses | Quote the corresponding passage and extract its meaning independently. Report an absent or ambiguous link. |
+| `challenger` | Problem and public article | Test the strongest claim about a choice in each unit. Try an alternative, check a boundary case or identify where an argument already assumes its answer. Direct steps may omit a test. |
+
+The Semantic Auditor compares ordered quantifiers, relations and logical connectives per clause. For example, a witness chosen for each pair may depend on the pair. One witness that works for every pair is a stronger assertion. Different sequences flag a conflict. A gap or two empty readings leave the comparison uncertain. Matching sequences can still describe different variables or dependencies. Both readings and challenges are model judgments. The program checks quotation locations and compares features without proving equivalence in Lean.
+
+Each changed draft adds two requests before retries. The Lean reading stays fixed. An unchanged draft keeps its findings. A worse semantic verdict on any clause or a worse challenge verdict on any unit blocks acceptance. Inspect `discovery/agent-review.json` for the first draft, `discovery/rounds/N/agent-review.json` for changed drafts and `agent-review.json` for the selected article. Remaining objections appear in `open.json`. Auditing replays stored answers offline. Translations reuse the original review and retain the original quotations.
 
 ## Reviewing the origin of an idea
 

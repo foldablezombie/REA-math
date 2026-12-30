@@ -12,6 +12,7 @@ function rebuild(old,out,receipt,map,plan,roles){
   for(const stage of ['scout','decide','hypotheses'])for(const suffix of ['-prompt.txt','.json','-run.json'])copy.push(stage+suffix);
   const next={...meta,release:version,providers:roles,reuse:{version:receipt.version,parent:receipt.record,files:{}}};
   next.reviewPolicy=require('./release').reviewPolicy(version);
+  next.agentPolicy=require('./release').agentPolicy(version);
   delete next.publication;
   fs.mkdirSync(out);
   attach(out,next,graph,map);

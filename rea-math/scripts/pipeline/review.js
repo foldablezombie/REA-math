@@ -11,7 +11,9 @@
  * @typedef {{clause:string, kind:string, reason:string}} Regression
  * @typedef {Verdict & {support:number[], regressions?:Regression[]}} SourceVerdict
  * @typedef {'source'|'reader'|'motivation'} ReviewKind
- * @typedef {Record<ReviewKind, Verdict[]>} Reviews
+ * @typedef {ReviewKind|'semantic'|'challenger'} Channel
+ * @typedef {Verdict & {clause?:string, test?:string|null, quote?:string}} Finding
+ * @typedef {Record<ReviewKind, Verdict[]> & {agents?:{semantic:Finding[], challenger:Finding[]}}} Reviews
  */
 
 /** @type {readonly ReviewKind[]} */
@@ -181,12 +183,28 @@ const problem = (x) => x.status !== 'supported' || !!x.gap;
 /** @param {Verdict} x */
 const severity = (x) => (x.status === 'conflict' ? 2 : problem(x) ? 1 : 0);
 
+/** @param {Reviews} reviews @returns {readonly Channel[]} */
+function channels(reviews) {
+  return reviews.agents ? [...tags, 'semantic', 'challenger'] : tags;
+}
+
+/** @param {Reviews} reviews @param {Channel} kind @returns {Finding[]} */
+function findings(reviews, kind) {
+  if (kind === 'semantic' || kind === 'challenger') {
+    if (!reviews.agents) throw Error('Missing independent reviews');
+    return reviews.agents[kind];
+  }
+  return reviews[kind];
+}
+
 /** @param {Reviews} reviews */
 function issuesOf(reviews) {
-  return tags.flatMap((kind) =>
-    reviews[kind]
+  return channels(reviews).flatMap((kind) =>
+    findings(reviews, kind)
       .filter(problem)
-      .map((r) => ({ kind, id: r.id, status: r.status, blocked: r.gap || r.note })),
+      .map((r) => ({ kind, id: r.id, status: r.status, blocked: r.gap || r.note,
+        ...(kind === 'challenger' ? { quote: r.quote, test: r.test } : {}),
+        ...(kind === 'semantic' ? { clause: r.clause, readings: r.note } : {}) })),
   );
 }
 
@@ -234,11 +252,14 @@ function choose(prior, candidate, guard = true, focus = null) {
     }
   }
   let wins = 0;
-  for (const k of tags) {
-    if (prior[k].length !== candidate[k].length) throw Error('Review count changed · ' + k);
-    for (const [i, row] of prior[k].entries()) {
-      const next = candidate[k][i];
-      if (next.id !== row.id) throw Error('Review order changed · ' + k);
+  if (!!prior.agents !== !!candidate.agents) throw Error('Independent review policy changed');
+  for (const k of channels(prior)) {
+    const before = findings(prior, k), after = findings(candidate, k);
+    if (before.length !== after.length) throw Error('Review count changed · ' + k);
+    for (const [i, row] of before.entries()) {
+      const next = after[i];
+      if (next.id !== row.id || (k === 'semantic' && next.clause !== row.clause))
+        throw Error('Review order changed · ' + k);
       const delta = severity(row) - severity(next);
       if (delta < 0) return { accept: false, reason: 'Regression in ' + k + ' / ' + row.id };
       wins += delta;

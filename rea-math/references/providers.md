@@ -55,6 +55,7 @@ node "$cli" audit-reverse ./book
 - `--writer` can substitute for `--provider`. Both `--writer` and `--reviewer` accept a built-in name or an executable path. Custom executables receive `{stage,prompt,files}` on standard input and return the raw artifact on standard output. Use `./claude` to select a custom executable named `claude`. For 6.0 and 7.0 generation use `--writer` and `--reviewer`.
 - New jobs record the initial role selections in `input.json`. A plain `resume-reverse` uses those selections. A new `--provider` selects both roles for that invocation. Repeat explicit overrides on subsequent resumes. Custom executable paths are never loaded from a job. Pass those paths again when needed.
 - The reviewer compares the reconstruction against the Lean excerpts, inspects the constraints and checks disputed claims with additional evidence.
+- With `independent-v1`, custom reviewers must also handle `semantic-lean`, `semantic-article` and `challenger`. Changed drafts repeat the last two stages with a `rounds/1/` or `rounds/2/` prefix. Keep each request in its own session. See [independent reviews](motivated.md#independent-reviews).
 - `replay8` uses the saved reviewer when present. `test8` accepts `--provider` or `--reviewer`. Audits use stored answers and do not invoke a model.
 
 ## Data and troubleshooting
