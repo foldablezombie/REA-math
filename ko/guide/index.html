@@ -25,21 +25,21 @@
 <meta name="twitter:title" content="REA-math로 Lean 4 증명을 해설하는 방법 | REA-math">
 <meta name="twitter:description" content="저장된 예시를 읽거나 브라우저에서 Lean 파일을 여세요. 새 해설은 로컬 Studio에서 Codex, Claude Code 또는 Gemini CLI로 생성할 수 있습니다.">
 <meta name="twitter:image" content="https://foldablezombie.github.io/REA-math/social.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","version":"0.2.6","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ko/guide/#page","url":"https://foldablezombie.github.io/REA-math/ko/guide/","name":"REA-math로 Lean 4 증명을 해설하는 방법 | REA-math","description":"저장된 예시를 읽거나 브라우저에서 Lean 파일을 여세요. 새 해설은 로컬 Studio에서 Codex, Claude Code 또는 Gemini CLI로 생성할 수 있습니다.","inLanguage":"ko","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://foldablezombie.github.io/REA-math/#software","name":"REA-math","version":"0.2.8","url":"https://foldablezombie.github.io/REA-math/","codeRepository":"https://github.com/foldablezombie/REA-math","license":"https://foldablezombie.github.io/REA-math/license.txt","programmingLanguage":["JavaScript","Lean 4","Python"],"description":"REA-math는 Lean 4 증명을 자연어로 풀어 씁니다. 가능한 증명 전략을 살펴보고, 더 단순한 방법을 시험하고, 각 추론의 근거를 Lean 원문에서 확인하세요."},{"@type":"WebPage","@id":"https://foldablezombie.github.io/REA-math/ko/guide/#page","url":"https://foldablezombie.github.io/REA-math/ko/guide/","name":"REA-math로 Lean 4 증명을 해설하는 방법 | REA-math","description":"저장된 예시를 읽거나 브라우저에서 Lean 파일을 여세요. 새 해설은 로컬 Studio에서 Codex, Claude Code 또는 Gemini CLI로 생성할 수 있습니다.","inLanguage":"ko","about":{"@id":"https://foldablezombie.github.io/REA-math/#software"},"image":"https://foldablezombie.github.io/REA-math/social.png"}]}</script>
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../style.css?v=0.2.6">
+<link rel="stylesheet" href="../../style.css?v=0.2.8">
 
 <script src="../../gallery.js" defer></script>
 </head>
 <body><header><nav>
-<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math <small>0.2.6</small></a>
+<a class="brand" href="../"><img width="32" height="32" src="../../mark.svg" alt="">REA-math <small>0.2.8</small></a>
 <a href="../">증명 갤러리</a>
 <a data-page="studio.html" href="../../studio.html?lang=ko">작업 공간</a>
 <a href="https://github.com/foldablezombie/REA-math">GitHub ↗</a>
 <select id="lang" aria-label="언어"><option value="en" lang="en">English</option><option value="ko" lang="ko" selected>한국어</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-Hans">简体中文</option></select>
 </nav></header>
 <main><div class="hero"><h1>REA-math로 Lean 4 증명을 해설하는 방법</h1><p>저장된 예시를 읽거나 브라우저에서 Lean 파일을 여세요. 새 해설은 로컬 Studio에서 Codex, Claude Code 또는 Gemini CLI로 생성할 수 있습니다.</p></div>
-<article class="guide"><h2><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.6">REA-math 0.2.6 ↗</a></h2><p>새 분석에서는 명제만 보고 풀이를 예상한 뒤 실제 Lean 증명과 대조합니다. 기본 해설은 영어로 작성하며 언어를 지정하면 번역을 추가합니다.</p>
+<article class="guide"><h2><a href="https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8">REA-math 0.2.8 ↗</a></h2><p>새 분석에서는 명제만 보고 풀이를 예상한 뒤 실제 Lean 증명과 대조합니다. 기본 해설은 영어로 작성하며 언어를 지정하면 번역을 추가합니다.</p>
 <pre>--lang ko  |  --lang ja  |  --lang zh  |  --lang all</pre>
 <h2>리만가설 · 인터랙티브 사례 연구</h2><p>소수에 가중치를 준 합의 상계로 어떻게 영점의 존재를 배제할까요? 부호와 극점의 위치를 바꿔 보고, 그 조건이 Lean 증명에서 어디에 쓰이는지 확인하세요.</p><div class="links rh-links"><a class="primary" href="../../ko/riemann-hypothesis/demo/">데모 체험하기 →</a>
 <a href="../../riemann-hypothesis/report.html" hreflang="en">영문 보고서</a>
