@@ -1,4 +1,4 @@
-# REA-math 0.2.8 · From mathematical constraints to a readable proof
+# REA-math 0.2.9-dev · From mathematical constraints to a readable proof
 
 ## Generate and check
 
@@ -37,6 +37,19 @@ In a fresh 0.2.5 analysis the first session sees only `problem.txt`. Each route 
 `discovery-path.json` binds the original prediction to the locked clause, an excerpt from an applicable declaration body, the downstream use and the selected article. The source reviewer locates the mathematical demand and the motivation for the construction in visible paragraph order. A direct inference can occupy one paragraph. A missing link stays open and a revision that loses either link is rejected. Independent article readers receive none of these records. The links and literal quotations are checked mechanically. The interpretation is a plausible reconstruction subject to review. It cannot establish the author's intentions.
 
 The controlled `rebuild-reverse` workflow preserves its original 0.2.1 blind material without adding retrospective predictions. Start a fresh analysis to use the new protocol.
+
+### Two judgments on one prediction
+
+Fresh 0.2.9-dev analyses keep the frozen route and the original statement-only boundary. In `discovery/lesson.json`, `turn.validity` examines the prediction at its stated scope. A valid local prediction can still leave the full theorem open. `turn.alignment` compares the route with one decisive step of the Lean proof.
+
+| Judgment | Values | Evidence |
+| --- | --- | --- |
+| `validity.status` | `valid`, `invalid`, `unresolved` | Respectively `argument`, `refutation` or `gap`. A finite success cannot establish a general result. |
+| `alignment.status` | `aligned`, `refined`, `different`, `unresolved` | `reason` and a linked proof-body excerpt in `turn.action`. Only an unresolved comparison permits a missing excerpt. |
+
+For example, numbering positions within each group of equal increasing rank can separate them without computing a longest decreasing subsequence. A different route may solve the same problem. Derive the shared requirement, then compare the constructions only where helpful. Reserve an obstruction for a demonstrable failure and a cost for a real extra obligation.
+
+One critique request returns a separate review for each judgment. `--until study` and `discovery-path.json` expose the resulting `assessment`. A supported refutation yields `invalid`. An uncertain or conflicting review leaves only that judgment unresolved. Every unresolved judgment has a discovery entry in `open.json` with its `axis`. A missing named proposition keeps both open. The summary, `report.html` and `PROOF.md` display the reviewed outcomes. These are model judgments. They do not confer kernel verification. Books through 0.2.8 retain the single `turn.status` and its original replay rules.
 
 ## How an explanation is built
 

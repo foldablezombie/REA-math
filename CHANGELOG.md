@@ -2,6 +2,12 @@
 
 [Release guide](docs/releases.md) · [Published packages](https://github.com/foldablezombie/REA-math/releases) · [Research and earlier experiments](HISTORY.ko.md)
 
+## Unreleased — 0.2.9-dev
+
+- Evaluate a frozen prediction on its own mathematical terms and compare its route with Lean separately. Review both judgments in the existing critique call and keep disputed conclusions open individually.
+- Show both judgments and their evidence in the four report languages. Preserve earlier prompts, review rules and receipts through 0.2.8.
+- Exercise the distinction on the Erdős–Szekeres grouping proof and the collision of consecutive run lengths on four terms.
+
 ## [0.2.8](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) — 2026-12-30
 
 - Use Lean's elaborated theorem types and definitionally equal order expressions from trusted `verify-lean` runs. The existing source review now checks each clause against a quoted passage.

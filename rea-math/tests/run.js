@@ -8,6 +8,7 @@ const os = require('node:os');
 const quick = ['check', 'trials', 'motivated', 'declaration', 'agents', 'lean-source', 'forecast', 'adaptive', 'pipeline', 'proof-map', 'resource-index', 'bundle'];
 const core = [
   ...quick,
+  'erdos-szekeres',
   'discovery',
   'providers',
   'locales',

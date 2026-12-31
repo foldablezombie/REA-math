@@ -20,7 +20,7 @@ const { widen, compact } = require('./excerpts');
 
 const articlePrompts = require('./prompts/article');
 const jointPrompts = require('./prompts/joint');
-const { leanSource } = require('./release');
+const { leanSource, splitForecast } = require('./release');
 const agents = require('./pipeline/agents');
 const agentPrompts = require('./prompts/agents');
 function manuscript(model, ids, modes) {
@@ -56,7 +56,7 @@ function report(run, prefix, model, inputs, ids, adaptive, previous, evidence) {
     return [
       prefix + kind + '-review',
       articlePrompts.review(kind, ids, labels, adaptive, compare) +
-        (source && focus ? require('./prompts/forecast').review(focus) : '') +
+        (source && focus ? require('./prompts/forecast').review(focus, splitForecast(run.meta)) : '') +
         (joint && source ? jointPrompts.source : '') +
         (evidence && source ? agentPrompts.source : ''),
       source ? sourceFiles : blind,
@@ -110,7 +110,7 @@ function reconstruct(run, ctx, study, opts) {
   const adaptive = require('./release').adaptive(ctx.meta.release);
   const focus = require('./release').freshForecast(ctx.meta) ? study.lesson.turn.claimId : null;
   const joint = !!ctx.meta.reviewPolicy;
-  const guidance = (focus ? require('./prompts/forecast').exposition : '') + (joint ? jointPrompts.write : '');
+  const guidance = (focus ? require('./prompts/forecast').explain(splitForecast(ctx.meta)) : '') + (joint ? jointPrompts.write : '');
   const modes = new Map();
   if (adaptive) {
     const { mode } = require('./explanation-plan');

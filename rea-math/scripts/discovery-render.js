@@ -30,7 +30,7 @@ module.exports=function render(data,summary,meta,t){
     '<div class="strip">'+[[summary.modules,t.dFiles],[summary.paths+'/'+summary.pivots,t.dLogic],[summary.points,t.dPoints],[open.length,t.dOpen]].map(([n,k])=>'<b>'+E(k)+'　'+n+'</b>').join('')+'</div>'+
     model.overview.steps.map(x=>'<article><a href="#unit-'+E(x.id)+'">'+E(x.title)+'</a>'+P(x.detail)+'</article>').join(''));
   const discovery=summary.discovery?require('./discovery-path-render')(data,meta.lang,t,
-    {E,P,H,label,source,inspect,section}):{html:'',md:[]};
+    {E,P,H,label,source,inspect,section,verdict}):{html:'',md:[]};
   const road=section('strategy',t.dRoad,P(v.problem)+P(v.need)+(v.comparison?P(v.comparison):'')+
     label(t.dDecision,s.preferred||t.dUnpicked)+P(s.reason)+fold(t.dAssumption,P(s.assumption)+P(s.criterion)+s.routes.map(r=>
       H(r.id+' · '+r.title)+P(r.construction)+(summary.discovery?P(r.basis)+P(r.prediction):'')+(r.partial?label(t.dPartial,r.partial):'')+(r.obstruction?label(t.dBarrier,r.obstruction):'')+label(t.dNext,r.next)).join(''))+

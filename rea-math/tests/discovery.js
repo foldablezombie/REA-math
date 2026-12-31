@@ -55,7 +55,12 @@ if(['directions-blind','scout','decide'].includes(stage)){
 }
 if(stage==='discovery-case')assert(JSON.parse(files['prior.json']).routes[0].prediction);
 if(stage==='critique')assert(JSON.parse(files['study.json']).turn.action.quote==='Nat.le_trans hab hbc');
-if(stage==='explanation-plan')assert(JSON.parse(files['study.json']).critique.turn.status==='supported');
+if(stage==='explanation-plan'){
+  const study=JSON.parse(files['study.json']);
+  assert.deepEqual(study.assessment,{validity:'valid',alignment:'aligned'});
+  assert.equal(study.critique.validity.status,'supported');
+  assert.equal(study.critique.alignment.status,'supported');
+}
 if(stage==='reader-review')assert.deepEqual(Object.keys(files),['article.json']);
 if(stage==='source-review')assert(files['results.json']&&files['observations.json']&&files['statements.json']);
 if(stage==='reconstruction')assert(files['statements.json']);
@@ -63,6 +68,10 @@ assert(!['grade','reader','rebuild'].includes(stage));console.log(JSON.stringify
   run('decompile',temp,'Demo.lean',anchor,book,'--writer',exe,'--lang','all','--until','directions');
   assert(fs.existsSync(path.join(book,'discovery/directions-lock.json')));
   assert(!fs.existsSync(path.join(book,'scout.json')));
+  const study=run('resume-reverse',book,'--writer',exe,'--until','study');
+  assert.deepEqual(study.assessment,{validity:'valid',alignment:'aligned'});
+  assert.deepEqual(study.review,{validity:mock.critique.validity,alignment:mock.critique.alignment});
+  assert(!fs.existsSync(path.join(book,'discovery/explanation-plan.json')));
   const result=run('resume-reverse',book,'--writer',exe);
   require('./english-publication')(book);
   assert.equal(result.lang,'en');
@@ -74,6 +83,16 @@ assert(!['grade','reader','rebuild'].includes(stage));console.log(JSON.stringify
   assert.match(read('paper.ko.md'),/^# 한국어 Proof/);
   assert.match(read('PROOF.ja.md'),/日本語/);
   assert.match(read('paper.zh.md'),/简体中文/);
+  assert.match(read('PROOF.ja.md'),/予想の数学的妥当性 · 対象範囲で妥当[\s\S]*Lean 証明との一致度 · 一致/);
+  assert.match(read('report.html'),/预想在数学上是否成立 · 在所述范围内成立[\s\S]*与 Lean 原证明的一致性 · 直接吻合/);
+  const originalPath=read('discovery-path.json');
+  const record=JSON.parse(originalPath);
+  assert.deepEqual(record.assessment,study.assessment);
+  assert.deepEqual(record.critique,study.review);
+  const edited=path.join(book,'discovery-path.json');
+  fs.writeFileSync(edited,originalPath.replace('"aligned"','"different"'));
+  assert.throws(()=>run('audit-reverse',book));
+  fs.writeFileSync(edited,originalPath);
   const validation=JSON.parse(read('translations/ja.check.json'));
   assert(validation.passages.some(x=>x.ids.length));
   const saved=read('translations/ja.json');

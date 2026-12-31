@@ -1,5 +1,5 @@
 {
   "name": "rea-math",
-  "version": "0.2.8",
+  "version": "0.2.9-dev",
   "description": "Explain Lean 4 proofs by reconstructing strategies, testing alternatives and tracing the evidence for each step."
 }

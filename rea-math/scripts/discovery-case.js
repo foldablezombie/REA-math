@@ -45,6 +45,7 @@ function design(run,ctx,prior){
   const units=[plan.opening,...plan.units];
   const seeds=[...new Set(units.flatMap(u=>[u.anchor,u.consumer,...(u.refs||[])]))].slice(0,110);
   const forecast=require('./release').freshForecast(ctx.meta);
+  const split=require('./release').splitForecast(ctx.meta);
   const windows=forecast?ctx.structure.sources:seeds.map(s=>windowOf(ctx,s,3000));
   const forks=ctx.trials.spec.map(h=>contrast(h,ctx.g));
   run.store('witnesses.json',json(forks));
@@ -54,12 +55,12 @@ function design(run,ctx,prior){
   const adaptive=require('./release').adaptive(ctx.meta.release);
   if(forecast)material['problem.txt']=ctx.get('problem.txt');
   const prompt=require('./prompts/research').caseStudy(!!ctx.structure,adaptive)
-    +(forecast?require('./prompts/forecast').studyFor(ctx.meta.declarationSyntax):'')
+    +(forecast?require('./prompts/forecast').studyFor(ctx.meta.declarationSyntax,split):'')
     +(ctx.meta.reviewPolicy?require('./prompts/joint').choices+require('./prompts/joint').origin:'');
   const complete=ctx.meta.declarationSyntax ? w=>windowOf(ctx,w.name,Infinity).code : null;
   let turn;
   const v=run.request('discovery-case',prompt,material,x=>{
-    if(forecast)turn=require('./discovery-path').bind(x.turn,prior,ctx.structure,windows,complete);
+    if(forecast)turn=require('./discovery-path').bind(x.turn,prior,ctx.structure,windows,complete,split);
     requireText(x,'title need problem derivation root rootQuote');
     if(!adaptive||x.comparison!=null)requireText(x,'comparison');
     const locate=k=>{const s=windows.find(v=>v.name===k);check(s,'Missing declaration '+k);return s};

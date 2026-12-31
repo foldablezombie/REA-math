@@ -14,6 +14,10 @@ function visit(data,change){
   if(data.forecast){
     for(const x of s.routes)edit(x,'prediction');
     edit(v.turn,'constraint retained obstacle idea cost');
+    if(data.assessment){
+      edit(v.turn.validity,'argument refutation gap');
+      edit(v.turn.alignment,'reason');
+    }
   }
   edit(v.caseStudy,'attempt step1 step2 salvage breaks oldDefinition newDefinition repair price use');
   edit(v.contrast,'old repair bridge');edit(v.contrast?.witness,'test');

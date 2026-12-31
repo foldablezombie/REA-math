@@ -1,5 +1,5 @@
 'use strict';
-const { motivated } = require('./release');
+const { motivated, splitForecast } = require('./release');
 const { json } = require('./writer');
 const { check } = require('./arithmetic');
 const { session, routes, requireText } = require('./discovery-stage');
@@ -13,19 +13,21 @@ function critic(run, ctx, lesson, chain) {
   const excerpts = seeds.map((s) => windowOf(ctx, s, 8500));
   const adaptive = require('./release').adaptive(ctx.meta.release);
   const forecast = require('./release').freshForecast(ctx.meta);
+  const split = splitForecast(ctx.meta);
+  const guidance = require('./prompts/forecast');
   const keys = ['inverse', 'definition', 'simplification', 'path'];
   const applicable = adaptive ? [
     ...(!lesson.affine.skip ? ['inverse'] : []),
     ...(lesson.caseStudy ? ['definition'] : []),
     ...(lesson.simplify ? ['simplification'] : []),
     'path',
-    ...(forecast ? ['turn'] : []),
+    ...(split ? ['validity', 'alignment'] : forecast ? ['turn'] : []),
   ] : keys;
   const prompt = adaptive ? require('./prompts/adaptive').critique(applicable)
     : require('./prompts/research').critique;
   return run.request(
     'critique',
-    prompt + (forecast ? require('./prompts/forecast').critique : ''),
+    prompt + (split ? guidance.splitCritique : forecast ? guidance.critique : ''),
     { 'study.json': json(lesson), 'path.json': json(chain), 'excerpts.json': json(excerpts),
       ...(forecast ? { 'problem.txt': ctx.get('problem.txt'), 'prior.json': ctx.get('discovery/directions-blind.json'),
         'frozen.json': ctx.get('discovery/spine-lock.json') } : {}) },
@@ -69,9 +71,13 @@ function execute(dir, opts = {}) {
   const lesson = design(run, ctx, strategy),
     chain = explain(run, ctx, lesson);
   const critique = critic(run, ctx, lesson, chain);
+  const split = splitForecast(meta);
+  const assessment = split ? require('./discovery-path').assessment(lesson.turn, critique) : null;
   if (opts.until === 'study') return { depth: chain.path.length,
-    ...(require('./release').freshForecast(meta) ? { turn: lesson.turn, review: critique.turn } : {}) };
-  if (modern) article = require('./motivated').reconstruct(run, ctx, { lesson, critique, chain }, opts);
+    ...(split ? { turn: lesson.turn, review: { validity: critique.validity, alignment: critique.alignment }, assessment }
+      : require('./release').freshForecast(meta) ? { turn: lesson.turn, review: critique.turn } : {}) };
+  const study = { lesson, critique, chain, ...(split ? { assessment } : {}) };
+  if (modern) article = require('./motivated').reconstruct(run, ctx, study, opts);
   if (opts.until === 'draft') return { draft: true };
   return require('./reverse-publish')(run, ctx, { ...article, lesson, chain, critique, strategy }, opts);
 }

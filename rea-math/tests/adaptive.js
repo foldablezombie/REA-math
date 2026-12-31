@@ -72,7 +72,8 @@ function direct() {
   delete study.comparison;
   Object.assign(study, { caseStudy: null, simplify: null, inverse: { skip: 'No parameter' } });
   delete m.unfold.path[0].failed;
-  m.critique = { turn: m.critique.turn, path: { status: 'supported', reason: 'Direct', next: 'Done' } };
+  m.critique = { validity: m.critique.validity, alignment: m.critique.alignment,
+    path: { status: 'supported', reason: 'Direct', next: 'Done' } };
   m['explanation-plan'].units[1].alternative = null;
   delete m['explanation-plan'].units[1].failureClause;
   m.reconstruction.units[1] = { ...base, id: 'step', derivation: 'Original step' };
@@ -164,6 +165,10 @@ try {
   assert.equal(pathRecord.locks.context, book.json('input').questionContext);
   assert.match(book.read('report.html'), /id="discovery-path"[\s\S]*Selected before seeing the proof/);
   assert.match(book.read('PROOF.md'), /Nat.le_trans hab hbc/);
+  assert.deepEqual(pathRecord.assessment, { validity: 'valid', alignment: 'aligned' });
+  assert.equal(book.result.discovery.validity, 'valid');
+  assert.equal(book.result.discovery.alignment, 'aligned');
+  assert(!Object.hasOwn(book.result.discovery, 'status'));
   assert.equal(book.result.coverage, 3);
   assert.equal(book.result.witness, null);
   assert.deepEqual(book.json('forks'), []);
@@ -176,6 +181,45 @@ try {
   assert.match(book.read('discovery/final-reading-prompt.txt'), /independent discovery/);
   assert.match(book.read('paper.md'), /Restored both premises/);
   assert.doesNotMatch(book.read('report.html'), /Dropped evidence|undefined|>null<|id="(obstruction|repair|simplify|inverse)"/);
+
+  // A successful proof by contradiction needs no invented obstacle or cost.
+  const other = direct();
+  const route = other['directions-blind'].routes[0];
+  Object.assign(route, { title: 'Contradiction', construction: 'Suppose c < a',
+    prediction: 'Assuming c < a leads to c < c' });
+  const comparison = other['discovery-case'].turn;
+  comparison.validity = { status: 'valid', argument: 'If c < a then c < b and hence c < c, impossible.' };
+  comparison.alignment = { status: 'different', reason: 'Lean directly chains weak inequalities.' };
+  other.critique.validity.reason = 'Strictness survives both weak inequalities.';
+  other.critique.alignment.reason = 'The source uses transitivity directly.';
+  const alternative = publish('alternative', other, 'ko');
+  assert.deepEqual(alternative.json('open'), []);
+  assert.equal(alternative.result.status, 'REVIEWED');
+  assert.equal(alternative.result.semanticCheck, 'NOT_FORMALLY_VERIFIED');
+  assert.deepEqual(alternative.json('discovery-path').assessment, { validity: 'valid', alignment: 'different' });
+  assert.match(alternative.read('PROOF.ko.md'), /타당성 · 해당 범위에서 타당함[\s\S]*한국어 If c < a[\s\S]*일치도 · 다른 경로/);
+  assert.match(alternative.read('report.html'), /Valid within scope[\s\S]*Different route/);
+  assert.doesNotMatch(alternative.read('report.html'), /id="obstruction"|undefined|>null</);
+  assert.match(alternative.read('discovery/critique-prompt.txt'), /validity,alignment/);
+  assert.equal(alternative.json('discovery/critique').attempt, 1);
+
+  // Even the same move can overstate the result. A supported refutation
+  // settles the issue, while a disputed one leaves only validity open.
+  const strict = direct();
+  strict['directions-blind'].routes[0].prediction = 'Chaining gives a strict inequality a < c';
+  strict['discovery-case'].turn.validity = { status: 'invalid', refutation: 'Set a = b = c = 0.' };
+  strict.critique.validity.reason = 'Both hypotheses hold but the strict conclusion fails.';
+  const refuted = publish('refuted', strict);
+  assert.deepEqual(refuted.json('discovery-path').assessment, { validity: 'invalid', alignment: 'aligned' });
+  assert.deepEqual(refuted.json('open'), []);
+  assert.match(refuted.read('PROOF.md'), /Refuted[\s\S]*Direct match/);
+  strict.critique.validity = { status: 'conflict', reason: 'Recheck the scope.', next: 'Check equality.' };
+  const disputed = publish('disputed', strict);
+  assert.deepEqual(disputed.json('discovery-path').assessment, { validity: 'unresolved', alignment: 'aligned' });
+  assert.equal(disputed.result.status, 'REVIEW_REQUIRED');
+  assert.deepEqual(disputed.json('open').map(x => x.axis), ['validity']);
+  assert.match(disputed.read('PROOF.md'), /Unresolved[\s\S]*Recheck the scope[\s\S]*Direct match/);
+  assert.doesNotMatch(disputed.read('report.html'), /· Refuted/);
 
   // Correct a discovery claim confined to a heading. The mathematical
   // inference was already supported, so only the motivation verdict changes.
@@ -230,7 +274,7 @@ try {
   const [a, b] = mixed.reconstruction.units;
   Object.assign(a, { temptation: 'Alternate', fork: { comparison: 'Tradeoff' } });
   Object.assign(b, { temptation: 'Old', failure: '', repair: 'New', fork: { reason: 'Needed bound', cost: 'Cost' } });
-  Object.assign(mixed['discovery-case'].turn, { status: 'refined', obstacle: 'Need the shared endpoint',
+  Object.assign(mixed['discovery-case'].turn, { alignment: { status: 'refined', reason: 'Need the shared endpoint' },
     cost: 'Keep b fixed' });
   const output = publish('mixed', mixed, 'ko');
   assert.equal(output.result.discovery.selectedBeforeProof, false);
@@ -245,12 +289,13 @@ try {
   const worked = fixture();
   for (const key of ['oldDefinition','newDefinition','repair','price','use'])
     delete worked['discovery-case'].caseStudy[key];
-  Object.assign(worked['discovery-case'].turn, { status: 'unresolved', action: null,
-    obstacle: 'Insufficient evidence to decide' });
-  worked.critique.turn.status = 'uncertain';
+  Object.assign(worked['discovery-case'].turn, { action: null,
+    alignment: { status: 'unresolved', reason: 'Insufficient evidence to decide' } });
+  worked.critique.alignment.status = 'uncertain';
   const attempt = publish('failure', worked);
-  assert(attempt.json('open').some(x => x.kind === 'discovery' && x.id === 'step'));
-  assert(attempt.json('open').some(x => x.trial === 'turn'));
+  assert(attempt.json('open').some(x => x.kind === 'discovery' && x.id === 'step' && x.axis === 'alignment'));
+  assert.equal(attempt.result.discovery.validity,'valid');
+  assert.equal(attempt.result.discovery.alignment,'unresolved');
   assert.equal(attempt.result.status, 'REVIEW_REQUIRED');
   assert.equal(attempt.json('forks')[0].mode, 'failure');
   assert.equal(attempt.json('forks')[0].failureClause, 'step.1');

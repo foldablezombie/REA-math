@@ -36,7 +36,7 @@ REA-math tested **3 rules on 27 triples**. One shortcut overcounts. The other mi
 
 [**Analyze a proof →**](https://foldablezombie.github.io/REA-math/guide/#setup) · [Inspect the tests](docs/erdos-szekeres/README.md) · [Trace to Lean](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
-[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · Source **v0.2.9-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
 </div>
 

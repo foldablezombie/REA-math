@@ -62,8 +62,13 @@ module.exports=function publish(run,ctx,data,opts){
     return row;
   });
   const all=[...JSON.parse(get('observations.json')).trials,...ctx.trials.result.trials];
+  const pathRecord=require('./release').freshForecast(meta)?require('./discovery-path').record(ctx,data):null;
   for(const tr of all)for(const x of tr.unresolved)open.push({trial:tr.id,kind:'sample',reason:local.localReason(t,x)});
-  for(const [key,v] of Object.entries(critique))if(v.status!=='supported')open.push({trial:key,kind:'check',reason:v.reason+' '+v.next});
+  for(const [key,v] of Object.entries(critique)){
+    // Report each unresolved discovery judgment once, with its claim and axis.
+    if(pathRecord?.assessment && Object.hasOwn(pathRecord.assessment,key))continue;
+    if(v.status!=='supported')open.push({trial:key,kind:'check',reason:v.reason+' '+v.next});
+  }
   for(const reason of g.warnings||[])open.push({target:g.target,kind:'warning',reason});
   const book=data.supplement;
   if(book?.plan){
@@ -73,11 +78,18 @@ module.exports=function publish(run,ctx,data,opts){
     write('paragraph-map.json',json(book.links));
     write('rounds.json',json(book.rounds));
   }
-  const pathRecord=require('./release').freshForecast(meta)?require('./discovery-path').record(ctx,data):null;
   if(pathRecord){
     write('discovery-path.json',json(pathRecord));
     const {claimId,status,obstacle}=pathRecord.turn;
     if(status==='unresolved')open.push({id:claimId,kind:'discovery',reason:obstacle});
+    if(pathRecord.assessment)for(const [axis,outcome] of Object.entries(pathRecord.assessment)){
+      if(outcome!=='unresolved')continue;
+      const verdict=pathRecord.critique[axis];
+      const reason=verdict.status==='supported'
+        ? (axis==='validity'?lesson.turn.validity.gap:lesson.turn.alignment.reason)
+        : verdict.reason+' '+verdict.next;
+      open.push({id:claimId,kind:'discovery',axis,reason});
+    }
   }
   if(meta.agentPolicy){
     const agents=book.agents;
@@ -100,7 +112,10 @@ module.exports=function publish(run,ctx,data,opts){
   if(meta.agentPolicy)summary.agents={policy:meta.agentPolicy,semantic:book.agents.semantic.map(r=>r.status),
     challenger:book.agents.challenger.map(r=>r.status)};
   if(require('./release').leanSource(meta))summary.agents.basis=book.agents.semantic.map(r=>r.basis);
-  if(pathRecord)summary.discovery={status:lesson.turn.status,claimId:lesson.turn.claimId,
+  if(pathRecord?.assessment)summary.discovery={...pathRecord.assessment,claimId:lesson.turn.claimId,
+    selectedBeforeProof:lesson.turn.selectedBeforeProof,
+    review:{validity:critique.validity.status,alignment:critique.alignment.status}};
+  else if(pathRecord)summary.discovery={status:lesson.turn.status,claimId:lesson.turn.claimId,
     selectedBeforeProof:lesson.turn.selectedBeforeProof,review:critique.turn.status};
   if(data.supplement){
     const s=data.supplement,units=require('./proof-units').units(ctx,s);
@@ -129,7 +144,8 @@ module.exports=function publish(run,ctx,data,opts){
   run.store('summary.json',json(summary));include('discovery/summary.json');
   const article={...model,units:model.units.map((x,i)=>({...x,anchor:list[i].anchor,why:x.before,strategy:x.repair,concept:x.failure,claim:x.after}))};
   write('exposition.json',json(article));write('open.json',json(open));
-  const payload={...data,rows,open,all,...(pathRecord?{forecast:true}:{})},render=require('./discovery-render');
+  const payload={...data,rows,open,all,...(pathRecord?{forecast:true}:{}),
+    ...(pathRecord?.assessment?{assessment:pathRecord.assessment}:{})},render=require('./discovery-render');
   if(publication&&summary.languages.length>1){
     const editions=require('./report-language').editions(dir,payload,meta,opts,write);
     const report={},paper={};

@@ -35,17 +35,10 @@ function legacyValue(text) {
   return '';
 }
 
-function bind(turn, prior, structure, windows, complete = w => w.code) {
-  requireText(turn, 'route clause status constraint retained idea');
-  const { route, clause, status, constraint, retained, obstacle, idea, cost, action } = turn;
-  check(prior.routes.some(r => r.id === route) && (prior.preferred === null || route === prior.preferred), 'Use the frozen preferred route');
-  const condition = structure.clauses.find(c => c.id === clause);
-  check(condition, 'Unknown discovery clause');
-  const claim = structure.spine.find(c => c.id === condition.claimId);
+function legacyTurn(turn, missing) {
+  const { status, constraint, retained, obstacle, idea, cost } = turn;
   check(['aligned', 'refined', 'redirected', 'unresolved'].includes(status), 'Invalid discovery status');
-  check(!structure.scopeInfo.choices.definitionMissing || status === 'unresolved',
-    'Missing named definition requires unresolved');
-  check(norm(idea) !== norm(constraint), 'Derive the construction from the constraint');
+  check(!missing || status === 'unresolved', 'Missing named definition requires unresolved');
   if (status === 'aligned') check(obstacle === null && cost === null, 'Direct match needs no detour');
   else {
     requireText(turn, 'obstacle');
@@ -56,8 +49,48 @@ function bind(turn, prior, structure, windows, complete = w => w.code) {
         'Distinguish the demand, obstacle, construction and cost');
     }
   }
+  return { status, constraint, retained, obstacle, idea, cost };
+}
+
+const evidence = { valid: 'argument', invalid: 'refutation', unresolved: 'gap' };
+function separateTurn(turn, missing) {
+  const { validity, alignment, constraint, retained, idea, cost = null } = turn;
+  check(!Object.hasOwn(turn, 'status') && !Object.hasOwn(turn, 'obstacle'),
+    'Use separate validity and alignment judgments without a shared status or obstacle');
+  requireText(validity, 'status');
+  check(Object.hasOwn(evidence, validity.status), 'Invalid prediction validity');
+  const field = evidence[validity.status];
+  requireText(validity, field);
+  check(Object.keys(validity).length === 2, 'Supply exactly one validity argument, refutation or gap');
+  requireText(alignment, 'status reason');
+  check(['aligned', 'refined', 'different', 'unresolved'].includes(alignment.status) &&
+    Object.keys(alignment).length === 2, 'Invalid source alignment');
+  check(norm(validity[field]) !== norm(alignment.reason), 'Give independent reasons for validity and alignment');
+  check(!missing || (validity.status === 'unresolved' && alignment.status === 'unresolved'),
+    'Missing named definition requires unresolved judgments');
+  if (cost !== null) requireText(turn, 'cost');
+  return { validity, alignment, constraint, retained, idea, cost };
+}
+
+// A critique judges the proposed classification. Supporting a refutation
+// therefore confirms "invalid". A disputed axis cannot settle the other.
+function assessment(turn, critique) {
+  const result = key => critique[key].status === 'supported' ? turn[key].status : 'unresolved';
+  return { validity: result('validity'), alignment: result('alignment') };
+}
+
+function bind(turn, prior, structure, windows, complete = w => w.code, split = false) {
+  requireText(turn, 'route clause constraint retained idea');
+  const { route, clause, constraint, idea, action } = turn;
+  check(prior.routes.some(r => r.id === route) && (prior.preferred === null || route === prior.preferred), 'Use the frozen preferred route');
+  const condition = structure.clauses.find(c => c.id === clause);
+  check(condition, 'Unknown discovery clause');
+  const claim = structure.spine.find(c => c.id === condition.claimId);
+  check(norm(idea) !== norm(constraint), 'Derive the construction from the constraint');
+  const details = (split ? separateTurn : legacyTurn)(turn, structure.scopeInfo.choices.definitionMissing);
+  const alignment = split ? details.alignment.status : details.status;
   let passage = null;
-  if (action !== null || status !== 'unresolved') {
+  if (action !== null || alignment !== 'unresolved') {
     requireText(action, 'source quote');
     const w = windows.find(x => x.name === action.source);
     check(w && [condition.source, claim.anchor, claim.consumer].includes(w.name), 'Unrelated proof action');
@@ -69,7 +102,7 @@ function bind(turn, prior, structure, windows, complete = w => w.code) {
     passage = { name: w.name, file: w.file, start: w.start, end: w.end, quote: q };
   }
   return { route, selectedBeforeProof: prior.preferred !== null, clause, claimId: claim.id,
-    status, constraint, retained, obstacle, idea, cost, action: passage };
+    ...details, action: passage };
 }
 
 function review(rows, model, id) {
@@ -101,7 +134,10 @@ function record(ctx, data) {
     forecast, basis: prediction(forecast, JSON.parse(ctx.get('question-context.json'))),
     turn, condition: supplement.clauses.find(c => c.id === turn.clause), claim,
     article: { need, idea, support, hash: supplement.rounds.article },
-    critique: critique.turn, sourceReview: review[index].status,
+    ...(require('./release').splitForecast(ctx.meta)
+      ? { critique: { validity: critique.validity, alignment: critique.alignment }, assessment: assessment(turn, critique) }
+      : { critique: critique.turn }),
+    sourceReview: review[index].status,
   };
 }
-module.exports = { prediction, bind, review, flagGap, record };
+module.exports = { prediction, bind, review, flagGap, record, assessment };

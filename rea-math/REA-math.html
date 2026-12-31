@@ -494,7 +494,7 @@ function asReport(data,audit,dir,lang='en'){
     if(!path.every(x=>typeof x==='string'))throw Error();
     const linked=trials.filter(x=>u.id==='entry'?data.observations?.trials?.includes(x):u.trials?.includes(x.id));
     const chart=linked.map(x=>bars[trials.indexOf(x)]);
-    const extra=['0.2.2','0.2.3','0.2.4',...["0.2.5","0.2.6-dev","0.2.6","0.2.7-dev","0.2.8-dev","0.2.8"]].includes(e.release)?{statement:data.spine?.find(x=>x.id===u.id)?.statement,
+    const extra=['0.2.2','0.2.3','0.2.4',...["0.2.5","0.2.6-dev","0.2.6","0.2.7-dev","0.2.8-dev","0.2.8","0.2.9-dev"]].includes(e.release)?{statement:data.spine?.find(x=>x.id===u.id)?.statement,
       clauses:data['clause-map']?.filter(x=>x.claimId===u.id),reader:u.review?.reader,edges:u.references}:{};
     return {...p,...extra,id:u.id,heading:u.heading||data.design?.units?.find(x=>x.id===u.id)?.title,essay,chart,route:path,
       file:source?.file,line:u.span?.[0]||source?.start,note:u.review?.referee?.note,verdict:u.review?.referee?.source};

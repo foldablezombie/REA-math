@@ -10,7 +10,8 @@ Run commands from the repository root with Node.js 22+, Python 3.9+ and Git on m
 | --- | --- |
 | `node rea-math/tests/run.js quick` | Arithmetic, trials, review logic, checkpoints, reference maps, library fixtures and offline HTML freshness |
 | `node rea-math/tests/run.js` or `npm test` | Quick checks plus discovery, providers, languages, previous generations and archived receipts |
-| `node rea-math/tests/pipeline.js` | Resume 0.2.3 through 0.2.7-dev books, compare their captured receipts and audit them without the writer |
+| `node rea-math/tests/pipeline.js` | Resume 0.2.3 through 0.2.8 books, compare their captured receipts and audit them without the writer |
+| `node rea-math/tests/erdos-szekeres.js` | Replay 27 triples, test a valid alternative and a run-length counterexample, and check the independent discovery judgments |
 | `node rea-math/tests/lean-source.js` | Check compiled type views, direction changes and replay. Set `REA_TEST_LEAN=1` with Lake on PATH to generate the map from a temporary test project. |
 | `node rea-math/tests/agents.js` | Check archived isolated inputs, witness scope, necessity, rejected edits, unresolved objections, localization and tamper detection |
 | `node rea-math/tests/forecast.js` | Check proof isolation, local and locked definitions, prediction binding, actual proof excerpts and motivation links |
@@ -74,8 +75,11 @@ Read the book's `input.json` before selecting a command. The numeric format vers
 | `analysis: "reverse"`, release 0.2.6 | `audit-reverse` | joint reading of logic and motivation |
 | `analysis: "reverse"`, release 0.2.7-dev | `audit-reverse` | joint reading plus independent semantic comparisons and challenges |
 | `analysis: "reverse"`, release 0.2.8-dev or 0.2.8 | `audit-reverse` | type-assisted source review and independent Challenger |
+| `analysis: "reverse"`, release 0.2.9-dev | `audit-reverse` | separate prediction validity and Lean alignment on fresh analyses, retaining type-assisted review |
 | Historical format 8 without reverse analysis | `audit8` | eight-run.js and eight.js |
 | Historical formats 7 and 6 | `audit7`, `audit6` | seven-run.js and six.js |
+
+From 0.2.9-dev, `splitForecast(meta)` selects the new [prediction judgments](../rea-math/references/motivated.md#two-judgments-on-one-prediction) using the recorded release and reuse flag. Study, critique, writing, review and publication must agree on that selection. Source-review rows still use `alignment` for article quotations against individual clauses. Those rows do not decide whether the prediction follows the same strategy as the proof.
 
 From 0.2.6, `input.json` pins `reviewPolicy` to `joint-v1`. One article-only request returns two separately validated verdict arrays. See [the joint review contract](../rea-math/references/motivated.md#reviewing-the-origin-of-an-idea). Earlier checkpoints without this marker keep their original stages.
 

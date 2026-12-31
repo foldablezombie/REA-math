@@ -34,6 +34,16 @@ module.exports=function reverseProvider(legacy=false,release=require('../scripts
       obstacle:null,idea:'Transitivity removes the intermediate term b',cost:null,
       action:{source:anchor,quote:'Nat.le_trans hab hbc'}};
     mock.critique.turn={status:'supported',reason:'The same b occurs in both bounds',next:'Check the endpoint'};
+    if(require('../scripts/release').splitForecast({release})){
+      const turn=mock['discovery-case'].turn;
+      delete turn.status;
+      delete turn.obstacle;
+      turn.validity={status:'valid',argument:'From a ≤ b and b ≤ c transitivity gives a ≤ c'};
+      turn.alignment={status:'aligned',reason:'The source applies transitivity to both hypotheses'};
+      mock.critique.validity=mock.critique.turn;
+      mock.critique.alignment={status:'supported',reason:'The source uses the predicted step',next:'Read both premises'};
+      delete mock.critique.turn;
+    }
     mock['source-review'][1].motivation=[1,2];
   }
   if(!legacy && require('../scripts/release').reviewPolicy(release)){

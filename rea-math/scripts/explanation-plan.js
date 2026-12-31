@@ -33,7 +33,7 @@ function plan(run,ctx,study){
     inputs['prior.json']=ctx.get('discovery/directions-blind.json');
   }
   const prompt=require('./prompts/research').explanationPlan(ids,adaptive)
-    +(forecast?require('./prompts/forecast').exposition:'')
+    +(forecast?require('./prompts/forecast').explain(require('./release').splitForecast(ctx.meta)):'')
     +(ctx.meta.reviewPolicy?require('./prompts/joint').plan:'');
   const v=run.request('explanation-plan',prompt,inputs,v=>{
     requireText(v,'reason');
