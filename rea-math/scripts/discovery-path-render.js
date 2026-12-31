@@ -78,5 +78,7 @@ module.exports = function render(data, lang, t, ui) {
     condition.id + ' · ' + condition.source + ' · ' + condition.quote,
     turn.action && (turn.action.name + ' · ' + turn.action.quote),
     ...result.end].filter(Boolean);
-  return { html, md };
+  if (!data.variation) return { html, md };
+  const variation = require('./variation-render')(data, lang, t, ui);
+  return { html: html + variation.html, md: [...md, ...variation.md] };
 };

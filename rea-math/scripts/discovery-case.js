@@ -46,21 +46,28 @@ function design(run,ctx,prior){
   const seeds=[...new Set(units.flatMap(u=>[u.anchor,u.consumer,...(u.refs||[])]))].slice(0,110);
   const forecast=require('./release').freshForecast(ctx.meta);
   const split=require('./release').splitForecast(ctx.meta);
+  const compare=require('./release').compareChoices(ctx.meta);
   const windows=forecast?ctx.structure.sources:seeds.map(s=>windowOf(ctx,s,3000));
-  const forks=ctx.trials.spec.map(h=>contrast(h,ctx.g));
+  const forks=ctx.trials.spec.map(h=>contrast(h,ctx.g,compare));
   run.store('witnesses.json',json(forks));
   const choices=forks.flatMap(h=>h.pairs.map((p,i)=>({key:h.id+'/'+i,question:h.question,bridge:h.bridge,...p})));
   const material={'sources.json':json(windows),'forks.json':json(choices),'prior.json':json(prior),'design.json':json(plan)};
   if(ctx.structure)Object.assign(material,{'frozen.json':json(ctx.structure.spine),'clauses.json':json(ctx.structure.clauses)});
   const adaptive=require('./release').adaptive(ctx.meta.release);
   if(forecast)material['problem.txt']=ctx.get('problem.txt');
+  if(compare && forks.length)material['tests.json']=json(forks.map(h=>({
+    id:h.id,candidates:h.candidates.map(c=>c.label),tests:h.tests.map(t=>t.label)
+  })));
   const prompt=require('./prompts/research').caseStudy(!!ctx.structure,adaptive)
     +(forecast?require('./prompts/forecast').studyFor(ctx.meta.declarationSyntax,split):'')
-    +(ctx.meta.reviewPolicy?require('./prompts/joint').choices+require('./prompts/joint').origin:'');
+    +(ctx.meta.reviewPolicy?require('./prompts/joint').choices+require('./prompts/joint').origin:'')
+    +(compare?require('./prompts/variation').study:'');
   const complete=ctx.meta.declarationSyntax ? w=>windowOf(ctx,w.name,Infinity).code : null;
-  let turn;
+  let turn,variation;
   const v=run.request('discovery-case',prompt,material,x=>{
     if(forecast)turn=require('./discovery-path').bind(x.turn,prior,ctx.structure,windows,complete,split);
+    if(compare)variation=require('./variation').analyze(x.variation,turn,ctx.trials.spec,ctx.g,
+      x.variation?.removal?.scope==='hypothesis'?JSON.parse(ctx.get('question-context.json')):null);
     requireText(x,'title need problem derivation root rootQuote');
     if(!adaptive||x.comparison!=null)requireText(x,'comparison');
     const locate=k=>{const s=windows.find(v=>v.name===k);check(s,'Missing declaration '+k);return s};
@@ -80,7 +87,7 @@ function design(run,ctx,prior){
     const condition=ctx.structure.clauses.find(c=>c.id===turn.clause);
     cited.push(turn.action?.name,condition.source,claim.anchor,claim.consumer);
   }
-  const record={...v,...(forecast?{turn}:{}),affine:solve(v.inverse),contrast:choices.find(c=>c.key===v.caseStudy?.pair)||null,
+  const record={...v,...(forecast?{turn}:{}),...(compare?{variation}:{}),affine:solve(v.inverse),contrast:choices.find(c=>c.key===v.caseStudy?.pair)||null,
     references:[...new Set(cited.filter(Boolean))].map(n=>{
       const {file,start,end}=ctx.anchor(n);
       return {name:n,file,start,end,route:ctx.g.routes[n]||null};

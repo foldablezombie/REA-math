@@ -20,7 +20,7 @@ const { widen, compact } = require('./excerpts');
 
 const articlePrompts = require('./prompts/article');
 const jointPrompts = require('./prompts/joint');
-const { leanSource, splitForecast } = require('./release');
+const { leanSource, splitForecast, compareChoices } = require('./release');
 const agents = require('./pipeline/agents');
 const agentPrompts = require('./prompts/agents');
 function manuscript(model, ids, modes) {
@@ -33,7 +33,8 @@ const hash = (v) => digest(json(v));
 function report(run, prefix, model, inputs, ids, adaptive, previous, evidence) {
   const joint = !!run.meta.reviewPolicy;
   const compare = adaptive && !!previous;
-  const focus = inputs['prior.json'] && JSON.parse(inputs['study.json']).lesson.turn.claimId;
+  const lesson = inputs['prior.json'] && JSON.parse(inputs['study.json']).lesson;
+  const focus = lesson && lesson.turn.claimId;
   function verifyEvidence(rows) {
     verifySource(rows, model.units, counts, compare);
     if (evidence) agents.validateAlignment(rows, publicText);
@@ -57,13 +58,15 @@ function report(run, prefix, model, inputs, ids, adaptive, previous, evidence) {
       prefix + kind + '-review',
       articlePrompts.review(kind, ids, labels, adaptive, compare) +
         (source && focus ? require('./prompts/forecast').review(focus, splitForecast(run.meta)) : '') +
+        (source && compareChoices(run.meta) && lesson.variation ? require('./prompts/variation').review : '') +
         (joint && source ? jointPrompts.source : '') +
         (evidence && source ? agentPrompts.source : ''),
       source ? sourceFiles : blind,
       source ? verifyEvidence : (rows) => verify(rows, ids),
     ];
   });
-  if (evidence) tasks.push([prefix + 'challenger', agentPrompts.challenger,
+  if (evidence) tasks.push([prefix + 'challenger', agentPrompts.challenger +
+    (compareChoices(run.meta) ? require('./prompts/variation').challenger : ''),
     { 'problem.txt': evidence.problem, ...blind }, rows => agents.validateChallenges(rows, publicText, model.units)]);
   const results = run.batch(tasks);
   const reviewed = joint
@@ -110,7 +113,9 @@ function reconstruct(run, ctx, study, opts) {
   const adaptive = require('./release').adaptive(ctx.meta.release);
   const focus = require('./release').freshForecast(ctx.meta) ? study.lesson.turn.claimId : null;
   const joint = !!ctx.meta.reviewPolicy;
-  const guidance = (focus ? require('./prompts/forecast').explain(splitForecast(ctx.meta)) : '') + (joint ? jointPrompts.write : '');
+  const guidance = (focus ? require('./prompts/forecast').explain(splitForecast(ctx.meta)) : '') +
+    (compareChoices(ctx.meta) && study.lesson.variation ? require('./prompts/variation').write : '') +
+    (joint ? jointPrompts.write : '');
   const modes = new Map();
   if (adaptive) {
     const { mode } = require('./explanation-plan');

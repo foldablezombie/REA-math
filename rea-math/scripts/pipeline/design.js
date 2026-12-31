@@ -26,17 +26,18 @@ function validateOpening(ctx, d, api, checkLab) {
   );
 }
 const risks = ['scope', 'sign', 'quantifier', 'limit', 'representation', 'definition', 'direct'];
-function separate(spec, g) {
+function separate(spec, g, minimize = false) {
   return spec.map((h) => {
     const samples = [];
     probe(h, g, samples);
+    const points = minimize ? require('../counterexamples').byHeight(samples) : samples;
     const pairs = [];
     for (let i = 0; i < h.candidates.length; i++)
       for (let j = i + 1; j < h.candidates.length; j++) {
         let best = null,
           count = 0,
           undefinedPairs = 0;
-        for (const { point, rows } of samples) {
+        for (const { point, rows } of points) {
           if (!rows[i] || !rows[j]) {
             undefinedPairs++;
             continue;
@@ -48,7 +49,7 @@ function separate(spec, g) {
           if (test < 0) continue;
           count++;
           const shared = rows[weaker].filter((x) => x[2]).length;
-          if (!best || shared > best.shared)
+          if (!best || (!minimize && shared > best.shared))
             best = {
               point,
               shared,
@@ -67,7 +68,8 @@ function separate(spec, g) {
           best,
         });
       }
-    return { id: h.id, points: samples.length, pairs };
+    return { id: h.id, points: samples.length, pairs,
+      ...(minimize ? { order: 'rational-height-then-lexicographic' } : {}) };
   });
 }
 function design(ctx, d, api) {
@@ -83,9 +85,10 @@ function design(ctx, d, api) {
 function prepareDesign(api, prepared) {
   const { dir, g, src, put, stage, trials, prior } = api;
   const ctx = context(dir, trials, prepared);
+  const minimize = require('../release').compareChoices(api.meta);
   const contrasts = {
-    prior: separate(prior.experiment.skip ? [] : [prior.experiment], { nodes: [{ name: 'problem' }] }),
-    proof: separate(trials.spec, g),
+    prior: separate(prior.experiment.skip ? [] : [prior.experiment], { nodes: [{ name: 'problem' }] }, minimize),
+    proof: separate(trials.spec, g, minimize),
   };
   put('contrasts.json', json(contrasts));
   put('routes.json', json(ctx.routes));

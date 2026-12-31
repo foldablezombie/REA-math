@@ -19,6 +19,25 @@ function visit(data,change){
       edit(v.turn.alignment,'reason');
     }
   }
+  if(data.variation){
+    const {removal,common,searches}=data.variation;
+    edit(data.variation,'goal');
+    edit(removal,'condition retained effect argument refutation gap');
+    if(common){
+      edit(common,'bridge');
+      for(const step of common.shared)edit(step,'need lean forecast');
+      for(const step of [...common.leanOnly,...common.forecastOnly])edit(step,'need reason');
+    }
+    const conditions=new Set();
+    for(const {query} of searches){
+      edit(query,'bridge');
+      if(query.kind==='grid'){
+        const rule=data.all.findLast(t=>t.id===query.trial).results[query.candidate-1];
+        for(const n of [...query.keep,...query.drop,query.target])conditions.add(rule.conditions[n-1]);
+      }
+    }
+    for(const condition of conditions)edit(condition,'label');
+  }
   edit(v.caseStudy,'attempt step1 step2 salvage breaks oldDefinition newDefinition repair price use');
   edit(v.contrast,'old repair bridge');edit(v.contrast?.witness,'test');
   edit(v.inverse,'unknown scope derivation');edit(v.affine,'skip');

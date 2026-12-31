@@ -54,6 +54,7 @@ module.exports=function reverseProvider(legacy=false,release=require('../scripts
     };
     delete mock['motivation-review'];
   }
+  if(!legacy && require('../scripts/release').compareChoices({release}))mock['discovery-case'].variation=null;
   const policy=!legacy && require('../scripts/release').agentPolicy(release);
   if(policy){
     if(policy==='independent-v1'){

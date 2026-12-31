@@ -36,7 +36,7 @@ REA-math 用 **27 个三元组检验了 3 种规则**。一种高估了长度，
 
 [**分析自己的证明 →**](https://foldablezombie.github.io/REA-math/zh/guide/#setup) · [查看实验记录（英文）](../docs/erdos-szekeres/README.md) · [查看 Lean 源码](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
-[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · 源码 **v0.2.9-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · 源码 **v0.2.10-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
 </div>
 

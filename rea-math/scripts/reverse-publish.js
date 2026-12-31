@@ -67,6 +67,7 @@ module.exports=function publish(run,ctx,data,opts){
   for(const [key,v] of Object.entries(critique)){
     // Report each unresolved discovery judgment once, with its claim and axis.
     if(pathRecord?.assessment && Object.hasOwn(pathRecord.assessment,key))continue;
+    if(data.variation && Object.hasOwn(data.variation.status,key))continue;
     if(v.status!=='supported')open.push({trial:key,kind:'check',reason:v.reason+' '+v.next});
   }
   for(const reason of g.warnings||[])open.push({target:g.target,kind:'warning',reason});
@@ -88,6 +89,15 @@ module.exports=function publish(run,ctx,data,opts){
       const reason=verdict.status==='supported'
         ? (axis==='validity'?lesson.turn.validity.gap:lesson.turn.alignment.reason)
         : verdict.reason+' '+verdict.next;
+      open.push({id:claimId,kind:'discovery',axis,reason});
+    }
+    if(data.variation)for(const [axis,outcome] of Object.entries(data.variation.status)){
+      if(outcome!=='unresolved')continue;
+      const verdict=critique[axis];
+      // A disputed prediction already has an open issue above. It also
+      // disqualifies a shared structure even if its own review was positive.
+      if(axis==='common' && verdict.status==='supported')continue;
+      const reason=verdict.status==='supported'?data.variation.removal.gap:verdict.reason+' '+verdict.next;
       open.push({id:claimId,kind:'discovery',axis,reason});
     }
   }
@@ -114,6 +124,7 @@ module.exports=function publish(run,ctx,data,opts){
   if(require('./release').leanSource(meta))summary.agents.basis=book.agents.semantic.map(r=>r.basis);
   if(pathRecord?.assessment)summary.discovery={...pathRecord.assessment,claimId:lesson.turn.claimId,
     selectedBeforeProof:lesson.turn.selectedBeforeProof,
+    ...(data.variation?{variation:data.variation.status}:{}),
     review:{validity:critique.validity.status,alignment:critique.alignment.status}};
   else if(pathRecord)summary.discovery={status:lesson.turn.status,claimId:lesson.turn.claimId,
     selectedBeforeProof:lesson.turn.selectedBeforeProof,review:critique.turn.status};

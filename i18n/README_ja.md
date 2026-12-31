@@ -36,7 +36,7 @@ REA-math は **27 組の数列で 3 つの規則**を試しました。一つは
 
 [**自分の証明を分析する →**](https://foldablezombie.github.io/REA-math/ja/guide/#setup) · [実験記録（英語）](../docs/erdos-szekeres/README.md) · [Lean の原文](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
-[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · ソース **v0.2.9-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · ソース **v0.2.10-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
 </div>
 

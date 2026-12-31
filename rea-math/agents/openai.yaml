@@ -1,4 +1,4 @@
 interface:
-  display_name: "REA-math v0.2.9-dev"
+  display_name: "REA-math v0.2.10-dev"
   short_description: "Reverse-engineer Lean proofs with direct source evidence"
   default_prompt: "$rea-math Compare strategies from the statement alone, then reconstruct the key choices in this Lean proof. Trace constraints and failed alternatives to Lean evidence and list open claims."

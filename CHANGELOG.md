@@ -2,7 +2,13 @@
 
 [Release guide](docs/releases.md) · [Published packages](https://github.com/foldablezombie/REA-math/releases) · [Research and earlier experiments](HISTORY.ko.md)
 
-## Unreleased — 0.2.9-dev
+## Unreleased — 0.2.10-dev
+
+- Test the effect of dropping one condition on the next mathematical goal. Distinguish a construction choice from a quoted hypothesis and leave a broken step open without a refutation.
+- Find small counterexamples on exact rational grids and shortest order patterns of up to eight terms. Show which inputs become eligible after removal and whether the target still holds.
+- Compare the obligations established by the Lean construction and a valid alternative. Preserve the shared argument and the differences in all four report languages. New analyses use the existing study and critique calls. Earlier receipts through 0.2.9-dev keep their original rules.
+
+### 0.2.9-dev
 
 - Evaluate a frozen prediction on its own mathematical terms and compare its route with Lean separately. Review both judgments in the existing critique call and keep disputed conclusions open individually.
 - Show both judgments and their evidence in the four report languages. Preserve earlier prompts, review rules and receipts through 0.2.8.

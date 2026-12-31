@@ -64,25 +64,27 @@ function solve(v){
 }
 // Locate the first point at which a repair succeeds and the old proposal
 // fails. Preserve shared successes and later regressions, not just totals.
-function contrast(h,g){
+function contrast(h,g,minimize=false){
   const samples=[];require('./trials').probe(h,g,samples);
+  const points=minimize?require('./counterexamples').byHeight(samples):samples;
   const pass=row=>row&&row.every(t=>t[2]);
   const pairs=[];
   for(const [i,old] of h.candidates.entries())for(const [j,next] of h.candidates.entries()){
     if(i===j)continue;
     let witness=null,regression=null,shared=null,invalid=0;
-    for(const {point,rows} of samples){
+    for(const {point,rows} of points){
       const a=rows[i],b=rows[j];
       if(!a||!b){invalid++;continue}
       if(pass(a)&&pass(b))shared??=point;
       if(pass(a)&&!pass(b))regression??=point;
       if(!pass(a)&&pass(b)){
         const k=a.findIndex(t=>!t[2]), common=a.filter(t=>t[2]).length;
-        if(!witness||common>witness.common)witness={point,common,test:h.tests[k].label,op:h.tests[k].op,old:a[k],repair:b[k]};
+        if(!witness||(!minimize&&common>witness.common))witness={point,common,test:h.tests[k].label,op:h.tests[k].op,old:a[k],repair:b[k]};
       }
     }
     if(witness)pairs.push({old:old.label,repair:next.label,shared,witness,regression,invalid});
   }
-  return {id:h.id,question:h.question,bridge:h.bridge,candidates:h.candidates,tests:h.tests,metrics:h.metrics,pairs};
+  return {id:h.id,question:h.question,bridge:h.bridge,candidates:h.candidates,tests:h.tests,metrics:h.metrics,pairs,
+    ...(minimize?{order:'rational-height-then-lexicographic'}:{})};
 }
 module.exports={interval,format,solve,contrast};

@@ -21,6 +21,7 @@ assert.equal(points, 27);
 assert.deepEqual(results.map(r => r.passed), [19, 19, 27, 23]);
 assert.deepEqual(results[3].conditions.map(c => c.failures), [4, 0, 0, 0, 0]);
 assert.deepEqual(results[3].conditions[0].witness.point, { a: '4', b: '2', c: '3' });
+const expanded = structuredClone(h);
 h.tests = h.tests.slice(2);
 assert.deepEqual(trials()[0].results.map(r => r.passed), [19, 27, 27, 27]);
 
@@ -116,4 +117,5 @@ assert.throws(() => compare(), /unresolved/);
 const unknown = compare({ action: null, validity: { status: 'unresolved', gap: 'Missing target definition' },
   alignment: { status: 'unresolved', reason: 'Cannot locate the decisive step' } });
 assert.deepEqual(assessment(unknown, both), { validity: 'unresolved', alignment: 'unresolved' });
+require('./erdos-book')(windows[0], prior.routes[0], grouped, expanded);
 console.log('Erdős–Szekeres · 27 archived triples, run collision and independent forecast judgments OK');

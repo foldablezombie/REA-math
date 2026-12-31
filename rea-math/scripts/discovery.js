@@ -1,5 +1,5 @@
 'use strict';
-const { motivated, splitForecast } = require('./release');
+const { motivated, splitForecast, compareChoices } = require('./release');
 const { json } = require('./writer');
 const { check } = require('./arithmetic');
 const { session, routes, requireText } = require('./discovery-stage');
@@ -14,6 +14,8 @@ function critic(run, ctx, lesson, chain) {
   const adaptive = require('./release').adaptive(ctx.meta.release);
   const forecast = require('./release').freshForecast(ctx.meta);
   const split = splitForecast(ctx.meta);
+  const variation = compareChoices(ctx.meta) && lesson.variation;
+  const grids = variation ? variation.searches.filter(s => s.query.kind === 'grid').map(s => s.query.trial) : [];
   const guidance = require('./prompts/forecast');
   const keys = ['inverse', 'definition', 'simplification', 'path'];
   const applicable = adaptive ? [
@@ -22,13 +24,16 @@ function critic(run, ctx, lesson, chain) {
     ...(lesson.simplify ? ['simplification'] : []),
     'path',
     ...(split ? ['validity', 'alignment'] : forecast ? ['turn'] : []),
+    ...require('./variation').parts(variation),
   ] : keys;
   const prompt = adaptive ? require('./prompts/adaptive').critique(applicable)
     : require('./prompts/research').critique;
   return run.request(
     'critique',
-    prompt + (split ? guidance.splitCritique : forecast ? guidance.critique : ''),
+    prompt + (split ? guidance.splitCritique : forecast ? guidance.critique : '') +
+      (variation ? require('./prompts/variation').critique : ''),
     { 'study.json': json(lesson), 'path.json': json(chain), 'excerpts.json': json(excerpts),
+      ...(grids.length ? { 'experiments.json': json(ctx.trials.spec.filter(h => grids.includes(h.id))) } : {}),
       ...(forecast ? { 'problem.txt': ctx.get('problem.txt'), 'prior.json': ctx.get('discovery/directions-blind.json'),
         'frozen.json': ctx.get('discovery/spine-lock.json') } : {}) },
     (v) => {
@@ -73,13 +78,16 @@ function execute(dir, opts = {}) {
   const critique = critic(run, ctx, lesson, chain);
   const split = splitForecast(meta);
   const assessment = split ? require('./discovery-path').assessment(lesson.turn, critique) : null;
+  const variation = compareChoices(meta) && lesson.variation
+    ? require('./variation').reviewed(lesson.variation, assessment, critique) : null;
   if (opts.until === 'study') return { depth: chain.path.length,
+    ...(variation ? { variation: require('./variation').record(variation, critique) } : {}),
     ...(split ? { turn: lesson.turn, review: { validity: critique.validity, alignment: critique.alignment }, assessment }
       : require('./release').freshForecast(meta) ? { turn: lesson.turn, review: critique.turn } : {}) };
-  const study = { lesson, critique, chain, ...(split ? { assessment } : {}) };
+  const study = { lesson: variation ? { ...lesson, variation } : lesson, critique, chain, ...(split ? { assessment } : {}) };
   if (modern) article = require('./motivated').reconstruct(run, ctx, study, opts);
   if (opts.until === 'draft') return { draft: true };
-  return require('./reverse-publish')(run, ctx, { ...article, lesson, chain, critique, strategy }, opts);
+  return require('./reverse-publish')(run, ctx, { ...article, lesson, chain, critique, strategy, ...(variation ? { variation } : {}) }, opts);
 }
 function cli(cmd, raw) {
   return require('./discovery-cli')(cmd, raw, execute);

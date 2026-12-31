@@ -36,7 +36,7 @@ REA-math가 **수열 27개에 세 가지 규칙**을 적용했습니다. 한 방
 
 [**내 증명 분석하기 →**](https://foldablezombie.github.io/REA-math/ko/guide/#setup) · [실험 기록 (EN)](../docs/erdos-szekeres/README.md) · [Lean 원문](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean#L39-L60)
 
-[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · 소스 **v0.2.9-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
+[`v0.2.8`](https://github.com/foldablezombie/REA-math/releases/tag/v0.2.8) · 소스 **v0.2.10-dev** · `Lean 4` · `Codex` · `Claude Code` · `Gemini CLI`
 
 </div>
 

@@ -137,6 +137,7 @@ function record(ctx, data) {
     ...(require('./release').splitForecast(ctx.meta)
       ? { critique: { validity: critique.validity, alignment: critique.alignment }, assessment: assessment(turn, critique) }
       : { critique: critique.turn }),
+    ...(data.variation ? { variation: require('./variation').record(data.variation, critique) } : {}),
     sourceReview: review[index].status,
   };
 }

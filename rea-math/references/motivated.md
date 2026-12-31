@@ -1,4 +1,4 @@
-# REA-math 0.2.9-dev · From mathematical constraints to a readable proof
+# REA-math 0.2.10-dev · From mathematical constraints to a readable proof
 
 ## Generate and check
 
@@ -50,6 +50,25 @@ Fresh 0.2.9-dev analyses keep the frozen route and the original statement-only b
 For example, numbering positions within each group of equal increasing rank can separate them without computing a longest decreasing subsequence. A different route may solve the same problem. Derive the shared requirement, then compare the constructions only where helpful. Reserve an obstruction for a demonstrable failure and a cost for a real extra obligation.
 
 One critique request returns a separate review for each judgment. `--until study` and `discovery-path.json` expose the resulting `assessment`. A supported refutation yields `invalid`. An uncertain or conflicting review leaves only that judgment unresolved. Every unresolved judgment has a discovery entry in `open.json` with its `axis`. A missing named proposition keeps both open. The summary, `report.html` and `PROOF.md` display the reviewed outcomes. These are model judgments. They do not confer kernel verification. Books through 0.2.8 retain the single `turn.status` and its original replay rules.
+
+### Testing a choice
+
+In fresh 0.2.10-dev analyses, start with what the next step needs. For instance, the counting argument in Erdős–Szekeres needs distinct pairs of attainable endpoint lengths. Once the first coordinate separates two positions, the second has no further work to do for that pair. This suggests grouping by the longest increasing length. Equal ranks force a decrease, so the ordinal in that group is itself an attainable decreasing length. The source instead uses a longest decreasing length, which also grows across every fall. The stronger property is useful, but the grouping argument shows why counting can proceed without it.
+
+The optional `variation` in the post-proof study refers to the frozen route, clause and claim. Direct inferences can use `null`. One critique request reviews the applicable parts individually. `--until study` and `discovery-path.json` expose the reviewed version. The original, unfiltered proposal and the computed samples remain in `discovery/lesson.json`.
+
+| Part | Evidence and limits |
+| --- | --- |
+| `removal` | Drop one requirement of the method or quote a hypothesis from the frozen statement or binders. Record what stays fixed and what happens to the source step. Derive the same goal (`survives`), refute it under the remaining assumptions (`fails`), or identify a gap (`unresolved`). A blocked step alone leaves the question open. |
+| `common` | Name obligations in `needs` and justify the relevant subset separately in `lean` and `forecast`. The program derives `shared`, `leanOnly` and `forecastOnly` by key. The bridge explains why the shared obligations suffice. Display this comparison only for a reviewed valid forecast, a different or refined route and a supported comparison. Keys, derivations and their interpretation require mathematical review. |
+| `searches` | Up to three finite tests. The model supplies only the query and its mathematical interpretation. The program computes witnesses and counts. A disputed interpretation is withheld from the exposition. |
+
+Each search uses disjoint `keep`, `drop` and `target` tests. Count target failures among defined inputs meeting all retained and dropped conditions, then among those meeting just the retained conditions. With `drop:[]` this is a single search. The first failure after removal may predate the change. `addedFailure` and `addedSuccess` identify the first newly admitted inputs of each kind. Missing witnesses give no universal guarantee.
+
+- `grid` selects a recorded trial id and one-based candidate and test numbers. Order the declared grid by the sum of absolute reduced numerators and positive denominators, then lexicographically by numeric values in domain key order. Skip and count undefined inputs. The same order selects the first distinguishing witness for each pair of competing rules in new discovery contrasts.
+- `order` tests every permutation of ranks for lengths 1 through `limit` (at most 8), shortest first and then lexicographically. Select increasing and decreasing endpoint rules from longest length, consecutive run or eligible predecessor count plus one. The second label may also count occurrences of the first label. Test increasing or decreasing extension, attainability and pair separation. The model covers distinct terms and order-dependent labels only. Positions are one-based.
+
+For example, with consecutive lengths, keep attainability, drop the two extension conditions and test pair separation. All triples pass. On `1,3,2,4` positions 2 and 4 both receive `(2,1)`. This refutes the shortcut within the stated model. The result says nothing against the grouping proof.
 
 ## How an explanation is built
 

@@ -34,6 +34,7 @@ function plan(run,ctx,study){
   }
   const prompt=require('./prompts/research').explanationPlan(ids,adaptive)
     +(forecast?require('./prompts/forecast').explain(require('./release').splitForecast(ctx.meta)):'')
+    +(require('./release').compareChoices(ctx.meta)&&study.lesson.variation?require('./prompts/variation').write:'')
     +(ctx.meta.reviewPolicy?require('./prompts/joint').plan:'');
   const v=run.request('explanation-plan',prompt,inputs,v=>{
     requireText(v,'reason');
